@@ -6,6 +6,9 @@
 <title>Kelime Defterim – İngilizce Kelime Öğren</title>
 <meta name="description" content="Kelime Defterim: kartlar, quiz, yazma, dinleme, cümle modu ve düşünce bulutu ile İngilizce kelime öğren.">
 <meta name="theme-color" content="#f5f4f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kelime Defterim">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233366ff'/%3E%3Cpath d='M18 18a4 4 0 0 1 4-4h24v32H22a4 4 0 0 0-4 4z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M18 46V18M26 22h14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +21,7 @@
   --ok:#17a35e;--bad:#e5484d;--gold:#e3a008;
   --sh:0 1px 2px rgba(20,20,40,.04),0 6px 20px rgba(20,20,40,.06);
   --sh2:0 30px 80px rgba(10,10,30,.25);
-  --r:20px;--tab:74px;
+  --r:20px;--tab:64px;
   --c-fc:#3366ff;--c-qz:#ff7a1a;--c-wr:#17a35e;--c-ls:#e3a008;--c-sn:#0ea5b7;--c-cl:#ec4899;
   --c-mt:#00897b;--c-tf:#2563eb;--c-sp:#e5484d;--c-dk:#0284c7;
   color-scheme:light;
@@ -42,28 +45,30 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc-s);out
 h1,h2,h3,h4,p{margin:0}
 .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* ---------- Tab bar / sidebar ---------- */
+/* ---------- iOS Tab bar / Desktop sidebar ---------- */
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;align-items:center;
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--glass);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-top:1px solid var(--line)}
-.tb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;color:var(--mut);padding:6px 2px;min-width:0;flex:1;border-radius:12px;transition:color .2s;white-space:nowrap}
-.tb.on{color:var(--acc)}
-.tb-add{width:48px;height:48px;flex:none;margin:-16px 2px 0;border-radius:17px;background:linear-gradient(150deg,#5b85ff,var(--acc));color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px var(--acc);transition:transform .2s}
-.tb-add:active{transform:scale(.94)}
-.tb-add span{display:none}
+  padding:5px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 78%,transparent);
+  backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);border-top:.5px solid var(--line2)}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:600;letter-spacing:-.01em;color:var(--mut);padding:4px 2px;min-width:0;flex:1;border-radius:12px;transition:color .18s,transform .14s;white-space:nowrap}
+.tb:active{transform:scale(.91)}
+.tb.on{color:var(--acc);font-weight:700}
+.tb.on .i{stroke-width:2.35}
+.tb-add{display:none}
 .brand{display:none}
-#view{max-width:780px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(var(--tab) + 34px + env(safe-area-inset-bottom))}
+#view{max-width:780px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(var(--tab) + 28px + env(safe-area-inset-bottom))}
 #view.anim>*{animation:up .4s cubic-bezier(.2,.9,.3,1) backwards}
 #view.anim>*:nth-child(2){animation-delay:.03s}#view.anim>*:nth-child(3){animation-delay:.06s}#view.anim>*:nth-child(4){animation-delay:.09s}#view.anim>*:nth-child(5){animation-delay:.12s}#view.anim>*:nth-child(n+6){animation-delay:.15s}
 @media(min-width:960px){
   body{padding-left:250px}
-  #tabbar{top:0;right:auto;width:250px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:26px 16px;border-top:0;border-right:1px solid var(--line)}
+  #tabbar{top:0;right:auto;width:250px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:26px 16px;background:var(--glass);border-top:0;border-right:1px solid var(--line)}
   .brand{display:flex;align-items:center;gap:10px;order:-2;padding:0 8px 22px;font-weight:800;font-size:17px;letter-spacing:-.02em}
   .brand i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,#5b85ff,var(--acc));color:#fff}
-  .tb{flex-direction:row;flex:none;gap:12px;font-size:15px;padding:11px 14px;color:var(--sub)}
+  .tb{flex-direction:row;justify-content:flex-start;flex:none;gap:12px;font-size:15px;padding:11px 14px;color:var(--sub)}
   .tb:hover{background:var(--chip)}
   .tb.on{background:var(--card);color:var(--text);box-shadow:var(--sh)}
   .tb.on .i{color:var(--acc)}
-  .tb-add{order:-1;width:auto;height:48px;margin:0 0 18px;border-radius:15px;gap:8px;display:flex;justify-content:center;font-weight:800;font-size:15px}
+  .tb-add{order:-1;width:auto;height:48px;margin:0 0 18px;border-radius:15px;gap:8px;display:flex;justify-content:center;align-items:center;background:linear-gradient(150deg,#5b85ff,var(--acc));color:#fff;box-shadow:0 10px 24px -8px var(--acc);font-weight:800;font-size:15px;transition:transform .2s}
+  .tb-add:active{transform:scale(.96)}
   .tb-add span{display:inline}
   #view{padding-top:40px;padding-bottom:60px}
   #toast{bottom:30px!important}
@@ -835,7 +840,7 @@ function renderHome(v){
   const ex=wod?examples(wod)[0]:null;
   const recent=S.words.slice(-10).reverse();
   v.innerHTML=`
-  <header class="top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><button class="streak" id="h-st" title="Gün serisi">${ico("flame",19)}<b>${st}</b></button></header>
+  <header class="top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><div style="display:flex;gap:8px;align-items:center"><button class="streak" id="h-st" title="Gün serisi">${ico("flame",19)}<b>${st}</b></button><button class="ib round acc" id="h-add" aria-label="Kelime ekle" style="width:40px;height:40px">${ico("plus",20)}</button></div></header>
   <section class="card hero">
     <div class="ring">${ringSvg(t/g,38,9)}<div><b>${t}</b><small>/ ${g}</small></div></div>
     <div class="hero-t"><h2>${t>=g?"Günlük hedef tamam! 🎉":"Bugünkü hedefin"}</h2>
@@ -849,6 +854,7 @@ function renderHome(v){
   <div class="sec-h"><h2>Son eklenenler</h2><button class="linkbtn" data-tab-go="words">Tümü ${ico("chev",14)}</button></div>
   <div class="chips">${recent.map(w=>`<button class="chip" data-word="${w.id}" style="background:var(--card);box-shadow:var(--sh)">${esc(w.en)} <small>${esc(w.trs[0]||"")}</small></button>`).join("")}</div>`;
   $("#h-go").onclick=quickReview;
+  $("#h-add").onclick=()=>openForm(null);
   $("#h-st").onclick=()=>toast(st?`${st} günlük seri! Her gün en az bir kelime çalışarak seriyi koru.`:"Bugün bir çalışma yaparak serini başlat.");
 }
 
