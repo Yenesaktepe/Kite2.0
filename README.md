@@ -1,25 +1,25 @@
-# Kelime Defterim
+My Word Book
 
-İngilizce kelime ve cümleleri klasörlerde biriktirebileceğiniz, 10 farklı çalışma planıyla pratik yapabileceğiniz kişisel kelime defteri uygulaması.
+Personal vocabulary notebook application where you can collect English words and sentences in folders and practice with 10 different work plans.
 
-## Özellikler
+Features:
+  Today: Daily target ring, day series, word of the day and quick repeat with one touch.
+  Words: Instant search, folder and status filters, word cards with image and audio pronunciation.
+  Folders: Bulk and detailed display of all folders with master percentage, number of repetitions and word previews.
 
-- **Bugün**: Günlük hedef halkası, gün serisi, günün kelimesi ve tek dokunuşla hızlı tekrar.
-- **Kelimeler**: Anında arama, klasör ve durum filtreleri, görselli ve sesli okunuşlu kelime kartları.
-- **Klasörler**: Tüm klasörleri ustalık yüzdesi, tekrar sayısı ve kelime önizlemeleriyle toplu ve detaylı görüntüleme.
-- **10 Çalışma Planı**:
-  - **Kartlar** (Flashcards)
-  - **Quiz** (4 şıklı test)
-  - **Yazma** (Harf ipuçlu yazma)
-  - **Dinleme** (Sesli çoktan seçmeli)
-  - **Eşleştirme** (Kelime–anlam eşleştirme)
-  - **Doğru / Yanlış** (Hızlı karar)
-  - **60 Saniye** (Zamana karşı kombo)
-  - **Dikte** (Normal ve yavaş hızda dinleyip yazma)
-  - **Cümle Modu** (Cümle Kur, Boşluk Doldur, Cümle Yaz, Cümlelerim)
-  - **Düşünce Bulutu** (Görsel zihin haritası)
-- **İçe & Dışa Aktar**: JSON (tam yedek / birleştirme) ve Excel uyumlu CSV desteği.
+10 Study Plan:
+  Cards (Flashcards)
+  Quiz (4 stylish tests)
+  Writing (Writing with letter hint)
+  Listening (Voice multiple choice)
+  Matching (Word–meaning matching)
+  True / False (Quick decision)
+  60 Seconds (Combo against time)
+  Dictation (Listening and writing at normal and slow speed)
+  Sentence Mode (Set Sentence, Fill in the Blanks, Write Sentences, My Sentences)
 
-## Kurulum
+Thought Cloud (Visual mind map):
+  Import & Export: JSON (full backup/merge) and Excel compatible CSV support.
 
-Tek dosya HTML uygulamasıdır; `index.html` dosyasını tarayıcıda açarak veya GitHub Pages üzerinden doğrudan kullanabilirsiniz.
+Installation:
+  A single file is an HTML application; you can use it by opening the index.html file in the browser or directly from GitHub Pages.
