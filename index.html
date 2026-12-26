@@ -898,11 +898,13 @@ function norm(s){
   const derivedAct={};
   s.words.forEach(w=>{
     if(!w.trs)w.trs=w.tr?String(w.tr).split(/\s*,\s*/).filter(Boolean):[];
-    w.tr=w.trs.join(", ");w.syn=w.syn||[];w.ant=w.ant||[];
-    const exs=Array.isArray(w.exs)?w.exs.slice():[];
-    [w.ex,w.ex2].forEach(e=>{e=String(e||"").trim();if(e&&!exs.some(x=>String(x).trim().toLowerCase()===e.toLowerCase()))exs.unshift(e)});
+    w.tr=w.trs.join(", ");w.syn=Array.isArray(w.syn)?w.syn:[];w.ant=Array.isArray(w.ant)?w.ant:[];
+    const relSet=new Set([...w.syn,...w.ant].map(x=>String(x||"").trim().toLowerCase()).filter(Boolean));
+    const exs=Array.isArray(w.exs)?w.exs.filter(x=>{const t=String(x||"").trim().toLowerCase();return t&&!relSet.has(t)}):[];
+    [w.ex,w.ex2].forEach(e=>{e=String(e||"").trim();if(e&&!relSet.has(e.toLowerCase())&&!exs.some(x=>String(x).trim().toLowerCase()===e.toLowerCase()))exs.unshift(e)});
     w.exs=exs;w.ex="";w.pos=w.pos||"";
-    if(!w.imgData&&w.img)w.imgData=w.img;
+    const imgCand=String(w.imgData||w.img||"").trim();
+    w.imgData=/^(data:image\/|https?:\/\/)/i.test(imgCand)?imgCand:"";
     if(!w.star&&w.imp)w.star=true;
     if(w.lv==null)w.lv=0;w.ok=w.ok||0;w.ko=w.ko||0;if(w.at==null)w.at=0;
     if(w.at>0&&(w.ok>0||w.ko>0||w.lv>0)){const d=dk(w.at);derivedAct[d]=(derivedAct[d]||0)+Math.max(1,(w.ok||0)+(w.ko||0))}
@@ -1085,6 +1087,7 @@ function poolOf(src){
     case"weak":return S.words.filter(w=>(w.lv||0)<=2);
   }
   if(src&&src.startsWith("f:"))return S.words.filter(w=>w.folderId===src.slice(2));
+  if(src&&src.startsWith("p:")){const p=src.slice(2);if(p==="none")return S.words.filter(w=>!w.pos);if(p==="phrase")return S.words.filter(w=>w.pos==="phrase"||w.pos==="phr");return S.words.filter(w=>w.pos===p)}
   if(src&&src.startsWith("c:")){const c=cloudOf(src.slice(2));return c?cloudAll(c).map(find):[]}
   return S.words.slice();
 }
@@ -1360,20 +1363,60 @@ function renderHome(v){
 }
 
 /* ================= Folders tab ================= */
-let FQ="",FSORT="def";
+let FQ="",FTAB="folders";
+const POS_CLASSES=[
+  {id:"verb",name:"Fiiller",sub:"Eylem ve hareket kelimeleri",color:"#007aff",icon:"spark"},
+  {id:"noun",name:"İsimler",sub:"Varlık, kavram ve nesne adları",color:"#00b8d9",icon:"book"},
+  {id:"adj",name:"Sıfatlar",sub:"Niteleme ve özellik bildirenler",color:"#ff9500",icon:"star"},
+  {id:"adv",name:"Zarflar",sub:"Zaman, durum ve ölçü belirteçleri",color:"#34c759",icon:"flame"},
+  {id:"phrase",name:"Kalıplar",sub:"Deyimler ve günlük ifadeler",color:"#af52de",icon:"sentence"},
+  {id:"conj",name:"Bağlaçlar",sub:"Cümle ve fikir bağlayıcılar",color:"#ff2d55",icon:"link"},
+  {id:"prep",name:"Edatlar",sub:"Yer, yön ve ilişki edatları",color:"#5856d6",icon:"target"},
+  {id:"pron",name:"Zamirler",sub:"Kişi ve işaret zamirleri",color:"#ff6b35",icon:"user"},
+  {id:"none",name:"Belirtilmemiş",sub:"Türü henüz seçilmemiş kelimeler",color:"#8e8e93",icon:"folder"}
+];
 function renderFolders(v){
   const totalDue=S.words.filter(isDue).length;
   v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.folders.length} klasör · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>Klasörler</h1></div><button class="btn primary sm" id="f-new">${ico("plus",17)} Yeni</button></header>
-  <div class="search">${ico("search",19)}<input id="f-q" type="search" placeholder="Klasör veya kelime ara" value="${esc(FQ)}" aria-label="Klasör ara"></div>
-  <div class="seg wide" id="f-sort" style="margin-bottom:14px">${[["def","Tümü"],["cnt","Kelime"],["due","Tekrar"],["az","A–Z"]].map(([k,n])=>`<button class="${FSORT===k?"on":""}" data-fs="${k}">${n}</button>`).join("")}</div>
+  <div class="search">${ico("search",19)}<input id="f-q" type="search" placeholder="${FTAB==="classes"?"Sınıf veya kelime ara":"Klasör veya kelime ara"}" value="${esc(FQ)}" aria-label="Ara"></div>
+  <div class="seg wide" id="f-tabs" style="margin-bottom:14px">${[["folders","Klasörler"],["classes","Sınıflar"]].map(([k,n])=>`<button class="${FTAB===k?"on":""}" data-ftab="${k}">${n}</button>`).join("")}</div>
   <div id="f-list"></div>`;
   $("#f-new").onclick=()=>folderDialog(null,()=>renderFolders(v));
   $("#f-q").oninput=e=>{FQ=e.target.value;drawFolders()};
-  $$("[data-fs]",v).forEach(b=>b.onclick=()=>{FSORT=b.dataset.fs;$$("[data-fs]",v).forEach(x=>x.classList.toggle("on",x===b));drawFolders()});
+  $$("[data-ftab]",v).forEach(b=>b.onclick=()=>{FTAB=b.dataset.ftab;$$("[data-ftab]",v).forEach(x=>x.classList.toggle("on",x===b));const inp=$("#f-q",v);if(inp)inp.placeholder=FTAB==="classes"?"Sınıf veya kelime ara":"Klasör veya kelime ara";drawFolders()});
   drawFolders();
 }
 function drawFolders(){
   const q=FQ.trim().toLowerCase();
+  const box=$("#f-list");
+  if(FTAB==="classes"){
+    let items=POS_CLASSES.map(c=>{
+      const ws=poolOf("p:"+c.id);
+      const due=ws.filter(isDue).length;
+      const master=ws.filter(w=>(w.lv||0)>=7).length;
+      const stars=ws.filter(w=>w.star).length;
+      const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
+      return {c,ws,due,master,stars,avg};
+    }).filter(x=>x.ws.length>0||(x.c.id!=="none"&&!q));
+    if(q)items=items.filter(x=>x.c.name.toLowerCase().includes(q)||x.c.sub.toLowerCase().includes(q)||x.ws.some(w=>(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)));
+    if(!items.length){box.innerHTML=empty("Sonuç bulunamadı.","search");return}
+    box.innerHTML=`<div class="fgrid">${items.map(({c,ws,due,master,stars,avg})=>`<article class="fcard" style="--fc:${c.color}">
+      <div class="fc-top"><span class="fc-ic">${ico(c.icon,24)}</span><div><h3>${esc(c.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div></div>
+      <div class="fc-stats">
+        ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">Güncel</span>`}
+        ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
+      </div>
+      <div class="fc-prog"><div class="pbar"><i style="width:${avg}%;background:${c.color}"></i></div><span>%${avg}</span></div>
+      <div class="fc-words">${ws.slice(0,4).map(w=>`<button class="chip" data-word="${w.id}">${esc(w.en)}</button>`).join("")}${ws.length>4?`<span class="chip" style="background:transparent;color:var(--sub)">+${ws.length-4}</span>`:""}${!ws.length?`<span class="sub" style="font-size:13px">${esc(c.sub)}</span>`:""}</div>
+      <div class="fc-acts">
+        <button class="btn primary sm" data-pstudy="${c.id}" ${ws.length?"":"disabled"}>${ico("play",14)} Çalış</button>
+        <button class="btn ghost sm" data-popen="${c.id}" ${ws.length?"":"disabled"}>${ico("book",14)} Kelimeler</button>
+      </div>
+    </article>`).join("")}</div>`;
+    $$("[data-pstudy]",box).forEach(b=>b.onclick=()=>{S.settings.src="p:"+b.dataset.pstudy;save();openModeSetup("fc")});
+    $$("[data-popen]",box).forEach(b=>b.onclick=()=>{WF="p:"+b.dataset.popen;go("words")});
+    return;
+  }
   let items=S.folders.map((f,idx)=>{
     const ws=S.words.filter(w=>w.folderId===f.id);
     const due=ws.filter(isDue).length;
@@ -1383,10 +1426,6 @@ function drawFolders(){
     return {f,idx,ws,due,master,stars,avg};
   });
   if(q)items=items.filter(x=>x.f.name.toLowerCase().includes(q)||x.ws.some(w=>(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)));
-  if(FSORT==="cnt")items.sort((a,b)=>b.ws.length-a.ws.length);
-  else if(FSORT==="due")items.sort((a,b)=>b.due-a.due||b.ws.length-a.ws.length);
-  else if(FSORT==="az")items.sort((a,b)=>a.f.name.localeCompare(b.f.name,"tr"));
-  const box=$("#f-list");
   if(!items.length){box.innerHTML=empty(q?"Sonuç bulunamadı.":"Henüz klasör yok.","folder");return}
   box.innerHTML=`<div class="fgrid">${items.map(({f,ws,due,master,stars,avg})=>{
     const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
@@ -1395,6 +1434,7 @@ function drawFolders(){
       <div class="fc-stats">
         ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">Güncel</span>`}
         ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
+        ${Array.isArray(f.packs)&&f.packs.length?`<span class="tag plain">${f.packs.length} alt başlık</span>`:""}
       </div>
       <div class="fc-prog"><div class="pbar"><i style="width:${avg}%;background:${col}"></i></div><span>%${avg}</span></div>
       <div class="fc-words">${ws.slice(0,4).map(w=>`<button class="chip" data-word="${w.id}">${esc(w.en)}</button>`).join("")}${ws.length>4?`<span class="chip" style="background:transparent;color:var(--sub)">+${ws.length-4}</span>`:""}${!ws.length?`<span class="sub" style="font-size:13px">Boş klasör</span>`:""}</div>
@@ -1456,7 +1496,8 @@ function renderWords(v){
 function drawWF(){
   if(WF.startsWith("f:")&&!folder(WF.slice(2)))WF="all";
   const base=[["all","Tümü"],["due","Tekrar zamanı"],["star","Yıldızlı"],["weak","Zayıf"]];
-  $("#w-f").innerHTML=base.map(([k,n])=>`<button class="fc ${WF===k?"on":""}" data-f="${k}">${n} <span class="n">${poolOf(k).length}</span></button>`).join("")+
+  const posChip=WF.startsWith("p:")?(()=>{const pc=POS_CLASSES.find(x=>x.id===WF.slice(2));return pc?`<button class="fc on" data-f="${WF}"><i class="dot" style="--dc:${pc.color}"></i>${esc(pc.name)} <span class="n">${poolOf(WF).length}</span></button>`:""})():"";
+  $("#w-f").innerHTML=posChip+base.map(([k,n])=>`<button class="fc ${WF===k?"on":""}" data-f="${k}">${n} <span class="n">${poolOf(k).length}</span></button>`).join("")+
     S.folders.map(f=>`<button class="fc ${WF==="f:"+f.id?"on":""}" data-f="f:${f.id}"><i class="dot" style="--dc:${fcolor(f)}"></i>${esc(f.name)} <span class="n">${poolOf("f:"+f.id).length}</span></button>`).join("")+
     `<button class="fc" id="w-nf">${ico("plus",16)} Klasör</button>`;
   $$("#w-f [data-f]").forEach(b=>b.onclick=()=>{WF=b.dataset.f;drawWF();drawWL()});
@@ -2708,6 +2749,13 @@ function parseCsvLine(line,sep){
   }
   out.push(cur.trim());return out;
 }
+function splitTermList(v){
+  const arr=Array.isArray(v)?v:String(v||"").split(/\s*[,;|]\s*/);
+  const out=[],seen=new Set();
+  arr.forEach(x=>{const s=String(x||"").trim();const k=s.toLowerCase();if(s&&!seen.has(k)){seen.add(k);out.push(s)}});
+  return out;
+}
+function normHeader(s){return String(s||"").toLowerCase().replace(/\u0307/g,"").replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").trim()}
 function parseImportText(text,filename){
   const raw=String(text||"").replace(/^\uFEFF/,"").trim();
   if(!raw)throw new Error("Dosya boş");
@@ -2722,21 +2770,41 @@ function parseImportText(text,filename){
   const lines=raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
   if(!lines.length)throw new Error("Dosya boş");
   const sep=lines[0].includes("\t")?"\t":lines[0].includes(";")?";":",";
-  let start=0;const first=parseCsvLine(lines[0],sep).map(x=>x.toLowerCase().replace(/\u0307/g,""));
-  if(first[0]&&(first[0].includes("ingilizce")||first[0]==="en"||first[0]==="word"))start=1;
+  const first=parseCsvLine(lines[0],sep).map(normHeader);
+  const hasHeader=!!(first[0]&&(first[0].includes("ingilizce")||first[0]==="en"||first[0]==="word"||first[0]==="kelime"));
+  const colIdx={en:0,tr:1,pos:2,folder:3,lv:4,ex:5,syn:6,ant:7};
+  if(hasHeader){
+    colIdx.en=-1;colIdx.tr=-1;colIdx.pos=-1;colIdx.folder=-1;colIdx.lv=-1;colIdx.ex=-1;colIdx.syn=-1;colIdx.ant=-1;
+    first.forEach((h,idx)=>{
+      if(colIdx.en<0&&(h.includes("ingilizce")||h==="en"||h==="word"||h==="kelime"))colIdx.en=idx;
+      else if(colIdx.tr<0&&(h.includes("turkce")||h==="tr"||h.includes("anlam")||h.includes("meaning")))colIdx.tr=idx;
+      else if(colIdx.syn<0&&(h.includes("es anlam")||h.includes("syn")))colIdx.syn=idx;
+      else if(colIdx.ant<0&&(h.includes("zit anlam")||h.includes("ant")))colIdx.ant=idx;
+      else if(colIdx.ex<0&&(h.includes("ornek")||h.includes("example")||h.includes("cumle")||h.includes("sentence")||h==="ex"||h==="exs"))colIdx.ex=idx;
+      else if(colIdx.pos<0&&(h==="pos"||h.includes("tur")||h.includes("sinif")||h==="type"))colIdx.pos=idx;
+      else if(colIdx.folder<0&&(h.includes("klasor")||h.includes("folder")||h.includes("kategori")||h.includes("dosya")))colIdx.folder=idx;
+      else if(colIdx.lv<0&&(h==="lv"||h.includes("seviye")||h.includes("level")))colIdx.lv=idx;
+    });
+    if(colIdx.en<0)colIdx.en=0;
+    if(colIdx.tr<0)colIdx.tr=1;
+  }
+  const getCol=(cols,i)=>i>=0?(cols[i]||"").trim():"";
   const words=[];
-  for(let i=start;i<lines.length;i++){
+  for(let i=hasHeader?1:0;i<lines.length;i++){
     const cols=parseCsvLine(lines[i],sep);
-    const en=(cols[0]||"").trim(),tr=(cols[1]||"").trim();
+    const en=getCol(cols,colIdx.en),tr=getCol(cols,colIdx.tr);
     if(!en||!tr)continue;
-    const posRaw=(cols[2]||"").trim().toLowerCase();
+    const posRaw=getCol(cols,colIdx.pos).toLowerCase();
     const pos=POS.find(p=>p[0]===posRaw||p[1].toLowerCase()===posRaw)?.[0]||"";
-    const fName=(cols[3]||"").trim();
-    const lvCol=(cols[4]||"").trim();
-    const hasLv=/^\d+$/.test(lvCol);
-    const lv=hasLv?Math.min(LV_MAX,Math.max(0,+lvCol)):0;
-    const ex=(cols[5]||(hasLv?"":lvCol)||"").trim();
-    words.push({id:uid(),en,trs:tr.split(/\s*[,;]\s*/).filter(Boolean),tr,pos,folderName:fName,exs:ex?ex.split(/\s*\|\s*/).filter(Boolean):[],syn:(cols[6]||"").split(/\s*[,;]\s*/).filter(Boolean),ant:(cols[7]||"").split(/\s*[,;]\s*/).filter(Boolean),lv,ok:0,ko:0,at:0,due:0,star:false});
+    const fName=getCol(cols,colIdx.folder);
+    const lvCol=getCol(cols,colIdx.lv);
+    const lv=/^\d+$/.test(lvCol)?Math.min(LV_MAX,Math.max(0,+lvCol)):0;
+    const syn=splitTermList(getCol(cols,colIdx.syn)).filter(s=>s.toLowerCase()!==en.toLowerCase());
+    const ant=splitTermList(getCol(cols,colIdx.ant)).filter(a=>a.toLowerCase()!==en.toLowerCase());
+    const synSet=new Set([...syn,...ant].map(x=>x.toLowerCase()));
+    const exRaw=getCol(cols,colIdx.ex);
+    const exs=exRaw?exRaw.split(/\s*\|\s*/).map(s=>s.trim()).filter(s=>s&&!synSet.has(s.toLowerCase())):[];
+    words.push({id:uid(),en,trs:tr.split(/\s*[,;]\s*/).filter(Boolean),tr,pos,folderName:fName,exs,syn,ant,lv,ok:0,ko:0,at:0,due:0,star:false});
   }
   if(!words.length)throw new Error("İçe aktarılacak kelime bulunamadı (en az: İngilizce, Türkçe)");
   const fNames=[...new Set(words.map(w=>w.folderName).filter(Boolean))];
@@ -2770,8 +2838,8 @@ function mergeImportData(data,updateExisting){
   (data.folders||[]).forEach(f=>{
     const key=String(f.name||"").toLowerCase().trim();if(!key)return;
     let ex=fByName[key];
-    if(!ex){ex={id:S.folders.some(x=>x.id===f.id)?uid():(f.id||uid()),name:f.name,color:f.color||PALETTE[S.folders.length%PALETTE.length],icon:f.icon||""};S.folders.push(ex);fByName[key]=ex}
-    else if(!ex.icon&&f.icon)ex.icon=f.icon;
+    if(!ex){ex={id:S.folders.some(x=>x.id===f.id)?uid():(f.id||uid()),name:f.name,color:f.color||PALETTE[S.folders.length%PALETTE.length],icon:f.icon||"",packs:Array.isArray(f.packs)?f.packs.slice():undefined};S.folders.push(ex);fByName[key]=ex}
+    else{if(!ex.icon&&f.icon)ex.icon=f.icon;if(!ex.packs&&Array.isArray(f.packs)&&f.packs.length)ex.packs=f.packs.slice()}
     fMap[f.id]=ex.id;
   });
   const defFid=S.folders[0].id;
@@ -2782,8 +2850,19 @@ function mergeImportData(data,updateExisting){
     const en=String(raw.en||"").trim();if(!en)return;
     const key=en.toLowerCase();
     const trs=Array.isArray(raw.trs)&&raw.trs.length?raw.trs.slice():String(raw.tr||"").split(/\s*,\s*/).filter(Boolean);
-    const exs=[];[raw.ex,raw.ex2,...(Array.isArray(raw.exs)?raw.exs:[])].forEach(e=>{e=String(e||"").trim();if(e&&!exs.some(x=>x.toLowerCase()===e.toLowerCase()))exs.push(e)});
-    const rawImg=raw.imgData||raw.img||"";
+    const synList=splitTermList([].concat(raw.syn||[],raw.synonyms||[],raw.esAnlam||[])).filter(s=>s.toLowerCase()!==key);
+    const antList=splitTermList([].concat(raw.ant||[],raw.antonyms||[],raw.zitAnlam||[])).filter(a=>a.toLowerCase()!==key);
+    const relSet=new Set([...synList,...antList].map(x=>x.toLowerCase()));
+    const exs=[];[raw.ex,raw.ex2,...(Array.isArray(raw.exs)?raw.exs:[]),...(Array.isArray(raw.examples)?raw.examples:[])].forEach(e=>{
+      e=String(e||"").trim();
+      if(!e)return;
+      if(relSet.has(e.toLowerCase()))return;
+      if(synList.length&&e.toLowerCase()===synList.join(", ").toLowerCase())return;
+      if(antList.length&&e.toLowerCase()===antList.join(", ").toLowerCase())return;
+      if(!exs.some(x=>x.toLowerCase()===e.toLowerCase()))exs.push(e);
+    });
+    const imgCand=String(raw.imgData||raw.img||"").trim();
+    const rawImg=/^(data:image\/|https?:\/\/)/i.test(imgCand)?imgCand:"";
     const rawStar=!!(raw.star||raw.imp);
     if((raw.at||0)>0&&((raw.ok||0)>0||(raw.ko||0)>0||(raw.lv||0)>0)){
       const d=dk(raw.at);derivedAct[d]=(derivedAct[d]||0)+Math.max(1,(raw.ok||0)+(raw.ko||0));
@@ -2796,13 +2875,14 @@ function mergeImportData(data,updateExisting){
         trs.forEach(t=>{if(!existing.trs.some(x=>x.toLowerCase()===t.toLowerCase())){existing.trs.push(t);ch=true}});
         existing.tr=existing.trs.join(", ");
         exs.forEach(e=>{if(!existing.exs.some(x=>x.toLowerCase()===e.toLowerCase())){existing.exs.push(e);ch=true}});
-        (raw.syn||[]).forEach(s=>{if(s&&!existing.syn.includes(s)){existing.syn.push(s);ch=true}});
-        (raw.ant||[]).forEach(a=>{if(a&&!existing.ant.includes(a)){existing.ant.push(a);ch=true}});
+        synList.forEach(s=>{if(!existing.syn.some(x=>x.toLowerCase()===s.toLowerCase())){existing.syn.push(s);ch=true}});
+        antList.forEach(a=>{if(!existing.ant.some(x=>x.toLowerCase()===a.toLowerCase())){existing.ant.push(a);ch=true}});
         if(!existing.pos&&raw.pos){existing.pos=raw.pos;ch=true}
         if(!existing.pro&&raw.pro){existing.pro=raw.pro;ch=true}
         if(!existing.defEn&&raw.defEn){existing.defEn=raw.defEn;ch=true}
         if(!existing.defTr&&raw.defTr){existing.defTr=raw.defTr;ch=true}
         if(!existing.imgData&&rawImg){existing.imgData=rawImg;ch=true}
+        if(!existing.pack&&raw.pack){existing.pack=raw.pack;ch=true}
         if(raw.vf){existing.vf=existing.vf||{};["v2","v3","ing"].forEach(k=>{if(!existing.vf[k]&&raw.vf[k]){existing.vf[k]=raw.vf[k];ch=true}})}
         if((raw.lv||0)>(existing.lv||0)){existing.lv=raw.lv;ch=true}
         if((raw.ok||0)>(existing.ok||0)){existing.ok=raw.ok;ch=true}
@@ -2816,7 +2896,7 @@ function mergeImportData(data,updateExisting){
     }
     const newId=raw.id&&!S.words.some(x=>x.id===raw.id)?raw.id:uid();
     wIdMap[raw.id]=newId;
-    const nw={id:newId,en,trs,tr:trs.join(", "),pos:raw.pos||"",folderId:fMap[raw.folderId]||defFid,ex:"",exs,syn:(raw.syn||[]).slice(),ant:(raw.ant||[]).slice(),pro:raw.pro||"",defEn:raw.defEn||"",defTr:raw.defTr||"",vf:raw.vf?Object.assign({},raw.vf):{},lv:raw.lv||0,ok:raw.ok||0,ko:raw.ko||0,at:raw.at||0,due:raw.due||0,star:rawStar,parentId:null,imgData:rawImg};
+    const nw={id:newId,en,trs,tr:trs.join(", "),pos:raw.pos||"",folderId:fMap[raw.folderId]||defFid,pack:raw.pack||"",ex:"",exs,syn:synList,ant:antList,pro:raw.pro||"",defEn:raw.defEn||"",defTr:raw.defTr||"",vf:raw.vf?Object.assign({},raw.vf):{},lv:raw.lv||0,ok:raw.ok||0,ko:raw.ko||0,at:raw.at||0,due:raw.due||0,star:rawStar,parentId:null,imgData:rawImg};
     S.words.push(nw);wByEn[key]=nw;added++;
   });
   (data.words||[]).forEach(raw=>{if(raw.parentId&&wIdMap[raw.id]&&wIdMap[raw.parentId]){const w=find(wIdMap[raw.id]);if(w&&!w.parentId)w.parentId=wIdMap[raw.parentId]}});
@@ -3069,8 +3149,8 @@ applyTheme();initTabs();navigate(ROUTE);save(true);
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut as fbSignOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getFirestore, doc, collection, getDoc, getDocs, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut as fbSignOut, onAuthStateChanged, setPersistence, browserLocalPersistence, indexedDBLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBgzbMCvDGLKeSZOs3F2qHoqYLpPCkUfHI",
@@ -3085,6 +3165,7 @@ const firebaseConfig = {
 const OperationType = { CREATE: "create", UPDATE: "update", DELETE: "delete", LIST: "list", GET: "get", WRITE: "write" };
 const BUCKETS = ["meta", "words", "sents", "clouds", "essays"];
 const DEV_KEY = "kite-device-id";
+const AUTH_HINT_KEY = "kite-auth-hint";
 let DEVICE_ID = "";
 try {
   DEVICE_ID = localStorage.getItem(DEV_KEY) || "";
@@ -3098,13 +3179,33 @@ try {
 DEVICE_ID = DEVICE_ID.slice(0, 64);
 
 const app = initializeApp(firebaseConfig);
-const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+let db;
+try {
+  db = initializeFirestore(app, {
+    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+  }, firebaseConfig.firestoreDatabaseId);
+} catch (e) {
+  db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+}
 const auth = getAuth(app);
+const persistenceReady = setPersistence(auth, browserLocalPersistence)
+  .catch(() => setPersistence(auth, indexedDBLocalPersistence).catch(() => {}));
 
 let unsubBuckets = null;
 let pushTimer = null;
 let lastHash = {};
 let isInitialSync = false;
+let initialDone = false;
+
+function readAuthHint() {
+  try { return JSON.parse(localStorage.getItem(AUTH_HINT_KEY) || "null"); } catch (e) { return null; }
+}
+function writeAuthHint(u) {
+  try {
+    if (u) localStorage.setItem(AUTH_HINT_KEY, JSON.stringify(u));
+    else localStorage.removeItem(AUTH_HINT_KEY);
+  } catch (e) {}
+}
 
 function handleFirestoreError(error, operationType, path) {
   const u = auth.currentUser;
@@ -3230,7 +3331,7 @@ async function pushBuckets(forceAll = false) {
   KC.errorMsg = "";
   notifyUI();
   const now = Date.now();
-  for (const b of toWrite) {
+  await Promise.all(toWrite.map(async (b) => {
     const path = `users/${user.uid}/buckets/${b.id}`;
     try {
       await setDoc(doc(db, "users", user.uid, "buckets", b.id), {
@@ -3245,83 +3346,76 @@ async function pushBuckets(forceAll = false) {
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, path);
     }
-  }
+  }));
   KC.status = "synced";
   KC.lastSync = Date.now();
   notifyUI();
 }
 
-async function startCloudSync(user) {
+function startCloudSync(user) {
   isInitialSync = true;
+  initialDone = false;
   KC.status = "syncing";
   KC.errorMsg = "";
   KC.needsBrowserOpen = false;
   notifyUI();
 
-  await upsertUserProfile(user);
+  upsertUserProfile(user).catch(() => {});
 
   const bucketsPath = `users/${user.uid}/buckets`;
   const colRef = collection(db, "users", user.uid, "buckets");
-  let snap;
-  try {
-    snap = await getDocs(colRef);
-  } catch (err) {
-    isInitialSync = false;
-    handleFirestoreError(err, OperationType.LIST, bucketsPath);
-    return;
-  }
 
-  const localS = window._kiteBridge.getState();
-  const cloudDocs = {};
-  snap.forEach(d => {
-    const data = d.data();
-    if (data && typeof data.payload === "string" && BUCKETS.includes(d.id)) {
-      try { cloudDocs[d.id] = JSON.parse(data.payload); lastHash[d.id] = data.payload; } catch (e) {}
-    }
-  });
-
-  if (Object.keys(cloudDocs).length === 0) {
-    // First time on this account: upload local data to cloud
-    isInitialSync = false;
-    await pushBuckets(true);
-    window._kiteBridge.toast("Verilerin buluta yüklendi ☁️");
-  } else {
-    // Merge cloud data with local data (if local is default seeded, prefer cloud cleanly)
-    const next = Object.assign({}, localS);
-    const localSeeded = !!localS.seeded && (localS.words || []).length <= 30 && Object.keys(localS.act || {}).length === 0;
-    if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
-      const m = cloudDocs.meta;
-      next.folders = localSeeded ? (m.folders || next.folders) : mergeById(m.folders, localS.folders);
-      next.gtopics = localSeeded ? (m.gtopics || next.gtopics) : mergeById(m.gtopics, localS.gtopics);
-      next.tenses = Array.isArray(m.tenses) && m.tenses.length ? m.tenses : next.tenses;
-      const act = Object.assign({}, localS.act || {});
-      Object.entries(m.act || {}).forEach(([k, v]) => { act[k] = Math.max(Number(act[k]) || 0, Number(v) || 0); });
-      next.act = act;
-      next.settings = Object.assign({}, localS.settings || {}, m.settings || {});
-      next.stats = {
-        c: Math.max(Number(localS.stats && localS.stats.c) || 0, Number(m.stats && m.stats.c) || 0),
-        w: Math.max(Number(localS.stats && localS.stats.w) || 0, Number(m.stats && m.stats.w) || 0)
-      };
-    }
-    if (cloudDocs.words) next.words = localSeeded ? cloudDocs.words : mergeById(cloudDocs.words, localS.words);
-    if (cloudDocs.sents) next.sents = localSeeded ? cloudDocs.sents : mergeById(cloudDocs.sents, localS.sents);
-    if (cloudDocs.clouds) next.clouds = localSeeded ? cloudDocs.clouds : mergeById(cloudDocs.clouds, localS.clouds);
-    if (cloudDocs.essays) next.essays = localSeeded ? cloudDocs.essays : mergeById(cloudDocs.essays, localS.essays);
-    delete next.seeded;
-    window._kiteBridge.applyCloudState(next);
-    isInitialSync = false;
-    await pushBuckets(false);
-    KC.status = "synced";
-    KC.lastSync = Date.now();
-    notifyUI();
-    window._kiteBridge.toast("Bulut verilerin eşitlendi ☁️");
-  }
-
-  // Real-time listener for updates from other devices
   if (unsubBuckets) unsubBuckets();
   unsubBuckets = onSnapshot(
     colRef,
-    (snapshot) => {
+    async (snapshot) => {
+      if (!initialDone) {
+        initialDone = true;
+        const localS = window._kiteBridge.getState();
+        const cloudDocs = {};
+        snapshot.forEach(d => {
+          const data = d.data();
+          if (data && typeof data.payload === "string" && BUCKETS.includes(d.id)) {
+            try { cloudDocs[d.id] = JSON.parse(data.payload); lastHash[d.id] = data.payload; } catch (e) {}
+          }
+        });
+
+        if (Object.keys(cloudDocs).length === 0) {
+          isInitialSync = false;
+          await pushBuckets(true);
+          window._kiteBridge.toast("Verilerin buluta yüklendi ☁️");
+        } else {
+          const next = Object.assign({}, localS);
+          const localSeeded = !!localS.seeded && (localS.words || []).length <= 30 && Object.keys(localS.act || {}).length === 0;
+          if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
+            const m = cloudDocs.meta;
+            next.folders = localSeeded ? (m.folders || next.folders) : mergeById(m.folders, localS.folders);
+            next.gtopics = localSeeded ? (m.gtopics || next.gtopics) : mergeById(m.gtopics, localS.gtopics);
+            next.tenses = Array.isArray(m.tenses) && m.tenses.length ? m.tenses : next.tenses;
+            const act = Object.assign({}, localS.act || {});
+            Object.entries(m.act || {}).forEach(([k, v]) => { act[k] = Math.max(Number(act[k]) || 0, Number(v) || 0); });
+            next.act = act;
+            next.settings = Object.assign({}, localS.settings || {}, m.settings || {});
+            next.stats = {
+              c: Math.max(Number(localS.stats && localS.stats.c) || 0, Number(m.stats && m.stats.c) || 0),
+              w: Math.max(Number(localS.stats && localS.stats.w) || 0, Number(m.stats && m.stats.w) || 0)
+            };
+          }
+          if (cloudDocs.words) next.words = localSeeded ? cloudDocs.words : mergeById(cloudDocs.words, localS.words);
+          if (cloudDocs.sents) next.sents = localSeeded ? cloudDocs.sents : mergeById(cloudDocs.sents, localS.sents);
+          if (cloudDocs.clouds) next.clouds = localSeeded ? cloudDocs.clouds : mergeById(cloudDocs.clouds, localS.clouds);
+          if (cloudDocs.essays) next.essays = localSeeded ? cloudDocs.essays : mergeById(cloudDocs.essays, localS.essays);
+          delete next.seeded;
+          window._kiteBridge.applyCloudState(next);
+          isInitialSync = false;
+          await pushBuckets(false);
+          KC.status = "synced";
+          KC.lastSync = Date.now();
+          notifyUI();
+        }
+        return;
+      }
+
       let changed = false;
       const cur = Object.assign({}, window._kiteBridge.getState());
       snapshot.docChanges().forEach((chg) => {
@@ -3354,13 +3448,17 @@ async function startCloudSync(user) {
         notifyUI();
       }
     },
-    (err) => handleFirestoreError(err, OperationType.LIST, bucketsPath)
+    (err) => {
+      isInitialSync = false;
+      handleFirestoreError(err, OperationType.LIST, bucketsPath);
+    }
   );
 }
 
+const hintUser = readAuthHint();
 const KC = {
-  user: null,
-  status: "idle",
+  user: hintUser,
+  status: hintUser ? "syncing" : "idle",
   lastSync: 0,
   errorMsg: "",
   needsBrowserOpen: false,
@@ -3376,6 +3474,7 @@ const KC = {
       }
     } catch (e) {}
     try {
+      await persistenceReady;
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
       await signInWithPopup(auth, provider);
@@ -3396,6 +3495,7 @@ const KC = {
     if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
     clearTimeout(pushTimer);
     lastHash = {};
+    writeAuthHint(null);
     await fbSignOut(auth);
     KC.user = null;
     KC.status = "idle";
@@ -3407,7 +3507,12 @@ const KC = {
   schedulePush() {
     if (!auth.currentUser || isInitialSync) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => { pushBuckets(false).catch(() => {}); }, 600);
+    pushTimer = setTimeout(() => { pushBuckets(false).catch(() => {}); }, 250);
+  },
+  flush() {
+    if (!auth.currentUser || isInitialSync) return;
+    clearTimeout(pushTimer);
+    pushBuckets(false).catch(() => {});
   },
   async syncNow() {
     if (!auth.currentUser) return;
@@ -3418,19 +3523,35 @@ const KC = {
   }
 };
 window.KiteCloud = KC;
+if (hintUser) notifyUI();
 
-onAuthStateChanged(auth, (user) => {
-  if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
-  clearTimeout(pushTimer);
-  lastHash = {};
-  KC.user = user ? { uid: user.uid, displayName: user.displayName || "", email: user.email || "", photoURL: user.photoURL || "" } : null;
-  if (!user) {
-    KC.status = "idle";
-    KC.lastSync = 0;
-    notifyUI();
-    return;
-  }
-  startCloudSync(user).catch(() => {});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") KC.flush();
+});
+window.addEventListener("pagehide", () => KC.flush());
+window.addEventListener("online", () => {
+  if (auth.currentUser) { KC.status = "syncing"; notifyUI(); KC.flush(); }
+});
+window.addEventListener("offline", () => {
+  if (auth.currentUser) { KC.status = "offline"; notifyUI(); }
+});
+
+persistenceReady.finally(() => {
+  onAuthStateChanged(auth, (user) => {
+    if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
+    clearTimeout(pushTimer);
+    lastHash = {};
+    const uObj = user ? { uid: user.uid, displayName: user.displayName || "", email: user.email || "", photoURL: user.photoURL || "" } : null;
+    KC.user = uObj;
+    writeAuthHint(uObj);
+    if (!user) {
+      KC.status = "idle";
+      KC.lastSync = 0;
+      notifyUI();
+      return;
+    }
+    startCloudSync(user);
+  });
 });
 </script>
 </body>
