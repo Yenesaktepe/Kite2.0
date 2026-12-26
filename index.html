@@ -743,6 +743,34 @@ button.gi:hover,label.gi:hover{background:color-mix(in srgb,var(--chip) 60%,tran
 .es-ed-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--sub);margin-top:6px}
 .es-ta{width:100%;min-height:280px;border:0;outline:0;background:var(--bg);border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.7;resize:vertical}
 
+/* ---------- Cloud Sync (Profile & FAB) ---------- */
+.sync-card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:18px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.sync-card::before{content:"";position:absolute;inset:0 0 auto;height:80px;background:radial-gradient(280px 80px at 0% 0%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 75%);pointer-events:none}
+.sync-card.on::before{background:radial-gradient(280px 80px at 0% 0%,color-mix(in srgb,var(--ok) 16%,transparent),transparent 75%)}
+.sync-top{display:flex;align-items:center;gap:13px;position:relative}
+.sync-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#5856d6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none;overflow:hidden;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--acc) 55%,transparent)}
+.sync-av img{width:100%;height:100%;object-fit:cover;display:block}
+.sync-meta{flex:1;min-width:0}
+.sync-meta h3{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sync-meta p{font-size:13px;color:var(--sub);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.sync-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--chip);color:var(--sub);flex:none}
+.sync-pill.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.sync-pill.busy{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.sync-pill.err{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.sync-pill i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.sync-acts{display:flex;gap:8px;flex-wrap:wrap;position:relative}
+.g-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 18px;border-radius:14px;background:var(--text);color:var(--card);font-weight:700;font-size:14.5px;box-shadow:0 10px 22px -12px rgba(0,0,0,.35);transition:transform .15s,opacity .15s}
+.g-btn:hover{opacity:.92}
+.g-btn:active{transform:scale(.97)}
+.sync-alert{font-size:13px;line-height:1.45;padding:10px 12px;border-radius:13px;background:color-mix(in srgb,var(--bad) 11%,transparent);color:var(--bad);font-weight:600}
+.sync-open{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:var(--acc);font-weight:700;text-decoration:underline}
+#profile-fab{position:relative}
+#profile-fab .pf-av{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--card)}
+#profile-fab .pf-init{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#5856d6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+#profile-fab .pf-dot{position:absolute;right:9px;bottom:9px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--card);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+#profile-fab .pf-dot.busy{background:var(--acc)}
+#profile-fab .pf-dot.err{background:var(--bad)}
+
 @keyframes up{from{transform:translateY(10px);opacity:0}}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
@@ -880,7 +908,7 @@ function norm(s){
   Object.keys(derivedAct).forEach(d=>{if(!s.act[d])s.act[d]=derivedAct[d]});
   return s;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}}
+function save(fromCloud){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}if(!fromCloud&&window.KiteCloud&&window.KiteCloud.schedulePush)window.KiteCloud.schedulePush()}
 function seed(){
   const F=[["f1","Genel","#007aff","book"],["f2","Seyahat","#00b8d9","globe"],["f3","İş Hayatı","#ff9500","briefcase"],["f4","Duygular","#ff2d55","heart"]].map(([id,name,color,icon])=>({id,name,color,icon}));
   const V=b=>({v2:b+"ed",v3:b+"ed",ing:b+"ing"});
@@ -1187,7 +1215,14 @@ function renderDock(){
 }
 function renderProfileFab(){
   const fab=$("#profile-fab");if(!fab)return;
-  fab.innerHTML=ico("user",21);
+  const kc=window.KiteCloud,u=kc&&kc.user;
+  if(u){
+    const init=esc((u.displayName||u.email||"K").trim()[0].toUpperCase());
+    const dotCls=kc.status==="syncing"?"busy":(kc.status==="error"?"err":"");
+    fab.innerHTML=(u.photoURL?`<img class="pf-av" src="${esc(u.photoURL)}" alt="${esc(u.displayName||"Profil")}" referrerpolicy="no-referrer">`:`<span class="pf-init">${init}</span>`)+`<i class="pf-dot ${dotCls}" aria-hidden="true"></i>`;
+  }else{
+    fab.innerHTML=ico("user",21);
+  }
   fab.classList.toggle("on",ROUTE==="me");
   fab.setAttribute("aria-current",ROUTE==="me"?"page":"false");
   fab.onclick=()=>navigate(ROUTE==="me"?"home":"me");
@@ -2573,6 +2608,43 @@ function renderEssayMode(v){
 }
 
 /* ================= Profile ================= */
+function renderSyncCard(){
+  const kc=window.KiteCloud||{};
+  const u=kc.user;
+  const embedded=window.self!==window.top;
+  const gIcon=`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>`;
+  const openUrl=(()=>{try{const u0=new URL(location.href);if(u0.hostname==="127.0.0.1")u0.hostname="localhost";return u0.toString()}catch(e){return location.href}})();
+  if(u){
+    const init=esc((u.displayName||u.email||"K").trim()[0].toUpperCase());
+    const pillCls=kc.status==="syncing"?"busy":(kc.status==="error"?"err":"ok");
+    const pillTxt=kc.status==="syncing"?"Eşitleniyor…":(kc.status==="error"?"Hata":(kc.status==="offline"?"Çevrimdışı":"Eşitlendi"));
+    const last=kc.lastSync?`Son eşitleme: ${new Date(kc.lastSync).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}`:"Gerçek zamanlı bulut eşitlemesi açık";
+    return `<section class="sync-card on">
+      <div class="sync-top">
+        <div class="sync-av">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="${esc(u.displayName||"")}" referrerpolicy="no-referrer">`:init}</div>
+        <div class="sync-meta"><h3>${esc(u.displayName||"Kite Kullanıcısı")}</h3><p>${esc(u.email||"")} · ${last}</p></div>
+        <span class="sync-pill ${pillCls}"><i></i>${pillTxt}</span>
+      </div>
+      ${kc.errorMsg?`<div class="sync-alert" role="alert">${esc(kc.errorMsg)}</div>`:""}
+      <div class="sync-acts">
+        <button class="btn ghost sm" id="sync-now">${ico("spark",15)} Şimdi Eşitle</button>
+        <button class="btn ghost sm" id="sync-out">Çıkış Yap</button>
+      </div>
+    </section>`;
+  }
+  return `<section class="sync-card">
+    <div class="sync-top">
+      <div class="sync-av">${ico("cloud",22)}</div>
+      <div class="sync-meta"><h3>Bulut Senkronizasyonu</h3><p>Telefon, tablet ve bilgisayarında kelimelerin anlık eşitlensin.</p></div>
+      <span class="sync-pill"><i></i>Yerel</span>
+    </div>
+    ${kc.errorMsg?`<div class="sync-alert" role="alert">${esc(kc.errorMsg)}${kc.needsBrowserOpen?`<br><a class="sync-open" href="${esc(openUrl)}" target="_blank" rel="noopener noreferrer">Tarayıcıda Açıp Giriş Yap ↗</a>`:""}</div>`:""}
+    <div class="sync-acts">
+      <button class="g-btn" id="sync-in">${gIcon} Google ile Giriş Yap</button>
+      ${embedded&&!kc.errorMsg?`<a class="btn ghost sm" href="${esc(openUrl)}" target="_blank" rel="noopener noreferrer">Tarayıcıda Aç ↗</a>`:""}
+    </div>
+  </section>`;
+}
 function renderMe(v){
   const n=S.words.length,master=S.words.filter(w=>w.lv>=7).length;
   const ok=Math.max(S.words.reduce((a,w)=>a+(w.ok||0),0),Number(S.stats&&S.stats.c)||0);
@@ -2583,7 +2655,9 @@ function renderMe(v){
   const DN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
   const bands=[["Yeni",0,1,"#e5484d"],["Öğreniyor",2,3,"#ff7a1a"],["İyi",4,5,"#e3a008"],["Çok iyi",6,7,"#17a35e"],["Uzman+",8,10,"#0ea5b7"]].map(b=>({n:b[0],c:b[3],k:S.words.filter(w=>w.lv>=b[1]&&w.lv<=b[2]).length}));
   const th=S.settings.theme,tts=S.settings.tts;
+  const isCloud=!!(window.KiteCloud&&window.KiteCloud.user);
   v.innerHTML=`<header class="top"><div><h1>Profil</h1></div></header>
+  ${renderSyncCard()}
   <div class="stats4">
     <div class="stat" style="--sc:var(--c-fc)"><span class="si">${ico("book",20)}</span><b>${n}</b><small>Toplam kelime</small></div>
     <div class="stat" style="--sc:var(--c-wr)"><span class="si">${ico("trophy",20)}</span><b>${master}</b><small>Ustalaşılan</small></div>
@@ -2607,7 +2681,10 @@ function renderMe(v){
     ${n?"":`<button class="gi" id="p-seed"><span class="l"><span class="gic" style="--gc:var(--c-cl)">${ico("spark",18)}</span>Örnek kelimeleri yükle</span>${ico("chev",18)}</button>`}
     <button class="gi danger" id="p-wipe"><span class="l"><span class="gic" style="--gc:var(--bad)">${ico("trash",18)}</span>Tüm verileri sil</span></button>
   </div>
-  <p class="foot">Kite · Yerel depolama</p>`;
+  <p class="foot">${isCloud?"Kite · Bulut senkronizasyonu aktif":"Kite · Yerel depolama"}</p>`;
+  const sin=$("#sync-in",v);if(sin)sin.onclick=()=>window.KiteCloud&&window.KiteCloud.signIn();
+  const sout=$("#sync-out",v);if(sout)sout.onclick=()=>window.KiteCloud&&window.KiteCloud.signOut();
+  const snow=$("#sync-now",v);if(snow)snow.onclick=()=>window.KiteCloud&&window.KiteCloud.syncNow();
   $$("[data-th]",v).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderMe(v)});
   const setG=d=>{S.settings.goal=Math.max(5,Math.min(200,S.settings.goal+d));save();$("#p-g").textContent=S.settings.goal};
   $("#p-gm").onclick=()=>setG(-5);$("#p-gp").onclick=()=>setG(5);
@@ -2972,7 +3049,386 @@ document.addEventListener("keydown",e=>{
   if(top&&top.onKey&&!/INPUT|TEXTAREA|SELECT/.test(tag))top.onKey(e);
 });
 S.sents.forEach(s=>syncSentenceWords(s));
-applyTheme();initTabs();navigate(ROUTE);save();
+window._kiteBridge={
+  getState:()=>S,
+  applyCloudState:(next)=>{
+    S=norm(next);
+    S.sents.forEach(s=>syncSentenceWords(s));
+    save(true);
+    applyTheme();
+    if(!stack.length&&!$$(".dlg").length)refresh();
+    else renderProfileFab();
+  },
+  refreshUI:()=>{renderProfileFab();if(ROUTE==="me")refresh()},
+  toast:(m)=>toast(m)
+};
+applyTheme();initTabs();navigate(ROUTE);save(true);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut as fbSignOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, collection, getDoc, getDocs, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBgzbMCvDGLKeSZOs3F2qHoqYLpPCkUfHI",
+  authDomain: "quaint-carving-q2l12.firebaseapp.com",
+  projectId: "quaint-carving-q2l12",
+  storageBucket: "quaint-carving-q2l12.firebasestorage.app",
+  messagingSenderId: "274224203396",
+  appId: "1:274224203396:web:669827c10378e78d0de4d1",
+  firestoreDatabaseId: "kite-db"
+};
+
+const OperationType = { CREATE: "create", UPDATE: "update", DELETE: "delete", LIST: "list", GET: "get", WRITE: "write" };
+const BUCKETS = ["meta", "words", "sents", "clouds", "essays"];
+const DEV_KEY = "kite-device-id";
+let DEVICE_ID = "";
+try {
+  DEVICE_ID = localStorage.getItem(DEV_KEY) || "";
+  if (!DEVICE_ID) {
+    DEVICE_ID = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+    localStorage.setItem(DEV_KEY, DEVICE_ID);
+  }
+} catch (e) {
+  DEVICE_ID = "dev_" + Math.random().toString(36).slice(2, 10);
+}
+DEVICE_ID = DEVICE_ID.slice(0, 64);
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+const auth = getAuth(app);
+
+let unsubBuckets = null;
+let pushTimer = null;
+let lastHash = {};
+let isInitialSync = false;
+
+function handleFirestoreError(error, operationType, path) {
+  const u = auth.currentUser;
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    operationType,
+    path,
+    authInfo: {
+      userId: u ? u.uid : null,
+      email: u ? u.email : null,
+      emailVerified: u ? u.emailVerified : null,
+      isAnonymous: u ? u.isAnonymous : null,
+      tenantId: u ? u.tenantId : null,
+      providerInfo: u && u.providerData ? u.providerData.map(p => ({ providerId: p.providerId, email: p.email })) : []
+    }
+  };
+  console.error("Firestore Error: ", JSON.stringify(errInfo));
+  KC.status = "error";
+  KC.errorMsg = "Bulut senkronizasyonu izin veya bağlantı hatası aldı.";
+  notifyUI();
+  throw new Error(JSON.stringify(errInfo));
+}
+
+function notifyUI() {
+  if (window._kiteBridge && window._kiteBridge.refreshUI) window._kiteBridge.refreshUI();
+}
+
+function extractBucket(S, id) {
+  if (id === "meta") {
+    return {
+      data: {
+        folders: S.folders || [],
+        gtopics: S.gtopics || [],
+        tenses: S.tenses || [],
+        act: S.act || {},
+        settings: S.settings || {},
+        stats: S.stats || { c: 0, w: 0 }
+      },
+      count: (S.folders || []).length
+    };
+  }
+  const arr = Array.isArray(S[id]) ? S[id] : [];
+  return { data: arr, count: arr.length };
+}
+
+function serializeBucket(id, data) {
+  let payload = JSON.stringify(data);
+  if (payload.length > 790000 && id === "words" && Array.isArray(data)) {
+    payload = JSON.stringify(data.map(w => {
+      if (!w || !w.imgData) return w;
+      const copy = Object.assign({}, w);
+      delete copy.imgData;
+      return copy;
+    }));
+  }
+  if (payload.length > 800000) {
+    throw new Error("Bucket payload exceeds 800KB limit: " + id);
+  }
+  return payload;
+}
+
+function mergeById(cloudArr, localArr) {
+  const map = new Map();
+  (Array.isArray(cloudArr) ? cloudArr : []).forEach(x => { if (x && x.id) map.set(x.id, x); });
+  (Array.isArray(localArr) ? localArr : []).forEach(x => {
+    if (!x || !x.id) return;
+    if (!map.has(x.id)) map.set(x.id, x);
+  });
+  return Array.from(map.values());
+}
+
+async function upsertUserProfile(user) {
+  const path = `users/${user.uid}`;
+  const ref = doc(db, "users", user.uid);
+  const now = Date.now();
+  let createdAt = now;
+  try {
+    const snap = await getDoc(ref);
+    if (snap.exists() && typeof snap.data().createdAt === "number") {
+      createdAt = snap.data().createdAt;
+    }
+  } catch (err) {
+    if (String(err && err.message || "").includes("the client is offline")) {
+      KC.status = "offline";
+      notifyUI();
+      return;
+    }
+    handleFirestoreError(err, OperationType.GET, path);
+  }
+  const email = String(user.email || "").trim().slice(0, 320);
+  if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$/.test(email)) return;
+  const photo = String(user.photoURL || "").trim().slice(0, 2048);
+  const safePhoto = /^https?:\/\//.test(photo) ? photo : "";
+  const profile = {
+    uid: user.uid,
+    displayName: String(user.displayName || "Kite Kullanıcısı").trim().slice(0, 120),
+    email,
+    photoURL: safePhoto,
+    createdAt,
+    updatedAt: now
+  };
+  try {
+    await setDoc(ref, profile);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+}
+
+async function pushBuckets(forceAll = false) {
+  const user = auth.currentUser;
+  if (!user || !window._kiteBridge || isInitialSync) return;
+  const S = window._kiteBridge.getState();
+  const toWrite = [];
+  for (const id of BUCKETS) {
+    const { data, count } = extractBucket(S, id);
+    const payload = serializeBucket(id, data);
+    if (forceAll || lastHash[id] !== payload) {
+      toWrite.push({ id, payload, count: Math.min(50000, Math.max(0, Number(count) || 0)) });
+    }
+  }
+  if (!toWrite.length) return;
+  KC.status = "syncing";
+  KC.errorMsg = "";
+  notifyUI();
+  const now = Date.now();
+  for (const b of toWrite) {
+    const path = `users/${user.uid}/buckets/${b.id}`;
+    try {
+      await setDoc(doc(db, "users", user.uid, "buckets", b.id), {
+        ownerId: user.uid,
+        bucketId: b.id,
+        payload: b.payload,
+        itemCount: b.count,
+        deviceId: DEVICE_ID,
+        updatedAt: now
+      });
+      lastHash[b.id] = b.payload;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, path);
+    }
+  }
+  KC.status = "synced";
+  KC.lastSync = Date.now();
+  notifyUI();
+}
+
+async function startCloudSync(user) {
+  isInitialSync = true;
+  KC.status = "syncing";
+  KC.errorMsg = "";
+  KC.needsBrowserOpen = false;
+  notifyUI();
+
+  await upsertUserProfile(user);
+
+  const bucketsPath = `users/${user.uid}/buckets`;
+  const colRef = collection(db, "users", user.uid, "buckets");
+  let snap;
+  try {
+    snap = await getDocs(colRef);
+  } catch (err) {
+    isInitialSync = false;
+    handleFirestoreError(err, OperationType.LIST, bucketsPath);
+    return;
+  }
+
+  const localS = window._kiteBridge.getState();
+  const cloudDocs = {};
+  snap.forEach(d => {
+    const data = d.data();
+    if (data && typeof data.payload === "string" && BUCKETS.includes(d.id)) {
+      try { cloudDocs[d.id] = JSON.parse(data.payload); lastHash[d.id] = data.payload; } catch (e) {}
+    }
+  });
+
+  if (Object.keys(cloudDocs).length === 0) {
+    // First time on this account: upload local data to cloud
+    isInitialSync = false;
+    await pushBuckets(true);
+    window._kiteBridge.toast("Verilerin buluta yüklendi ☁️");
+  } else {
+    // Merge cloud data with local data (if local is default seeded, prefer cloud cleanly)
+    const next = Object.assign({}, localS);
+    const localSeeded = !!localS.seeded && (localS.words || []).length <= 30 && Object.keys(localS.act || {}).length === 0;
+    if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
+      const m = cloudDocs.meta;
+      next.folders = localSeeded ? (m.folders || next.folders) : mergeById(m.folders, localS.folders);
+      next.gtopics = localSeeded ? (m.gtopics || next.gtopics) : mergeById(m.gtopics, localS.gtopics);
+      next.tenses = Array.isArray(m.tenses) && m.tenses.length ? m.tenses : next.tenses;
+      const act = Object.assign({}, localS.act || {});
+      Object.entries(m.act || {}).forEach(([k, v]) => { act[k] = Math.max(Number(act[k]) || 0, Number(v) || 0); });
+      next.act = act;
+      next.settings = Object.assign({}, localS.settings || {}, m.settings || {});
+      next.stats = {
+        c: Math.max(Number(localS.stats && localS.stats.c) || 0, Number(m.stats && m.stats.c) || 0),
+        w: Math.max(Number(localS.stats && localS.stats.w) || 0, Number(m.stats && m.stats.w) || 0)
+      };
+    }
+    if (cloudDocs.words) next.words = localSeeded ? cloudDocs.words : mergeById(cloudDocs.words, localS.words);
+    if (cloudDocs.sents) next.sents = localSeeded ? cloudDocs.sents : mergeById(cloudDocs.sents, localS.sents);
+    if (cloudDocs.clouds) next.clouds = localSeeded ? cloudDocs.clouds : mergeById(cloudDocs.clouds, localS.clouds);
+    if (cloudDocs.essays) next.essays = localSeeded ? cloudDocs.essays : mergeById(cloudDocs.essays, localS.essays);
+    delete next.seeded;
+    window._kiteBridge.applyCloudState(next);
+    isInitialSync = false;
+    await pushBuckets(false);
+    KC.status = "synced";
+    KC.lastSync = Date.now();
+    notifyUI();
+    window._kiteBridge.toast("Bulut verilerin eşitlendi ☁️");
+  }
+
+  // Real-time listener for updates from other devices
+  if (unsubBuckets) unsubBuckets();
+  unsubBuckets = onSnapshot(
+    colRef,
+    (snapshot) => {
+      let changed = false;
+      const cur = Object.assign({}, window._kiteBridge.getState());
+      snapshot.docChanges().forEach((chg) => {
+        if (chg.type !== "added" && chg.type !== "modified") return;
+        const id = chg.doc.id;
+        const d = chg.doc.data();
+        if (!BUCKETS.includes(id) || !d || typeof d.payload !== "string") return;
+        if (d.deviceId === DEVICE_ID) return;
+        if (lastHash[id] === d.payload) return;
+        try {
+          const parsed = JSON.parse(d.payload);
+          if (id === "meta" && parsed && typeof parsed === "object") {
+            if (Array.isArray(parsed.folders) && parsed.folders.length) cur.folders = parsed.folders;
+            if (Array.isArray(parsed.gtopics)) cur.gtopics = parsed.gtopics;
+            if (Array.isArray(parsed.tenses) && parsed.tenses.length) cur.tenses = parsed.tenses;
+            if (parsed.act && typeof parsed.act === "object") cur.act = parsed.act;
+            if (parsed.settings && typeof parsed.settings === "object") cur.settings = Object.assign({}, cur.settings, parsed.settings);
+            if (parsed.stats && typeof parsed.stats === "object") cur.stats = parsed.stats;
+          } else if (Array.isArray(parsed)) {
+            cur[id] = parsed;
+          }
+          lastHash[id] = d.payload;
+          changed = true;
+        } catch (e) {}
+      });
+      if (changed) {
+        window._kiteBridge.applyCloudState(cur);
+        KC.status = "synced";
+        KC.lastSync = Date.now();
+        notifyUI();
+      }
+    },
+    (err) => handleFirestoreError(err, OperationType.LIST, bucketsPath)
+  );
+}
+
+const KC = {
+  user: null,
+  status: "idle",
+  lastSync: 0,
+  errorMsg: "",
+  needsBrowserOpen: false,
+  async signIn() {
+    KC.errorMsg = "";
+    KC.needsBrowserOpen = false;
+    try {
+      const standaloneUrl = new URL(window.location.href);
+      if (standaloneUrl.hostname === "127.0.0.1") {
+        standaloneUrl.hostname = "localhost";
+        window.location.replace(standaloneUrl.toString());
+        return;
+      }
+    } catch (e) {}
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      await signInWithPopup(auth, provider);
+    } catch (err) {
+      const code = err && err.code ? err.code : "";
+      if (["auth/popup-blocked", "auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/unauthorized-domain"].includes(code)) {
+        KC.needsBrowserOpen = true;
+        KC.errorMsg = code === "auth/unauthorized-domain"
+          ? "Bu alan adı henüz yetkilendirilmemiş görünüyor. Yeni yayınlandıysa 1 dakika bekleyip sayfayı yenile veya uygulamayı tarayıcıda aç."
+          : "Giriş penceresi engellendi veya kapatıldı. Yeni sekmede tarayıcıda açarak giriş yapabilirsin.";
+      } else {
+        KC.errorMsg = "Giriş yapılamadı: " + (err && err.message ? err.message : String(err));
+      }
+      notifyUI();
+    }
+  },
+  async signOut() {
+    if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
+    clearTimeout(pushTimer);
+    lastHash = {};
+    await fbSignOut(auth);
+    KC.user = null;
+    KC.status = "idle";
+    KC.lastSync = 0;
+    KC.errorMsg = "";
+    notifyUI();
+    if (window._kiteBridge) window._kiteBridge.toast("Çıkış yapıldı. Yerel verilerin güvende.");
+  },
+  schedulePush() {
+    if (!auth.currentUser || isInitialSync) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => { pushBuckets(false).catch(() => {}); }, 600);
+  },
+  async syncNow() {
+    if (!auth.currentUser) return;
+    try {
+      await pushBuckets(true);
+      if (window._kiteBridge) window._kiteBridge.toast("Bulutla eşitlendi ☁️");
+    } catch (e) {}
+  }
+};
+window.KiteCloud = KC;
+
+onAuthStateChanged(auth, (user) => {
+  if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
+  clearTimeout(pushTimer);
+  lastHash = {};
+  KC.user = user ? { uid: user.uid, displayName: user.displayName || "", email: user.email || "", photoURL: user.photoURL || "" } : null;
+  if (!user) {
+    KC.status = "idle";
+    KC.lastSync = 0;
+    notifyUI();
+    return;
+  }
+  startCloudSync(user).catch(() => {});
+});
 </script>
 </body>
 </html>

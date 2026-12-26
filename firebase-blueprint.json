@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private profile metadata for a Kite user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID (immutable, must match document ID).",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address.",
+          "maxLength": 320
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL or empty string.",
+          "maxLength": 2048
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Account creation timestamp in epoch milliseconds (immutable)."
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Last profile sync timestamp in epoch milliseconds."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "SyncBucket": {
+      "title": "Sync Bucket",
+      "description": "Domain-partitioned Kite state bucket synced in real time across devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID (immutable).",
+          "maxLength": 128
+        },
+        "bucketId": {
+          "type": "string",
+          "description": "Bucket identifier: meta, words, sents, clouds, or essays (immutable).",
+          "pattern": "^(meta|words|sents|clouds|essays)$"
+        },
+        "payload": {
+          "type": "string",
+          "description": "JSON-serialized state payload for this domain bucket.",
+          "maxLength": 800000
+        },
+        "itemCount": {
+          "type": "number",
+          "description": "Count of items in this bucket."
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Identifier of the device that last wrote this bucket.",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Last modification timestamp in epoch milliseconds."
+        }
+      },
+      "required": ["ownerId", "bucketId", "payload", "itemCount", "deviceId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user profile owned strictly by userId."
+    },
+    "/users/{userId}/buckets/{bucketId}": {
+      "schema": "SyncBucket",
+      "description": "Per-user domain sync buckets (meta, words, sents, clouds, essays)."
+    }
+  }
+}
