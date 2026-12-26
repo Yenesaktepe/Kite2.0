@@ -3,49 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kelime Defterim – İngilizce Kelime Öğren</title>
-<meta name="description" content="Kelime Defterim: kartlar, quiz, yazma, dinleme, cümle modu ve düşünce bulutu ile İngilizce kelime öğren.">
+<title>Kite – İngilizce Kelime Öğren</title>
+<meta name="description" content="Kite: kartlar, quiz, yazma, dinleme, eşleştirme, cümle modu ve düşünce bulutu ile İngilizce kelime öğren.">
 <meta name="theme-color" content="#f5f4f0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Kelime Defterim">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233366ff'/%3E%3Cpath d='M18 18a4 4 0 0 1 4-4h24v32H22a4 4 0 0 0-4 4z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M18 46V18M26 22h14' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="Kite">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23007aff'/%3E%3Cpath d='M32 12L50 28L32 50L14 28Z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 12v38M14 28h36' fill='none' stroke='%23fff' stroke-width='2.5' opacity='.7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f4f0;--card:#ffffff;--text:#16161a;--sub:#6b6b74;--mut:#9c9ca5;
-  --line:rgba(20,20,35,.07);--line2:rgba(20,20,35,.14);--chip:rgba(20,20,35,.055);
-  --glass:rgba(248,247,244,.82);--acc:#3366ff;--acc-s:rgba(51,102,255,.12);
-  --ok:#17a35e;--bad:#e5484d;--gold:#e3a008;
-  --sh:0 1px 2px rgba(20,20,40,.04),0 6px 20px rgba(20,20,40,.06);
-  --sh2:0 30px 80px rgba(10,10,30,.25);
-  --r:20px;--tab:64px;
-  --c-fc:#3366ff;--c-qz:#ff7a1a;--c-wr:#17a35e;--c-ls:#e3a008;--c-sn:#0ea5b7;--c-cl:#ec4899;
-  --c-mt:#00897b;--c-tf:#2563eb;--c-sp:#e5484d;--c-dk:#0284c7;
+  --bg:#f2f2f7;--card:#ffffff;--text:#1c1c1e;--sub:#636366;--mut:#8e8e93;
+  --line:rgba(60,60,67,.10);--line2:rgba(60,60,67,.18);--chip:rgba(118,118,128,.12);
+  --glass:rgba(249,249,251,.82);--acc:#007aff;--acc-s:rgba(0,122,255,.13);
+  --ok:#34c759;--bad:#ff3b30;--gold:#ff9f0a;
+  --sh:0 1px 3px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
+  --sh2:0 28px 70px rgba(0,0,0,.22);
+  --r:22px;--tab:64px;
+  --c-fc:#007aff;--c-qz:#ff9500;--c-wr:#34c759;--c-ls:#ffcc00;--c-sn:#00b8d9;--c-cl:#ff2d55;
+  --c-mt:#00897b;--c-tf:#5856d6;--c-sp:#ff3b30;--c-dk:#32ade6;
   color-scheme:light;
 }
 [data-theme="dark"]{
-  --bg:#0e0f12;--card:#1a1b20;--text:#f3f3f5;--sub:#a3a3ad;--mut:#6d6d77;
-  --line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.15);--chip:rgba(255,255,255,.07);
-  --glass:rgba(18,19,23,.8);--acc:#5b85ff;--acc-s:rgba(91,133,255,.18);
-  --sh:inset 0 1px 0 rgba(255,255,255,.03),0 8px 24px rgba(0,0,0,.35);
+  --bg:#000000;--card:#1c1c1e;--text:#f2f2f7;--sub:#98989f;--mut:#636366;
+  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--chip:rgba(118,118,128,.24);
+  --glass:rgba(28,28,30,.82);--acc:#0a84ff;--acc-s:rgba(10,132,255,.22);
+  --ok:#30d158;--bad:#ff453a;--gold:#ffd60a;
+  --sh:inset 0 .5px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.4);
   color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);
-  background:radial-gradient(900px 520px at 0% -10%,color-mix(in srgb,var(--acc) 8%,transparent),transparent 65%),radial-gradient(700px 500px at 100% 0%,color-mix(in srgb,var(--c-cl) 5%,transparent),transparent 60%),var(--bg);
-  background-attachment:fixed;-webkit-font-smoothing:antialiased;letter-spacing:-.006em;min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);
+  background:radial-gradient(900px 520px at 0% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%),radial-gradient(700px 500px at 100% 0%,color-mix(in srgb,var(--c-cl) 6%,transparent),transparent 60%),var(--bg);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;min-height:100vh}
 body.locked{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
+input[type="search"]{-webkit-appearance:none;appearance:none}
 button{cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc-s);outline-offset:2px}
 h1,h2,h3,h4,p{margin:0}
 .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* ---------- iOS Tab bar / Desktop sidebar ---------- */
+/* ---------- iOS Tab bar / macOS Desktop sidebar ---------- */
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;align-items:center;
   padding:5px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 78%,transparent);
   backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);border-top:.5px solid var(--line2)}
@@ -55,43 +57,46 @@ h1,h2,h3,h4,p{margin:0}
 .tb.on .i{stroke-width:2.35}
 .tb-add{display:none}
 .brand{display:none}
-#view{max-width:780px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(var(--tab) + 28px + env(safe-area-inset-bottom))}
-#view.anim>*{animation:up .4s cubic-bezier(.2,.9,.3,1) backwards}
+#view{max-width:820px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(var(--tab) + 28px + env(safe-area-inset-bottom))}
+#view.anim>*{animation:up .38s cubic-bezier(.22,1,.36,1) backwards}
 #view.anim>*:nth-child(2){animation-delay:.03s}#view.anim>*:nth-child(3){animation-delay:.06s}#view.anim>*:nth-child(4){animation-delay:.09s}#view.anim>*:nth-child(5){animation-delay:.12s}#view.anim>*:nth-child(n+6){animation-delay:.15s}
 @media(min-width:960px){
-  body{padding-left:250px}
-  #tabbar{top:0;right:auto;width:250px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:26px 16px;background:var(--glass);border-top:0;border-right:1px solid var(--line)}
-  .brand{display:flex;align-items:center;gap:10px;order:-2;padding:0 8px 22px;font-weight:800;font-size:17px;letter-spacing:-.02em}
-  .brand i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,#5b85ff,var(--acc));color:#fff}
-  .tb{flex-direction:row;justify-content:flex-start;flex:none;gap:12px;font-size:15px;padding:11px 14px;color:var(--sub)}
+  body{padding-left:244px}
+  #tabbar{top:0;right:auto;width:244px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;padding:24px 14px;background:var(--glass);border-top:0;border-right:.5px solid var(--line2)}
+  .brand{display:flex;align-items:center;gap:10px;order:-2;padding:2px 8px 20px;font-weight:800;font-size:19px;letter-spacing:-.03em}
+  .brand i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(150deg,#3898ff,var(--acc));color:#fff;box-shadow:0 6px 14px -6px var(--acc)}
+  .tb{flex-direction:row;justify-content:flex-start;flex:none;gap:11px;font-size:14.5px;font-weight:600;padding:10px 12px;color:var(--sub);border-radius:11px}
   .tb:hover{background:var(--chip)}
-  .tb.on{background:var(--card);color:var(--text);box-shadow:var(--sh)}
+  .tb.on{background:var(--card);color:var(--text);box-shadow:var(--sh);font-weight:700}
   .tb.on .i{color:var(--acc)}
-  .tb-add{order:-1;width:auto;height:48px;margin:0 0 18px;border-radius:15px;gap:8px;display:flex;justify-content:center;align-items:center;background:linear-gradient(150deg,#5b85ff,var(--acc));color:#fff;box-shadow:0 10px 24px -8px var(--acc);font-weight:800;font-size:15px;transition:transform .2s}
+  .tb-add{order:-1;width:auto;height:44px;margin:0 0 16px;border-radius:12px;gap:8px;display:flex;justify-content:center;align-items:center;background:linear-gradient(150deg,#3898ff,var(--acc));color:#fff;box-shadow:0 8px 18px -8px var(--acc);font-weight:700;font-size:14.5px;transition:transform .18s}
   .tb-add:active{transform:scale(.96)}
   .tb-add span{display:inline}
-  #view{padding-top:40px;padding-bottom:60px}
+  #view{padding-top:34px;padding-bottom:60px}
   #toast{bottom:30px!important}
 }
 
 /* ---------- Folders tab & Match/Speed modes ---------- */
-.fgrid{display:grid;gap:12px}
+.fgrid{display:grid;gap:14px}
 @media(min-width:620px){.fgrid{grid-template-columns:1fr 1fr}}
-.fcard{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .2s}
-.fcard:hover{transform:translateY(-2px)}
-.fcard::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--fc)}
-.fc-top{display:flex;align-items:center;gap:12px}
-.fc-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--fc) 15%,transparent);color:var(--fc);flex:none}
+.fcard{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 12px 30px -12px color-mix(in srgb,var(--fc) 35%,transparent),var(--sh)}
+.fcard::before{content:"";position:absolute;inset:0 0 auto;height:86px;background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 13%,transparent),transparent);pointer-events:none}
+.fc-top{display:flex;align-items:center;gap:13px;position:relative}
+.fc-ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 80%,#fff),var(--fc));color:#fff;box-shadow:0 10px 20px -10px var(--fc);flex:none}
 .fc-top>div{flex:1;min-width:0}
-.fc-top h3{font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-top h3{font-size:19px;font-weight:800;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fc-top small{color:var(--sub);font-size:13px;font-weight:600}
-.fc-stats{display:flex;gap:8px;flex-wrap:wrap}
+.fc-stats{display:flex;gap:7px;flex-wrap:wrap;position:relative}
 .fc-prog{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--sub)}
 .fc-prog .pbar{height:7px}
 .fc-words{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
 .fc-words .chip{padding:4px 10px;font-size:12.5px}
-.fc-acts{display:flex;gap:6px;padding-top:4px;border-top:1px solid var(--line)}
+.fc-acts{display:flex;gap:6px;padding-top:8px;border-top:.5px solid var(--line)}
 .fc-acts .btn{flex:1;height:36px;font-size:12.5px;border-radius:11px;padding:0 8px;gap:5px}
+.ficons{display:flex;flex-wrap:wrap;gap:8px}
+.fic{width:38px;height:38px;border-radius:11px;background:var(--chip);display:grid;place-items:center;color:var(--sub);transition:background .15s,color .15s,transform .15s}
+.fic.on{background:var(--acc);color:#fff;transform:scale(1.06)}
 .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mcol{display:flex;flex-direction:column;gap:8px}
 .mcard{min-height:60px;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-weight:700;font-size:14.5px;text-align:center;display:grid;place-items:center;border:2px solid transparent;transition:transform .15s,border-color .15s,background .15s,opacity .25s;word-break:break-word}
@@ -153,37 +158,45 @@ button.chip:hover{background:var(--line2)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dc);margin-right:7px;flex:none}
 
 /* ---------- Home ---------- */
-.streak{display:flex;align-items:center;gap:5px;padding:9px 13px;border-radius:999px;background:var(--card);box-shadow:var(--sh);color:#ff7a1a;font-weight:800;font-size:15px}
-.streak .i{fill:color-mix(in srgb,#ff7a1a 25%,transparent)}
-.hero{display:flex;gap:20px;align-items:center;padding:22px;background:linear-gradient(135deg,var(--card) 40%,color-mix(in srgb,var(--acc) 9%,var(--card)));position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%);pointer-events:none}
-.hero h2{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.hero p{color:var(--sub);font-size:14.5px;margin:5px 0 16px;line-height:1.45}
+.streak{display:flex;align-items:center;gap:5px;padding:8px 13px;border-radius:999px;background:var(--card);box-shadow:var(--sh);color:#ff9500;font-weight:800;font-size:15px}
+.streak .i{fill:color-mix(in srgb,#ff9500 25%,transparent)}
+.hero{display:flex;gap:20px;align-items:center;padding:24px;border-radius:26px;background:linear-gradient(135deg,var(--card) 35%,color-mix(in srgb,var(--acc) 12%,var(--card)));position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%);pointer-events:none}
+.hero h2{font-size:21px;font-weight:800;letter-spacing:-.025em}
+.hero p{color:var(--sub);font-size:14.5px;margin:4px 0 14px;line-height:1.4}
 .hero-t{flex:1;min-width:0;position:relative;z-index:1}
+.wdots{display:flex;gap:5px;margin-bottom:14px}
+.wdots i{width:8px;height:8px;border-radius:50%;background:var(--chip);display:block}
+.wdots i.on{background:var(--acc)}
+.wdots i.now{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
 .ring{position:relative;display:grid;place-items:center;flex:none}
 .ring>div{position:absolute;text-align:center;line-height:1}
-.ring b{font-size:24px;font-weight:800;display:block;letter-spacing:-.03em}
+.ring b{font-size:26px;font-weight:800;display:block;letter-spacing:-.035em}
 .ring small{font-size:12px;color:var(--sub);font-weight:600}
 .rt{fill:none;stroke:var(--chip)}
-.rf{fill:none;stroke:var(--mc,var(--acc));stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.9,.3,1)}
-.hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 14px;scrollbar-width:none}
+.rf{fill:none;stroke:var(--mc,var(--acc));stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+.hscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-8px -18px 0;padding:12px 18px 22px;scrollbar-width:none}
 .hscroll::-webkit-scrollbar,.fchips::-webkit-scrollbar,.cl-bar::-webkit-scrollbar,.wd-acts::-webkit-scrollbar{display:none}
-.mtile{position:relative;overflow:hidden;flex:none;width:152px;height:176px;border-radius:24px;padding:16px;text-align:left;color:#fff;
-  background:linear-gradient(155deg,color-mix(in srgb,var(--mc) 78%,#fff) 0%,var(--mc) 50%,color-mix(in srgb,var(--mc) 82%,#000) 100%);
-  box-shadow:0 14px 26px -14px var(--mc),inset 0 1px 0 rgba(255,255,255,.25);display:flex;flex-direction:column;justify-content:flex-end;scroll-snap-align:start;transition:transform .25s cubic-bezier(.2,.9,.3,1)}
-.mtile:hover{transform:translateY(-3px)}
-.mtile:active{transform:scale(.97)}
-.mt-ic{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;backdrop-filter:blur(4px)}
-.mt-bg{position:absolute;right:-22px;top:-14px;opacity:.16}
+.mtile{position:relative;overflow:hidden;flex:none;width:148px;height:172px;border-radius:24px;padding:16px;text-align:left;color:#fff;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--mc) 76%,#fff) 0%,var(--mc) 52%,color-mix(in srgb,var(--mc) 80%,#000) 100%);
+  box-shadow:0 12px 24px -14px var(--mc),inset 0 1px 0 rgba(255,255,255,.28);display:flex;flex-direction:column;justify-content:flex-end;scroll-snap-align:start;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,opacity .22s;transform-origin:center center}
+.mtile.feat{width:186px}
+.mtile:hover{transform:translateY(-6px) scale(1.06);z-index:3;box-shadow:0 22px 38px -12px var(--mc),inset 0 1px 0 rgba(255,255,255,.35)}
+.hscroll:hover .mtile:not(:hover),.grid2:hover .mtile:not(:hover){opacity:.86}
+.mtile:active{transform:scale(.96)}
+.mt-ic{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.22);display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mt-bg{position:absolute;right:-22px;top:-14px;opacity:.17;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.mtile:hover .mt-bg{transform:scale(1.1) rotate(-6deg)}
 .mt-bg .i{stroke-width:1.4}
 .mtile b{font-size:17px;font-weight:800;letter-spacing:-.02em;position:relative}
-.mtile small{font-size:12.5px;opacity:.9;line-height:1.3;margin-top:3px;position:relative}
-.mtile .mt-n{position:absolute;top:18px;right:14px;font-size:12px;font-weight:800;background:rgba(0,0,0,.16);padding:4px 8px;border-radius:99px}
-.wod{display:flex;align-items:center;gap:14px;cursor:pointer;position:relative;overflow:hidden}
+.mtile small{font-size:12px;opacity:.92;line-height:1.3;margin-top:3px;position:relative}
+.mtile .mt-n{position:absolute;top:16px;right:14px;font-size:11px;font-weight:800;background:rgba(0,0,0,.18);padding:3px 8px;border-radius:99px}
+.wod{display:flex;align-items:center;gap:16px;cursor:pointer;position:relative;overflow:hidden;padding:22px;border-radius:26px;background:linear-gradient(135deg,var(--card) 45%,color-mix(in srgb,var(--wc,var(--acc)) 11%,var(--card)))}
 .wod-t{flex:1;min-width:0}
-.wod h3{font-size:28px;font-weight:800;letter-spacing:-.03em}
-.wod p{color:var(--sub);margin-top:2px}
-.wod .ex{font-size:14px;margin-top:10px;color:var(--text);opacity:.85;line-height:1.5}
+.wod h3{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.wod p{color:var(--sub);margin-top:4px;font-size:15.5px;font-weight:600}
+.wod .ex{font-size:14px;margin-top:10px;color:var(--text);opacity:.82;line-height:1.45;font-weight:400}
 .onb{text-align:center;padding:30px 22px}
 .onb h2{font-size:22px;font-weight:800;margin:12px 0 6px}
 .onb p{color:var(--sub);line-height:1.5;margin-bottom:18px}
@@ -429,20 +442,25 @@ mark.wm.on{background:color-mix(in srgb,var(--mc,var(--acc)) 16%,transparent);bo
 .task-row{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
 
 /* ---------- Word detail ---------- */
-.wd-hero{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
-.wd-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:140px;background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 16%,transparent),transparent);pointer-events:none}
-.wd-img{width:100%;max-height:250px;object-fit:cover;border-radius:19px;margin-bottom:16px;position:relative;display:block}
-.wd-top{display:flex;gap:6px;position:relative;flex-wrap:wrap}
-.wd-word{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;position:relative}
-.wd-word h2{font-size:40px;font-weight:800;letter-spacing:-.04em;word-break:break-word;line-height:1.05}
-.wd-word .ib{width:50px;height:50px}
-.pro{color:var(--sub);font-size:15px;margin-top:4px}
-.wd-tr{font-size:19px;font-weight:600;margin-top:8px;line-height:1.4}
-.lvbar{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;font-weight:800;color:var(--sub)}
-.lvb{flex:1;height:9px;border-radius:99px;background:var(--chip);overflow:hidden}
+.wd-hero{background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
+.wd-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:140px;background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--fc) 20%,transparent),transparent 72%);pointer-events:none}
+.wd-img{width:100%;max-height:230px;object-fit:cover;border-radius:18px;margin-bottom:16px;position:relative;display:block}
+.wd-top{display:flex;gap:6px;position:relative;flex-wrap:wrap;align-items:center}
+.wd-word{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;position:relative}
+.wd-word h2{font-size:clamp(32px,7.5vw,42px);font-weight:800;letter-spacing:-.035em;word-break:break-word;line-height:1.06}
+.wd-word .ib{width:48px;height:48px;flex:none}
+.pro{color:var(--sub);font-size:14.5px;margin-top:4px;font-weight:500}
+.wd-tr{font-size:18.5px;font-weight:600;margin-top:10px;line-height:1.4;color:var(--text)}
+.lvbar{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12.5px;font-weight:700;color:var(--sub)}
+.lvb{flex:1;height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
 .lvb i{display:block;height:100%;border-radius:99px;transition:width .6s}
-.wd-acts{display:flex;gap:8px;margin:0 -18px 22px;padding:4px 18px 6px;overflow-x:auto;scrollbar-width:none}
-.exr{display:flex;gap:8px;align-items:flex-start;padding:12px 14px 12px 8px;background:var(--card);border-radius:17px;box-shadow:var(--sh);margin-bottom:8px}
+.wd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.wd-act{background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:11px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;color:var(--acc);transition:transform .15s,background .15s}
+.wd-act:active{transform:scale(.95)}
+.wd-act.on{color:var(--gold)}
+.wd-act.on .i{fill:currentColor}
+.wd-box{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 16px;margin-bottom:14px}
+.exr{display:flex;gap:10px;align-items:flex-start;padding:12px 14px 12px 10px;background:var(--card);border-radius:17px;box-shadow:var(--sh);margin-bottom:8px}
 .exr p{font-size:15.5px;line-height:1.55}
 .exr small{color:var(--sub);font-size:13.5px;display:block;margin-top:2px}
 .exr>div{flex:1;padding-top:5px}
@@ -538,7 +556,7 @@ button.gi:hover,label.gi:hover{background:color-mix(in srgb,var(--chip) 60%,tran
 </head>
 <body>
 <nav id="tabbar" aria-label="Ana menü">
-  <div class="brand"><i><svg class="i" viewBox="0 0 24 24" width="19" height="19"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></i>Kelime Defterim</div>
+  <div class="brand"><i><svg class="i" viewBox="0 0 24 24" width="19" height="19"><path d="M12 2L20 10L12 21L4 10Z"/><path d="M12 2v19M4 10h16" opacity=".6"/></svg></i>Kite</div>
   <button class="tb on" data-tab="home" id="tab-home"></button>
   <button class="tb" data-tab="words" id="tab-words"></button>
   <button class="tb" data-tab="folders" id="tab-folders"></button>
@@ -597,8 +615,14 @@ const ICONS={
   dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   ul:'<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>',
   moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
-  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  heart:'<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
+  coffee:'<path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 9h2a3 3 0 0 1 0 6h-2M6 3v2M10 3v2M14 3v2"/>',
+  music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'
 };
+const F_ICONS=["folder","book","globe","briefcase","heart","star","coffee","bulb","target","music"];
 const ico=(n,s=22)=>`<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${ICONS[n]||""}</svg>`;
 
 /* ================= Data ================= */
@@ -626,7 +650,7 @@ function norm(s){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}}
 function seed(){
-  const F=[["f1","Genel","#3366ff"],["f2","Seyahat","#0ea5b7"],["f3","İş Hayatı","#ff7a1a"],["f4","Duygular","#ec4899"]].map(([id,name,color])=>({id,name,color}));
+  const F=[["f1","Genel","#007aff","book"],["f2","Seyahat","#00b8d9","globe"],["f3","İş Hayatı","#ff9500","briefcase"],["f4","Duygular","#ff2d55","heart"]].map(([id,name,color,icon])=>({id,name,color,icon}));
   const V=b=>({v2:b+"ed",v3:b+"ed",ing:b+"ing"});
   const W=[
     ["improve","geliştirmek, iyileştirmek","verb","f1","I want to improve my English every day.","enhance","worsen",{v2:"improved",v3:"improved",ing:"improving"}],
@@ -819,7 +843,8 @@ const MODES={
 };
 function openMode(k){if(k==="sn")return openSentence();if(k==="cl")return openClouds();openModeSetup(k)}
 function modeSheet(k,title){const sh=openSheet({title:title||MODES[k].name,cls:"mode"});sh.el.style.setProperty("--mc",`var(--c-${k})`);return sh}
-function modeTile(k,n){const M=MODES[k];return `<button class="mtile" data-mode="${k}" style="--mc:var(--c-${k})">${n!=null?`<span class="mt-n">${n}</span>`:""}<span class="mt-ic">${ico(M.icon,24)}</span><span class="mt-bg">${ico(M.icon,110)}</span><b>${M.name}</b><small>${M.sub}</small></button>`}
+const FEAT_MODES=new Set(["fc","sp","sn","cl"]);
+function modeTile(k,n){const M=MODES[k];return `<button class="mtile${FEAT_MODES.has(k)?" feat":""}" data-mode="${k}" style="--mc:var(--c-${k})">${n!=null?`<span class="mt-n">${n}</span>`:""}<span class="mt-ic">${ico(M.icon,22)}</span><span class="mt-bg">${ico(M.icon,112)}</span><b>${M.name}</b><small>${M.sub}</small></button>`}
 function quickReview(){
   if(!S.words.length){openForm(null);return}
   const due=S.words.filter(isDue);const sh=modeSheet("fc",due.length?"Hızlı tekrar":"Serbest çalışma");
@@ -833,38 +858,41 @@ function renderHome(v){
   const hr=new Date().getHours(),greet=hr<6?"İyi geceler":hr<12?"Günaydın":hr<18?"İyi günler":"İyi akşamlar";
   if(!S.words.length){
     v.innerHTML=`<header class="top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div></header>
-    <section class="card onb">${ico("book",44)}<h2>Defterin boş</h2><p>İlk kelimeni ekleyerek başla ya da uygulamayı tanımak için örnek kelimeleri yükle.</p><div class="acts"><button class="btn primary lg" id="o-add">${ico("plus",18)} Kelime ekle</button><button class="btn ghost lg" id="o-seed">Örnekleri yükle</button></div></section>`;
+    <section class="card onb">${ico("book",44)}<h2>Defterin boş</h2><p>İlk kelimeni ekle veya örneklerle başla.</p><div class="acts"><button class="btn primary lg" id="o-add">${ico("plus",18)} Kelime ekle</button><button class="btn ghost lg" id="o-seed">Örnekleri yükle</button></div></section>`;
     $("#o-add").onclick=()=>openForm(null);$("#o-seed").onclick=()=>{S=norm(seed());save();refresh();toast("Örnek kelimeler yüklendi")};
     return;
   }
   const ex=wod?examples(wod)[0]:null;
-  const recent=S.words.slice(-10).reverse();
+  const recent=S.words.slice(-8).reverse();
+  const wdots=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return `<i class="${(S.act[dk(d)]||0)?"on":""} ${k===6?"now":""}"></i>`}).join("");
+  const wc=wod?fcolor(folder(wod.folderId)):"var(--acc)";
   v.innerHTML=`
-  <header class="top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><div style="display:flex;gap:8px;align-items:center"><button class="streak" id="h-st" title="Gün serisi">${ico("flame",19)}<b>${st}</b></button><button class="ib round acc" id="h-add" aria-label="Kelime ekle" style="width:40px;height:40px">${ico("plus",20)}</button></div></header>
+  <header class="top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><div style="display:flex;gap:8px;align-items:center"><button class="streak" id="h-st" title="Gün serisi">${ico("flame",18)}<b>${st}</b></button><button class="ib round acc" id="h-add" aria-label="Kelime ekle" style="width:40px;height:40px">${ico("plus",20)}</button></div></header>
   <section class="card hero">
-    <div class="ring">${ringSvg(t/g,38,9)}<div><b>${t}</b><small>/ ${g}</small></div></div>
-    <div class="hero-t"><h2>${t>=g?"Günlük hedef tamam! 🎉":"Bugünkü hedefin"}</h2>
-    <p>${due.length?`<b>${due.length}</b> kelimenin tekrar zamanı geldi.`:"Tekrar bekleyen kelime yok. Serbest çalışabilir ya da yeni kelime ekleyebilirsin."}</p>
+    <div class="ring">${ringSvg(t/g,42,9)}<div><b>${t}</b><small>/ ${g}</small></div></div>
+    <div class="hero-t"><h2>${t>=g?"Hedef tamam 🎉":"Bugünkü hedefin"}</h2>
+    <p>${due.length?`<b>${due.length}</b> kelime tekrar bekliyor`:"Tekrar yok · Serbest çalış"}</p>
+    <div class="wdots" title="Son 7 gün">${wdots}</div>
     <button class="btn primary lg" id="h-go">${ico("play",18)} ${due.length?"Tekrara başla":"Serbest çalış"}</button></div>
   </section>
   <div class="sec-h"><h2>Çalışma planları</h2><button class="linkbtn" data-tab-go="study">Tümü ${ico("chev",14)}</button></div>
   <div class="hscroll">${Object.keys(MODES).map(k=>modeTile(k)).join("")}</div>
   ${wod?`<div class="sec-h"><h2>Günün kelimesi</h2></div>
-  <section class="card wod" data-word="${wod.id}"><div class="wod-t"><span class="tag" style="--tc:${fcolor(folder(wod.folderId))}">${esc(posName(wod.pos)||(folder(wod.folderId)||{}).name||"")}</span><h3 style="margin-top:8px">${esc(wod.en)}</h3><p>${esc(wod.trs.join(", "))}</p>${ex?`<p class="ex">“${esc(ex.text)}”</p>`:""}</div><button class="ib round acc" data-say="${esc(wod.en)}" aria-label="Dinle" style="width:52px;height:52px">${ico("speaker",24)}</button></section>`:""}
+  <section class="card wod" data-word="${wod.id}" style="--wc:${wc}"><div class="wod-t"><span class="tag" style="--tc:${wc}">${esc(posName(wod.pos)||(folder(wod.folderId)||{}).name||"")}</span><h3 style="margin-top:8px">${esc(wod.en)}</h3><p>${esc(wod.trs.join(", "))}</p>${ex?`<p class="ex">“${esc(ex.text)}”</p>`:""}</div><button class="ib round acc" data-say="${esc(wod.en)}" aria-label="Dinle" style="width:52px;height:52px">${ico("speaker",24)}</button></section>`:""}
   <div class="sec-h"><h2>Son eklenenler</h2><button class="linkbtn" data-tab-go="words">Tümü ${ico("chev",14)}</button></div>
   <div class="chips">${recent.map(w=>`<button class="chip" data-word="${w.id}" style="background:var(--card);box-shadow:var(--sh)">${esc(w.en)} <small>${esc(w.trs[0]||"")}</small></button>`).join("")}</div>`;
   $("#h-go").onclick=quickReview;
   $("#h-add").onclick=()=>openForm(null);
-  $("#h-st").onclick=()=>toast(st?`${st} günlük seri! Her gün en az bir kelime çalışarak seriyi koru.`:"Bugün bir çalışma yaparak serini başlat.");
+  $("#h-st").onclick=()=>toast(st?`${st} günlük seri`:"Bugün çalışarak serini başlat");
 }
 
 /* ================= Folders tab ================= */
 let FQ="",FSORT="def";
 function renderFolders(v){
   const totalDue=S.words.filter(isDue).length;
-  v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.folders.length} klasör · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>Klasörler</h1></div><button class="btn primary sm" id="f-new">${ico("plus",17)} Yeni klasör</button></header>
+  v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.folders.length} klasör · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>Klasörler</h1></div><button class="btn primary sm" id="f-new">${ico("plus",17)} Yeni</button></header>
   <div class="search">${ico("search",19)}<input id="f-q" type="search" placeholder="Klasör veya kelime ara" value="${esc(FQ)}" aria-label="Klasör ara"></div>
-  <div class="seg wide" id="f-sort" style="margin-bottom:14px">${[["def","Varsayılan"],["cnt","Kelime"],["due","Tekrar"],["az","A–Z"]].map(([k,n])=>`<button class="${FSORT===k?"on":""}" data-fs="${k}">${n}</button>`).join("")}</div>
+  <div class="seg wide" id="f-sort" style="margin-bottom:14px">${[["def","Tümü"],["cnt","Kelime"],["due","Tekrar"],["az","A–Z"]].map(([k,n])=>`<button class="${FSORT===k?"on":""}" data-fs="${k}">${n}</button>`).join("")}</div>
   <div id="f-list"></div>`;
   $("#f-new").onclick=()=>folderDialog(null,()=>renderFolders(v));
   $("#f-q").oninput=e=>{FQ=e.target.value;drawFolders()};
@@ -886,18 +914,17 @@ function drawFolders(){
   else if(FSORT==="due")items.sort((a,b)=>b.due-a.due||b.ws.length-a.ws.length);
   else if(FSORT==="az")items.sort((a,b)=>a.f.name.localeCompare(b.f.name,"tr"));
   const box=$("#f-list");
-  if(!items.length){box.innerHTML=empty(q?"Aramana uygun klasör bulunamadı.":"Henüz klasör yok.","folder");return}
+  if(!items.length){box.innerHTML=empty(q?"Sonuç bulunamadı.":"Henüz klasör yok.","folder");return}
   box.innerHTML=`<div class="fgrid">${items.map(({f,ws,due,master,stars,avg})=>{
-    const col=fcolor(f);
+    const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
     return `<article class="fcard" style="--fc:${col}">
-      <div class="fc-top"><span class="fc-ic">${ico("folder",22)}</span><div><h3>${esc(f.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} yıldızlı`:""}</small></div><button class="ib sm" data-fed="${f.id}" aria-label="Klasörü düzenle">${ico("pen",16)}</button></div>
+      <div class="fc-top"><span class="fc-ic">${ico(ic,24)}</span><div><h3>${esc(f.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div><button class="ib sm" data-fed="${f.id}" aria-label="Düzenle">${ico("pen",16)}</button></div>
       <div class="fc-stats">
-        <span class="tag" style="--tc:${col}">${ws.length} kelime</span>
         ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">Güncel</span>`}
         ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
       </div>
-      <div class="fc-prog"><div class="pbar"><i style="width:${avg}%;background:${col}"></i></div><span>%${avg} ustalık</span></div>
-      <div class="fc-words">${ws.slice(0,5).map(w=>`<button class="chip" data-word="${w.id}">${esc(w.en)}</button>`).join("")}${ws.length>5?`<span class="chip" style="background:transparent;color:var(--sub)">+${ws.length-5}</span>`:""}${!ws.length?`<span class="sub" style="font-size:13px">Henüz kelime eklenmedi</span>`:""}</div>
+      <div class="fc-prog"><div class="pbar"><i style="width:${avg}%;background:${col}"></i></div><span>%${avg}</span></div>
+      <div class="fc-words">${ws.slice(0,4).map(w=>`<button class="chip" data-word="${w.id}">${esc(w.en)}</button>`).join("")}${ws.length>4?`<span class="chip" style="background:transparent;color:var(--sub)">+${ws.length-4}</span>`:""}${!ws.length?`<span class="sub" style="font-size:13px">Boş klasör</span>`:""}</div>
       <div class="fc-acts">
         <button class="btn primary sm" data-fstudy="${f.id}" ${ws.length?"":"disabled"}>${ico("play",14)} Çalış</button>
         <button class="btn ghost sm" data-fopen="${f.id}">${ico("book",14)} Kelimeler</button>
@@ -920,20 +947,20 @@ function allSents(){
   return out;
 }
 function panelCard(k){
-  if(k==="sn")return `<button class="pcard" data-mode="sn" style="--mc:var(--c-sn)"><div class="pc-h"><span class="pc-ic">${ico("sentence",24)}</span><div><h3>Cümle Modu</h3><p>Cümle kur · Boşluk doldur · Kendi cümleni yaz</p></div>${ico("chev",20)}</div>
+  if(k==="sn")return `<button class="pcard" data-mode="sn" style="--mc:var(--c-sn)"><div class="pc-h"><span class="pc-ic">${ico("sentence",24)}</span><div><h3>Cümle Modu</h3><p>Cümle kur · Boşluk doldur · Yaz</p></div>${ico("chev",20)}</div>
     <div class="pc-demo sn"><span class="tk">She</span><span class="tk">worked</span><span class="tk ghost">hard</span><span class="tk">to</span><span class="tk ghost">achieve</span><span class="tk">her</span><span class="tk ghost">goals.</span></div>
-    <div class="pc-meta"><span>${S.sents.length} kayıtlı cümle</span><span>${allSents().length} alıştırma</span><span>${S.gtopics.length} gramer konusu</span></div></button>`;
+    <div class="pc-meta"><span>${S.sents.length} cümle</span><span>${allSents().length} alıştırma</span><span>${S.gtopics.length} konu</span></div></button>`;
   const c0=S.clouds[0];const nm=c0?c0.name:"Ana fikir";
   let ws=c0?cloudAll(c0).slice(0,5).map(id=>find(id).en):[];if(!ws.length)ws=["journey","passport","explore","luggage","abroad"];
   const P=[[-30,-30],[29,-32],[36,18],[-34,22],[2,38]];
-  return `<button class="pcard" data-mode="cl" style="--mc:var(--c-cl)"><div class="pc-h"><span class="pc-ic">${ico("cloud",24)}</span><div><h3>Düşünce Bulutu</h3><p>Kelimeleri ana fikirler etrafında dallandır</p></div>${ico("chev",20)}</div>
+  return `<button class="pcard" data-mode="cl" style="--mc:var(--c-cl)"><div class="pc-h"><span class="pc-ic">${ico("cloud",24)}</span><div><h3>Düşünce Bulutu</h3><p>Kelimeleri ana fikirlere bağla</p></div>${ico("chev",20)}</div>
     <div class="pc-demo cl" style="--cc:${c0?c0.color:"var(--c-cl)"}"><svg viewBox="-50 -50 100 100" preserveAspectRatio="none">${ws.map((_,i)=>`<line x1="0" y1="0" x2="${P[i][0]}" y2="${P[i][1]}"/>`).join("")}</svg><b>${esc(nm)}</b>${ws.map((w,i)=>`<i style="left:${50+P[i][0]}%;top:${50+P[i][1]}%">${esc(w)}</i>`).join("")}</div>
-    <div class="pc-meta"><span>${S.clouds.length} bulut</span><span>${S.clouds.reduce((n,c)=>n+cloudAll(c).length,0)} bağlantılı kelime</span></div></button>`;
+    <div class="pc-meta"><span>${S.clouds.length} bulut</span><span>${S.clouds.reduce((n,c)=>n+cloudAll(c).length,0)} kelime</span></div></button>`;
 }
 function renderStudy(v){
   const due=S.words.filter(isDue).length;
-  v.innerHTML=`<header class="top"><div><p class="eyebrow">10 farklı çalışma planı</p><h1>Çalış</h1></div></header>
-  <button class="card quick" id="s-q"><span class="q-ic">${ico("flame",24)}</span><div><b>Hızlı tekrar</b><small>${due?`${due} kelime seni bekliyor · yaklaşık ${Math.max(1,Math.round(Math.min(due,20)*.15))} dk`:"Bugünlük tekrar yok, serbest çalış"}</small></div>${ico("chev",20)}</button>
+  v.innerHTML=`<header class="top"><div><h1>Çalış</h1></div></header>
+  <button class="card quick" id="s-q"><span class="q-ic">${ico("flame",24)}</span><div><b>Hızlı tekrar</b><small>${due?`${due} kelime bekliyor`:"Serbest çalışma"}</small></div>${ico("chev",20)}</button>
   <div class="sec-h"><h2>Kelime çalışmaları</h2></div>
   <div class="grid2">${["fc","qz","wr","ls","mt","tf"].map(k=>modeTile(k)).join("")}</div>
   <div class="sec-h"><h2>Hız ve Kulak</h2></div>
@@ -978,11 +1005,15 @@ function drawWL(){
 }
 function folderDialog(f,cb){
   let col=f?fcolor(f):PALETTE[S.folders.length%PALETTE.length];
+  let ic=f&&f.icon&&ICONS[f.icon]?f.icon:"folder";
   dialog({title:f?"Klasörü düzenle":"Yeni klasör",ok:"Kaydet",
-    body:`<label class="fld"><span>Klasör adı</span><input id="d-n" maxlength="40" value="${f?esc(f.name):""}" placeholder="Örn. Seyahat"></label><div class="fld"><span>Renk</span>${colorRow(col)}</div>${f&&S.folders.length>1?`<button type="button" class="linkbtn danger" id="d-del">${ico("trash",16)} Klasörü sil</button>`:""}`,
-    onMount(el){bindColors(el,c=>col=c);const d=$("#d-del",el);if(d)d.onclick=()=>{el.remove();confirmBox("Klasör silinsin mi?","İçindeki kelimeler başka bir klasöre taşınır, silinmez.","Sil",()=>{const to=S.folders.find(x=>x.id!==f.id);S.words.forEach(w=>{if(w.folderId===f.id)w.folderId=to.id});S.folders=S.folders.filter(x=>x!==f);WF="all";save();refresh();toast("Klasör silindi")})}},
+    body:`<label class="fld"><span>Klasör adı</span><input id="d-n" maxlength="40" value="${f?esc(f.name):""}" placeholder="Örn. Seyahat"></label>
+      <div class="fld"><span>Simge</span><div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===ic?"on":""}" data-fic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div></div>
+      <div class="fld"><span>Renk</span>${colorRow(col)}</div>${f&&S.folders.length>1?`<button type="button" class="linkbtn danger" id="d-del">${ico("trash",16)} Klasörü sil</button>`:""}`,
+    onMount(el){bindColors(el,c=>col=c);$$("[data-fic]",el).forEach(b=>b.onclick=()=>{ic=b.dataset.fic;$$("[data-fic]",el).forEach(x=>x.classList.toggle("on",x===b))});
+      const d=$("#d-del",el);if(d)d.onclick=()=>{el.remove();confirmBox("Klasör silinsin mi?","İçindeki kelimeler başka bir klasöre taşınır.","Sil",()=>{const to=S.folders.find(x=>x.id!==f.id);S.words.forEach(w=>{if(w.folderId===f.id)w.folderId=to.id});S.folders=S.folders.filter(x=>x!==f);WF="all";save();refresh();toast("Klasör silindi")})}},
     onOk(el){const n=$("#d-n",el).value.trim();if(!n){toast("Klasör adı yazın");return false}
-      if(f){f.name=n;f.color=col}else{f={id:uid(),name:n,color:col};S.folders.push(f)}save();cb&&cb(f.id);refresh()}});
+      if(f){f.name=n;f.color=col;f.icon=ic}else{f={id:uid(),name:n,color:col,icon:ic};S.folders.push(f)}save();cb&&cb(f.id);refresh()}});
 }
 
 /* ================= Word detail ================= */
@@ -992,30 +1023,35 @@ function openWord(id){
   const sh=openSheet({title:""});
   const draw=()=>{
     if(!find(w.id)){sh.close();return}
-    const f=folder(w.folderId),ex=examples(w),v=w.vf||{};
+    const f=folder(w.folderId),ex=examples(w),v=w.vf||{},fc=fcolor(f),fic=f&&f.icon&&ICONS[f.icon]?f.icon:"folder";
     sh.setTitle(w.en);
     sh.setAction("Düzenle",()=>openForm(w,draw));
     sh.body.innerHTML=`
-    <div class="wd-hero" style="--fc:${fcolor(f)}">
+    <div class="wd-hero" style="--fc:${fc}">
       ${w.imgData?`<img class="wd-img" src="${w.imgData}" alt="${esc(w.en)}">`:""}
-      <div class="wd-top"><span class="tag" style="--tc:${fcolor(f)}">${esc(f?f.name:"")}</span>${w.pos?`<span class="tag plain">${esc(posName(w.pos))}</span>`:""}</div>
-      <div class="wd-word"><h2>${esc(w.en)}</h2><button class="ib round acc" data-say="${esc(w.en)}" aria-label="Dinle">${ico("speaker",24)}</button></div>
+      <div class="wd-top"><span class="tag" style="--tc:${fc};gap:5px">${ico(fic,13)} ${esc(f?f.name:"")}</span>${w.pos?`<span class="tag plain">${esc(posName(w.pos))}</span>`:""}</div>
+      <div class="wd-word"><h2>${esc(w.en)}</h2><button class="ib round acc" data-say="${esc(w.en)}" aria-label="Dinle">${ico("speaker",23)}</button></div>
       ${w.pro?`<p class="pro">/${esc(w.pro)}/</p>`:""}
       <p class="wd-tr">${esc(w.trs.join(", "))}</p>
-      <div class="lvbar"><div class="lvb"><i style="width:${Math.max(3,w.lv*10)}%;background:${lvColor(w.lv)}"></i></div><span>${lvName(w.lv)} · ${w.lv}/10</span></div>
+      <div class="lvbar"><div class="lvb"><i style="width:${Math.max(4,w.lv*10)}%;background:${lvColor(w.lv)}"></i></div><span>${lvName(w.lv)} · ${w.lv}/10</span></div>
     </div>
-    <div class="wd-acts"><button class="pill ${w.star?"on":""}" id="d-star">${ico("star",18)} ${w.star?"Yıldızlı":"Yıldızla"}</button><button class="pill" id="d-cl">${ico("cloud",18)} Buluta ekle</button><button class="pill" id="d-fc">${ico("cards",18)} Kartla çalış</button><button class="pill" id="d-sn">${ico("sentence",18)} Cümle yaz</button></div>
+    <div class="wd-grid">
+      <button class="wd-act ${w.star?"on":""}" id="d-star">${ico("star",20)}<span>${w.star?"Yıldızlı":"Yıldızla"}</span></button>
+      <button class="wd-act" id="d-cl">${ico("cloud",20)}<span>Bulut</span></button>
+      <button class="wd-act" id="d-fc">${ico("cards",20)}<span>Kart</span></button>
+      <button class="wd-act" id="d-sn">${ico("sentence",20)}<span>Cümle</span></button>
+    </div>
     ${v.v2||v.v3||v.ing?`<div class="blk"><h4>Fiil halleri</h4><div class="vf">${[["V1",w.en],["V2",v.v2],["V3",v.v3],["V-ing",v.ing]].filter(x=>x[1]).map(x=>`<button class="vfn" data-say="${esc(x[1])}"><small>${x[0]}</small><b>${esc(x[1])}</b></button>`).join("")}</div></div>`:""}
-    ${w.defEn||w.defTr?`<div class="blk"><h4>Tanım</h4>${w.defEn?`<p>${esc(w.defEn)}</p>`:""}${w.defTr?`<p class="sub">${esc(w.defTr)}</p>`:""}</div>`:""}
+    ${w.defEn||w.defTr?`<div class="blk"><h4>Tanım</h4><div class="wd-box">${w.defEn?`<p>${esc(w.defEn)}</p>`:""}${w.defTr?`<p class="sub" style="${w.defEn?"margin-top:6px":""}">${esc(w.defTr)}</p>`:""}</div></div>`:""}
     ${ex.length?`<div class="blk"><h4>Örnek cümleler</h4>${ex.map(x=>`<div class="exr"><button class="ib sm" data-say="${esc(x.text)}" aria-label="Cümleyi dinle">${ico("speaker",17)}</button><div><p>${markup(x.text,w.id)}</p>${x.tr?`<small>${esc(x.tr)}</small>`:""}</div></div>`).join("")}</div>`:""}
     ${w.syn.length||w.ant.length?`<div class="two">${w.syn.length?`<div class="blk"><h4>Eş anlamlı</h4><div class="chips">${w.syn.map(relChip).join("")}</div></div>`:""}${w.ant.length?`<div class="blk"><h4>Zıt anlamlı</h4><div class="chips">${w.ant.map(relChip).join("")}</div></div>`:""}</div>`:""}
-    <p class="meta">${w.ok} doğru · ${w.ko} yanlış · ${isDue(w)?"Tekrar zamanı geldi":"Sonraki tekrar "+relDay(w.due)}</p>
-    <button class="linkbtn danger center" id="d-del">${ico("trash",16)} Kelimeyi sil</button>`;
+    <p class="meta">${w.ok} doğru · ${w.ko} yanlış · ${isDue(w)?"Tekrar zamanı":relDay(w.due)}</p>
+    <button class="linkbtn danger center" id="d-del">${ico("trash",16)} Sil</button>`;
     $("#d-star",sh.body).onclick=()=>{w.star=!w.star;save();draw();toast(w.star?"Yıldızlılara eklendi":"Yıldız kaldırıldı")};
     $("#d-cl",sh.body).onclick=()=>addToCloud(w);
     $("#d-fc",sh.body).onclick=()=>{const s=modeSheet("fc");runFlash(s.body,s,[w])};
     $("#d-sn",sh.body).onclick=()=>openSentence("write",[w.id]);
-    $("#d-del",sh.body).onclick=()=>confirmBox("Kelime silinsin mi?",`“${w.en}” defterinden ve bulutlardan kaldırılacak.`,"Sil",()=>{
+    $("#d-del",sh.body).onclick=()=>confirmBox("Kelime silinsin mi?",`“${w.en}” silinecek.`,"Sil",()=>{
       S.words=S.words.filter(x=>x!==w);S.clouds.forEach(c=>removeFromCloud(c,w.id));S.words.forEach(x=>{if(x.parentId===w.id)x.parentId=null});save();sh.close();toast("Kelime silindi")});
   };
   draw();
@@ -1607,7 +1643,7 @@ function renderMe(v){
   const DN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
   const bands=[["Yeni",0,1,"#e5484d"],["Öğreniyor",2,3,"#ff7a1a"],["İyi",4,5,"#e3a008"],["Çok iyi",6,7,"#17a35e"],["Uzman+",8,10,"#0ea5b7"]].map(b=>({n:b[0],c:b[3],k:S.words.filter(w=>w.lv>=b[1]&&w.lv<=b[2]).length}));
   const th=S.settings.theme,tts=S.settings.tts;
-  v.innerHTML=`<header class="top"><div><p class="eyebrow">İlerlemen ve ayarlar</p><h1>Profil</h1></div></header>
+  v.innerHTML=`<header class="top"><div><h1>Profil</h1></div></header>
   <div class="stats4">
     <div class="stat" style="--sc:var(--c-fc)"><span class="si">${ico("book",20)}</span><b>${n}</b><small>Toplam kelime</small></div>
     <div class="stat" style="--sc:var(--c-wr)"><span class="si">${ico("trophy",20)}</span><b>${master}</b><small>Ustalaşılan</small></div>
@@ -1631,7 +1667,7 @@ function renderMe(v){
     ${n?"":`<button class="gi" id="p-seed"><span class="l"><span class="gic" style="--gc:var(--c-cl)">${ico("spark",18)}</span>Örnek kelimeleri yükle</span>${ico("chev",18)}</button>`}
     <button class="gi danger" id="p-wipe"><span class="l"><span class="gic" style="--gc:var(--bad)">${ico("trash",18)}</span>Tüm verileri sil</span></button>
   </div>
-  <p class="foot">Kelime Defterim · Verilerin yalnızca bu cihazda saklanır.<br>Düzenli yedek almayı unutma.</p>`;
+  <p class="foot">Kite · Yerel depolama</p>`;
   $$("[data-th]",v).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderMe(v)});
   const setG=d=>{S.settings.goal=Math.max(5,Math.min(200,S.settings.goal+d));save();$("#p-g").textContent=S.settings.goal};
   $("#p-g-").onclick=()=>setG(-5);$("#p-g+").onclick=()=>setG(5);
@@ -1792,7 +1828,7 @@ function openImportExport(tab0){
   };
   const drawIn=box=>{
     const st=parsed?analyzeImport(parsed.data):null;
-    box.innerHTML=`<div class="intro left"><h3>Dosyadan veya metinden kelime ekle</h3><p>Kelime Defterim yedeği (<b>.json</b>) veya kelime listesi (<b>.csv</b>, <b>.txt</b>) seç ya da içeriği yapıştır.</p></div>
+    box.innerHTML=`<div class="intro left"><h3>Dosyadan veya metinden ekle</h3><p><b>.json</b> yedeği veya <b>.csv</b> / <b>.txt</b> listesi seç.</p></div>
       <input type="file" id="io-file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden>
       <label class="imgpick" for="io-file" id="io-drop"><span class="ip-ic">${ico("ul",24)}</span><div><b>${parsed?esc(parsed.name):"Dosya seç veya buraya bırak"}</b><small>${parsed?`${st.words} kelime · ${st.folders} klasör · ${st.sents} cümle · ${st.clouds} bulut`:"JSON, CSV veya TXT dosyası"}</small></div></label>
       <div style="margin:-6px 0 14px"><button type="button" class="linkbtn" id="io-ptog">${ico("pen",15)} ${pasteOpen?"Metin yapıştırmayı gizle":"Veya JSON / CSV metni yapıştır"}</button></div>
@@ -1856,8 +1892,8 @@ function openImportExport(tab0){
       </div>
       ${expPreview?`<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>${esc(expPreview.title)}</b><button type="button" class="linkbtn" id="eo-pc">Kopyala</button></div><textarea class="inp" id="eo-pt" rows="5" readonly>${esc(expPreview.text)}</textarea></div>`:""}`;
     $$("[data-eo]",box).forEach(b=>b.onclick=()=>{expSrc=b.dataset.eo;expPreview=null;drawOut(box)});
-    $("#eo-json",box).onclick=()=>{const j=buildJson();downloadFile(`kelime-defterim-${today()}.json`,j,"application/json");expPreview={title:"JSON Çıktısı (İndirilemezse buradan kopyala)",text:j};drawOut(box);toast("JSON hazırlandı")};
-    $("#eo-csv",box).onclick=()=>{const c=exportCsv(ws);downloadFile(`kelime-defterim-${today()}.csv`,c,"text/csv;charset=utf-8");expPreview={title:"CSV Çıktısı (İndirilemezse buradan kopyala)",text:c};drawOut(box);toast("CSV hazırlandı")};
+    $("#eo-json",box).onclick=()=>{const j=buildJson();downloadFile(`kite-${today()}.json`,j,"application/json");expPreview={title:"JSON Çıktısı",text:j};drawOut(box);toast("JSON hazırlandı")};
+    $("#eo-csv",box).onclick=()=>{const c=exportCsv(ws);downloadFile(`kite-${today()}.csv`,c,"text/csv;charset=utf-8");expPreview={title:"CSV Çıktısı",text:c};drawOut(box);toast("CSV hazırlandı")};
     $("#eo-copy",box).onclick=()=>{const txt=ws.map(w=>`${w.en} — ${w.trs.join(", ")}`).join("\n");expPreview={title:"Metin Listesi",text:txt};drawOut(box);copyText(txt,`${ws.length} kelime panoya kopyalandı`)};
     const pc=$("#eo-pc",box);if(pc)pc.onclick=()=>copyText(expPreview.text,"Panoya kopyalandı");
   };
