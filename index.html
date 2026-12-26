@@ -51,7 +51,6 @@ h1,h2,h3,h4,p{margin:0}
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;align-items:center;
   padding:5px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 78%,transparent);
   backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);border-top:.5px solid var(--line2)}
-body:not([data-app-mode="words"]) #tabbar{display:none}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:600;letter-spacing:-.01em;color:var(--mut);padding:4px 2px;min-width:0;flex:1;border-radius:12px;transition:color .18s,transform .14s;white-space:nowrap}
 .tb:active{transform:scale(.91)}
 .tb.on{color:var(--acc);font-weight:700}
@@ -59,40 +58,46 @@ body:not([data-app-mode="words"]) #tabbar{display:none}
 .tb-add{display:none}
 .brand{display:none}
 .sb-nav{display:contents}
-.sb-sec{display:none}
 
-/* ---------- Bottom-left 4-Mode Circular Switcher ---------- */
+/* ---------- Bottom-left 4-Mode Circular Switcher & Bottom-right Profile ---------- */
 #mode-dock{position:fixed;left:14px;bottom:calc(var(--tab) + 12px + env(safe-area-inset-bottom));z-index:25;
-  display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;
+  display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;
   background:color-mix(in srgb,var(--card) 82%,transparent);
   backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);
-  border:.5px solid var(--line2);box-shadow:0 10px 30px -10px rgba(0,0,0,.22),var(--sh);transition:bottom .25s ease}
-body:not([data-app-mode="words"]) #mode-dock{bottom:calc(16px + env(safe-area-inset-bottom))}
-.md-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--sub);
+  border:.5px solid var(--line2);box-shadow:0 10px 30px -10px rgba(0,0,0,.22),var(--sh)}
+.md-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--sub);
   background:transparent;position:relative;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s}
 .md-btn:hover{transform:translateY(-2px) scale(1.07);color:var(--text);background:var(--chip)}
 .md-btn:active{transform:scale(.92)}
 .md-btn.on{background:var(--mc,var(--acc));color:#fff;box-shadow:0 8px 18px -6px var(--mc,var(--acc))}
 .md-btn.on .i{stroke-width:2.25}
-.md-btn::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) translateY(4px);
+.md-btn::after,#profile-fab::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) translateY(4px);
   padding:5px 10px;border-radius:9px;background:var(--text);color:var(--bg);font-size:11.5px;font-weight:700;white-space:nowrap;
   opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;box-shadow:0 8px 20px -6px rgba(0,0,0,.25)}
-.md-btn:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.md-btn:hover::after,#profile-fab:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+#profile-fab{position:fixed;right:14px;bottom:calc(var(--tab) + 12px + env(safe-area-inset-bottom));z-index:25;
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--sub);
+  background:color-mix(in srgb,var(--card) 82%,transparent);
+  backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);
+  border:.5px solid var(--line2);box-shadow:0 10px 30px -10px rgba(0,0,0,.22),var(--sh);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s}
+#profile-fab::after{left:auto;right:0;transform:translateY(4px)}
+#profile-fab:hover{transform:translateY(-2px) scale(1.06);color:var(--text)}
+#profile-fab:hover::after{transform:translateY(0)}
+#profile-fab:active{transform:scale(.92)}
+#profile-fab.on{background:var(--text);color:var(--bg);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
 
 #view{max-width:840px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(var(--tab) + 74px + env(safe-area-inset-bottom))}
 #view.wide{max-width:1120px}
-body:not([data-app-mode="words"]) #view{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 #view.anim>*{animation:up .38s cubic-bezier(.22,1,.36,1) backwards}
 #view.anim>*:nth-child(2){animation-delay:.03s}#view.anim>*:nth-child(3){animation-delay:.06s}#view.anim>*:nth-child(4){animation-delay:.09s}#view.anim>*:nth-child(5){animation-delay:.12s}#view.anim>*:nth-child(n+6){animation-delay:.15s}
 @media(min-width:960px){
   body{padding-left:248px}
-  body:not([data-app-mode="words"]) #tabbar{display:flex}
   #tabbar{top:0;right:auto;width:248px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;padding:24px 14px 86px;background:var(--glass);border-top:0;border-right:.5px solid var(--line2)}
   .brand{display:flex;align-items:center;gap:10px;order:-2;padding:2px 8px 18px;font-weight:800;font-size:19px;letter-spacing:-.03em}
   .brand i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(150deg,color-mix(in srgb,var(--mode-acc,var(--acc)) 75%,#fff),var(--mode-acc,var(--acc)));color:#fff;box-shadow:0 6px 14px -6px var(--mode-acc,var(--acc));transition:background .25s,box-shadow .25s}
   .brand small{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--mode-acc,var(--acc)) 14%,transparent);color:var(--mode-acc,var(--acc))}
   .sb-nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
-  .sb-sec{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);padding:14px 12px 6px}
   .tb{flex-direction:row;justify-content:flex-start;flex:none;gap:11px;font-size:14.5px;font-weight:600;padding:10px 12px;color:var(--sub);border-radius:11px}
   .tb:hover{background:var(--chip)}
   .tb.on{background:var(--card);color:var(--text);box-shadow:var(--sh);font-weight:700}
@@ -101,10 +106,9 @@ body:not([data-app-mode="words"]) #view{padding-bottom:calc(82px + env(safe-area
   .tb-add:active{transform:scale(.96)}
   .tb-add span{display:inline}
   #mode-dock{left:14px;bottom:16px;width:220px;justify-content:space-between;padding:6px 8px;background:var(--card);box-shadow:var(--sh)}
-  body:not([data-app-mode="words"]) #mode-dock{bottom:16px}
   .md-btn{width:44px;height:44px}
+  #profile-fab{right:22px;bottom:20px;width:50px;height:50px;background:var(--card);box-shadow:var(--sh)}
   #view{padding-top:34px;padding-bottom:60px}
-  body:not([data-app-mode="words"]) #view{padding-bottom:60px}
   #toast{bottom:30px!important}
 }
 
@@ -649,19 +653,14 @@ button.gi:hover,label.gi:hover{background:color-mix(in srgb,var(--chip) 60%,tran
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body data-app-mode="words">
+<body data-route="home">
 <nav id="tabbar" aria-label="Ana menü">
-  <div class="brand"><i><svg class="i" viewBox="0 0 24 24" width="19" height="19"><path d="M12 2L20 10L12 21L4 10Z"/><path d="M12 2v19M4 10h16" opacity=".6"/></svg></i>Kite<small id="mode-badge">Kelimeler</small></div>
+  <div class="brand"><i><svg class="i" viewBox="0 0 24 24" width="19" height="19"><path d="M12 2L20 10L12 21L4 10Z"/><path d="M12 2v19M4 10h16" opacity=".6"/></svg></i>Kite<small id="mode-badge">Bugün</small></div>
   <button class="tb-add" id="tab-add" aria-label="Kelime ekle"></button>
-  <div class="sb-nav" id="sb-nav">
-    <button class="tb on" data-tab="home" id="tab-home"></button>
-    <button class="tb" data-tab="words" id="tab-words"></button>
-    <button class="tb" data-tab="folders" id="tab-folders"></button>
-    <button class="tb" data-tab="study" id="tab-study"></button>
-    <button class="tb" data-tab="me" id="tab-me"></button>
-  </div>
+  <div class="sb-nav" id="sb-nav"></div>
 </nav>
 <div id="mode-dock" role="navigation" aria-label="Uygulama modları"></div>
+<button id="profile-fab" aria-label="Profil ve Ayarlar" data-tip="Profil & Ayarlar"></button>
 <main id="view"></main>
 <div id="sheets"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -978,92 +977,87 @@ const confirmBox=(title,msg,ok,fn)=>dialog({title,body:`<p>${esc(msg)}</p>`,ok,d
 const colorRow=sel=>`<div class="sws">${PALETTE.map(c=>`<button type="button" class="sw ${c===sel?"on":""}" data-c="${c}" style="--c:${c}" aria-label="Renk ${c}"></button>`).join("")}</div>`;
 function bindColors(el,fn){$$(".sw",el).forEach(b=>b.onclick=()=>{$$(".sw",el).forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(b.dataset.c)})}
 
-/* ================= Navigation & 4-Mode System ================= */
-let TAB="home";
-let APP_MODE=S.settings.appMode||"words";
-let CLOUD_ID=null;
-let ESSAY_ID=null;
-let SENT_COMPOSE=false;
+/* ================= Unified Navigation & 4-Mode System ================= */
+const MAIN_TABS={home:["home","Bugün"],folders:["folder","Klasörler"],study:["spark","Çalış"]};
 const APP_MODES=[
   {id:"words",name:"Kelimeler",icon:"book",color:"#007aff",cta:"Kelime ekle"},
   {id:"cloud",name:"Düşünce Bulutu",icon:"cloud",color:"#ff2d55",cta:"Yeni fikir"},
   {id:"sent",name:"Cümle Modu",icon:"sentence",color:"#00b8d9",cta:"Cümle yaz"},
   {id:"essay",name:"Essay Modu",icon:"doc",color:"#5856d6",cta:"Metin yaz"}
 ];
-const TABS={home:["home","Bugün"],words:["book","Kelimeler"],folders:["folder","Klasörler"],study:["spark","Çalış"],me:["user","Profil"]};
+const ROUTE_META={
+  home:{name:"Bugün",color:"#007aff",cta:"Kelime ekle"},
+  folders:{name:"Klasörler",color:"#007aff",cta:"Yeni klasör"},
+  study:{name:"Çalış",color:"#007aff",cta:"Kelime ekle"},
+  me:{name:"Profil",color:"#007aff",cta:"Kelime ekle"},
+  words:{name:"Kelimeler",color:"#007aff",cta:"Kelime ekle"},
+  cloud:{name:"Düşünce Bulutu",color:"#ff2d55",cta:"Yeni fikir"},
+  sent:{name:"Cümle Modu",color:"#00b8d9",cta:"Cümle yaz"},
+  essay:{name:"Essay Modu",color:"#5856d6",cta:"Metin yaz"}
+};
+const VALID_ROUTES=new Set(Object.keys(ROUTE_META));
+let ROUTE=VALID_ROUTES.has(S.settings.route)?S.settings.route:"home";
+let CLOUD_ID=null;
+let ESSAY_ID=null;
+let SENT_COMPOSE=false;
 
 function renderDock(){
   const dock=$("#mode-dock");
-  dock.innerHTML=APP_MODES.map(m=>`<button class="md-btn ${APP_MODE===m.id?"on":""}" data-appmode="${m.id}" style="--mc:${m.color}" data-tip="${m.name}" aria-label="${m.name}" aria-current="${APP_MODE===m.id?"page":"false"}">${ico(m.icon,20)}</button>`).join("");
-  $$("[data-appmode]",dock).forEach(b=>b.onclick=()=>setAppMode(b.dataset.appmode));
+  dock.innerHTML=APP_MODES.map(m=>`<button class="md-btn ${ROUTE===m.id?"on":""}" data-appmode="${m.id}" style="--mc:${m.color}" data-tip="${m.name}" aria-label="${m.name}" aria-current="${ROUTE===m.id?"page":"false"}">${ico(m.icon,20)}</button>`).join("");
+  $$("[data-appmode]",dock).forEach(b=>b.onclick=()=>{
+    const m=b.dataset.appmode;
+    if(m==="cloud"&&ROUTE==="cloud")CLOUD_ID=null;
+    if(m==="essay"&&ROUTE==="essay")ESSAY_ID=null;
+    navigate(m);
+  });
+}
+function renderProfileFab(){
+  const fab=$("#profile-fab");if(!fab)return;
+  fab.innerHTML=ico("user",21);
+  fab.classList.toggle("on",ROUTE==="me");
+  fab.setAttribute("aria-current",ROUTE==="me"?"page":"false");
+  fab.onclick=()=>navigate(ROUTE==="me"?"home":"me");
 }
 function renderSidebar(){
-  const meta=APP_MODES.find(m=>m.id===APP_MODE)||APP_MODES[0];
-  document.body.dataset.appMode=APP_MODE;
+  const meta=ROUTE_META[ROUTE]||ROUTE_META.home;
+  document.body.dataset.route=ROUTE;
   document.documentElement.style.setProperty("--mode-acc",meta.color);
   const badge=$("#mode-badge");if(badge)badge.textContent=meta.name;
   const add=$("#tab-add");
   add.innerHTML=ico("plus",22)+`<span>${meta.cta}</span>`;
   add.setAttribute("aria-label",meta.cta);
   add.onclick=()=>{
-    if(APP_MODE==="words")openForm(null);
-    else if(APP_MODE==="cloud")cloudDialog(null,c=>{if(c){CLOUD_ID=c.id;refresh()}});
-    else if(APP_MODE==="sent"){SENT_COMPOSE=true;refresh();setTimeout(()=>{const ta=$("#sn-qtext");if(ta)ta.focus()},60)}
-    else if(APP_MODE==="essay")openEssayEditor(null,false);
+    if(ROUTE==="folders")folderDialog(null,()=>refresh());
+    else if(ROUTE==="cloud")cloudDialog(null,c=>{if(c){CLOUD_ID=c.id;refresh()}});
+    else if(ROUTE==="sent"){SENT_COMPOSE=true;refresh();setTimeout(()=>{const ta=$("#sn-qtext");if(ta)ta.focus()},60)}
+    else if(ROUTE==="essay")openEssayEditor(null,false);
+    else openForm(null);
   };
   const nav=$("#sb-nav");
-  if(APP_MODE==="words"){
-    nav.innerHTML=Object.keys(TABS).map(k=>`<button class="tb ${TAB===k?"on":""}" data-tab="${k}" id="tab-${k}">${ico(TABS[k][0],22)}<span>${TABS[k][1]}</span></button>`).join("");
-    $$("[data-tab]",nav).forEach(b=>b.onclick=()=>go(b.dataset.tab));
-  }else if(APP_MODE==="cloud"){
-    nav.innerHTML=`<button class="tb ${!CLOUD_ID?"on":""}" id="sb-cl-all">${ico("cloud",20)}<span>Tüm bulutlar</span></button>`+
-      (S.clouds.length?`<div class="sb-sec">Bulutlarım</div>`+S.clouds.map(c=>`<button class="tb ${CLOUD_ID===c.id?"on":""}" data-sb-cl="${c.id}"><span class="dot" style="--dc:${c.color};margin:0 4px"></span><span style="overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</span></button>`).join(""):"");
-    $("#sb-cl-all",nav).onclick=()=>{CLOUD_ID=null;renderSidebar();refresh()};
-    $$("[data-sb-cl]",nav).forEach(b=>b.onclick=()=>{CLOUD_ID=b.dataset.sbCl;renderSidebar();refresh()});
-  }else if(APP_MODE==="sent"){
-    nav.innerHTML=`<button class="tb on" id="sb-sn-lib">${ico("sentence",20)}<span>Cümlelerim</span></button>
-      <div class="sb-sec">Alıştırmalar</div>
-      <button class="tb" id="sb-sn-build">${ico("shuffle",20)}<span>Cümle Kur</span></button>
-      <button class="tb" id="sb-sn-cloze">${ico("target",20)}<span>Boşluk Doldur</span></button>
-      <button class="tb" id="sb-sn-write">${ico("pen",20)}<span>Görevle Yaz</span></button>`;
-    $("#sb-sn-lib",nav).onclick=()=>refresh();
-    $("#sb-sn-build",nav).onclick=()=>openSentence("build");
-    $("#sb-sn-cloze",nav).onclick=()=>openSentence("cloze");
-    $("#sb-sn-write",nav).onclick=()=>openSentence("write");
-  }else if(APP_MODE==="essay"){
-    nav.innerHTML=`<button class="tb ${!ESSAY_ID?"on":""}" id="sb-es-all">${ico("doc",20)}<span>Metinlerim</span></button>`+
-      (S.essays.length?`<div class="sb-sec">Son metinler</div>`+S.essays.slice(0,8).map(e=>`<button class="tb ${ESSAY_ID===e.id?"on":""}" data-sb-es="${e.id}">${ico("layers",18)}<span style="overflow:hidden;text-overflow:ellipsis">${esc(e.title)}</span></button>`).join(""):"");
-    $("#sb-es-all",nav).onclick=()=>{ESSAY_ID=null;renderSidebar();refresh()};
-    $$("[data-sb-es]",nav).forEach(b=>b.onclick=()=>{ESSAY_ID=b.dataset.sbEs;renderSidebar();refresh()});
-  }
+  nav.innerHTML=Object.keys(MAIN_TABS).map(k=>`<button class="tb ${ROUTE===k?"on":""}" data-tab="${k}" id="tab-${k}">${ico(MAIN_TABS[k][0],22)}<span>${MAIN_TABS[k][1]}</span></button>`).join("");
+  $$("[data-tab]",nav).forEach(b=>b.onclick=()=>navigate(b.dataset.tab));
 }
 function initTabs(){
   renderDock();
+  renderProfileFab();
   renderSidebar();
 }
-function setAppMode(m){
-  if(!["words","cloud","sent","essay"].includes(m))m="words";
-  APP_MODE=m;S.settings.appMode=m;save();
-  renderDock();renderSidebar();
+function navigate(r){
+  if(!VALID_ROUTES.has(r))r="home";
+  ROUTE=r;S.settings.route=r;save();
+  renderDock();renderProfileFab();renderSidebar();
   const v=$("#view");v.classList.remove("anim");void v.offsetWidth;v.classList.add("anim");
   refresh();window.scrollTo({top:0});
 }
-function go(t){
-  TAB=t;
-  if(APP_MODE!=="words"){APP_MODE="words";S.settings.appMode="words";save();renderDock()}
-  renderSidebar();
-  const v=$("#view");v.classList.remove("anim");void v.offsetWidth;v.classList.add("anim");
-  refresh();window.scrollTo({top:0});
-}
+function setAppMode(m){navigate(m)}
+function go(t){navigate(t)}
 function refresh(){
   const v=$("#view");
-  const isWide=(APP_MODE==="cloud"&&CLOUD_ID)||(APP_MODE==="essay"&&ESSAY_ID);
+  const isWide=(ROUTE==="cloud"&&CLOUD_ID)||(ROUTE==="essay"&&ESSAY_ID);
   v.classList.toggle("wide",!!isWide);
-  if(APP_MODE==="words")({home:renderHome,words:renderWords,folders:renderFolders,study:renderStudy,me:renderMe})[TAB](v);
-  else if(APP_MODE==="cloud")renderCloudMode(v);
-  else if(APP_MODE==="sent")renderSentenceMode(v);
-  else if(APP_MODE==="essay")renderEssayMode(v);
-  renderSidebar();
+  const map={home:renderHome,words:renderWords,folders:renderFolders,study:renderStudy,me:renderMe,cloud:renderCloudMode,sent:renderSentenceMode,essay:renderEssayMode};
+  (map[ROUTE]||renderHome)(v);
+  renderDock();renderProfileFab();renderSidebar();
 }
 
 /* ================= Modes ================= */
@@ -2340,7 +2334,7 @@ function renderMe(v){
   <h3 class="grp-t">Ayarlar</h3>
   <div class="group">
     <div class="gi"><span class="l"><span class="gic" style="--gc:#64748b">${ico("moon",18)}</span>Tema</span><div class="seg sm" id="p-th" style="width:210px">${[["auto","Oto"],["light","Açık"],["dark","Koyu"]].map(([k,l])=>`<button data-th="${k}" class="${th===k?"on":""}">${l}</button>`).join("")}</div></div>
-    <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-qz)">${ico("target",18)}</span>Günlük hedef</span><div class="stepper"><button id="p-g-" aria-label="Azalt">−</button><b id="p-g">${S.settings.goal}</b><button id="p-g+" aria-label="Artır">+</button></div></div>
+    <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-qz)">${ico("target",18)}</span>Günlük hedef</span><div class="stepper"><button id="p-gm" aria-label="Azalt">−</button><b id="p-g">${S.settings.goal}</b><button id="p-gp" aria-label="Artır">+</button></div></div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-ls)">${ico("speaker",18)}</span>Okuma hızı</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="p-rate" min="0.5" max="1.3" step="0.1" value="${tts.rate||.9}" aria-label="Okuma hızı"><button class="ib sm" data-say="This is how I sound." aria-label="Sesi dene">${ico("play",16)}</button></span></div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-fc)">${ico("ear",18)}</span>Otomatik seslendir</span><input type="checkbox" class="tgl" id="p-auto" ${tts.auto?"checked":""} aria-label="Otomatik seslendir"></div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-sn)">${ico("user",18)}</span>Ses / aksan</span><select id="p-voice" aria-label="Ses"><option value="">Otomatik</option>${VOICES.map(x=>`<option value="${esc(x.name)}" ${x.name===tts.voice?"selected":""}>${esc(x.name.replace(/^(Microsoft|Google)\s*/,""))} (${x.lang})</option>`).join("")}</select></div>
@@ -2355,7 +2349,7 @@ function renderMe(v){
   <p class="foot">Kite · Yerel depolama</p>`;
   $$("[data-th]",v).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderMe(v)});
   const setG=d=>{S.settings.goal=Math.max(5,Math.min(200,S.settings.goal+d));save();$("#p-g").textContent=S.settings.goal};
-  $("#p-g-").onclick=()=>setG(-5);$("#p-g+").onclick=()=>setG(5);
+  $("#p-gm").onclick=()=>setG(-5);$("#p-gp").onclick=()=>setG(5);
   $("#p-rate").oninput=e=>{tts.rate=+e.target.value;save()};
   $("#p-auto").onchange=e=>{tts.auto=e.target.checked;save()};
   $("#p-voice").onchange=e=>{tts.voice=e.target.value;save();speak("Hello")};
@@ -2623,7 +2617,7 @@ document.addEventListener("keydown",e=>{
   if(top&&top.onKey&&!/INPUT|TEXTAREA|SELECT/.test(tag))top.onKey(e);
 });
 S.sents.forEach(s=>syncSentenceWords(s));
-applyTheme();initTabs();setAppMode(APP_MODE);save();
+applyTheme();initTabs();navigate(ROUTE);save();
 </script>
 </body>
 </html>
