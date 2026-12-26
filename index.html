@@ -48,14 +48,18 @@ h1,h2,h3,h4,p{margin:0}
 .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ---------- Unified Floating Circular Pills (Mobile) / macOS Sidebar (Desktop) ---------- */
-#bottom-bar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;
-  display:flex;justify-content:center;align-items:center;gap:14px;padding:0 12px;pointer-events:none}
+#bottom-bar{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));z-index:25;
+  display:flex;justify-content:center;align-items:center;gap:12px;padding:0 10px;pointer-events:none}
 #bottom-bar>*{pointer-events:auto}
-#tabbar{display:flex;align-items:center;gap:5px;padding:4px;height:54px;border-radius:999px;
-  background:color-mix(in srgb,var(--card) 88%,transparent);
-  backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);
-  border:.5px solid var(--line2);box-shadow:0 14px 34px -10px rgba(0,0,0,.22),var(--sh)}
-.tb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--sub);background:transparent;position:relative;flex:none;
+#tabbar{display:flex;align-items:center;gap:5px;padding:4px;height:58px;border-radius:999px;
+  background:color-mix(in srgb,var(--card) 56%,transparent);
+  backdrop-filter:saturate(220%) blur(28px);-webkit-backdrop-filter:saturate(220%) blur(28px);
+  border:1px solid rgba(255,255,255,.46);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 14px 36px -10px rgba(0,0,0,.22)}
+[data-theme="dark"] #tabbar,[data-theme="dark"] #mode-dock,[data-theme="dark"] #profile-fab{
+  background:color-mix(in srgb,var(--card) 58%,transparent);border-color:rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 38px -10px rgba(0,0,0,.55)}
+.tb{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:var(--sub);background:transparent;position:relative;flex:none;
   transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s;white-space:nowrap}
 .tb span{display:none}
 .tb:active{transform:scale(.91)}
@@ -65,35 +69,37 @@ h1,h2,h3,h4,p{margin:0}
 .brand{display:none}
 .sb-nav{display:contents}
 
-#mode-dock{display:flex;align-items:center;justify-content:center;width:54px;height:54px;padding:4px;border-radius:50%;
-  background:color-mix(in srgb,var(--card) 88%,transparent);
-  backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);
-  border:.5px solid var(--line2);box-shadow:0 14px 34px -10px rgba(0,0,0,.22),var(--sh);touch-action:pan-y;user-select:none}
+#mode-dock{display:flex;align-items:center;justify-content:center;width:58px;height:58px;padding:4px;border-radius:50%;
+  background:color-mix(in srgb,var(--card) 56%,transparent);
+  backdrop-filter:saturate(220%) blur(28px);-webkit-backdrop-filter:saturate(220%) blur(28px);
+  border:1px solid rgba(255,255,255,.46);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 14px 36px -10px rgba(0,0,0,.22);touch-action:pan-y;user-select:none}
 .md-btn{display:none}
-.md-swipe{width:46px;height:46px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  color:var(--mc,var(--acc));background:color-mix(in srgb,var(--mc,var(--acc)) 13%,transparent);position:relative;overflow:hidden;
+.md-swipe{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;
+  color:var(--mc,var(--acc));background:color-mix(in srgb,var(--mc,var(--acc)) 14%,transparent);position:relative;overflow:hidden;
   transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s;touch-action:pan-y}
 .md-swipe:active{transform:scale(.91)}
 .md-swipe.on{background:var(--mc,var(--acc));color:#fff;box-shadow:0 8px 18px -6px var(--mc,var(--acc))}
 .md-swipe.on .i{stroke-width:2.25}
-.md-swipe .ms-ic{display:grid;place-items:center}
+.md-swipe .ms-ic{display:grid;place-items:center;transform:translateY(-2px)}
 .md-swipe.slide-r .ms-ic{animation:slideR .26s cubic-bezier(.22,1,.36,1)}
 .md-swipe.slide-l .ms-ic{animation:slideL .26s cubic-bezier(.22,1,.36,1)}
-.md-dots{display:flex;gap:2.5px;position:absolute;bottom:4px}
-.md-dots i{width:3.5px;height:3.5px;border-radius:50%;background:currentColor;opacity:.32;transition:opacity .2s,transform .2s}
-.md-dots i.on{opacity:1;transform:scale(1.25)}
-@keyframes slideR{from{transform:translateX(-14px);opacity:0}to{transform:none;opacity:1}}
-@keyframes slideL{from{transform:translateX(14px);opacity:0}to{transform:none;opacity:1}}
+.md-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.md-arc circle{fill:currentColor;opacity:.34;transition:opacity .2s,r .2s}
+.md-arc circle.on{opacity:1}
+@keyframes slideR{from{transform:translate(-14px,-2px);opacity:0}to{transform:translateY(-2px);opacity:1}}
+@keyframes slideL{from{transform:translate(14px,-2px);opacity:0}to{transform:translateY(-2px);opacity:1}}
 
-#profile-fab{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:var(--sub);flex:none;position:relative;
-  background:color-mix(in srgb,var(--card) 88%,transparent);
-  backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);
-  border:.5px solid var(--line2);box-shadow:0 14px 34px -10px rgba(0,0,0,.22),var(--sh);
+#profile-fab{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--sub);flex:none;position:relative;
+  background:color-mix(in srgb,var(--card) 56%,transparent);
+  backdrop-filter:saturate(220%) blur(28px);-webkit-backdrop-filter:saturate(220%) blur(28px);
+  border:1px solid rgba(255,255,255,.46);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 14px 36px -10px rgba(0,0,0,.22);
   transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s}
 #profile-fab:active{transform:scale(.91)}
 #profile-fab.on{background:var(--text);color:var(--bg);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
 
-#view{max-width:840px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(96px + env(safe-area-inset-bottom))}
+#view{max-width:840px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(92px + env(safe-area-inset-bottom))}
 #view.wide{max-width:1120px}
 #view.anim>*{animation:up .38s cubic-bezier(.22,1,.36,1) backwards}
 #view.anim>*:nth-child(2){animation-delay:.03s}#view.anim>*:nth-child(3){animation-delay:.06s}#view.anim>*:nth-child(4){animation-delay:.09s}#view.anim>*:nth-child(5){animation-delay:.12s}#view.anim>*:nth-child(n+6){animation-delay:.15s}
@@ -799,6 +805,8 @@ const DEFAULT_TENSES=[
   {id:"tn7",name:"Conditionals"},
   {id:"tn8",name:"Modal Verbs"}
 ];
+const LEGACY_TENSES={pres_s:"tn1",pres_c:"tn2",past_s:"tn3",past_c:"tn4",pres_p:"tn5",fut_s:"tn6",fut:"tn6"};
+const mapTense=t=>LEGACY_TENSES[t]||t||"";
 let S=load();
 function load(){let p=null;try{p=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}return norm(p&&p.folders&&p.folders.length?p:seed())}
 function norm(s){
@@ -813,21 +821,27 @@ function norm(s){
     e.updated=e.updated||e.versions[e.versions.length-1].at||e.created;
   });
   s.clouds.forEach(c=>{c.kids=c.kids||{};c.words=c.words||[];c.notes=Array.isArray(c.notes)?c.notes:[];c.color=c.color||"#ec4899"});
-  s.sents.forEach(x=>{if(!x.topics)x.topics=x.topicId?[x.topicId]:[];if(!x.tense)x.tense="";if(!Array.isArray(x.wordIds))x.wordIds=[]});
+  s.sents.forEach(x=>{if(!x.topics)x.topics=x.topicId?[x.topicId]:[];x.tense=mapTense(x.tense);if(!Array.isArray(x.wordIds))x.wordIds=[]});
   s.settings=s.settings||{};const st=s.settings;
   if(!["auto","light","dark"].includes(st.theme))st.theme=st.theme&&/dark|night|gece|koyu/i.test(st.theme)?"dark":"auto";
   if(!["words","cloud","sent","essay"].includes(st.appMode))st.appMode="words";
   st.goal=st.goal||10;st.tts=st.tts||{lang:"en-US",rate:.9,voice:"",auto:false};
   s.act=s.act||{};
+  s.stats={c:Number(s.stats&&s.stats.c)||0,w:Number(s.stats&&s.stats.w)||0};
+  const derivedAct={};
   s.words.forEach(w=>{
     if(!w.trs)w.trs=w.tr?String(w.tr).split(/\s*,\s*/).filter(Boolean):[];
     w.tr=w.trs.join(", ");w.syn=w.syn||[];w.ant=w.ant||[];
     const exs=Array.isArray(w.exs)?w.exs.slice():[];
     [w.ex,w.ex2].forEach(e=>{e=String(e||"").trim();if(e&&!exs.some(x=>String(x).trim().toLowerCase()===e.toLowerCase()))exs.unshift(e)});
     w.exs=exs;w.ex="";w.pos=w.pos||"";
+    if(!w.imgData&&w.img)w.imgData=w.img;
+    if(!w.star&&w.imp)w.star=true;
     if(w.lv==null)w.lv=0;w.ok=w.ok||0;w.ko=w.ko||0;if(w.at==null)w.at=0;
+    if(w.at>0&&(w.ok>0||w.ko>0||w.lv>0)){const d=dk(w.at);derivedAct[d]=(derivedAct[d]||0)+Math.max(1,(w.ok||0)+(w.ko||0))}
     if(!s.folders.some(f=>f.id===w.folderId))w.folderId=s.folders[0].id;
   });
+  Object.keys(derivedAct).forEach(d=>{if(!s.act[d])s.act[d]=derivedAct[d]});
   return s;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}}
@@ -978,9 +992,9 @@ function triggerFlameFx(days){
 }
 function grade(w,good){
   const hadToday=!!S.act[today()];
-  w.lv=w.lv||0;
-  if(good){w.ok=(w.ok||0)+1;w.lv=Math.min(LV_MAX,w.lv+1);w.due=Date.now()+IV[w.lv]*DAY-36e5}
-  else{w.ko=(w.ko||0)+1;w.lv=Math.max(0,w.lv-1);w.due=Date.now()}
+  w.lv=w.lv||0;S.stats=S.stats||{c:0,w:0};
+  if(good){w.ok=(w.ok||0)+1;S.stats.c=(S.stats.c||0)+1;w.lv=Math.min(LV_MAX,w.lv+1);w.due=Date.now()+IV[w.lv]*DAY-36e5}
+  else{w.ko=(w.ko||0)+1;S.stats.w=(S.stats.w||0)+1;w.lv=Math.max(0,w.lv-1);w.due=Date.now()}
   w.at=Date.now();S.act[today()]=(S.act[today()]||0)+1;save();
   if(!hadToday)triggerFlameFx(streak());
 }
@@ -1062,20 +1076,20 @@ function bindColors(el,fn){$$(".sw",el).forEach(b=>b.onclick=()=>{$$(".sw",el).f
 /* ================= Unified Navigation & 4-Mode System ================= */
 const MAIN_TABS={home:["home","Bugün"],folders:["folder","Klasörler"],study:["spark","Çalış"]};
 const APP_MODES=[
-  {id:"words",name:"Kelimeler",icon:"book",color:"#007aff",cta:"Kelime ekle"},
-  {id:"cloud",name:"Düşünce Bulutu",icon:"cloud",color:"#ff2d55",cta:"Yeni fikir"},
-  {id:"sent",name:"Cümle Modu",icon:"sentence",color:"#00b8d9",cta:"Cümle yaz"},
-  {id:"essay",name:"Essay Modu",icon:"doc",color:"#5856d6",cta:"Metin yaz"}
+  {id:"words",name:"Kelimeler",icon:"book",color:"#007aff",cta:"Kelime"},
+  {id:"cloud",name:"Düşünce Bulutu",icon:"cloud",color:"#ff2d55",cta:"Yeni Bulut"},
+  {id:"sent",name:"Cümleler",icon:"sentence",color:"#00b8d9",cta:"Cümle"},
+  {id:"essay",name:"Denemeler",icon:"doc",color:"#5856d6",cta:"Deneme"}
 ];
 const ROUTE_META={
-  home:{name:"Bugün",color:"#007aff",cta:"Kelime ekle"},
+  home:{name:"Bugün",color:"#007aff",cta:"Kelime"},
   folders:{name:"Klasörler",color:"#007aff",cta:"Yeni klasör"},
-  study:{name:"Çalış",color:"#007aff",cta:"Kelime ekle"},
-  me:{name:"Profil",color:"#007aff",cta:"Kelime ekle"},
-  words:{name:"Kelimeler",color:"#007aff",cta:"Kelime ekle"},
-  cloud:{name:"Düşünce Bulutu",color:"#ff2d55",cta:"Yeni fikir"},
-  sent:{name:"Cümle Modu",color:"#00b8d9",cta:"Cümle yaz"},
-  essay:{name:"Essay Modu",color:"#5856d6",cta:"Metin yaz"}
+  study:{name:"Çalış",color:"#007aff",cta:"Kelime"},
+  me:{name:"Profil",color:"#007aff",cta:"Kelime"},
+  words:{name:"Kelimeler",color:"#007aff",cta:"Kelime"},
+  cloud:{name:"Düşünce Bulutu",color:"#ff2d55",cta:"Yeni Bulut"},
+  sent:{name:"Cümleler",color:"#00b8d9",cta:"Cümle"},
+  essay:{name:"Denemeler",color:"#5856d6",cta:"Deneme"}
 };
 const VALID_ROUTES=new Set(Object.keys(ROUTE_META));
 let ROUTE=VALID_ROUTES.has(S.settings.route)?S.settings.route:"home";
@@ -1098,9 +1112,10 @@ function renderDock(){
   const curIdx=Math.max(0,APP_MODES.findIndex(m=>m.id===LAST_MODE));
   const cur=APP_MODES[curIdx];
   const inMode=APP_MODES.some(m=>m.id===ROUTE);
-  const swipeBtn=`<button class="md-swipe ${inMode?"on":""} ${SWIPE_DIR}" id="md-swipe" style="--mc:${cur.color}" aria-label="${cur.name} (sağa/sola kaydır)">
-    <span class="ms-ic">${ico(cur.icon,21)}</span>
-    <span class="md-dots">${APP_MODES.map((m,i)=>`<i class="${i===curIdx?"on":""}"></i>`).join("")}</span>
+  const arcPts=[[16.2,43.8],[21.8,45.6],[28.2,45.6],[33.8,43.8]];
+  const swipeBtn=`<button class="md-swipe ${inMode?"on":""} ${SWIPE_DIR}" id="md-swipe" style="--mc:${cur.color}" aria-label="${cur.name}">
+    <span class="ms-ic">${ico(cur.icon,22)}</span>
+    <svg class="md-arc" viewBox="0 0 50 50" aria-hidden="true">${arcPts.map(([cx,cy],i)=>`<circle cx="${cx}" cy="${cy}" r="${i===curIdx?2.1:1.5}" class="${i===curIdx?"on":""}"/>`).join("")}</svg>
   </button>`;
   SWIPE_DIR="";
   dock.innerHTML=swipeBtn+APP_MODES.map(m=>`<button class="md-btn ${ROUTE===m.id?"on":""}" data-appmode="${m.id}" style="--mc:${m.color}" data-tip="${m.name}" aria-label="${m.name}" aria-current="${ROUTE===m.id?"page":"false"}">${ico(m.icon,20)}</button>`).join("");
@@ -1971,10 +1986,10 @@ function renderSentenceMode(v){
 
   v.innerHTML=`
     <header class="top">
-      <div><p class="eyebrow">${S.sents.length} cümle · ${linkedWordIds.size} kelime bağlı</p><h1>Cümle Modu</h1></div>
+      <div><p class="eyebrow">${S.sents.length} cümle · ${linkedWordIds.size} kelime bağlı</p><h1>Cümleler</h1></div>
       <div style="display:flex;gap:8px;align-items:center">
-        <button class="ib round ${hasFilter?"acc":""}" id="snm-filter" aria-label="Konu ve zaman filtreleri" style="width:36px;height:36px;${hasFilter?"background:color-mix(in srgb,var(--c-sn) 16%,transparent);color:var(--c-sn)":"background:var(--card);box-shadow:var(--sh)"}">${ico("sliders",18)}</button>
-        <button class="btn primary sm" id="snm-toggle" style="background:var(--c-sn);box-shadow:0 8px 18px -8px var(--c-sn)">${ico("plus",17)} ${SENT_COMPOSE?"Kapat":"Cümle yaz"}</button>
+        <button class="ib round ${hasFilter?"acc":""}" id="snm-filter" aria-label="Konu ve zaman ayarları" style="width:36px;height:36px;${hasFilter?"background:color-mix(in srgb,var(--c-sn) 16%,transparent);color:var(--c-sn)":"background:var(--card);box-shadow:var(--sh)"}">${ico("sliders",18)}</button>
+        <button class="btn primary sm" id="snm-toggle" style="background:var(--c-sn);box-shadow:0 8px 18px -8px var(--c-sn)">${ico("plus",17)} ${SENT_COMPOSE?"Kapat":"Cümle"}</button>
       </div>
     </header>
     ${SENT_COMPOSE?`<section class="sn-comp" style="--mc:var(--c-sn)">
@@ -1989,10 +2004,11 @@ function renderSentenceMode(v){
       </div>
     </section>`:""}
     <div class="search">${ico("search",19)}<input id="snm-q" type="search" placeholder="Cümlelerde ara" value="${esc(SL_Q)}" aria-label="Cümlelerde ara"></div>
-    ${hasFilter?`<div class="chips" style="margin:-4px 0 12px">
-      ${SL_T!=="all"?`<button class="chip" id="snm-ct" style="background:color-mix(in srgb,var(--c-sn) 14%,transparent);color:var(--c-sn)">${esc(tname(SL_T))} ${ico("close",13)}</button>`:""}
-      ${SL_TN!=="all"?`<button class="chip" id="snm-ctn" style="background:color-mix(in srgb,var(--c-es) 14%,transparent);color:var(--c-es)">${esc(tenseName(SL_TN))} ${ico("close",13)}</button>`:""}
-    </div>`:""}
+    <div class="fchips" id="snm-fc">
+      <button class="fc ${!hasFilter?"on":""}" data-sall>Tümü <span class="n">${S.sents.length}</span></button>
+      ${S.tenses.map(t=>{const cnt=S.sents.filter(s=>s.tense===t.id).length;return cnt||SL_TN===t.id?`<button class="fc ${SL_TN===t.id?"on":""}" data-stnf="${t.id}"><i class="dot" style="--dc:var(--c-es)"></i>${esc(t.name)} <span class="n">${cnt}</span></button>`:""}).join("")}
+      ${S.gtopics.map(t=>{const cnt=S.sents.filter(s=>s.topics.includes(t.id)).length;return cnt||SL_T===t.id?`<button class="fc ${SL_T===t.id?"on":""}" data-stf="${t.id}"><i class="dot" style="--dc:var(--c-sn)"></i>${esc(t.name)} <span class="n">${cnt}</span></button>`:""}).join("")}
+    </div>
     <div id="snm-list">${list.length?list.map(s=>{
       const ws=matchedWords(s.text);
       const tn=s.tense?tenseName(s.tense):"";
@@ -2013,8 +2029,9 @@ function renderSentenceMode(v){
 
   $("#snm-filter",v).onclick=()=>openSentenceFilters(()=>renderSentenceMode(v));
   $("#snm-toggle",v).onclick=()=>{SENT_COMPOSE=!SENT_COMPOSE;renderSentenceMode(v);if(SENT_COMPOSE)setTimeout(()=>{const ta=$("#sn-qtext",v);if(ta)ta.focus()},40)};
-  const ct=$("#snm-ct",v);if(ct)ct.onclick=()=>{SL_T="all";renderSentenceMode(v)};
-  const ctn=$("#snm-ctn",v);if(ctn)ctn.onclick=()=>{SL_TN="all";renderSentenceMode(v)};
+  const sall=$("[data-sall]",v);if(sall)sall.onclick=()=>{SL_T="all";SL_TN="all";renderSentenceMode(v)};
+  $$("[data-stnf]",v).forEach(b=>b.onclick=()=>{SL_TN=SL_TN===b.dataset.stnf?"all":b.dataset.stnf;renderSentenceMode(v)});
+  $$("[data-stf]",v).forEach(b=>b.onclick=()=>{SL_T=SL_T===b.dataset.stf?"all":b.dataset.stf;renderSentenceMode(v)});
   if(SENT_COMPOSE){
     const ta=$("#sn-qtext",v),mw=$("#sn-qmatch",v);
     const updM=()=>{
@@ -2098,7 +2115,7 @@ function cloudCard(c){
 function openClouds(){setAppMode("cloud")}
 function openCloud(id){CLOUD_ID=id;setAppMode("cloud")}
 
-let CL_RO=null,CL_Q="";
+let CL_RO=null,CL_Q="",CL_F="all";
 function renderCloudMode(v){
   if(CL_RO){CL_RO.disconnect();CL_RO=null}
   if(CLOUD_ID&&!cloudOf(CLOUD_ID))CLOUD_ID=null;
@@ -2106,13 +2123,25 @@ function renderCloudMode(v){
     const totalW=S.clouds.reduce((n,c)=>n+cloudAll(c).length,0);
     const totalN=S.clouds.reduce((n,c)=>n+(c.notes||[]).length,0);
     const q=CL_Q.trim().toLowerCase();
-    const list=S.clouds.filter(c=>!q||c.name.toLowerCase().includes(q)||cloudAll(c).some(id=>{const w=find(id);return w&&(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)})||(c.notes||[]).some(n=>n.text.toLowerCase().includes(q)));
-    v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.clouds.length} bulut · ${totalW} kelime${totalN?` · ${totalN} fikir`:""}</p><h1>Düşünce Bulutu</h1></div><button class="btn primary sm" id="clm-new" style="background:var(--c-cl);box-shadow:0 8px 18px -8px var(--c-cl)">${ico("plus",17)} Yeni fikir</button></header>
+    const list=S.clouds.filter(c=>{
+      if(CL_F==="words"&&!cloudAll(c).length)return false;
+      if(CL_F==="notes"&&!(c.notes||[]).length)return false;
+      return !q||c.name.toLowerCase().includes(q)||cloudAll(c).some(id=>{const w=find(id);return w&&(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)})||(c.notes||[]).some(n=>n.text.toLowerCase().includes(q));
+    });
+    const nW=S.clouds.filter(c=>cloudAll(c).length).length;
+    const nN=S.clouds.filter(c=>(c.notes||[]).length).length;
+    v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.clouds.length} bulut · ${totalW} kelime${totalN?` · ${totalN} fikir`:""}</p><h1>Düşünce Bulutu</h1></div><button class="btn primary sm" id="clm-new" style="background:var(--c-cl);box-shadow:0 8px 18px -8px var(--c-cl)">${ico("plus",17)} Yeni Bulut</button></header>
       <div class="search">${ico("search",19)}<input id="clm-q" type="search" placeholder="Düşüncelerde ara" value="${esc(CL_Q)}" aria-label="Düşüncelerde ara"></div>
-      ${list.length?`<div class="clgrid">${list.map(cloudCard).join("")}${q?"":`<button class="clcard new" id="clm-add">${ico("plus",30)}<b>Yeni ana fikir</b></button>`}</div>`:empty(q?"Aramana uygun düşünce bulutu yok.":"Henüz düşünce bulutu yok.","cloud")}`;
+      <div class="fchips">
+        <button class="fc ${CL_F==="all"?"on":""}" data-clf="all">Tümü <span class="n">${S.clouds.length}</span></button>
+        <button class="fc ${CL_F==="words"?"on":""}" data-clf="words"><i class="dot" style="--dc:var(--acc)"></i>Kelimeli <span class="n">${nW}</span></button>
+        <button class="fc ${CL_F==="notes"?"on":""}" data-clf="notes"><i class="dot" style="--dc:var(--c-cl)"></i>Fikir notlu <span class="n">${nN}</span></button>
+      </div>
+      ${list.length?`<div class="clgrid">${list.map(cloudCard).join("")}${q||CL_F!=="all"?"":`<button class="clcard new" id="clm-add">${ico("plus",30)}<b>Yeni Bulut</b></button>`}</div>`:empty(q?"Aramana uygun düşünce bulutu yok.":"Bu filtrede düşünce bulutu yok.","cloud")}`;
     const add=()=>cloudDialog(null,c=>{if(c){CLOUD_ID=c.id;refresh()}});
     $("#clm-new",v).onclick=add;
     const ca=$("#clm-add",v);if(ca)ca.onclick=add;
+    $$("[data-clf]",v).forEach(b=>b.onclick=()=>{CL_F=b.dataset.clf;renderCloudMode(v)});
     const qi=$("#clm-q",v);
     qi.oninput=e=>{CL_Q=e.target.value;const p=qi.selectionStart;renderCloudMode(v);const n=$("#clm-q",v);if(n){n.focus();n.setSelectionRange(p,p)}};
     $$("[data-cloud]",v).forEach(b=>b.onclick=()=>{CLOUD_ID=b.dataset.cloud;refresh()});
@@ -2338,18 +2367,34 @@ function openEssayEditor(essay,isNewVersion,editVer){
   setTimeout(()=>{const f=isCreate?$("#es-title",sh.body):ta;if(f)f.focus()},80);
 }
 
+let ES_F="all";
 function renderEssayMode(v){
   if(ESSAY_ID&&!essayOf(ESSAY_ID))ESSAY_ID=null;
   if(!ESSAY_ID){
+    const topics=[...new Set(S.essays.map(e=>(e.topic||"").trim()).filter(Boolean))];
+    if(ES_F.startsWith("tp:")&&!topics.includes(ES_F.slice(3)))ES_F="all";
     const q=ES_Q.trim().toLowerCase();
-    const list=S.essays.filter(e=>!q||(e.title+" "+(e.topic||"")+" "+e.versions.map(x=>x.text).join(" ")).toLowerCase().includes(q));
+    const list=S.essays.filter(e=>{
+      if(ES_F==="multi"&&e.versions.length<2)return false;
+      if(ES_F==="single"&&e.versions.length!==1)return false;
+      if(ES_F.startsWith("tp:")&&(e.topic||"").trim()!==ES_F.slice(3))return false;
+      return !q||(e.title+" "+(e.topic||"")+" "+e.versions.map(x=>x.text).join(" ")).toLowerCase().includes(q);
+    });
     const totalVers=S.essays.reduce((n,e)=>n+e.versions.length,0);
+    const nMulti=S.essays.filter(e=>e.versions.length>=2).length;
+    const nSingle=S.essays.filter(e=>e.versions.length===1).length;
     v.innerHTML=`
       <header class="top">
-        <div><p class="eyebrow">${S.essays.length} metin · ${totalVers} sürüm</p><h1>Essay Modu</h1></div>
-        <button class="btn primary sm" id="esm-new" style="background:var(--c-es);box-shadow:0 8px 18px -8px var(--c-es)">${ico("plus",17)} Metin yaz</button>
+        <div><p class="eyebrow">${S.essays.length} deneme · ${totalVers} sürüm</p><h1>Denemeler</h1></div>
+        <button class="btn primary sm" id="esm-new" style="background:var(--c-es);box-shadow:0 8px 18px -8px var(--c-es)">${ico("plus",17)} Deneme</button>
       </header>
-      <div class="search">${ico("search",19)}<input id="esm-q" type="search" placeholder="Metinlerde ara" value="${esc(ES_Q)}" aria-label="Metin ara"></div>
+      <div class="search">${ico("search",19)}<input id="esm-q" type="search" placeholder="Denemelerde ara" value="${esc(ES_Q)}" aria-label="Denemelerde ara"></div>
+      <div class="fchips">
+        <button class="fc ${ES_F==="all"?"on":""}" data-esf="all">Tümü <span class="n">${S.essays.length}</span></button>
+        <button class="fc ${ES_F==="multi"?"on":""}" data-esf="multi"><i class="dot" style="--dc:var(--ok)"></i>Çok sürümlü <span class="n">${nMulti}</span></button>
+        <button class="fc ${ES_F==="single"?"on":""}" data-esf="single">Tek sürüm <span class="n">${nSingle}</span></button>
+        ${topics.map(tp=>`<button class="fc ${ES_F==="tp:"+tp?"on":""}" data-esf="tp:${esc(tp)}"><i class="dot" style="--dc:var(--c-es)"></i>${esc(tp)} <span class="n">${S.essays.filter(e=>(e.topic||"").trim()===tp).length}</span></button>`).join("")}
+      </div>
       ${list.length?`<div class="es-grid">${list.map(e=>{
         const last=e.versions[e.versions.length-1];
         const wc=wordCount(last.text);
@@ -2362,8 +2407,9 @@ function renderEssayMode(v){
           <p class="es-prev">${esc(last.text)}</p>
           <div class="es-meta"><span>${wc} kelime</span><span>·</span><span>${shortDate(e.updated)}</span></div>
         </button>`;
-      }).join("")}</div>`:empty(q?"Aramana uygun metin yok.":"Henüz metin yazmadın. “Metin yaz” ile ilk taslağını oluşturabilirsin.","doc")}`;
+      }).join("")}</div>`:empty(q?"Aramana uygun deneme yok.":"Bu filtrede henüz deneme yok.","doc")}`;
     $("#esm-new",v).onclick=()=>openEssayEditor(null,false);
+    $$("[data-esf]",v).forEach(b=>b.onclick=()=>{ES_F=b.dataset.esf;renderEssayMode(v)});
     const qi=$("#esm-q",v);
     qi.oninput=e=>{ES_Q=e.target.value;const p=qi.selectionStart;renderEssayMode(v);const n=$("#esm-q",v);if(n){n.focus();n.setSelectionRange(p,p)}};
     $$("[data-es]",v).forEach(b=>b.onclick=()=>{
@@ -2460,7 +2506,9 @@ function renderEssayMode(v){
 
 /* ================= Profile ================= */
 function renderMe(v){
-  const n=S.words.length,master=S.words.filter(w=>w.lv>=7).length,ok=S.words.reduce((a,w)=>a+(w.ok||0),0),ko=S.words.reduce((a,w)=>a+(w.ko||0),0);
+  const n=S.words.length,master=S.words.filter(w=>w.lv>=7).length;
+  const ok=Math.max(S.words.reduce((a,w)=>a+(w.ok||0),0),Number(S.stats&&S.stats.c)||0);
+  const ko=Math.max(S.words.reduce((a,w)=>a+(w.ko||0),0),Number(S.stats&&S.stats.w)||0);
   const acc=ok+ko?Math.round(ok/(ok+ko)*100):0,st=streak();
   const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return {d,n:S.act[dk(d)]||0}});
   const mx=Math.max(S.settings.goal,...days.map(x=>x.n));
@@ -2552,16 +2600,21 @@ function parseImportText(text,filename){
 function analyzeImport(data){
   const exist=new Set(S.words.map(w=>w.en.toLowerCase().trim()));
   let add=0,dup=0,wordStats=0;
+  const derivedDays=new Set();
   (data.words||[]).forEach(w=>{
     const k=String(w.en||"").toLowerCase().trim();if(!k)return;
     exist.has(k)?dup++:add++;
-    if((w.lv||0)>0||(w.ok||0)>0||(w.ko||0)>0||w.star)wordStats++;
+    if((w.lv||0)>0||(w.ok||0)>0||(w.ko||0)>0||w.star||w.imp){
+      wordStats++;
+      if((w.at||0)>0)derivedDays.add(dk(w.at));
+    }
   });
-  const actDays=Object.keys(data.act||{}).filter(k=>(Number(data.act[k])||0)>0).length;
+  Object.keys(data.act||{}).forEach(k=>{if((Number(data.act[k])||0)>0)derivedDays.add(k)});
+  const statTotal=(Number(data.stats&&data.stats.c)||0)+(Number(data.stats&&data.stats.w)||0);
   const notes=(data.clouds||[]).reduce((n,c)=>n+(Array.isArray(c.notes)?c.notes.length:0),0);
   const essays=(data.essays||[]).length;
   const essayVers=(data.essays||[]).reduce((n,e)=>n+(Array.isArray(e.versions)?e.versions.length:1),0);
-  return {words:(data.words||[]).length,add,dup,wordStats,actDays,folders:(data.folders||[]).length,sents:(data.sents||[]).length,clouds:(data.clouds||[]).length,notes,essays,essayVers};
+  return {words:(data.words||[]).length,add,dup,wordStats,statTotal,actDays:derivedDays.size,folders:(data.folders||[]).length,sents:(data.sents||[]).length,clouds:(data.clouds||[]).length,notes,essays,essayVers};
 }
 function mergeImportData(data,updateExisting){
   const fMap={},fByName={};
@@ -2576,11 +2629,17 @@ function mergeImportData(data,updateExisting){
   const defFid=S.folders[0].id;
   const wByEn={};S.words.forEach(w=>{wByEn[w.en.toLowerCase().trim()]=w});
   const wIdMap={};let added=0,updated=0,skipped=0;
+  const derivedAct={};
   (data.words||[]).forEach(raw=>{
     const en=String(raw.en||"").trim();if(!en)return;
     const key=en.toLowerCase();
     const trs=Array.isArray(raw.trs)&&raw.trs.length?raw.trs.slice():String(raw.tr||"").split(/\s*,\s*/).filter(Boolean);
     const exs=[];[raw.ex,raw.ex2,...(Array.isArray(raw.exs)?raw.exs:[])].forEach(e=>{e=String(e||"").trim();if(e&&!exs.some(x=>x.toLowerCase()===e.toLowerCase()))exs.push(e)});
+    const rawImg=raw.imgData||raw.img||"";
+    const rawStar=!!(raw.star||raw.imp);
+    if((raw.at||0)>0&&((raw.ok||0)>0||(raw.ko||0)>0||(raw.lv||0)>0)){
+      const d=dk(raw.at);derivedAct[d]=(derivedAct[d]||0)+Math.max(1,(raw.ok||0)+(raw.ko||0));
+    }
     const existing=wByEn[key];
     if(existing){
       wIdMap[raw.id]=existing.id;
@@ -2595,34 +2654,35 @@ function mergeImportData(data,updateExisting){
         if(!existing.pro&&raw.pro){existing.pro=raw.pro;ch=true}
         if(!existing.defEn&&raw.defEn){existing.defEn=raw.defEn;ch=true}
         if(!existing.defTr&&raw.defTr){existing.defTr=raw.defTr;ch=true}
-        if(!existing.imgData&&raw.imgData){existing.imgData=raw.imgData;ch=true}
+        if(!existing.imgData&&rawImg){existing.imgData=rawImg;ch=true}
         if(raw.vf){existing.vf=existing.vf||{};["v2","v3","ing"].forEach(k=>{if(!existing.vf[k]&&raw.vf[k]){existing.vf[k]=raw.vf[k];ch=true}})}
-        // Merge word statistics
         if((raw.lv||0)>(existing.lv||0)){existing.lv=raw.lv;ch=true}
         if((raw.ok||0)>(existing.ok||0)){existing.ok=raw.ok;ch=true}
         if((raw.ko||0)>(existing.ko||0)){existing.ko=raw.ko;ch=true}
         if((raw.at||0)>(existing.at||0)){existing.at=raw.at;ch=true}
         if((raw.due||0)>(existing.due||0)){existing.due=raw.due;ch=true}
-        if(raw.star&&!existing.star){existing.star=true;ch=true}
+        if(rawStar&&!existing.star){existing.star=true;ch=true}
         if(ch)updated++;else skipped++;
       }else skipped++;
       return;
     }
     const newId=raw.id&&!S.words.some(x=>x.id===raw.id)?raw.id:uid();
     wIdMap[raw.id]=newId;
-    const nw={id:newId,en,trs,tr:trs.join(", "),pos:raw.pos||"",folderId:fMap[raw.folderId]||defFid,ex:"",exs,syn:(raw.syn||[]).slice(),ant:(raw.ant||[]).slice(),pro:raw.pro||"",defEn:raw.defEn||"",defTr:raw.defTr||"",vf:raw.vf?Object.assign({},raw.vf):{},lv:raw.lv||0,ok:raw.ok||0,ko:raw.ko||0,at:raw.at||0,due:raw.due||0,star:!!raw.star,parentId:null,imgData:raw.imgData||""};
+    const nw={id:newId,en,trs,tr:trs.join(", "),pos:raw.pos||"",folderId:fMap[raw.folderId]||defFid,ex:"",exs,syn:(raw.syn||[]).slice(),ant:(raw.ant||[]).slice(),pro:raw.pro||"",defEn:raw.defEn||"",defTr:raw.defTr||"",vf:raw.vf?Object.assign({},raw.vf):{},lv:raw.lv||0,ok:raw.ok||0,ko:raw.ko||0,at:raw.at||0,due:raw.due||0,star:rawStar,parentId:null,imgData:rawImg};
     S.words.push(nw);wByEn[key]=nw;added++;
   });
   (data.words||[]).forEach(raw=>{if(raw.parentId&&wIdMap[raw.id]&&wIdMap[raw.parentId]){const w=find(wIdMap[raw.id]);if(w&&!w.parentId)w.parentId=wIdMap[raw.parentId]}});
-  // Merge global daily activity & rush stats
+  // Merge global daily activity, top-level stats {c,w}, & rush stats
   let actMerged=0;
-  if(data.act&&typeof data.act==="object"){
-    Object.keys(data.act).forEach(day=>{
-      const val=Number(data.act[day])||0;
-      if(val>0){
-        if(val>(S.act[day]||0)){S.act[day]=val;actMerged++}
-      }
-    });
+  const actSrc=Object.assign({},derivedAct,data.act||{});
+  Object.keys(actSrc).forEach(day=>{
+    const val=Number(actSrc[day])||0;
+    if(val>0&&val>(S.act[day]||0)){S.act[day]=val;actMerged++}
+  });
+  if(data.stats&&typeof data.stats==="object"){
+    S.stats=S.stats||{c:0,w:0};
+    if((Number(data.stats.c)||0)>(S.stats.c||0)){S.stats.c=Number(data.stats.c);actMerged=Math.max(1,actMerged)}
+    if((Number(data.stats.w)||0)>(S.stats.w||0)){S.stats.w=Number(data.stats.w);actMerged=Math.max(1,actMerged)}
   }
   if(data.settings&&typeof data.settings==="object"){
     if((data.settings.bestRush||0)>(S.settings.bestRush||0))S.settings.bestRush=data.settings.bestRush;
@@ -2645,7 +2705,7 @@ function mergeImportData(data,updateExisting){
   (data.sents||[]).forEach(s=>{
     const txt=String(s.text||"").trim();if(!txt||sSeen.has(txt.toLowerCase()))return;
     sSeen.add(txt.toLowerCase());
-    const obj={id:uid(),text:txt,tr:s.tr||"",topics:(s.topics||[]).map(id=>tMap[id]).filter(Boolean),tense:tnMap[s.tense]||s.tense||"",wordIds:[],at:s.at||Date.now()};
+    const obj={id:uid(),text:txt,tr:s.tr||"",topics:(s.topics||[]).map(id=>tMap[id]).filter(Boolean),tense:tnMap[s.tense]||mapTense(s.tense),wordIds:[],at:s.at||s._t||Date.now()};
     syncSentenceWords(obj);
     S.sents.push(obj);
     sAdded++;
