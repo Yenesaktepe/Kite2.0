@@ -2,12 +2,12 @@
   <img src="assets/kite-logo.png" alt="Kite Logo" width="84" style="border-radius:20px">
 </p>
 
-# Kite
+# Kite2.0
 
 Kelime öğrenme, düşünce haritalama, cümle pratiği ve çok sürümlü metin/essay yazımını **4 ayrı modda** birleştiren, Google ile Giriş ve gerçek zamanlı bulut senkronizasyonlu, iOS ve macOS tasarım diline sahip kişisel İngilizce çalışma uygulaması.
 
 [![Canlı Uygulama (Cloud Run)](https://img.shields.io/badge/Canlı%20Uygulama-Cloud%20Run-007aff?style=for-the-badge)](https://kite-274224203396.europe-west3.run.app)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Canlı-34c759?style=for-the-badge)](https://yenesaktepe.github.io/kelime-defterim/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Canlı-34c759?style=for-the-badge)](https://yenesaktepe.github.io/Kite2.0/)
 
 ---
 
@@ -42,5 +42,5 @@ Uygulamanın sol alt köşesindeki 4 dairesel ikonla modlar arasında tek dokunu
 
 Uygulama tamamen tek bir `index.html` dosyasından oluşur; sunucu veya ek bağımlılık gerektirmez:
 
-1. Canlı olarak kullanmak için [GitHub Pages](https://yenesaktepe.github.io/kelime-defterim/) bağlantısını açın.
+1. Canlı olarak kullanmak için [Cloud Run](https://kite-274224203396.europe-west3.run.app) veya [GitHub Pages](https://yenesaktepe.github.io/Kite2.0/) bağlantısını açın.
 2. iPhone / iPad’de **Paylaş → Ana Ekrana Ekle** adımıyla uygulama gibi kullanabilirsiniz.
