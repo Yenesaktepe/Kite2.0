@@ -14,7 +14,8 @@ const MIME = {
   ".jpeg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
-  ".webp": "image/webp"
+  ".webp": "image/webp",
+  ".webmanifest": "application/manifest+json; charset=utf-8"
 };
 
 const server = http.createServer((req, res) => {

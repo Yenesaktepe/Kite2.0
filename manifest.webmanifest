@@ -1,0 +1,22 @@
+{
+  "name": "Kite — Kelime Öğrenme",
+  "short_name": "Kite",
+  "description": "Kişisel İngilizce kelime, cümle, düşünce bulutu ve deneme çalışma uygulaması.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#007aff",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/kite-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
