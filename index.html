@@ -140,24 +140,54 @@ h1,h2,h3,h4,p{margin:0}
   #profile-fab:hover::after{opacity:1;transform:translateY(0)}
 }
 
+/* ---------- Minimized Word Mini-Player (Spotify-style Mobile / Above 4-Mode Dock Desktop) ---------- */
+#word-mini{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px) scale(.96);z-index:24;
+  width:min(calc(100vw - 24px),308px);height:52px;border-radius:999px;padding:6px 8px 6px 14px;
+  display:flex;align-items:center;gap:9px;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--wc,var(--acc)) 88%,#000) 0%,var(--wc,var(--acc)) 60%,color-mix(in srgb,var(--wc,var(--acc)) 82%,#fff) 100%);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 32px -10px color-mix(in srgb,var(--wc,var(--acc)) 70%,rgba(0,0,0,.4));
+  opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+#word-mini.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1)}
+#word-mini:active{transform:translateX(-50%) scale(.97)}
+#word-mini .wm-ic{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none;backdrop-filter:blur(6px)}
+#word-mini .wm-t{flex:1;min-width:0;line-height:1.15}
+#word-mini .wm-t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#word-mini .wm-t small{display:block;font-size:11.5px;opacity:.88;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#word-mini .wm-b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.16);flex:none;transition:background .15s,transform .15s}
+#word-mini .wm-b:hover{background:rgba(255,255,255,.28)}
+#word-mini .wm-b:active{transform:scale(.9)}
+body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+@media(min-width:960px){
+  #tabbar{padding-bottom:146px}
+  #word-mini{left:14px;bottom:80px;width:220px;height:52px;transform:translateY(14px) scale(.96);padding:6px 7px 6px 12px;gap:7px}
+  #word-mini.on{transform:translateY(0) scale(1)}
+  #word-mini:active{transform:scale(.97)}
+  #word-mini .wm-ic{width:28px;height:28px}
+  #word-mini .wm-b{width:28px;height:28px}
+  body.has-mini #view{padding-bottom:60px}
+}
+
 /* ---------- Folders tab & Match/Speed modes ---------- */
 .fgrid{display:grid;gap:14px}
 @media(min-width:620px){.fgrid{grid-template-columns:1fr 1fr}}
-.fcard{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s}
-.fcard:hover{transform:translateY(-3px);box-shadow:0 12px 30px -12px color-mix(in srgb,var(--fc) 35%,transparent),var(--sh)}
-.fcard::before{content:"";position:absolute;inset:0 0 auto;height:86px;background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 13%,transparent),transparent);pointer-events:none}
+.fcard{background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--fc) 14%,var(--line));transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s}
+.fcard:hover{transform:translateY(-4px);box-shadow:0 16px 34px -14px color-mix(in srgb,var(--fc) 42%,transparent),var(--sh)}
+.fcard::before{content:"";position:absolute;inset:0 0 auto;height:96px;background:radial-gradient(240px 96px at 0% 0%,color-mix(in srgb,var(--fc) 20%,transparent),transparent 75%),linear-gradient(180deg,color-mix(in srgb,var(--fc) 10%,transparent),transparent);pointer-events:none}
 .fc-top{display:flex;align-items:center;gap:13px;position:relative}
-.fc-ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 80%,#fff),var(--fc));color:#fff;box-shadow:0 10px 20px -10px var(--fc);flex:none}
+.fc-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 75%,#fff),var(--fc));color:#fff;box-shadow:0 12px 22px -10px var(--fc),inset 0 1px 0 rgba(255,255,255,.35);flex:none}
 .fc-top>div{flex:1;min-width:0}
-.fc-top h3{font-size:19px;font-weight:800;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fc-top small{color:var(--sub);font-size:13px;font-weight:600}
-.fc-stats{display:flex;gap:7px;flex-wrap:wrap;position:relative}
-.fc-prog{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--sub)}
+.fc-top h3{font-size:19.5px;font-weight:800;letter-spacing:-.028em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-top small{color:var(--sub);font-size:12.5px;font-weight:700}
+.fc-stats{display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.fc-prog{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:var(--sub)}
 .fc-prog .pbar{height:7px}
-.fc-words{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
-.fc-words .chip{padding:4px 10px;font-size:12.5px}
-.fc-acts{display:flex;gap:6px;padding-top:8px;border-top:.5px solid var(--line)}
-.fc-acts .btn{flex:1;height:36px;font-size:12.5px;border-radius:11px;padding:0 8px;gap:5px}
+.fc-words{display:flex;flex-wrap:wrap;gap:5px;min-height:26px}
+.fc-words .chip{padding:4px 9px;font-size:12px}
+.fcard .fc-acts{display:flex;align-items:center;gap:6px;padding-top:10px;border-top:.5px solid var(--line)}
+.fcard .fc-acts .btn,.fcard .fc-acts .btn.sm{flex:1;height:30px;font-size:12px;font-weight:700;border-radius:10px;padding:0 7px;gap:4px;min-width:0}
+.fcard .fc-acts .btn.primary{background:var(--fc);box-shadow:0 6px 14px -6px var(--fc)}
 .ficons{display:flex;flex-wrap:wrap;gap:8px}
 .fic{width:38px;height:38px;border-radius:11px;background:var(--chip);display:grid;place-items:center;color:var(--sub);transition:background .15s,color .15s,transform .15s}
 .fic.on{background:var(--acc);color:#fff;transform:scale(1.06)}
@@ -276,21 +306,26 @@ button.chip:hover{background:var(--line2)}
 .rf{fill:none;stroke:var(--mc,var(--acc));stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
 .hscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-4px 0 0;padding:10px 2px 20px;scrollbar-width:none}
 .hscroll::-webkit-scrollbar,.fchips::-webkit-scrollbar,.cl-bar::-webkit-scrollbar,.wd-acts::-webkit-scrollbar{display:none}
-.mtile{position:relative;overflow:hidden;flex:none;width:148px;height:172px;border-radius:24px;padding:16px;text-align:left;color:#fff;
-  background:linear-gradient(155deg,color-mix(in srgb,var(--mc) 76%,#fff) 0%,var(--mc) 52%,color-mix(in srgb,var(--mc) 80%,#000) 100%);
-  box-shadow:0 12px 24px -14px var(--mc),inset 0 1px 0 rgba(255,255,255,.28);display:flex;flex-direction:column;justify-content:flex-end;scroll-snap-align:start;
-  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,opacity .22s;transform-origin:center center}
-.mtile.feat{width:186px}
-.mtile:hover{transform:translateY(-6px) scale(1.06);z-index:3;box-shadow:0 22px 38px -12px var(--mc),inset 0 1px 0 rgba(255,255,255,.35)}
-.hscroll:hover .mtile:not(:hover),.grid2:hover .mtile:not(:hover){opacity:.86}
+.mtile{position:relative;overflow:hidden;flex:none;width:162px;height:208px;border-radius:24px;padding:15px;text-align:left;color:#fff;
+  background:radial-gradient(130% 90% at 80% 10%,color-mix(in srgb,var(--mc) 85%,#fff) 0%,var(--mc) 42%,color-mix(in srgb,var(--mc) 36%,#090a10) 100%);
+  box-shadow:0 16px 32px -14px color-mix(in srgb,var(--mc) 65%,rgba(0,0,0,.5)),inset 0 1px 0 rgba(255,255,255,.32);
+  display:flex;flex-direction:column;justify-content:flex-end;scroll-snap-align:start;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,opacity .22s;transform-origin:center center}
+.mtile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04) 0%,rgba(0,0,0,.06) 36%,rgba(8,10,16,.76) 100%);pointer-events:none;z-index:1}
+.mtile.feat{width:196px}
+.mtile:hover{transform:translateY(-6px) scale(1.055);z-index:3;box-shadow:0 26px 46px -12px color-mix(in srgb,var(--mc) 75%,rgba(0,0,0,.55)),inset 0 1px 0 rgba(255,255,255,.4)}
+.hscroll:hover .mtile:not(:hover),.grid2:hover .mtile:not(:hover){opacity:.84}
 .mtile:active{transform:scale(.96)}
-.mt-ic{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.22);display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.mt-bg{position:absolute;right:-22px;top:-14px;opacity:.17;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.mtile:hover .mt-bg{transform:scale(1.1) rotate(-6deg)}
-.mt-bg .i{stroke-width:1.4}
-.mtile b{font-size:17px;font-weight:800;letter-spacing:-.02em;position:relative}
-.mtile small{font-size:12px;opacity:.92;line-height:1.3;margin-top:3px;position:relative}
-.mtile .mt-n{position:absolute;top:16px;right:14px;font-size:11px;font-weight:800;background:rgba(0,0,0,.18);padding:3px 8px;border-radius:99px}
+.mt-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.mtile:hover .mt-art{transform:scale(1.1)}
+.mt-tag{position:absolute;top:13px;left:13px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mt-play{position:absolute;top:12px;right:12px;z-index:2;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.26);
+  display:grid;place-items:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .22s,background .22s}
+.mtile:hover .mt-play{transform:scale(1.1);background:rgba(255,255,255,.34)}
+.mtile b{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.12;position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.mtile small{font-size:12px;opacity:.9;line-height:1.32;margin-top:4px;position:relative;z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.mtile .mt-n{position:absolute;top:13px;right:13px;z-index:2;font-size:11px;font-weight:800;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px}
 .wod{display:flex;align-items:center;gap:16px;cursor:pointer;position:relative;overflow:hidden;padding:22px;border-radius:26px;background:linear-gradient(135deg,var(--card) 45%,color-mix(in srgb,var(--wc,var(--acc)) 11%,var(--card)))}
 .wod-t{flex:1;min-width:0}
 .wod h3{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
@@ -309,7 +344,7 @@ button.chip:hover{background:var(--line2)}
 .quick small{color:var(--sub);font-size:14px}
 .q-ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#ffa24d,#ff6a00);box-shadow:0 10px 20px -10px #ff6a00}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid2 .mtile{width:auto;height:168px}
+.grid2 .mtile{width:auto;height:196px}
 .pcard{display:block;width:100%;text-align:left;border-radius:26px;padding:20px;background:var(--card);box-shadow:var(--sh);margin-bottom:14px;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.9,.3,1)}
 .pcard:hover{transform:translateY(-2px)}
 .pcard:active{transform:scale(.985)}
@@ -717,6 +752,7 @@ button.gi:hover,label.gi:hover{background:color-mix(in srgb,var(--chip) 60%,tran
 </style>
 </head>
 <body data-route="home">
+<div id="word-mini" role="button" tabindex="0" aria-label="Küçültülen kelime"></div>
 <div id="bottom-bar">
   <div id="mode-dock" role="navigation" aria-label="Uygulama modları"></div>
   <nav id="tabbar" aria-label="Ana menü">
@@ -1191,32 +1227,60 @@ function navigate(r){
 }
 function setAppMode(m){navigate(m)}
 function go(t){navigate(t)}
+let MINI_WORD_ID=null;
+function renderWordMini(){
+  const el=$("#word-mini");if(!el)return;
+  const w=MINI_WORD_ID&&find(MINI_WORD_ID);
+  if(!w||stack.some(s=>s.wordId===w.id)){
+    el.classList.remove("on");
+    document.body.classList.remove("has-mini");
+    return;
+  }
+  const f=folder(w.folderId),fc=fcolor(f),fic=f&&f.icon&&ICONS[f.icon]?f.icon:"folder";
+  el.style.setProperty("--wc",fc);
+  el.innerHTML=`<span class="wm-ic">${ico(fic,15)}</span><div class="wm-t"><b>${esc(w.en)}</b><small>${esc(w.trs[0]||"")}</small></div><button class="wm-b" type="button" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",15)}</button><button class="wm-b" type="button" id="wm-x" aria-label="Paneli kapat">${ico("close",14)}</button>`;
+  el.onclick=e=>{if(e.target.closest("#wm-x,[data-say]"))return;openWord(w.id)};
+  el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest("#wm-x,[data-say]")){e.preventDefault();openWord(w.id)}};
+  const x=$("#wm-x",el);if(x)x.onclick=e=>{e.stopPropagation();MINI_WORD_ID=null;renderWordMini()};
+  el.classList.add("on");
+  document.body.classList.add("has-mini");
+}
 function refresh(){
   const v=$("#view");
   const isWide=(ROUTE==="cloud"&&CLOUD_ID)||(ROUTE==="essay"&&ESSAY_ID);
   v.classList.toggle("wide",!!isWide);
   const map={home:renderHome,words:renderWords,folders:renderFolders,study:renderStudy,me:renderMe,cloud:renderCloudMode,sent:renderSentenceMode,essay:renderEssayMode};
   (map[ROUTE]||renderHome)(v);
-  renderDock();renderProfileFab();renderSidebar();
+  renderDock();renderProfileFab();renderSidebar();renderWordMini();
 }
 
 /* ================= Modes ================= */
+const MODE_ART={
+  fc:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gfc" cx="75%" cy="20%" r="75%"><stop offset="0%" stop-color="#fff" stop-opacity=".45"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="155" cy="45" r="95" fill="url(#gfc)"/><g transform="translate(88 54) rotate(14)"><rect width="92" height="118" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></g><g transform="translate(52 44) rotate(-8)"><rect width="96" height="122" rx="18" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".48" stroke-width="2"/><rect x="18" y="34" width="56" height="8" rx="4" fill="#fff" fill-opacity=".65"/><rect x="18" y="52" width="38" height="6" rx="3" fill="#fff" fill-opacity=".35"/></g></svg>`,
+  qz:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="45" r="78" fill="#fff" fill-opacity=".14"/><circle cx="35" cy="145" r="55" fill="#fff" fill-opacity=".08"/><g transform="translate(46 56)"><rect x="0" y="0" width="50" height="44" rx="13" fill="#fff" fill-opacity=".26" stroke="#fff" stroke-opacity=".45" stroke-width="1.8"/><rect x="58" y="0" width="50" height="44" rx="13" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><rect x="0" y="52" width="50" height="44" rx="13" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><rect x="58" y="52" width="50" height="44" rx="13" fill="#fff" fill-opacity=".32" stroke="#fff" stroke-opacity=".65" stroke-width="2"/><path d="M74 74l6 6 12-13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
+  wr:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="40" r="85" fill="#fff" fill-opacity=".15"/><path d="M-10 135 Q 55 85 110 120 T 215 95" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/><path d="M-10 155 Q 65 105 125 140 T 215 118" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/><g transform="translate(105 42) rotate(32)"><rect x="-10" y="0" width="20" height="76" rx="8" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><polygon points="-10,76 10,76 0,98" fill="#fff" fill-opacity=".65"/></g></svg>`,
+  ls:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="96" r="76" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><circle cx="100" cy="96" r="52" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2.5"/><circle cx="100" cy="96" r="28" fill="#fff" fill-opacity=".22"/><g fill="#fff" fill-opacity=".7"><rect x="64" y="84" width="6" height="24" rx="3"/><rect x="78" y="72" width="6" height="48" rx="3"/><rect x="92" y="60" width="6" height="72" rx="3"/><rect x="106" y="74" width="6" height="44" rx="3"/><rect x="120" y="82" width="6" height="28" rx="3"/><rect x="134" y="88" width="6" height="16" rx="3"/></g></svg>`,
+  mt:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="58" cy="84" r="34" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".42" stroke-width="2"/><circle cx="144" cy="112" r="34" fill="#fff" fill-opacity=".24" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M88 92 C 106 96, 102 106, 114 108" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6"/><circle cx="138" cy="48" r="16" fill="#fff" fill-opacity=".12"/></svg>`,
+  tf:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="158" y1="24" x2="42" y2="176" stroke="#fff" stroke-opacity=".25" stroke-width="2.5" stroke-linecap="round"/><circle cx="66" cy="78" r="30" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M55 78l7 7 15-16" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="126" r="26" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="M130 118l16 16M146 118l-16 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+  sp:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="115" cy="94" r="72" fill="#fff" fill-opacity=".10"/><circle cx="115" cy="94" r="52" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="4" stroke-dasharray="18 10"/><path d="M115 58v36l24 14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 66h34M24 88h42M32 110h30" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg>`,
+  dk:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="86" r="66" fill="#fff" fill-opacity=".12"/><rect x="82" y="46" width="36" height="58" rx="18" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/><path d="M64 88a36 36 0 0 0 72 0M100 124v20M84 144h32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></svg>`
+};
 const MODES={
-  fc:{name:"Kartlar",sub:"Çevir, hatırla, kaydır",icon:"cards",long:"Önde İngilizce kelime, arkada anlamı. Biliyorsan sağa, bilmiyorsan sola kaydır. Akıllı tekrar sistemi gerisini halleder."},
-  qz:{name:"Quiz",sub:"4 şıktan doğruyu bul",icon:"quiz",long:"Her soruda dört şık. İngilizce→Türkçe ve Türkçe→İngilizce sorular karışık gelir."},
-  wr:{name:"Yazma",sub:"Anlamı gör, kelimeyi yaz",icon:"pen",long:"Türkçe anlamı gör, İngilizcesini yaz. Takılırsan ipucu bir dokunuş uzakta."},
-  ls:{name:"Dinleme",sub:"Duy ve doğru kelimeyi seç",icon:"ear",long:"Kelimeyi dinle, doğru yazılışını seç. Telaffuzu ve kulak aşinalığını geliştirir."},
-  mt:{name:"Eşleştirme",sub:"Kelime ve anlamı eşleştir",icon:"link",long:"Sol sütundaki İngilizce kelimeleri sağ sütundaki Türkçe anlamlarıyla eşleştir. Hız ve görsel hafıza için birebir."},
-  tf:{name:"Doğru / Yanlış",sub:"Hızlı karar, refleks geliştir",icon:"check",long:"Ekrandaki kelime ile Türkçe anlamı birbirine uyuyor mu? Tek dokunuşla hızlı karar ver."},
-  sp:{name:"60 Saniye",sub:"Zamana karşı seri puan topla",icon:"flame",long:"60 saniye içinde olabildiğince çok kelimeyi doğru bil. Art arda doğru cevaplarla kombo puanı katla!"},
-  dk:{name:"Dikte",sub:"Duyduğun kelimeyi yaz",icon:"speaker",long:"Kelimeyi normal veya yavaş hızda dinle, duyduğun İngilizce kelimeyi hatasız yaz."},
-  sn:{name:"Cümle Modu",sub:"Cümle kur, boşluk doldur",icon:"sentence"},
-  cl:{name:"Düşünce Bulutu",sub:"Kelimeleri fikirlere bağla",icon:"cloud"}
+  fc:{name:"Kartlar",tag:"HAFIZA",sub:"Çevir, hatırla, kaydır",icon:"cards",long:"Önde İngilizce kelime, arkada anlamı. Biliyorsan sağa, bilmiyorsan sola kaydır. Akıllı tekrar sistemi gerisini halleder."},
+  qz:{name:"Quiz",tag:"TEST",sub:"4 şıktan doğruyu bul",icon:"quiz",long:"Her soruda dört şık. İngilizce→Türkçe ve Türkçe→İngilizce sorular karışık gelir."},
+  wr:{name:"Yazma",tag:"YAZIM",sub:"Anlamı gör, kelimeyi yaz",icon:"pen",long:"Türkçe anlamı gör, İngilizcesini yaz. Takılırsan ipucu bir dokunuş uzakta."},
+  ls:{name:"Dinleme",tag:"KULAK",sub:"Duy ve doğru kelimeyi seç",icon:"ear",long:"Kelimeyi dinle, doğru yazılışını seç. Telaffuzu ve kulak aşinalığını geliştirir."},
+  mt:{name:"Eşleştirme",tag:"EŞLEŞTİR",sub:"Kelime ve anlamı eşleştir",icon:"link",long:"Sol sütundaki İngilizce kelimeleri sağ sütundaki Türkçe anlamlarıyla eşleştir. Hız ve görsel hafıza için birebir."},
+  tf:{name:"Doğru / Yanlış",tag:"REFLEKS",sub:"Hızlı karar, refleks geliştir",icon:"check",long:"Ekrandaki kelime ile Türkçe anlamı birbirine uyuyor mu? Tek dokunuşla hızlı karar ver."},
+  sp:{name:"60 Saniye",tag:"HIZ",sub:"Zamana karşı seri puan topla",icon:"flame",long:"60 saniye içinde olabildiğince çok kelimeyi doğru bil. Art arda doğru cevaplarla kombo puanı katla!"},
+  dk:{name:"Dikte",tag:"DİKTE",sub:"Duyduğun kelimeyi yaz",icon:"speaker",long:"Kelimeyi normal veya yavaş hızda dinle, duyduğun İngilizce kelimeyi hatasız yaz."},
+  sn:{name:"Cümleler",tag:"CÜMLE",sub:"Cümle kur, boşluk doldur",icon:"sentence"},
+  cl:{name:"Düşünce Bulutu",tag:"BULUT",sub:"Kelimeleri fikirlere bağla",icon:"cloud"}
 };
 function openMode(k){if(k==="sn")return setAppMode("sent");if(k==="cl")return setAppMode("cloud");openModeSetup(k)}
 function modeSheet(k,title){const sh=openSheet({title:title||MODES[k].name,cls:"mode"});sh.el.style.setProperty("--mc",`var(--c-${k})`);return sh}
 const FEAT_MODES=new Set(["fc","sp","sn","cl"]);
-function modeTile(k,n){const M=MODES[k];return `<button class="mtile${FEAT_MODES.has(k)?" feat":""}" data-mode="${k}" style="--mc:var(--c-${k})">${n!=null?`<span class="mt-n">${n}</span>`:""}<span class="mt-ic">${ico(M.icon,22)}</span><span class="mt-bg">${ico(M.icon,112)}</span><b>${M.name}</b><small>${M.sub}</small></button>`}
+function modeTile(k,n){const M=MODES[k];return `<button class="mtile${FEAT_MODES.has(k)?" feat":""}" data-mode="${k}" style="--mc:var(--c-${k})">${MODE_ART[k]||""}<span class="mt-tag">${M.tag||""}</span>${n!=null?`<span class="mt-n">${n}</span>`:`<span class="mt-play">${ico("play",13)}</span>`}<b>${M.name}</b><small>${M.sub}</small></button>`}
 function quickReview(){
   if(!S.words.length){openForm(null);return}
   const due=S.words.filter(isDue);const sh=modeSheet("fc",due.length?"Hızlı tekrar":"Serbest çalışma");
@@ -1391,7 +1455,10 @@ function folderDialog(f,cb){
 function relChip(t){const m=S.words.find(w=>w.en.toLowerCase()===String(t).toLowerCase());return m?`<button class="chip" data-word="${m.id}">${esc(t)} ${ico("chev",12)}</button>`:`<button class="chip" data-say="${esc(t)}">${esc(t)}</button>`}
 function openWord(id){
   const w=find(id);if(!w)return;
-  const sh=openSheet({title:""});
+  MINI_WORD_ID=w.id;
+  const sh=openSheet({title:"",onClose:()=>{if(!find(w.id))MINI_WORD_ID=null;renderWordMini()}});
+  sh.wordId=w.id;
+  renderWordMini();
   const draw=()=>{
     if(!find(w.id)){sh.close();return}
     const f=folder(w.folderId),ex=examples(w),v=w.vf||{},fc=fcolor(f),fic=f&&f.icon&&ICONS[f.icon]?f.icon:"folder";
@@ -1423,6 +1490,7 @@ function openWord(id){
     $("#d-fc",sh.body).onclick=()=>{const s=modeSheet("fc");runFlash(s.body,s,[w])};
     $("#d-sn",sh.body).onclick=()=>openSentence("write",[w.id]);
     $("#d-del",sh.body).onclick=()=>confirmBox("Kelime silinsin mi?",`“${w.en}” silinecek.`,"Sil",()=>{
+      if(MINI_WORD_ID===w.id)MINI_WORD_ID=null;
       S.words=S.words.filter(x=>x!==w);S.clouds.forEach(c=>removeFromCloud(c,w.id));S.words.forEach(x=>{if(x.parentId===w.id)x.parentId=null});save();sh.close();toast("Kelime silindi")});
   };
   draw();
