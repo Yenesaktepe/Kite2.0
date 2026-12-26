@@ -47,25 +47,30 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc-s);out
 h1,h2,h3,h4,p{margin:0}
 .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* ---------- iOS Tab bar / macOS Desktop sidebar ---------- */
-#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;align-items:center;
-  padding:5px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 78%,transparent);
-  backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);border-top:.5px solid var(--line2)}
-.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:600;letter-spacing:-.01em;color:var(--mut);padding:4px 2px;min-width:0;flex:1;border-radius:12px;transition:color .18s,transform .14s;white-space:nowrap}
+/* ---------- Unified Floating Circular Pills (Mobile) / macOS Sidebar (Desktop) ---------- */
+#tabbar{position:fixed;left:calc(50% + 58px);right:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;
+  display:flex;align-items:center;gap:3px;padding:4px;border-radius:999px;
+  background:color-mix(in srgb,var(--card) 84%,transparent);
+  backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);
+  border:.5px solid var(--line2);box-shadow:0 10px 30px -10px rgba(0,0,0,.22),var(--sh)}
+.tb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--sub);background:transparent;position:relative;flex:none;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s;white-space:nowrap}
+.tb span{display:none}
+.tb:hover{transform:translateY(-2px) scale(1.07);color:var(--text);background:var(--chip)}
 .tb:active{transform:scale(.91)}
-.tb.on{color:var(--acc);font-weight:700}
-.tb.on .i{stroke-width:2.35}
+.tb.on{background:var(--acc);color:#fff;box-shadow:0 8px 18px -6px var(--acc)}
+.tb.on .i{stroke-width:2.25}
 .tb-add{display:none}
 .brand{display:none}
 .sb-nav{display:contents}
 
 /* ---------- Bottom-left 4-Mode Circular Switcher & Bottom-right Profile ---------- */
-#mode-dock{position:fixed;left:14px;bottom:calc(var(--tab) + 12px + env(safe-area-inset-bottom));z-index:25;
-  display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;
-  background:color-mix(in srgb,var(--card) 82%,transparent);
+#mode-dock{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:25;
+  display:flex;align-items:center;gap:3px;padding:4px;border-radius:999px;
+  background:color-mix(in srgb,var(--card) 84%,transparent);
   backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);
   border:.5px solid var(--line2);box-shadow:0 10px 30px -10px rgba(0,0,0,.22),var(--sh)}
-.md-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--sub);
+.md-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--sub);
   background:transparent;position:relative;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s}
 .md-btn:hover{transform:translateY(-2px) scale(1.07);color:var(--text);background:var(--chip)}
 .md-btn:active{transform:scale(.92)}
@@ -75,9 +80,9 @@ h1,h2,h3,h4,p{margin:0}
   padding:5px 10px;border-radius:9px;background:var(--text);color:var(--bg);font-size:11.5px;font-weight:700;white-space:nowrap;
   opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;box-shadow:0 8px 20px -6px rgba(0,0,0,.25)}
 .md-btn:hover::after,#profile-fab:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
-#profile-fab{position:fixed;right:14px;bottom:calc(var(--tab) + 12px + env(safe-area-inset-bottom));z-index:25;
-  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--sub);
-  background:color-mix(in srgb,var(--card) 82%,transparent);
+#profile-fab{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:25;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--sub);
+  background:color-mix(in srgb,var(--card) 84%,transparent);
   backdrop-filter:saturate(200%) blur(26px);-webkit-backdrop-filter:saturate(200%) blur(26px);
   border:.5px solid var(--line2);box-shadow:0 10px 30px -10px rgba(0,0,0,.22),var(--sh);
   transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s}
@@ -86,26 +91,32 @@ h1,h2,h3,h4,p{margin:0}
 #profile-fab:hover::after{transform:translateY(0)}
 #profile-fab:active{transform:scale(.92)}
 #profile-fab.on{background:var(--text);color:var(--bg);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+@media(max-width:380px){
+  .tb,.md-btn{width:33px;height:33px}
+  #profile-fab{width:41px;height:41px}
+  #tabbar{left:calc(50% + 53px)}
+}
 
-#view{max-width:840px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(var(--tab) + 74px + env(safe-area-inset-bottom))}
+#view{max-width:840px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(84px + env(safe-area-inset-bottom))}
 #view.wide{max-width:1120px}
 #view.anim>*{animation:up .38s cubic-bezier(.22,1,.36,1) backwards}
 #view.anim>*:nth-child(2){animation-delay:.03s}#view.anim>*:nth-child(3){animation-delay:.06s}#view.anim>*:nth-child(4){animation-delay:.09s}#view.anim>*:nth-child(5){animation-delay:.12s}#view.anim>*:nth-child(n+6){animation-delay:.15s}
 @media(min-width:960px){
   body{padding-left:248px}
-  #tabbar{top:0;right:auto;width:248px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;padding:24px 14px 86px;background:var(--glass);border-top:0;border-right:.5px solid var(--line2)}
+  #tabbar{top:0;left:0;right:auto;bottom:0;transform:none;width:248px;border-radius:0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;padding:24px 14px 86px;background:var(--glass);border:0;border-right:.5px solid var(--line2);box-shadow:none}
   .brand{display:flex;align-items:center;gap:10px;order:-2;padding:2px 8px 18px;font-weight:800;font-size:19px;letter-spacing:-.03em}
   .brand i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(150deg,color-mix(in srgb,var(--mode-acc,var(--acc)) 75%,#fff),var(--mode-acc,var(--acc)));color:#fff;box-shadow:0 6px 14px -6px var(--mode-acc,var(--acc));transition:background .25s,box-shadow .25s}
   .brand small{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--mode-acc,var(--acc)) 14%,transparent);color:var(--mode-acc,var(--acc))}
   .sb-nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
-  .tb{flex-direction:row;justify-content:flex-start;flex:none;gap:11px;font-size:14.5px;font-weight:600;padding:10px 12px;color:var(--sub);border-radius:11px}
-  .tb:hover{background:var(--chip)}
+  .tb{width:auto;height:auto;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;flex:none;gap:11px;font-size:14.5px;font-weight:600;padding:10px 12px;color:var(--sub);border-radius:11px}
+  .tb span{display:inline}
+  .tb:hover{transform:none;background:var(--chip)}
   .tb.on{background:var(--card);color:var(--text);box-shadow:var(--sh);font-weight:700}
   .tb.on .i{color:var(--mode-acc,var(--acc))}
   .tb-add{order:-1;width:auto;height:44px;margin:0 0 14px;border-radius:12px;gap:8px;display:flex;justify-content:center;align-items:center;background:linear-gradient(150deg,color-mix(in srgb,var(--mode-acc,var(--acc)) 78%,#fff),var(--mode-acc,var(--acc)));color:#fff;box-shadow:0 8px 18px -8px var(--mode-acc,var(--acc));font-weight:700;font-size:14.5px;transition:transform .18s,background .25s,box-shadow .25s}
   .tb-add:active{transform:scale(.96)}
   .tb-add span{display:inline}
-  #mode-dock{left:14px;bottom:16px;width:220px;justify-content:space-between;padding:6px 8px;background:var(--card);box-shadow:var(--sh)}
+  #mode-dock{left:14px;bottom:16px;width:220px;justify-content:space-between;padding:6px 8px;gap:6px;background:var(--card);box-shadow:var(--sh)}
   .md-btn{width:44px;height:44px}
   #profile-fab{right:22px;bottom:20px;width:50px;height:50px;background:var(--card);box-shadow:var(--sh)}
   #view{padding-top:34px;padding-bottom:60px}
@@ -1034,7 +1045,7 @@ function renderSidebar(){
     else openForm(null);
   };
   const nav=$("#sb-nav");
-  nav.innerHTML=Object.keys(MAIN_TABS).map(k=>`<button class="tb ${ROUTE===k?"on":""}" data-tab="${k}" id="tab-${k}">${ico(MAIN_TABS[k][0],22)}<span>${MAIN_TABS[k][1]}</span></button>`).join("");
+  nav.innerHTML=Object.keys(MAIN_TABS).map(k=>`<button class="tb ${ROUTE===k?"on":""}" data-tab="${k}" id="tab-${k}" aria-label="${MAIN_TABS[k][1]}" title="${MAIN_TABS[k][1]}">${ico(MAIN_TABS[k][0],20)}<span>${MAIN_TABS[k][1]}</span></button>`).join("");
   $$("[data-tab]",nav).forEach(b=>b.onclick=()=>navigate(b.dataset.tab));
 }
 function initTabs(){
@@ -2373,7 +2384,9 @@ function parseImportText(text,filename){
   if(raw[0]==="{"||raw[0]==="["){
     const j=JSON.parse(raw);
     const data=Array.isArray(j)?{words:j}:j;
-    if(!data||!Array.isArray(data.words))throw new Error("Geçerli bir kelime JSON dosyası değil");
+    const hasAny=data&&(Array.isArray(data.words)||Array.isArray(data.sents)||Array.isArray(data.clouds)||Array.isArray(data.essays)||(data.act&&typeof data.act==="object"));
+    if(!hasAny)throw new Error("Geçerli bir Kite JSON dosyası değil");
+    if(!Array.isArray(data.words))data.words=[];
     return {kind:"json",name:filename,data};
   }
   const lines=raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
@@ -2389,21 +2402,32 @@ function parseImportText(text,filename){
     const posRaw=(cols[2]||"").trim().toLowerCase();
     const pos=POS.find(p=>p[0]===posRaw||p[1].toLowerCase()===posRaw)?.[0]||"";
     const fName=(cols[3]||"").trim();
-    const ex=(cols[5]||cols[4]||"").trim();
-    words.push({id:uid(),en,trs:tr.split(/\s*[,;]\s*/).filter(Boolean),tr,pos,folderName:fName,exs:ex?ex.split(/\s*\|\s*/).filter(Boolean):[],syn:(cols[6]||"").split(/\s*[,;]\s*/).filter(Boolean),ant:(cols[7]||"").split(/\s*[,;]\s*/).filter(Boolean),lv:0,ok:0,ko:0,at:0,due:0,star:false});
+    const lvCol=(cols[4]||"").trim();
+    const hasLv=/^\d+$/.test(lvCol);
+    const lv=hasLv?Math.min(LV_MAX,Math.max(0,+lvCol)):0;
+    const ex=(cols[5]||(hasLv?"":lvCol)||"").trim();
+    words.push({id:uid(),en,trs:tr.split(/\s*[,;]\s*/).filter(Boolean),tr,pos,folderName:fName,exs:ex?ex.split(/\s*\|\s*/).filter(Boolean):[],syn:(cols[6]||"").split(/\s*[,;]\s*/).filter(Boolean),ant:(cols[7]||"").split(/\s*[,;]\s*/).filter(Boolean),lv,ok:0,ko:0,at:0,due:0,star:false});
   }
   if(!words.length)throw new Error("İçe aktarılacak kelime bulunamadı (en az: İngilizce, Türkçe)");
   const fNames=[...new Set(words.map(w=>w.folderName).filter(Boolean))];
   const folders=fNames.map((name,i)=>({id:"imp_f_"+i,name,color:PALETTE[i%PALETTE.length]}));
   const fByName=Object.fromEntries(folders.map(f=>[f.name.toLowerCase(),f.id]));
   words.forEach(w=>{w.folderId=fByName[(w.folderName||"").toLowerCase()]||(folders[0]?folders[0].id:"f1");delete w.folderName});
-  return {kind:"csv",name:filename,data:{folders:folders.length?folders:[{id:"f1",name:"Genel",color:"#3366ff"}],words,sents:[],gtopics:[],clouds:[]}};
+  return {kind:"csv",name:filename,data:{folders:folders.length?folders:[{id:"f1",name:"Genel",color:"#3366ff"}],words,sents:[],gtopics:[],clouds:[],essays:[],act:{}}};
 }
 function analyzeImport(data){
   const exist=new Set(S.words.map(w=>w.en.toLowerCase().trim()));
-  let add=0,dup=0;
-  data.words.forEach(w=>{const k=String(w.en||"").toLowerCase().trim();if(!k)return;exist.has(k)?dup++:add++});
-  return {words:data.words.length,add,dup,folders:(data.folders||[]).length,sents:(data.sents||[]).length,clouds:(data.clouds||[]).length};
+  let add=0,dup=0,wordStats=0;
+  (data.words||[]).forEach(w=>{
+    const k=String(w.en||"").toLowerCase().trim();if(!k)return;
+    exist.has(k)?dup++:add++;
+    if((w.lv||0)>0||(w.ok||0)>0||(w.ko||0)>0||w.star)wordStats++;
+  });
+  const actDays=Object.keys(data.act||{}).filter(k=>(Number(data.act[k])||0)>0).length;
+  const notes=(data.clouds||[]).reduce((n,c)=>n+(Array.isArray(c.notes)?c.notes.length:0),0);
+  const essays=(data.essays||[]).length;
+  const essayVers=(data.essays||[]).reduce((n,e)=>n+(Array.isArray(e.versions)?e.versions.length:1),0);
+  return {words:(data.words||[]).length,add,dup,wordStats,actDays,folders:(data.folders||[]).length,sents:(data.sents||[]).length,clouds:(data.clouds||[]).length,notes,essays,essayVers};
 }
 function mergeImportData(data,updateExisting){
   const fMap={},fByName={};
@@ -2411,7 +2435,8 @@ function mergeImportData(data,updateExisting){
   (data.folders||[]).forEach(f=>{
     const key=String(f.name||"").toLowerCase().trim();if(!key)return;
     let ex=fByName[key];
-    if(!ex){ex={id:S.folders.some(x=>x.id===f.id)?uid():(f.id||uid()),name:f.name,color:f.color||PALETTE[S.folders.length%PALETTE.length]};S.folders.push(ex);fByName[key]=ex}
+    if(!ex){ex={id:S.folders.some(x=>x.id===f.id)?uid():(f.id||uid()),name:f.name,color:f.color||PALETTE[S.folders.length%PALETTE.length],icon:f.icon||""};S.folders.push(ex);fByName[key]=ex}
+    else if(!ex.icon&&f.icon)ex.icon=f.icon;
     fMap[f.id]=ex.id;
   });
   const defFid=S.folders[0].id;
@@ -2436,6 +2461,15 @@ function mergeImportData(data,updateExisting){
         if(!existing.pro&&raw.pro){existing.pro=raw.pro;ch=true}
         if(!existing.defEn&&raw.defEn){existing.defEn=raw.defEn;ch=true}
         if(!existing.defTr&&raw.defTr){existing.defTr=raw.defTr;ch=true}
+        if(!existing.imgData&&raw.imgData){existing.imgData=raw.imgData;ch=true}
+        if(raw.vf){existing.vf=existing.vf||{};["v2","v3","ing"].forEach(k=>{if(!existing.vf[k]&&raw.vf[k]){existing.vf[k]=raw.vf[k];ch=true}})}
+        // Merge word statistics
+        if((raw.lv||0)>(existing.lv||0)){existing.lv=raw.lv;ch=true}
+        if((raw.ok||0)>(existing.ok||0)){existing.ok=raw.ok;ch=true}
+        if((raw.ko||0)>(existing.ko||0)){existing.ko=raw.ko;ch=true}
+        if((raw.at||0)>(existing.at||0)){existing.at=raw.at;ch=true}
+        if((raw.due||0)>(existing.due||0)){existing.due=raw.due;ch=true}
+        if(raw.star&&!existing.star){existing.star=true;ch=true}
         if(ch)updated++;else skipped++;
       }else skipped++;
       return;
@@ -2446,6 +2480,19 @@ function mergeImportData(data,updateExisting){
     S.words.push(nw);wByEn[key]=nw;added++;
   });
   (data.words||[]).forEach(raw=>{if(raw.parentId&&wIdMap[raw.id]&&wIdMap[raw.parentId]){const w=find(wIdMap[raw.id]);if(w&&!w.parentId)w.parentId=wIdMap[raw.parentId]}});
+  // Merge global daily activity & rush stats
+  let actMerged=0;
+  if(data.act&&typeof data.act==="object"){
+    Object.keys(data.act).forEach(day=>{
+      const val=Number(data.act[day])||0;
+      if(val>0){
+        if(val>(S.act[day]||0)){S.act[day]=val;actMerged++}
+      }
+    });
+  }
+  if(data.settings&&typeof data.settings==="object"){
+    if((data.settings.bestRush||0)>(S.settings.bestRush||0))S.settings.bestRush=data.settings.bestRush;
+  }
   const tMap={},tByName={};S.gtopics.forEach(t=>{tByName[t.name.toLowerCase().trim()]=t});
   (data.gtopics||[]).forEach(t=>{
     const key=String(t.name||"").toLowerCase().trim();if(!key)return;
@@ -2470,23 +2517,52 @@ function mergeImportData(data,updateExisting){
     sAdded++;
   });
   const cByName={};S.clouds.forEach(c=>{cByName[c.name.toLowerCase().trim()]=c});
+  let cAdded=0;
   (data.clouds||[]).forEach(c=>{
     const key=String(c.name||"").toLowerCase().trim();if(!key)return;
     let ex=cByName[key];
-    if(!ex){ex={id:uid(),name:c.name,color:c.color||"#ec4899",words:[],kids:{},notes:[]};S.clouds.push(ex);cByName[key]=ex}
-    (c.words||[]).forEach(id=>{const nid=wIdMap[id];if(nid&&!ex.words.includes(nid))ex.words.push(nid)});
-    Object.keys(c.kids||{}).forEach(pid=>{const npid=wIdMap[pid];if(!npid)return;ex.kids[npid]=ex.kids[npid]||[];(c.kids[pid]||[]).forEach(kid=>{const nkid=wIdMap[kid];if(nkid&&!ex.kids[npid].includes(nkid))ex.kids[npid].push(nkid)})});
+    if(!ex){ex={id:uid(),name:c.name,color:c.color||"#ec4899",words:[],kids:{},notes:[]};S.clouds.push(ex);cByName[key]=ex;cAdded++}
+    const nIdMap={};
     ex.notes=ex.notes||[];
-    (c.notes||[]).forEach(n=>{if(n&&n.text&&!ex.notes.some(x=>x.text.toLowerCase()===n.text.toLowerCase()))ex.notes.push({id:"n_"+uid(),text:n.text,parent:n.parent&&wIdMap[n.parent]?wIdMap[n.parent]:null})});
+    (c.notes||[]).forEach(n=>{
+      if(!n||!n.text)return;
+      let existingNote=ex.notes.find(x=>x.text.toLowerCase()===n.text.toLowerCase());
+      if(!existingNote){existingNote={id:"n_"+uid(),text:n.text,parent:null};ex.notes.push(existingNote)}
+      if(n.id)nIdMap[n.id]=existingNote.id;
+    });
+    (c.notes||[]).forEach(n=>{
+      if(!n||!n.id||!n.parent)return;
+      const target=ex.notes.find(x=>x.id===nIdMap[n.id]);
+      if(target&&!target.parent)target.parent=wIdMap[n.parent]||nIdMap[n.parent]||null;
+    });
+    (c.words||[]).forEach(id=>{const nid=wIdMap[id];if(nid&&!ex.words.includes(nid))ex.words.push(nid)});
+    Object.keys(c.kids||{}).forEach(pid=>{const npid=wIdMap[pid]||nIdMap[pid];if(!npid)return;ex.kids[npid]=ex.kids[npid]||[];(c.kids[pid]||[]).forEach(kid=>{const nkid=wIdMap[kid];if(nkid&&!ex.kids[npid].includes(nkid))ex.kids[npid].push(nkid)})});
   });
-  const eSeen=new Set(S.essays.map(e=>e.title.trim().toLowerCase()));
+  const eByTitle={};S.essays.forEach(e=>{eByTitle[e.title.trim().toLowerCase()]=e});
+  let eAdded=0;
   (data.essays||[]).forEach(e=>{
-    const title=String(e.title||"").trim();if(!title||eSeen.has(title.toLowerCase()))return;
-    eSeen.add(title.toLowerCase());
-    S.essays.push({id:"e_"+uid(),title,topic:e.topic||"",created:e.created||Date.now(),updated:e.updated||Date.now(),versions:Array.isArray(e.versions)&&e.versions.length?e.versions.map(v=>({id:"ev_"+uid(),text:v.text||"",note:v.note||"",at:v.at||Date.now()})):[{id:"ev_"+uid(),text:"",note:"İlk sürüm",at:Date.now()}]});
+    const title=String(e.title||"").trim();if(!title)return;
+    const key=title.toLowerCase();
+    const vers=Array.isArray(e.versions)&&e.versions.length?e.versions:[{text:e.text||"",note:"İlk sürüm",at:e.created||Date.now()}];
+    const ex=eByTitle[key];
+    if(!ex){
+      const ne={id:"e_"+uid(),title,topic:e.topic||"",created:e.created||Date.now(),updated:e.updated||Date.now(),versions:vers.map(v=>({id:"ev_"+uid(),text:v.text||"",note:v.note||"",at:v.at||Date.now()}))};
+      S.essays.push(ne);eByTitle[key]=ne;eAdded++;
+    }else{
+      let vAdded=false;
+      vers.forEach(v=>{
+        const txt=String(v.text||"").trim();if(!txt)return;
+        if(!ex.versions.some(ev=>ev.text.trim()===txt)){
+          ex.versions.push({id:"ev_"+uid(),text:txt,note:v.note||"",at:v.at||Date.now()});
+          ex.updated=Math.max(ex.updated||0,v.at||Date.now());
+          vAdded=true;
+        }
+      });
+      if(vAdded)eAdded++;
+    }
   });
   norm(S);save();
-  return {added,updated,skipped,sAdded};
+  return {added,updated,skipped,sAdded,cAdded,eAdded,actMerged};
 }
 function downloadFile(name,content,mime){
   const b=new Blob([content],{type:mime});const a=document.createElement("a");
@@ -2524,27 +2600,36 @@ function openImportExport(tab0){
   };
   const drawIn=box=>{
     const st=parsed?analyzeImport(parsed.data):null;
-    box.innerHTML=`<div class="intro left"><h3>Dosyadan veya metinden ekle</h3><p><b>.json</b> yedeği veya <b>.csv</b> / <b>.txt</b> listesi seç.</p></div>
+    const summaryParts=st?[
+      st.words?`${st.words} kelime`:"",
+      st.sents?`${st.sents} cümle`:"",
+      st.clouds?`${st.clouds} bulut`:"",
+      st.essays?`${st.essays} essay`:"",
+      st.actDays?`${st.actDays} gün aktivite`:""
+    ].filter(Boolean).join(" · "):"";
+    box.innerHTML=`<div class="intro left"><h3>Dosyadan veya metinden aktar</h3><p><b>.json</b> tam yedeği (kelime, istatistik, cümle, bulut, essay) veya <b>.csv</b> / <b>.txt</b> listesi seç.</p></div>
       <input type="file" id="io-file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden>
-      <label class="imgpick" for="io-file" id="io-drop"><span class="ip-ic">${ico("ul",24)}</span><div><b>${parsed?esc(parsed.name):"Dosya seç veya buraya bırak"}</b><small>${parsed?`${st.words} kelime · ${st.folders} klasör · ${st.sents} cümle · ${st.clouds} bulut`:"JSON, CSV veya TXT dosyası"}</small></div></label>
+      <label class="imgpick" for="io-file" id="io-drop"><span class="ip-ic">${ico("ul",24)}</span><div><b>${parsed?esc(parsed.name):"Dosya seç veya buraya bırak"}</b><small>${parsed?(summaryParts||"Dosya hazır"):"JSON, CSV veya TXT dosyası"}</small></div></label>
       <div style="margin:-6px 0 14px"><button type="button" class="linkbtn" id="io-ptog">${ico("pen",15)} ${pasteOpen?"Metin yapıştırmayı gizle":"Veya JSON / CSV metni yapıştır"}</button></div>
       ${pasteOpen?`<div class="card" style="margin-bottom:14px"><textarea class="inp" id="io-paste" rows="5" placeholder='JSON yapıştır veya satır satır yaz:\napple, elma\njourney, yolculuk'></textarea><button type="button" class="btn ghost sm" id="io-pgo" style="margin-top:10px">Metni Çözümle</button></div>`:""}
       ${parsed?`<div class="card" style="margin-bottom:14px">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-          <span class="tag" style="--tc:var(--ok)">+${st.add} yeni kelime</span>
-          <span class="tag plain">${st.dup} zaten mevcut</span>
-          ${st.folders?`<span class="tag" style="--tc:var(--c-sn)">${st.folders} klasör</span>`:""}
-          ${st.sents?`<span class="tag" style="--tc:var(--c-qz)">${st.sents} cümle</span>`:""}
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">
+          ${st.add?`<span class="tag" style="--tc:var(--ok)">+${st.add} yeni kelime</span>`:""}
+          ${st.dup?`<span class="tag plain">${st.dup} mevcut kelime</span>`:""}
+          ${st.wordStats||st.actDays?`<span class="tag" style="--tc:var(--gold)">İstatistikler (${st.wordStats} kelime${st.actDays?` · ${st.actDays} gün`:""})</span>`:""}
+          ${st.sents?`<span class="tag" style="--tc:var(--c-sn)">${st.sents} cümle</span>`:""}
+          ${st.clouds?`<span class="tag" style="--tc:var(--c-cl)">${st.clouds} bulut${st.notes?` · ${st.notes} fikir`:""}</span>`:""}
+          ${st.essays?`<span class="tag" style="--tc:var(--c-es)">${st.essays} essay (${st.essayVers} sürüm)</span>`:""}
         </div>
         <div class="blk" style="margin-bottom:10px"><h4>Nasıl aktarılsın?</h4>
           <div class="opts one">
-            <button type="button" class="opt ${mode==="merge"?"on":""}" data-im="merge"><span>Mevcut deftere ekle (Birleştir)</span><b>Önerilen</b></button>
+            <button type="button" class="opt ${mode==="merge"?"on":""}" data-im="merge"><span>Mevcut verilerle birleştir</span><b>Önerilen</b></button>
             <button type="button" class="opt ${mode==="replace"?"on":""}" data-im="replace"><span>Mevcut verilerin yerine yükle</span><b>Sıfırlar</b></button>
           </div>
         </div>
-        ${mode==="merge"&&st.dup?`<label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px;font-size:14px;font-weight:600;cursor:pointer"><span>Mevcut kelimelerin eksik anlam ve örneklerini tamamla</span><input type="checkbox" class="tgl" id="io-upd" ${updExist?"checked":""}></label>`:""}
+        ${mode==="merge"&&st.dup?`<label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px;font-size:14px;font-weight:600;cursor:pointer"><span>Mevcut kelimelerin istatistik, anlam ve örneklerini güncelle</span><input type="checkbox" class="tgl" id="io-upd" ${updExist?"checked":""}></label>`:""}
       </div>
-      <button class="btn primary lg block" id="io-go">${ico("check",18)} ${mode==="merge"?`Deftere ekle (+${st.add} kelime)`:"Tümünün yerine yükle"}</button>`:""}`;
+      <button class="btn primary lg block" id="io-go">${ico("check",18)} ${mode==="merge"?"Tümünü aktar ve birleştir":"Tümünün yerine yükle"}</button>`:""}`;
     const loadF=f=>{if(!f)return;const r=new FileReader();r.onload=()=>{try{parsed=parseImportText(r.result,f.name);drawIn(box)}catch(err){toast(err.message||"Dosya okunamadı")}};r.readAsText(f)};
     $("#io-file",box).onchange=e=>loadF(e.target.files[0]);
     const dz=$("#io-drop",box);
@@ -2559,28 +2644,36 @@ function openImportExport(tab0){
     const goBtn=$("#io-go",box);
     if(goBtn)goBtn.onclick=()=>{
       if(mode==="replace"){
-        confirmBox("Mevcut veriler değiştirilsin mi?",`Defterindeki tüm kelimeler silinip dosyadaki ${st.words} kelime yüklenecek.`,"Yükle",()=>{
-          S=norm(parsed.data);save();applyTheme();WF="all";sh.close();toast(`${S.words.length} kelime yüklendi`);
+        confirmBox("Mevcut veriler değiştirilsin mi?",`Tüm verilerin yerine dosyadaki yedek (${summaryParts||st.words+" kelime"}) yüklenecek.`,"Yükle",()=>{
+          S=norm(parsed.data);S.sents.forEach(s=>syncSentenceWords(s));save();applyTheme();WF="all";sh.close();toast(`Yedek yüklendi · ${S.words.length} kelime`);
         });
       }else{
         const res=mergeImportData(parsed.data,updExist);
         sh.close();
-        toast(`${res.added} yeni kelime eklendi${res.updated?`, ${res.updated} güncellendi`:""}${res.sAdded?`, ${res.sAdded} cümle`:""}`);
+        const parts=[
+          res.added?`${res.added} yeni kelime`:"",
+          res.updated?`${res.updated} güncellendi`:"",
+          res.actMerged?`${res.actMerged} gün istatistik`:"",
+          res.sAdded?`${res.sAdded} cümle`:"",
+          res.cAdded?`${res.cAdded} bulut`:"",
+          res.eAdded?`${res.eAdded} essay`:""
+        ].filter(Boolean);
+        toast(parts.length?`Aktarıldı: ${parts.join(", ")}`:"Tüm veriler zaten güncel");
       }
     };
   };
   const drawOut=box=>{
-    const opts=[{k:"all",name:"Tüm defter",n:S.words.length},{k:"star",name:"Yıldızlılar",n:poolOf("star").length}]
+    const opts=[{k:"all",name:"Tüm yedek (kelime, istatistik, cümle, bulut, essay)",n:S.words.length},{k:"star",name:"Yıldızlılar",n:poolOf("star").length}]
       .concat(S.folders.map(f=>({k:"f:"+f.id,name:f.name,n:poolOf("f:"+f.id).length,c:fcolor(f)})));
     const ws=poolOf(expSrc);
     const buildJson=()=>{
       if(expSrc==="all")return JSON.stringify(S,null,1);
       const fids=new Set(ws.map(w=>w.folderId));
-      return JSON.stringify({folders:S.folders.filter(f=>fids.has(f.id)),words:ws,sents:[],gtopics:[],clouds:[]},null,1);
+      return JSON.stringify({folders:S.folders.filter(f=>fids.has(f.id)),words:ws,sents:[],gtopics:[],clouds:[],essays:[],act:{}},null,1);
     };
-    box.innerHTML=`<div class="blk" style="margin-bottom:14px"><h4>Ne aktarılsın?</h4><div class="opts">${opts.map(o=>`<button type="button" class="opt ${o.k===expSrc?"on":""}" data-eo="${o.k}" ${o.n?"":"disabled"}><span>${o.c?`<i class="dot" style="--dc:${o.c}"></i>`:""}${esc(o.name)}</span><b>${o.n}</b></button>`).join("")}</div></div>
+    box.innerHTML=`<div class="blk" style="margin-bottom:14px"><h4>Ne aktarılsın?</h4><div class="opts">${opts.map(o=>`<button type="button" class="opt ${o.k===expSrc?"on":""}" data-eo="${o.k}" ${o.n||o.k==="all"?"":"disabled"}><span>${o.c?`<i class="dot" style="--dc:${o.c}"></i>`:""}${esc(o.name)}</span><b>${o.n}</b></button>`).join("")}</div></div>
       <div style="display:grid;gap:8px">
-        <button class="btn primary lg block" id="eo-json" ${ws.length?"":"disabled"}>${ico("dl",18)} JSON olarak indir (${ws.length} kelime)</button>
+        <button class="btn primary lg block" id="eo-json">${ico("dl",18)} JSON olarak indir${expSrc==="all"?" (Tam yedek)":` (${ws.length} kelime)`}</button>
         <div class="row2">
           <button class="btn ghost block" id="eo-csv" ${ws.length?"":"disabled"}>${ico("dl",17)} CSV indir</button>
           <button class="btn ghost block" id="eo-copy" ${ws.length?"":"disabled"}>${ico("link",17)} Kopyala</button>
