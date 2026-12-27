@@ -41,8 +41,10 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);
-  background:radial-gradient(900px 520px at 0% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%),radial-gradient(700px 500px at 100% 0%,color-mix(in srgb,var(--c-cl) 6%,transparent),transparent 60%),var(--bg);
-  background-attachment:fixed;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;min-height:100vh}
+  background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 520px at 0% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%),radial-gradient(700px 500px at 100% 0%,color-mix(in srgb,var(--c-cl) 6%,transparent),transparent 60%)}
+.wrow,.sncard{content-visibility:auto;contain-intrinsic-size:64px}
 body.locked{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 input[type="search"]{-webkit-appearance:none;appearance:none}
@@ -914,7 +916,7 @@ function norm(s){
   Object.keys(derivedAct).forEach(d=>{if(!s.act[d])s.act[d]=derivedAct[d]});
   return s;
 }
-function save(fromCloud){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}if(!fromCloud&&window.KiteCloud&&window.KiteCloud.schedulePush)window.KiteCloud.schedulePush()}
+function save(fromCloud){if(typeof invalidateWordIdx==="function")invalidateWordIdx();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}if(!fromCloud&&window.KiteCloud&&window.KiteCloud.schedulePush)window.KiteCloud.schedulePush()}
 function seed(){
   const F=[["f1","Genel","#007aff","book"],["f2","Seyahat","#00b8d9","globe"],["f3","İş Hayatı","#ff9500","briefcase"],["f4","Duygular","#ff2d55","heart"]].map(([id,name,color,icon])=>({id,name,color,icon}));
   const V=b=>({v2:b+"ed",v3:b+"ed",ing:b+"ing"});
@@ -1010,16 +1012,64 @@ function forms(w){
   if(b&&!b.includes(" "))f.push(b+"s",b+"es",b+"ed",b+"d",b+"ing",b.replace(/e$/,"")+"ing",b.replace(/y$/,"i")+"es",b.replace(/y$/,"i")+"ed",b+"ly");
   return [...new Set(f.filter(Boolean))].sort((a,c)=>c.length-a.length);
 }
-const RE=new Map();
-function wordRe(w){
-  const k=w.id+"|"+w.en+"|"+JSON.stringify(w.vf||{});
-  if(!RE.has(k))RE.set(k,"(^|[^a-zA-Z'])("+forms(w).map(f=>reEsc(f).replace(/\s+/g,"\\s+")).join("|")+")(?![a-zA-Z])");
-  return new RegExp(RE.get(k),"i");
+const RE_I=new Map(),RE_GI=new Map();
+let WORD_IDX_REF=null,WORD_IDX_LEN=-1,WORD_IDX=new Map(),MULTI_WORDS=[];
+function invalidateWordIdx(){WORD_IDX_REF=null;WORD_IDX_LEN=-1}
+function ensureWordIdx(){
+  if(WORD_IDX_REF===S.words&&WORD_IDX_LEN===S.words.length)return;
+  WORD_IDX_REF=S.words;WORD_IDX_LEN=S.words.length;
+  WORD_IDX=new Map();MULTI_WORDS=[];
+  for(let i=0;i<S.words.length;i++){
+    const w=S.words[i];
+    const fs=forms(w);
+    let isMulti=false;
+    for(let j=0;j<fs.length;j++){
+      const f=fs[j];
+      if(/[^a-z0-9']/.test(f)){isMulti=true;continue}
+      let arr=WORD_IDX.get(f);
+      if(!arr){arr=[];WORD_IDX.set(f,arr)}
+      if(arr[arr.length-1]!==w)arr.push(w);
+    }
+    if(isMulti){
+      const firstTok=(String(w.en||"").toLowerCase().match(/[a-z0-9']+/)||[])[0]||"";
+      if(firstTok){
+        let arr=WORD_IDX.get(firstTok);
+        if(!arr){arr=[];WORD_IDX.set(firstTok,arr)}
+        if(arr[arr.length-1]!==w)arr.push(w);
+      }else MULTI_WORDS.push(w);
+    }
+  }
 }
+function candidateWords(text){
+  ensureWordIdx();
+  const toks=String(text||"").toLowerCase().match(/[a-z0-9']+/g);
+  if(!toks)return MULTI_WORDS;
+  const out=[],seen=new Set();
+  for(let i=0;i<toks.length;i++){
+    const arr=WORD_IDX.get(toks[i]);
+    if(!arr)continue;
+    for(let j=0;j<arr.length;j++){const w=arr[j];if(!seen.has(w.id)){seen.add(w.id);out.push(w)}}
+  }
+  for(let i=0;i<MULTI_WORDS.length;i++){const w=MULTI_WORDS[i];if(!seen.has(w.id)){seen.add(w.id);out.push(w)}}
+  return out;
+}
+function wordReKey(w){const v=w.vf;return w.id+"|"+w.en+(v?(v.v2||"")+"|"+(v.v3||"")+"|"+(v.ing||""):"")}
+function wordRe(w){
+  const k=wordReKey(w);
+  let r=RE_I.get(k);
+  if(!r){const src="(^|[^a-zA-Z'])("+forms(w).map(f=>reEsc(f).replace(/\s+/g,"\\s+")).join("|")+")(?![a-zA-Z])";r=new RegExp(src,"i");RE_I.set(k,r);RE_GI.set(k,new RegExp(src,"gi"))}
+  return r;
+}
+function wordReG(w){const k=wordReKey(w);let r=RE_GI.get(k);if(!r){wordRe(w);r=RE_GI.get(k)}r.lastIndex=0;return r}
 const hasWord=(text,w)=>wordRe(w).test(String(text||""));
 function markup(text,focusId){
-  text=String(text||"");const ranges=[];
-  S.words.forEach(w=>{const re=new RegExp(wordRe(w).source,"gi");let m;while((m=re.exec(text))){const st=m.index+m[1].length;ranges.push([st,st+m[2].length,w.id]);if(re.lastIndex<=m.index)re.lastIndex=m.index+1}});
+  text=String(text||"");if(!text)return "";
+  const ranges=[],cands=candidateWords(text);
+  for(let i=0;i<cands.length;i++){
+    const w=cands[i],re=wordReG(w);let m;
+    while((m=re.exec(text))){const st=m.index+m[1].length;ranges.push([st,st+m[2].length,w.id]);if(re.lastIndex<=m.index)re.lastIndex=m.index+1}
+  }
+  if(!ranges.length)return esc(text);
   ranges.sort((a,b)=>a[0]-b[0]||(b[1]-b[0])-(a[1]-a[0]));
   let out="",pos=0;
   ranges.forEach(([s,e,id])=>{if(s<pos)return;out+=esc(text.slice(pos,s))+`<mark class="wm${id===focusId?" on":""}" data-w="${id}">${esc(text.slice(s,e))}</mark>`;pos=e});
@@ -1027,7 +1077,7 @@ function markup(text,focusId){
 }
 function matchedWords(text){
   text=String(text||"");if(!text.trim())return [];
-  return S.words.filter(w=>hasWord(text,w));
+  return candidateWords(text).filter(w=>hasWord(text,w));
 }
 function syncSentenceWords(s){
   const ws=matchedWords(s.text);
@@ -1038,11 +1088,9 @@ const tenseName=id=>(S.tenses.find(t=>t.id===id)||{}).name||"";
 function examples(w){
   const out=[],seen=new Set();
   const add=(t,tr,meta)=>{t=String(t||"").trim();const k=t.toLowerCase();if(!t||seen.has(k))return;seen.add(k);out.push(Object.assign({text:t,tr:tr||""},meta||{}))};
-  S.sents.forEach(s=>{if((Array.isArray(s.wordIds)&&s.wordIds.includes(w.id))||hasWord(s.text,w)){
-    if(String(s.text).trim().toLowerCase()===String(w.ex||"").trim().toLowerCase())add(s.text,s.tr,{fromSent:true,tense:s.tense,topics:s.topics})
-  }});
-  add(w.ex);w.exs.forEach(t=>add(t));
-  S.sents.forEach(s=>{if((Array.isArray(s.wordIds)&&s.wordIds.includes(w.id))||hasWord(s.text,w))add(s.text,s.tr,{fromSent:true,tense:s.tense,topics:s.topics})});
+  const matchSent=s=>Array.isArray(s.wordIds)&&s.wordIds.length?s.wordIds.includes(w.id):hasWord(s.text,w);
+  add(w.ex);(w.exs||[]).forEach(t=>add(t));
+  S.sents.forEach(s=>{if(matchSent(s))add(s.text,s.tr,{fromSent:true,tense:s.tense,topics:s.topics})});
   return out;
 }
 function triggerFlameFx(days){
@@ -1163,7 +1211,9 @@ const ROUTE_META={
   essay:{name:"Denemeler",color:"#5856d6",cta:"Deneme"}
 };
 const VALID_ROUTES=new Set(Object.keys(ROUTE_META));
-let ROUTE=VALID_ROUTES.has(S.settings.route)?S.settings.route:"home";
+const ROUTE_KEY="kite-route";
+const SAVED_ROUTE=(()=>{try{return localStorage.getItem(ROUTE_KEY)||""}catch(e){return ""}})();
+let ROUTE=VALID_ROUTES.has(SAVED_ROUTE)?SAVED_ROUTE:(VALID_ROUTES.has(S.settings.route)?S.settings.route:"home");
 let LAST_MODE=APP_MODES.some(m=>m.id===ROUTE)?ROUTE:"words";
 let SWIPE_DIR="";
 let CLOUD_ID=null;
@@ -1262,8 +1312,7 @@ function navigate(r){
   if(!VALID_ROUTES.has(r))r="home";
   ROUTE=r;
   if(APP_MODES.some(m=>m.id===r))LAST_MODE=r;
-  S.settings.route=r;save();
-  renderDock();renderProfileFab();renderSidebar();
+  try{localStorage.setItem(ROUTE_KEY,r)}catch(e){}
   const v=$("#view");v.classList.remove("anim");void v.offsetWidth;v.classList.add("anim");
   refresh();window.scrollTo({top:0});
 }
@@ -1606,24 +1655,55 @@ function openFolderPreview({kind,folderObj,tc,pc}){
       let list=ws.slice().reverse();
       if(ppack!=="all")list=list.filter(w=>w.pack===ppack);
       if(q)list=list.filter(w=>(w.en+" "+w.trs.join(" ")+" "+w.syn.join(" ")).toLowerCase().includes(q));
-      $("#fp-list",sh.body).innerHTML=list.length?`<div class="list">${list.map(wrow).join("")}</div><p class="count-note">${list.length} kelime</p>`:empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",ic);
+      mountChunkedList($("#fp-list",sh.body),list,wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",ic),`${list.length} kelime`);
     };
     const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon};S.folders.push(nf);save();return nf}return null};
     $("#fp-study",sh.body).onclick=()=>{const useSrc=src||(ensureF()?"f:"+ensureF().id:null);if(!useSrc)return;S.settings.src=useSrc;save();sh.close();openModeSetup("fc")};
     const addBtn=$("#fp-add",sh.body);if(addBtn)addBtn.onclick=()=>{const tf=ensureF();if(!tf)return;WF="f:"+tf.id;openForm(null,draw)};
     $("#fp-open",sh.body).onclick=()=>{if(!src)return;WF=src;sh.close();go("words")};
     $$("[data-fpk]",sh.body).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;$$("[data-fpk]",sh.body).forEach(x=>x.classList.toggle("on",x===b));drawList()});
-    const qi=$("#fp-q",sh.body);if(qi)qi.oninput=e=>{pq=e.target.value;drawList()};
+    const qi=$("#fp-q",sh.body);if(qi)qi.oninput=debounce(e=>{pq=e.target.value;drawList()},80);
     drawList();
   };
   draw();
+}
+
+function debounce(fn,ms){let t;return function(...a){clearTimeout(t);t=setTimeout(()=>fn.apply(this,a),ms)}}
+function mountChunkedList(box,items,renderRow,emptyHtml,countText,pageSize=50,step=70){
+  if(!box)return;
+  if(box._io){try{box._io.disconnect()}catch(e){}box._io=null}
+  if(!items.length){box.innerHTML=emptyHtml;return}
+  let shown=Math.min(pageSize,items.length);
+  box.innerHTML=`<div class="list">${items.slice(0,shown).map(renderRow).join("")}</div><div class="chunk-more"></div><p class="count-note">${esc(countText)}</p>`;
+  const listEl=box.firstElementChild,moreEl=listEl.nextElementSibling;
+  const loadMore=()=>{
+    if(shown>=items.length)return;
+    const next=Math.min(items.length,shown+step);
+    listEl.insertAdjacentHTML("beforeend",items.slice(shown,next).map(renderRow).join(""));
+    shown=next;
+    paintMore();
+  };
+  const paintMore=()=>{
+    if(shown>=items.length){
+      moreEl.innerHTML="";
+      if(box._io){box._io.disconnect();box._io=null}
+      return;
+    }
+    moreEl.innerHTML=`<div style="text-align:center;margin-top:12px"><button type="button" class="btn ghost sm" id="chunk-btn">Daha fazla göster (${items.length-shown} kaldı)</button></div>`;
+    const btn=$("#chunk-btn",moreEl);if(btn)btn.onclick=loadMore;
+  };
+  paintMore();
+  if(shown<items.length&&"IntersectionObserver" in window){
+    box._io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))loadMore()},{rootMargin:"320px"});
+    box._io.observe(moreEl);
+  }
 }
 
 /* ================= Study tab ================= */
 function allSents(){
   const out=[],seen=new Set();
   const add=(text,tr,w)=>{text=String(text||"").trim();const k=text.toLowerCase();if(!text||seen.has(k))return;const n=text.split(/\s+/).length;if(n<3||n>16)return;seen.add(k);out.push({text,tr:tr||"",w})};
-  S.sents.forEach(s=>add(s.text,s.tr,S.words.find(w=>hasWord(s.text,w))));
+  S.sents.forEach(s=>{const w=(Array.isArray(s.wordIds)&&s.wordIds.length)?find(s.wordIds[0]):matchedWords(s.text)[0];add(s.text,s.tr,w)});
   S.words.forEach(w=>{add(w.ex,"",w);w.exs.forEach(t=>add(t,"",w))});
   return out;
 }
@@ -1658,15 +1738,24 @@ function renderWords(v){
   <div class="search">${ico("search",19)}<input id="w-q" type="search" placeholder="Kelimelerde ara" value="${esc(WQ)}" aria-label="Kelimelerde ara"></div>
   <div class="fchips" id="w-f"></div><div id="w-fe"></div><div id="w-l"></div>`;
   $("#w-add").onclick=()=>openForm(null);
-  $("#w-q").oninput=e=>{WQ=e.target.value;drawWL()};
+  $("#w-q").oninput=debounce(e=>{WQ=e.target.value;drawWL()},80);
   drawWF();drawWL();
 }
 function drawWF(){
   if(WF.startsWith("f:")&&!folder(WF.slice(2)))WF="all";
-  const base=[["all","Tümü"],["due","Tekrar zamanı"],["star","Yıldızlı"],["weak","Zayıf"]];
+  let dueC=0,starC=0,weakC=0;const fCnt={};
+  const now=Date.now();
+  for(let i=0;i<S.words.length;i++){
+    const w=S.words[i];
+    if(!w.due||w.due<=now)dueC++;
+    if(w.star)starC++;
+    if((w.lv||0)<=2)weakC++;
+    fCnt[w.folderId]=(fCnt[w.folderId]||0)+1;
+  }
+  const base=[["all","Tümü",S.words.length],["due","Tekrar zamanı",dueC],["star","Yıldızlı",starC],["weak","Zayıf",weakC]];
   const posChip=WF.startsWith("p:")?(()=>{const pc=POS_CLASSES.find(x=>x.id===WF.slice(2));return pc?`<button class="fc on" data-f="${WF}"><i class="dot" style="--dc:${pc.color}"></i>${esc(pc.name)} <span class="n">${poolOf(WF).length}</span></button>`:""})():"";
-  $("#w-f").innerHTML=posChip+base.map(([k,n])=>`<button class="fc ${WF===k?"on":""}" data-f="${k}">${n} <span class="n">${poolOf(k).length}</span></button>`).join("")+
-    S.folders.map(f=>`<button class="fc ${WF==="f:"+f.id?"on":""}" data-f="f:${f.id}"><i class="dot" style="--dc:${fcolor(f)}"></i>${esc(f.name)} <span class="n">${poolOf("f:"+f.id).length}</span></button>`).join("")+
+  $("#w-f").innerHTML=posChip+base.map(([k,n,c])=>`<button class="fc ${WF===k?"on":""}" data-f="${k}">${n} <span class="n">${c}</span></button>`).join("")+
+    S.folders.map(f=>`<button class="fc ${WF==="f:"+f.id?"on":""}" data-f="f:${f.id}"><i class="dot" style="--dc:${fcolor(f)}"></i>${esc(f.name)} <span class="n">${fCnt[f.id]||0}</span></button>`).join("")+
     `<button class="fc" id="w-nf">${ico("plus",16)} Klasör</button>`;
   $$("#w-f [data-f]").forEach(b=>b.onclick=()=>{WF=b.dataset.f;drawWF();drawWL()});
   $("#w-nf").onclick=()=>folderDialog(null,id=>{WF="f:"+id});
@@ -1681,8 +1770,8 @@ function drawWL(){
   const q=WQ.trim().toLowerCase();
   let ws=poolOf(WF).slice().reverse();
   if(q)ws=ws.filter(w=>(w.en+" "+w.trs.join(" ")+" "+w.syn.join(" ")+" "+(w.ex||"")+" "+w.exs.join(" ")).toLowerCase().includes(q));
-  $("#w-l").innerHTML=ws.length?`<div class="list">${ws.map(wrow).join("")}</div><p class="count-note">${ws.length} kelime</p>`:
-    (q?empty(`“${esc(WQ)}” için sonuç bulunamadı.`,"search")+`<div style="text-align:center"><button class="btn primary" id="w-qa">${ico("plus",18)} “${esc(WQ)}” kelimesini ekle</button></div>`:empty("Bu listede henüz kelime yok."));
+  const emptyHtml=q?empty(`“${esc(WQ)}” için sonuç bulunamadı.`,"search")+`<div style="text-align:center"><button class="btn primary" id="w-qa">${ico("plus",18)} “${esc(WQ)}” kelimesini ekle</button></div>`:empty("Bu listede henüz kelime yok.");
+  mountChunkedList($("#w-l"),ws,wrow,emptyHtml,`${ws.length} kelime`);
   const qa=$("#w-qa");if(qa)qa.onclick=()=>openForm(null,null,WQ.trim());
 }
 function folderDialog(f,cb){
