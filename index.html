@@ -196,9 +196,11 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 .fcard .fc-acts{display:flex;align-items:center;gap:6px;padding-top:10px;border-top:.5px solid var(--line)}
 .fcard .fc-acts .btn,.fcard .fc-acts .btn.sm{flex:1;height:30px;font-size:12px;font-weight:700;border-radius:10px;padding:0 7px;gap:4px;min-width:0}
 .fcard .fc-acts .btn.primary{background:var(--fc);box-shadow:0 6px 14px -6px var(--fc)}
-.ficons{display:flex;flex-wrap:wrap;gap:8px}
-.fic{width:38px;height:38px;border-radius:11px;background:var(--chip);display:grid;place-items:center;color:var(--sub);transition:background .15s,color .15s,transform .15s}
+.ficons{display:flex;flex-wrap:wrap;gap:7px;max-height:140px;overflow-y:auto;padding:2px}
+.fic{width:36px;height:36px;border-radius:11px;background:var(--chip);display:grid;place-items:center;color:var(--sub);transition:background .15s,color .15s,transform .15s}
 .fic.on{background:var(--acc);color:#fff;transform:scale(1.06)}
+.sw-custom{position:relative;background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#00b8d9,#007aff,#af52de,#ff2d55,#ff3b30)!important;overflow:hidden;cursor:pointer}
+.sw-custom input{position:absolute;inset:-6px;opacity:0;cursor:pointer;width:200%;height:200%}
 
 /* Compact top-bar segmented toggle */
 .top-seg{display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:var(--chip);gap:2px}
@@ -206,48 +208,57 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 .top-seg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px -2px rgba(0,0,0,.14)}
 
 /* Duolingo-style Vertical Circular Learning Path (Dosyalar) */
-.path-wrap{display:flex;flex-direction:column;gap:8px;padding:6px 0 18px;max-width:560px;margin:0 auto;position:relative}
-.path-unit{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 0 18px}
+.path-wrap{display:flex;flex-direction:column;gap:8px;padding:6px 0 24px;max-width:560px;margin:0 auto;position:relative}
+.path-unit{width:100%;position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 0 18px;transition:transform .18s}
 .path-unit:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-6px;width:3px;height:26px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,var(--line2) 0 5px,transparent 5px 10px);border-radius:3px}
-.path-banner{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:24px;background:var(--card);box-shadow:var(--sh);
-  border:1px solid color-mix(in srgb,var(--fc) 18%,var(--line));position:relative;overflow:hidden;cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.path-unit.drop-before::before,.psub-row.drop-before::before{content:"";position:absolute;top:-4px;left:12%;right:12%;height:4px;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
+.path-unit.drop-after::after,.psub-row.drop-after::after{content:"";position:absolute;bottom:-4px;left:12%;right:12%;height:4px;width:auto;transform:none;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
+.path-banner{width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:24px;background:var(--card);box-shadow:var(--sh);
+  border:1px solid color-mix(in srgb,var(--fc) 18%,var(--line));position:relative;overflow:hidden;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s}
 .path-banner:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px color-mix(in srgb,var(--fc) 45%,transparent),var(--sh)}
+.path-banner.open{border-color:color-mix(in srgb,var(--fc) 55%,var(--line));box-shadow:0 12px 26px -14px color-mix(in srgb,var(--fc) 45%,transparent),var(--sh)}
+.path-banner.is-holding,.psub-node.is-holding{transform:scale(1.03)!important;box-shadow:0 18px 34px -12px rgba(0,0,0,.22)!important;border-color:var(--acc)!important;z-index:30}
+.path-banner.is-dragging,.psub-node.is-dragging{opacity:.94;box-shadow:0 22px 44px -10px rgba(0,0,0,.28)!important;border-color:var(--acc)!important;z-index:40;transition:none!important;cursor:grabbing}
 .path-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 100px at 0% 50%,color-mix(in srgb,var(--fc) 18%,transparent),transparent 75%);pointer-events:none}
 .pn-ring{position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center}
 .pn-ring>svg{position:absolute;inset:0;width:100%;height:100%}
 .pn-disc{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;position:relative;
   background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 72%,#fff),var(--fc));
   box-shadow:0 10px 20px -8px var(--fc),inset 0 2px 0 rgba(255,255,255,.35)}
-.pn-disc img{width:100%;height:100%;object-fit:cover;display:block}
+.pn-disc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .pn-info{flex:1;min-width:0;position:relative}
 .pn-step{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--fc);margin-bottom:2px}
 .pn-info h3{font-size:17.5px;font-weight:800;letter-spacing:-.025em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pn-info small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:3px}
-.pn-ctrls{display:flex;flex-direction:column;gap:4px;position:relative;flex:none}
-.pn-ctrl-row{display:flex;gap:4px;justify-content:flex-end}
-.pn-ib{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--chip);color:var(--sub);font-size:12px;font-weight:800;transition:background .15s,color .15s,transform .15s}
-.pn-ib:hover{background:color-mix(in srgb,var(--fc) 16%,var(--chip));color:var(--fc)}
-.pn-ib:active{transform:scale(.9)}
-.pn-ib:disabled{opacity:.3;pointer-events:none}
+.path-actbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:440px;margin:10px 0 2px;padding:8px 10px;
+  border-radius:18px;background:var(--card);border:1px solid color-mix(in srgb,var(--fc) 26%,var(--line));box-shadow:var(--sh);
+  position:relative;z-index:3;animation:up .18s cubic-bezier(.22,1,.36,1)}
+.path-actbar .btn.primary{background:var(--fc);box-shadow:0 8px 18px -8px var(--fc)}
 .path-subs{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;padding:16px 0 4px;position:relative}
 .path-subs::before{content:"";position:absolute;top:0;bottom:14px;left:50%;width:3px;transform:translateX(-50%);
   background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--fc) 38%,var(--line2)) 0 6px,transparent 6px 12px);border-radius:3px}
-.psub-row{position:relative;display:flex;align-items:center;gap:12px;z-index:1;transition:transform .2s}
+.psub-row{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1;transition:transform .2s}
 .psub-row:nth-child(odd){transform:translateX(-22px)}
 .psub-row:nth-child(even){transform:translateX(22px)}
-.psub-node{display:flex;align-items:center;gap:11px;padding:7px 14px 7px 7px;border-radius:999px;background:var(--card);box-shadow:var(--sh);
-  border:1px solid color-mix(in srgb,var(--pc,var(--fc)) 22%,var(--line));cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s;max-width:min(82vw,340px)}
+.psub-row.open{transform:translateX(0);z-index:5}
+.psub-node{display:flex;align-items:center;gap:12px;padding:7px 18px 7px 7px;border-radius:999px;background:var(--card);box-shadow:var(--sh);
+  border:1px solid color-mix(in srgb,var(--pc,var(--fc)) 22%,var(--line));cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,border-color .18s;max-width:min(82vw,320px)}
 .psub-node:hover{transform:scale(1.03);box-shadow:0 12px 24px -12px color-mix(in srgb,var(--pc,var(--fc)) 48%,transparent),var(--sh)}
+.psub-node.open{border-color:color-mix(in srgb,var(--pc,var(--fc)) 60%,var(--line))}
 .psub-node:active{transform:scale(.97)}
 .psub-ring{position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center}
 .psub-ring>svg{position:absolute;inset:0;width:100%;height:100%}
 .psub-disc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;
   background:linear-gradient(145deg,color-mix(in srgb,var(--pc,var(--fc)) 72%,#fff),var(--pc,var(--fc)));
   box-shadow:0 6px 14px -6px var(--pc,var(--fc))}
-.psub-disc img{width:100%;height:100%;object-fit:cover;display:block}
+.psub-disc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .psub-txt{min-width:0;text-align:left}
-.psub-txt b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px}
-.psub-txt small{display:block;font-size:11.5px;font-weight:600;color:var(--sub)}
+.psub-txt b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.psub-txt small{display:block;font-size:12px;font-weight:600;color:var(--sub)}
 .psub-add{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1.5px dashed color-mix(in srgb,var(--fc) 45%,var(--line2));
   color:var(--sub);font-size:12.5px;font-weight:700;position:relative;z-index:1;transition:border-color .15s,color .15s,transform .15s}
 .psub-add:hover{border-color:var(--fc);color:var(--fc);transform:translateY(-1px)}
@@ -881,7 +892,7 @@ const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const dk=d=>{d=new Date(d);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const today=()=>dk(Date.now());
-const PALETTE=["#3366ff","#0ea5b7","#17a35e","#84cc16","#e3a008","#ff7a1a","#e5484d","#ec4899","#64748b","#a2845e"];
+const PALETTE=["#007aff","#3366ff","#5856d6","#7c3aed","#af52de","#ec4899","#ff2d55","#e5484d","#ff6b35","#ff9500","#eab308","#84cc16","#22c55e","#17a35e","#14b8a6","#0ea5b7","#0284c7","#a2845e","#64748b","#1e293b"];
 const POS=[["verb","Fiil"],["noun","İsim"],["adj","Sıfat"],["adv","Zarf"],["conj","Bağlaç"],["prep","Edat"],["pron","Zamir"],["phrase","Kalıp"],["phr","Kalıp"]];
 const posMap=Object.fromEntries(POS);
 
@@ -928,9 +939,21 @@ const ICONS={
   diff:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/>',
-  sliders:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--card)"/><circle cx="15" cy="12" r="2" fill="var(--card)"/><circle cx="10" cy="18" r="2" fill="var(--card)"/>'
+  sliders:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--card)"/><circle cx="15" cy="12" r="2" fill="var(--card)"/><circle cx="10" cy="18" r="2" fill="var(--card)"/>',
+  plane:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 4 13C4 7 11 3 20 4c1 9-3 16-9 16z"/><path d="M4 20l8-8"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/>',
+  code:'<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 6l-4 12"/>',
+  grad:'<path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 10v6"/>',
+  crown:'<path d="M3 18h18l-2-10-4.5 4L12 6l-2.5 6L5 8z"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  rocket:'<path d="M14 4c3 0 6 1 6 6-2 4-5 7-9 9l-4-4c2-4 5-7 7-11z"/><path d="M7 15l-3 1 1-3M14 10h.01"/>',
+  film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  utensils:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M16 3v18M16 3c2 0 3 2 3 5s-1 5-3 5"/>',
+  paw:'<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15" cy="7.5" r="1.8"/><circle cx="18" cy="11" r="1.6"/><path d="M12 12c-3 0-5 2.5-5 5a2.5 2.5 0 0 0 2.5 2.5h5A2.5 2.5 0 0 0 17 17c0-2.5-2-5-5-5z"/>'
 };
-const F_ICONS=["folder","book","globe","briefcase","heart","star","coffee","bulb","target","music"];
+const F_ICONS=["folder","book","globe","briefcase","heart","star","coffee","bulb","target","music","flame","spark","trophy","home","grad","plane","leaf","camera","code","crown","compass","rocket","film","shield","utensils","paw","clock","layers"];
 const ico=(n,s=22)=>`<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${ICONS[n]||""}</svg>`;
 
 /* ================= Data ================= */
@@ -1258,8 +1281,12 @@ function dialog({title,body="",ok="Tamam",cancel="Vazgeç",danger=false,onOk,onM
   return el;
 }
 const confirmBox=(title,msg,ok,fn)=>dialog({title,body:`<p>${esc(msg)}</p>`,ok,danger:true,onOk:()=>{fn()}});
-const colorRow=sel=>`<div class="sws">${PALETTE.map(c=>`<button type="button" class="sw ${c===sel?"on":""}" data-c="${c}" style="--c:${c}" aria-label="Renk ${c}"></button>`).join("")}</div>`;
-function bindColors(el,fn){$$(".sw",el).forEach(b=>b.onclick=()=>{$$(".sw",el).forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(b.dataset.c)})}
+const colorRow=sel=>{const isCustom=sel&&!PALETTE.includes(sel);return `<div class="sws">${PALETTE.map(c=>`<button type="button" class="sw ${c===sel?"on":""}" data-c="${c}" style="--c:${c}" aria-label="Renk ${c}"></button>`).join("")}<label class="sw sw-custom ${isCustom?"on":""}" title="Özel renk seç" aria-label="Özel renk seç"><input type="color" value="${/^#[0-9a-f]{6}$/i.test(sel||"")?sel:"#007aff"}"></label></div>`};
+function bindColors(el,fn){
+  $$(".sw[data-c]",el).forEach(b=>b.onclick=()=>{$$(".sw",el).forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(b.dataset.c)});
+  const ci=$(".sw-custom input",el);
+  if(ci)ci.oninput=()=>{$$(".sw",el).forEach(x=>x.classList.remove("on"));ci.parentElement.classList.add("on");fn(ci.value)};
+}
 
 /* ================= Unified Navigation & 4-Mode System ================= */
 const MAIN_TABS={home:["home","Bugün"],folders:["folder","Klasörler"],study:["spark","Çalış"]};
@@ -1589,52 +1616,48 @@ function drawFolders(){
   if(FTAB==="files"){
     box.innerHTML=`<div class="path-wrap">${items.map(({f,idx,ws,due,master,avg,packs},stepNo)=>{
       const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
+      const fKey="f:"+f.id,fOpen=OPEN_PATH_KEY===fKey;
       const subHtml=packs.map((p,pi)=>{
         const pws=ws.filter(w=>w.pack===p.name);
         const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
         const pcol=p.color||col,pic=p.icon&&ICONS[p.icon]?p.icon:ic;
-        return `<div class="psub-row">
-          <div class="psub-node" data-pprev-f="${f.id}" data-pprev-p="${esc(p.name)}" style="--pc:${pcol};--fc:${col}" role="button" tabindex="0">
+        const pKey="p:"+f.id+":"+p.name,pOpen=OPEN_PATH_KEY===pKey;
+        return `<div class="psub-row ${pOpen?"open":""}" data-psub-row="${pi}" data-pfid="${f.id}">
+          <div class="psub-node ${pOpen?"open":""}" data-pkey="${esc(pKey)}" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" style="--pc:${pcol};--fc:${col}" role="button" tabindex="0">
             <div class="psub-ring">${ringSvg(pavg/100,23,3.5)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,18)}</span></div>
             <div class="psub-txt"><b>${esc(p.name)}</b><small>${pws.length} kelime · %${pavg}</small></div>
-            <button type="button" class="pn-ib" data-ped-f="${f.id}" data-ped-i="${pi}" aria-label="Alt dosyayı düzenle" title="Düzenle">${ico("pen",13)}</button>
-            <button type="button" class="pn-ib" data-pmv-f="${f.id}" data-pmv-i="${pi}" data-pmv-d="-1" ${pi===0?"disabled":""} aria-label="Yukarı taşı" title="Yukarı">↑</button>
-            <button type="button" class="pn-ib" data-pmv-f="${f.id}" data-pmv-i="${pi}" data-pmv-d="1" ${pi===packs.length-1?"disabled":""} aria-label="Aşağı taşı" title="Aşağı">↓</button>
           </div>
+          ${pOpen?`<div class="path-actbar" style="--fc:${pcol}">
+            <button type="button" class="btn primary sm" data-pquiz-f="${f.id}" data-pquiz-p="${esc(p.name)}" ${pws.length?"":"disabled"}>${ico("quiz",15)} Quiz'e Başla</button>
+            <button type="button" class="btn ghost sm" data-pprev-f="${f.id}" data-pprev-p="${esc(p.name)}">${ico("book",15)} Kelimeler</button>
+          </div>`:""}
         </div>`;
       }).join("");
-      return `<section class="path-unit" style="--fc:${col}">
-        <div class="path-banner" data-fprev="${f.id}" role="button" tabindex="0">
+      return `<section class="path-unit" data-funit="${idx}" data-fid="${f.id}" style="--fc:${col}">
+        <div class="path-banner ${fOpen?"open":""}" data-fkey="${fKey}" data-fid="${f.id}" data-fidx="${idx}" role="button" tabindex="0">
           <div class="pn-ring">${ringSvg(avg/100,34,4.5)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,24)}</span></div>
           <div class="pn-info">
             <span class="pn-step">Bölüm ${stepNo+1}${due?` · ${due} tekrar`:""}</span>
             <h3>${esc(f.name)}</h3>
             <small>${ws.length} kelime · %${avg} ustalık${packs.length?` · ${packs.length} alt dosya`:""}</small>
           </div>
-          <div class="pn-ctrls">
-            <div class="pn-ctrl-row">
-              <button type="button" class="pn-ib" data-fmv="${idx}" data-fd="-1" ${idx===0?"disabled":""} aria-label="Yukarı taşı" title="Yukarı">↑</button>
-              <button type="button" class="pn-ib" data-fmv="${idx}" data-fd="1" ${idx===S.folders.length-1?"disabled":""} aria-label="Aşağı taşı" title="Aşağı">↓</button>
-            </div>
-            <div class="pn-ctrl-row">
-              <button type="button" class="pn-ib" data-pnew="${f.id}" aria-label="Alt dosya ekle" title="Alt dosya ekle">${ico("plus",14)}</button>
-              <button type="button" class="pn-ib" data-fed="${f.id}" aria-label="Düzenle" title="Düzenle">${ico("pen",13)}</button>
-            </div>
-          </div>
         </div>
-        <div class="path-subs">
+        ${fOpen?`<div class="path-actbar" style="--fc:${col}">
+          <button type="button" class="btn primary sm" data-fquiz="${f.id}" ${ws.length?"":"disabled"}>${ico("quiz",15)} Quiz'e Başla</button>
+          <button type="button" class="btn ghost sm" data-fprev="${f.id}">${ico("book",15)} Kelimeler</button>
+        </div>`:""}
+        <div class="path-subs" data-psubs="${f.id}">
           ${subHtml}
           <button type="button" class="psub-add" data-pnew="${f.id}">${ico("plus",14)} Alt dosya ekle</button>
         </div>
       </section>`;
     }).join("")}</div>`;
-    $$("[data-fprev]",box).forEach(el=>el.onclick=e=>{if(e.target.closest("button"))return;const f=folder(el.dataset.fprev);if(f)openFolderPreview({kind:"folder",folderObj:f})});
-    $$("[data-pprev-f]",box).forEach(el=>el.onclick=e=>{if(e.target.closest("button"))return;const f=folder(el.dataset.pprevF);if(f)openFolderPreview({kind:"folder",folderObj:f,initialPack:el.dataset.pprevP})});
-    $$("[data-fed]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();folderDialog(folder(b.dataset.fed))});
+    $$("[data-fquiz]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.fquiz);if(f)startDirectQuiz(S.words.filter(w=>w.folderId===f.id))});
+    $$("[data-pquiz-f]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.pquizF);if(f)startDirectQuiz(S.words.filter(w=>w.folderId===f.id&&w.pack===b.dataset.pquizP))});
+    $$("[data-fprev]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.fprev);if(f)openFolderPreview({kind:"folder",folderObj:f})});
+    $$("[data-pprev-f]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.pprevF);if(f)openFolderPreview({kind:"folder",folderObj:f,initialPack:b.dataset.pprevP})});
     $$("[data-pnew]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();packDialog(folder(b.dataset.pnew),null)});
-    $$("[data-ped-f]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.pedF);const pk=f&&folderPacksOf(f)[+b.dataset.pedI];if(f&&pk)packDialog(f,pk)});
-    $$("[data-fmv]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();moveFolder(+b.dataset.fmv,+b.dataset.fd)});
-    $$("[data-pmv-f]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.pmvF);if(f)movePack(f,+b.dataset.pmvI,+b.dataset.pmvD)});
+    attachPathGestures(box);
     return;
   }
 
@@ -1709,7 +1732,7 @@ function openFolderPreview({kind,folderObj,tc,pc,initialPack}){
         </div>
         <div class="lvbar"><div class="lvb"><i style="width:${Math.max(viewWs.length?4:0,avg)}%;background:${hCol}"></i></div><span>%${avg}</span></div>
         <div style="display:flex;gap:8px;margin-top:14px;position:relative">
-          <button class="btn primary sm" id="fp-study" style="flex:1;background:${hCol};box-shadow:0 8px 18px -8px ${hCol}" ${viewWs.length?"":"disabled"}>${ico("play",15)} Çalış</button>
+          <button class="btn primary sm" id="fp-study" style="flex:1;background:${hCol};box-shadow:0 8px 18px -8px ${hCol}" ${viewWs.length?"":"disabled"}>${ico("quiz",15)} Quiz'e Başla</button>
           ${kind!=="pos"?`<button class="btn ghost sm" id="fp-add" style="flex:1">${ico("plus",15)} Kelime Ekle</button>`:""}
           <button class="btn ghost sm" id="fp-open" style="flex:1" ${src?"":"disabled"}>${ico("book",15)} Tümünü Gör</button>
         </div>
@@ -1725,7 +1748,7 @@ function openFolderPreview({kind,folderObj,tc,pc,initialPack}){
       mountChunkedList($("#fp-list",sh.body),list,wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",hIc),`${list.length} kelime`);
     };
     const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon,packs:[]};S.folders.push(nf);save();return nf}return null};
-    $("#fp-study",sh.body).onclick=()=>{const useSrc=src||(ensureF()?"f:"+ensureF().id:null);if(!useSrc)return;S.settings.src=useSrc;save();sh.close();openModeSetup("fc")};
+    $("#fp-study",sh.body).onclick=()=>{if(!viewWs.length)return;sh.close();startDirectQuiz(viewWs)};
     const addBtn=$("#fp-add",sh.body);if(addBtn)addBtn.onclick=()=>{const tf=ensureF();if(!tf)return;WF="f:"+tf.id;openForm(null,draw)};
     $("#fp-open",sh.body).onclick=()=>{if(!src)return;WF=src;sh.close();go("words")};
     $$("[data-fpk]",sh.body).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;draw()});
@@ -1874,18 +1897,126 @@ function folderPacksOf(f){
   f.packs=list;
   return list;
 }
-function moveFolder(idx,delta){
-  const ni=idx+delta;
-  if(ni<0||ni>=S.folders.length)return;
-  const t=S.folders[idx];S.folders[idx]=S.folders[ni];S.folders[ni]=t;
-  save();refresh();
+let OPEN_PATH_KEY="";
+function startDirectQuiz(words){
+  if(!words||!words.length){toast("Bu klasörde henüz kelime yok");return}
+  if(S.words.length<4){toast("Quiz için defterinde en az 4 kelime olmalı");return}
+  const cnt=S.settings.cnt==null?10:S.settings.cnt;
+  const sh=modeSheet("qz");
+  runMode("qz",sh,pickSession(words,cnt||words.length));
 }
-function movePack(f,idx,delta){
+function reorderFolder(from,to){
+  if(from===to||from<0||from>=S.folders.length)return;
+  const [item]=S.folders.splice(from,1);
+  const dst=Math.max(0,Math.min(S.folders.length,to));
+  S.folders.splice(dst,0,item);
+  save();drawFolders();toast("Sıra güncellendi");
+}
+function reorderPack(f,from,to){
   const list=folderPacksOf(f);
-  const ni=idx+delta;
-  if(ni<0||ni>=list.length)return;
-  const t=list[idx];list[idx]=list[ni];list[ni]=t;
-  f.packs=list;save();refresh();
+  if(from===to||from<0||from>=list.length)return;
+  const [item]=list.splice(from,1);
+  const dst=Math.max(0,Math.min(list.length,to));
+  list.splice(dst,0,item);
+  f.packs=list;save();drawFolders();toast("Sıra güncellendi");
+}
+function attachPathGestures(box){
+  const HOLD_MS=220,EDIT_MS=520;
+  const bindItem=(el,kind)=>{
+    let sx=0,sy=0,holdT=null,editT=null,holding=false,dragging=false,suppressClick=false,dropIdx=-1,dropPos="",sibs=[];
+    const clearDrops=()=>sibs.forEach(s=>s.classList.remove("drop-before","drop-after"));
+    const onTouchMove=e=>{if(holding||dragging)e.preventDefault()};
+    const cleanup=()=>{
+      clearTimeout(holdT);clearTimeout(editT);holdT=editT=null;
+      el.classList.remove("is-holding","is-dragging");
+      el.style.transform="";
+      clearDrops();
+      window.removeEventListener("pointermove",onMove);
+      window.removeEventListener("pointerup",onUp);
+      window.removeEventListener("pointercancel",onUp);
+      window.removeEventListener("touchmove",onTouchMove,{passive:false});
+    };
+    const openEdit=()=>{
+      const f=folder(kind==="folder"?el.dataset.fid:el.dataset.pfid);
+      if(!f)return;
+      if(kind==="folder")folderDialog(f);
+      else{const pk=folderPacksOf(f)[+el.dataset.pidx];if(pk)packDialog(f,pk)}
+    };
+    const onMove=e=>{
+      const dx=e.clientX-sx,dy=e.clientY-sy;
+      if(!holding){
+        if(Math.hypot(dx,dy)>10)cleanup();
+        return;
+      }
+      if(!dragging&&Math.abs(dy)>10){
+        dragging=true;
+        clearTimeout(editT);editT=null;
+        el.classList.remove("is-holding");
+        el.classList.add("is-dragging");
+        sibs=kind==="folder"?$$(".path-unit",box):$$(".psub-row",el.closest(".path-subs"));
+      }
+      if(dragging){
+        el.style.transform=`translateY(${dy}px) scale(1.03)`;
+        clearDrops();
+        dropIdx=-1;dropPos="";
+        for(let i=0;i<sibs.length;i++){
+          const r=sibs[i].getBoundingClientRect();
+          const mid=r.top+r.height/2;
+          if(e.clientY<mid){dropIdx=i;dropPos="before";sibs[i].classList.add("drop-before");break}
+        }
+        if(dropIdx===-1&&sibs.length){
+          dropIdx=sibs.length-1;dropPos="after";sibs[sibs.length-1].classList.add("drop-after");
+        }
+      }
+    };
+    const onUp=()=>{
+      const wasDrag=dragging;
+      const dIdx=dropIdx,dPos=dropPos;
+      cleanup();
+      if(wasDrag&&dIdx>=0){
+        suppressClick=true;
+        setTimeout(()=>{suppressClick=false},80);
+        const fromIdx=kind==="folder"?+el.dataset.fidx:+el.dataset.pidx;
+        const targetRaw=kind==="folder"?+sibs[dIdx].dataset.funit:+sibs[dIdx].dataset.psubRow;
+        let toIdx=dPos==="after"?targetRaw+1:targetRaw;
+        if(fromIdx<toIdx)toIdx--;
+        if(kind==="folder")reorderFolder(fromIdx,toIdx);
+        else{const f=folder(el.dataset.pfid);if(f)reorderPack(f,fromIdx,toIdx)}
+      }
+      holding=dragging=false;
+    };
+    el.addEventListener("pointerdown",e=>{
+      if(e.button&&e.button!==0)return;
+      sx=e.clientX;sy=e.clientY;holding=false;dragging=false;dropIdx=-1;dropPos="";
+      window.addEventListener("pointermove",onMove);
+      window.addEventListener("pointerup",onUp);
+      window.addEventListener("pointercancel",onUp);
+      window.addEventListener("touchmove",onTouchMove,{passive:false});
+      holdT=setTimeout(()=>{
+        holding=true;
+        el.classList.add("is-holding");
+        if(navigator.vibrate)try{navigator.vibrate(14)}catch(_){}
+      },HOLD_MS);
+      editT=setTimeout(()=>{
+        if(holding&&!dragging){
+          suppressClick=true;
+          setTimeout(()=>{suppressClick=false},250);
+          cleanup();
+          holding=false;
+          openEdit();
+        }
+      },EDIT_MS);
+    });
+    el.addEventListener("contextmenu",e=>{e.preventDefault();cleanup();openEdit()});
+    el.addEventListener("click",e=>{
+      if(suppressClick){e.preventDefault();e.stopPropagation();return}
+      const key=kind==="folder"?el.dataset.fkey:el.dataset.pkey;
+      OPEN_PATH_KEY=OPEN_PATH_KEY===key?"":key;
+      drawFolders();
+    });
+  };
+  $$(".path-banner[data-fidx]",box).forEach(el=>bindItem(el,"folder"));
+  $$(".psub-node[data-pidx]",box).forEach(el=>bindItem(el,"pack"));
 }
 function folderDialog(f,cb){
   let col=f?fcolor(f):PALETTE[S.folders.length%PALETTE.length];
