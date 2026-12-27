@@ -147,33 +147,42 @@ h1,h2,h3,h4,p{margin:0}
   #profile-fab:hover::after{opacity:1;transform:translateY(0)}
 }
 
-/* ---------- Minimized Word Mini-Player (Spotify-style Mobile / Above 4-Mode Dock Desktop) ---------- */
+/* ---------- Minimized Word Mini-Player (Subtle Radial Gradient Card) ---------- */
 #word-mini{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px) scale(.96);z-index:24;
-  width:min(calc(100vw - 24px),308px);height:52px;border-radius:999px;padding:6px 8px 6px 14px;
-  display:flex;align-items:center;gap:9px;color:#fff;cursor:pointer;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--wc,var(--acc)) 88%,#000) 0%,var(--wc,var(--acc)) 60%,color-mix(in srgb,var(--wc,var(--acc)) 82%,#fff) 100%);
-  border:1px solid rgba(255,255,255,.28);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 32px -10px color-mix(in srgb,var(--wc,var(--acc)) 70%,rgba(0,0,0,.4));
+  width:min(calc(100vw - 24px),308px);height:52px;border-radius:999px;padding:6px 8px 6px 10px;
+  display:flex;align-items:center;gap:9px;color:var(--text);cursor:pointer;overflow:hidden;
+  background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid color-mix(in srgb,var(--wc,var(--acc)) 24%,var(--line));
+  box-shadow:0 12px 28px -12px color-mix(in srgb,var(--wc,var(--acc)) 34%,rgba(0,0,0,.22)),var(--sh);
   opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+#word-mini::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(155px 66px at 16% 50%,color-mix(in srgb,var(--wc,var(--acc)) 24%,transparent),transparent 76%)}
 #word-mini.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1)}
 #word-mini:active{transform:translateX(-50%) scale(.97)}
-#word-mini .wm-ic{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none;backdrop-filter:blur(6px)}
-#word-mini .wm-t{flex:1;min-width:0;line-height:1.15}
-#word-mini .wm-t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#word-mini .wm-t small{display:block;font-size:11.5px;opacity:.88;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#word-mini .wm-b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.16);flex:none;transition:background .15s,transform .15s}
-#word-mini .wm-b:hover{background:rgba(255,255,255,.28)}
+#word-mini .wm-ic{position:relative;width:34px;height:34px;border-radius:50%;
+  background:color-mix(in srgb,var(--wc,var(--acc)) 16%,var(--card));color:var(--wc,var(--acc));
+  display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wc,var(--acc)) 22%,transparent)}
+#word-mini .wm-t{position:relative;flex:1;min-width:0;line-height:1.18}
+#word-mini .wm-t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#word-mini .wm-t small{display:block;font-size:11.5px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#word-mini .wm-b{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--sub);background:var(--chip);flex:none;transition:background .15s,color .15s,transform .15s}
+#word-mini .wm-b:hover{background:color-mix(in srgb,var(--wc,var(--acc)) 16%,var(--chip));color:var(--wc,var(--acc))}
 #word-mini .wm-b:active{transform:scale(.9)}
 body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 @media(min-width:960px){
   #tabbar{padding-bottom:146px}
-  #word-mini{left:14px;bottom:80px;width:220px;height:52px;transform:translateY(14px) scale(.96);padding:6px 7px 6px 12px;gap:7px}
+  #word-mini{left:14px;bottom:80px;width:220px;height:52px;transform:translateY(14px) scale(.96);padding:6px 7px 6px 9px;gap:7px}
   #word-mini.on{transform:translateY(0) scale(1)}
   #word-mini:active{transform:scale(.97)}
-  #word-mini .wm-ic{width:28px;height:28px}
+  #word-mini .wm-ic{width:30px;height:30px}
   #word-mini .wm-b{width:28px;height:28px}
   body.has-mini #view{padding-bottom:60px}
 }
+.fv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.fv-back{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px 0 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--text);box-shadow:var(--sh);transition:transform .15s,background .15s}
+.fv-back:hover{background:var(--chip)}
+.fv-back:active{transform:scale(.96)}
+.fc-add-ic{width:32px;height:32px;padding:0!important;justify-content:center;border-radius:50%!important}
 
 /* ---------- Folders tab & Match/Speed modes ---------- */
 .fgrid{display:grid;gap:14px}
@@ -1397,7 +1406,7 @@ function renderSidebar(){
   };
   const nav=$("#sb-nav");
   nav.innerHTML=Object.keys(MAIN_TABS).map(k=>`<button class="tb ${ROUTE===k?"on":""}" data-tab="${k}" id="tab-${k}" aria-label="${MAIN_TABS[k][1]}">${ico(MAIN_TABS[k][0],21)}<span>${MAIN_TABS[k][1]}</span></button>`).join("");
-  $$("[data-tab]",nav).forEach(b=>b.onclick=()=>navigate(b.dataset.tab));
+  $$("[data-tab]",nav).forEach(b=>b.onclick=()=>{if(b.dataset.tab==="folders"&&ROUTE==="folders"&&FOLDER_VIEW){FOLDER_VIEW=null;refresh();return}navigate(b.dataset.tab)});
 }
 function initTabs(){
   renderDock();
@@ -1406,6 +1415,7 @@ function initTabs(){
 }
 function navigate(r){
   if(!VALID_ROUTES.has(r))r="home";
+  if(r!=="folders")FOLDER_VIEW=null;
   ROUTE=r;
   if(APP_MODES.some(m=>m.id===r))LAST_MODE=r;
   try{localStorage.setItem(ROUTE_KEY,r)}catch(e){}
@@ -1579,7 +1589,12 @@ const POS_CLASSES=[
   {id:"pron",name:"Zamirler",sub:"Kişi ve işaret zamirleri",color:"#ff6b35",icon:"user"},
   {id:"none",name:"Belirtilmemiş",sub:"Türü henüz seçilmemiş kelimeler",color:"#8e8e93",icon:"folder"}
 ];
+let FOLDER_VIEW=null;
 function renderFolders(v){
+  if(FOLDER_VIEW&&window.innerWidth>=760){
+    renderFolderDetailInto(v,FOLDER_VIEW,true,null);
+    return;
+  }
   if(FTAB!=="folders"&&FTAB!=="files")FTAB="folders";
   const totalDue=S.words.filter(isDue).length;
   v.innerHTML=`<header class="top" style="align-items:center;gap:10px;flex-wrap:wrap">
@@ -1599,6 +1614,7 @@ function renderFolders(v){
 function drawFolders(){
   const q=FQ.trim().toLowerCase();
   const box=$("#f-list");
+  if(!box)return;
   const byFolder={};
   S.words.forEach(w=>{(byFolder[w.folderId]||(byFolder[w.folderId]=[])).push(w)});
   let items=S.folders.map((f,idx)=>{
@@ -1616,25 +1632,19 @@ function drawFolders(){
   if(FTAB==="files"){
     box.innerHTML=`<div class="path-wrap">${items.map(({f,idx,ws,due,master,avg,packs},stepNo)=>{
       const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
-      const fKey="f:"+f.id,fOpen=OPEN_PATH_KEY===fKey;
       const subHtml=packs.map((p,pi)=>{
         const pws=ws.filter(w=>w.pack===p.name);
         const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
         const pcol=p.color||col,pic=p.icon&&ICONS[p.icon]?p.icon:ic;
-        const pKey="p:"+f.id+":"+p.name,pOpen=OPEN_PATH_KEY===pKey;
-        return `<div class="psub-row ${pOpen?"open":""}" data-psub-row="${pi}" data-pfid="${f.id}">
-          <div class="psub-node ${pOpen?"open":""}" data-pkey="${esc(pKey)}" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" style="--pc:${pcol};--fc:${col}" role="button" tabindex="0">
+        return `<div class="psub-row" data-psub-row="${pi}" data-pfid="${f.id}">
+          <div class="psub-node" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" style="--pc:${pcol};--fc:${col}" role="button" tabindex="0">
             <div class="psub-ring">${ringSvg(pavg/100,23,3.5)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,18)}</span></div>
             <div class="psub-txt"><b>${esc(p.name)}</b><small>${pws.length} kelime · %${pavg}</small></div>
           </div>
-          ${pOpen?`<div class="path-actbar" style="--fc:${pcol}">
-            <button type="button" class="btn primary sm" data-pquiz-f="${f.id}" data-pquiz-p="${esc(p.name)}" ${pws.length?"":"disabled"}>${ico("quiz",15)} Quiz'e Başla</button>
-            <button type="button" class="btn ghost sm" data-pprev-f="${f.id}" data-pprev-p="${esc(p.name)}">${ico("book",15)} Kelimeler</button>
-          </div>`:""}
         </div>`;
       }).join("");
       return `<section class="path-unit" data-funit="${idx}" data-fid="${f.id}" style="--fc:${col}">
-        <div class="path-banner ${fOpen?"open":""}" data-fkey="${fKey}" data-fid="${f.id}" data-fidx="${idx}" role="button" tabindex="0">
+        <div class="path-banner" data-fid="${f.id}" data-fidx="${idx}" role="button" tabindex="0">
           <div class="pn-ring">${ringSvg(avg/100,34,4.5)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,24)}</span></div>
           <div class="pn-info">
             <span class="pn-step">Bölüm ${stepNo+1}${due?` · ${due} tekrar`:""}</span>
@@ -1642,21 +1652,9 @@ function drawFolders(){
             <small>${ws.length} kelime · %${avg} ustalık${packs.length?` · ${packs.length} alt dosya`:""}</small>
           </div>
         </div>
-        ${fOpen?`<div class="path-actbar" style="--fc:${col}">
-          <button type="button" class="btn primary sm" data-fquiz="${f.id}" ${ws.length?"":"disabled"}>${ico("quiz",15)} Quiz'e Başla</button>
-          <button type="button" class="btn ghost sm" data-fprev="${f.id}">${ico("book",15)} Kelimeler</button>
-        </div>`:""}
-        <div class="path-subs" data-psubs="${f.id}">
-          ${subHtml}
-          <button type="button" class="psub-add" data-pnew="${f.id}">${ico("plus",14)} Alt dosya ekle</button>
-        </div>
+        ${packs.length?`<div class="path-subs" data-psubs="${f.id}">${subHtml}</div>`:""}
       </section>`;
     }).join("")}</div>`;
-    $$("[data-fquiz]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.fquiz);if(f)startDirectQuiz(S.words.filter(w=>w.folderId===f.id))});
-    $$("[data-pquiz-f]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.pquizF);if(f)startDirectQuiz(S.words.filter(w=>w.folderId===f.id&&w.pack===b.dataset.pquizP))});
-    $$("[data-fprev]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.fprev);if(f)openFolderPreview({kind:"folder",folderObj:f})});
-    $$("[data-pprev-f]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.pprevF);if(f)openFolderPreview({kind:"folder",folderObj:f,initialPack:b.dataset.pprevP})});
-    $$("[data-pnew]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();packDialog(folder(b.dataset.pnew),null)});
     attachPathGestures(box);
     return;
   }
@@ -1685,12 +1683,23 @@ function drawFolders(){
     openFolderPreview({kind:"folder",folderObj:f});
   });
   $$("[data-fed]",box).forEach(b=>b.onclick=()=>folderDialog(folder(b.dataset.fed)));
-  $$("[data-fstudy]",box).forEach(b=>b.onclick=()=>{S.settings.src="f:"+b.dataset.fstudy;save();openModeSetup("fc")});
-  $$("[data-fopen]",box).forEach(b=>b.onclick=()=>{WF="f:"+b.dataset.fopen;go("words")});
+  $$("[data-fstudy]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.fstudy);if(f)startDirectQuiz(S.words.filter(w=>w.folderId===f.id))});
+  $$("[data-fopen]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.fopen);if(f)openFolderPreview({kind:"folder",folderObj:f})});
   $$("[data-fadd]",box).forEach(b=>b.onclick=()=>{WF="f:"+b.dataset.fadd;openForm(null,drawFolders)});
 }
-function openFolderPreview({kind,folderObj,tc,pc,initialPack}){
+function openFolderPreview(opts){
+  if(window.innerWidth>=760){
+    FOLDER_VIEW=Object.assign({},opts);
+    ROUTE="folders";
+    try{localStorage.setItem(ROUTE_KEY,"folders")}catch(e){}
+    refresh();
+    window.scrollTo({top:0});
+    return;
+  }
   const sh=openSheet({title:""});
+  renderFolderDetailInto(sh.body,opts,false,sh);
+}
+function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isPage,sh){
   let pq="",ppack=initialPack||"all";
   const resolve=()=>{
     if(kind==="pos"){
@@ -1719,11 +1728,20 @@ function openFolderPreview({kind,folderObj,tc,pc,initialPack}){
     const hImg=activePackObj&&activePackObj.imgData?activePackObj.imgData:img;
     const hTitle=activePackObj?activePackObj.name:title;
     const hTheme=activePackObj?`${title} · Alt dosya`:theme;
-    sh.setTitle(hTitle);
-    if(activePackObj&&f)sh.setAction("Düzenle",()=>packDialog(f,activePackObj,np=>{ppack=np?np.name:"all";draw()}));
-    else if(f)sh.setAction("Düzenle",()=>folderDialog(f,draw));
-    else sh.setAction("",null);
-    sh.body.innerHTML=`
+    const openEdit=()=>{
+      if(activePackObj&&f)packDialog(f,activePackObj,np=>{ppack=np?np.name:"all";if(FOLDER_VIEW)FOLDER_VIEW.initialPack=ppack==="all"?null:ppack;draw()});
+      else if(f)folderDialog(f,draw);
+    };
+    if(sh){
+      sh.setTitle(hTitle);
+      if(f)sh.setAction("Düzenle",openEdit);
+      else sh.setAction("",null);
+    }
+    container.innerHTML=`
+      ${isPage?`<div class="fv-top">
+        <button type="button" class="fv-back" id="fv-back">${ico("back",17)} ${FTAB==="files"?"Dosyalar":"Klasörler"}</button>
+        ${f?`<button type="button" class="btn ghost sm" id="fv-edit">${ico("pen",15)} Düzenle</button>`:""}
+      </div>`:""}
       <div class="wd-hero" style="--fc:${hCol}">
         <div class="wd-top"><span class="tag" style="--tc:${hCol};gap:5px">${ico(hIc,13)} ${esc(hTheme)}</span>${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${viewWs.length?"Güncel":"Boş"}</span>`}${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}${stars?`<span class="tag plain">${stars} ★</span>`:""}</div>
         <div style="display:flex;align-items:center;gap:14px;margin-top:14px;position:relative">
@@ -1734,10 +1752,10 @@ function openFolderPreview({kind,folderObj,tc,pc,initialPack}){
         <div style="display:flex;gap:8px;margin-top:14px;position:relative">
           <button class="btn primary sm" id="fp-study" style="flex:1;background:${hCol};box-shadow:0 8px 18px -8px ${hCol}" ${viewWs.length?"":"disabled"}>${ico("quiz",15)} Quiz'e Başla</button>
           ${kind!=="pos"?`<button class="btn ghost sm" id="fp-add" style="flex:1">${ico("plus",15)} Kelime Ekle</button>`:""}
-          <button class="btn ghost sm" id="fp-open" style="flex:1" ${src?"":"disabled"}>${ico("book",15)} Tümünü Gör</button>
+          ${!isPage?`<button class="btn ghost sm" id="fp-open" style="flex:1" ${src?"":"disabled"}>${ico("book",15)} Tümünü Gör</button>`:""}
         </div>
       </div>
-      ${f?`<div class="fchips" id="fp-packs" style="margin-bottom:10px"><button class="fc ${ppack==="all"?"on":""}" data-fpk="all">Tümü <span class="n">${ws.length}</span></button>${packs.map(p=>`<button class="fc ${ppack===p.name?"on":""}" data-fpk="${esc(p.name)}"><i class="dot" style="--dc:${p.color||col}"></i>${esc(p.name)} <span class="n">${ws.filter(w=>w.pack===p.name).length}</span></button>`).join("")}<button class="fc" id="fp-pnew">${ico("plus",14)} Alt dosya</button></div>`:""}
+      ${f?`<div class="fchips" id="fp-packs" style="margin-bottom:10px"><button class="fc ${ppack==="all"?"on":""}" data-fpk="all">Tümü <span class="n">${ws.length}</span></button>${packs.map(p=>`<button class="fc ${ppack===p.name?"on":""}" data-fpk="${esc(p.name)}"><i class="dot" style="--dc:${p.color||col}"></i>${esc(p.name)} <span class="n">${ws.filter(w=>w.pack===p.name).length}</span></button>`).join("")}<button class="fc fc-add-ic" id="fp-pnew" title="Yeni alt dosya" aria-label="Yeni alt dosya">${ico("plus",15)}</button></div>`:""}
       ${activePackObj&&f?`<div class="fedit" style="margin:-2px 0 10px"><button class="linkbtn" id="fp-ped">${ico("pen",14)} “${esc(activePackObj.name)}” alt dosyasını yeniden adlandır / görsel ekle</button></div>`:""}
       ${viewWs.length>5?`<div class="search" style="margin-bottom:12px">${ico("search",18)}<input id="fp-q" type="search" placeholder="Bu listede ara" value="${esc(pq)}" aria-label="Bu listede ara"></div>`:""}
       <div id="fp-list"></div>`;
@@ -1745,16 +1763,18 @@ function openFolderPreview({kind,folderObj,tc,pc,initialPack}){
       const q=pq.trim().toLowerCase();
       let list=viewWs.slice().reverse();
       if(q)list=list.filter(w=>(w.en+" "+w.trs.join(" ")+" "+w.syn.join(" ")).toLowerCase().includes(q));
-      mountChunkedList($("#fp-list",sh.body),list,wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",hIc),`${list.length} kelime`);
+      mountChunkedList($("#fp-list",container),list,wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",hIc),`${list.length} kelime`);
     };
     const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon,packs:[]};S.folders.push(nf);save();return nf}return null};
-    $("#fp-study",sh.body).onclick=()=>{if(!viewWs.length)return;sh.close();startDirectQuiz(viewWs)};
-    const addBtn=$("#fp-add",sh.body);if(addBtn)addBtn.onclick=()=>{const tf=ensureF();if(!tf)return;WF="f:"+tf.id;openForm(null,draw)};
-    $("#fp-open",sh.body).onclick=()=>{if(!src)return;WF=src;sh.close();go("words")};
-    $$("[data-fpk]",sh.body).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;draw()});
-    const pnew=$("#fp-pnew",sh.body);if(pnew&&f)pnew.onclick=()=>packDialog(f,null,np=>{if(np)ppack=np.name;draw()});
-    const ped=$("#fp-ped",sh.body);if(ped&&f&&activePackObj)ped.onclick=()=>packDialog(f,activePackObj,np=>{ppack=np?np.name:"all";draw()});
-    const qi=$("#fp-q",sh.body);if(qi)qi.oninput=debounce(e=>{pq=e.target.value;drawList()},80);
+    const backBtn=$("#fv-back",container);if(backBtn)backBtn.onclick=()=>{FOLDER_VIEW=null;refresh()};
+    const editBtn=$("#fv-edit",container);if(editBtn)editBtn.onclick=openEdit;
+    $("#fp-study",container).onclick=()=>{if(!viewWs.length)return;if(sh)sh.close();startDirectQuiz(viewWs)};
+    const addBtn=$("#fp-add",container);if(addBtn)addBtn.onclick=()=>{const tf=ensureF();if(!tf)return;WF="f:"+tf.id;openForm(null,draw)};
+    const openBtn=$("#fp-open",container);if(openBtn)openBtn.onclick=()=>{if(!src)return;WF=src;if(sh)sh.close();go("words")};
+    $$("[data-fpk]",container).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=ppack==="all"?null:ppack;draw()});
+    const pnew=$("#fp-pnew",container);if(pnew&&f)pnew.onclick=()=>packDialog(f,null,np=>{if(np){ppack=np.name;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=np.name}draw()});
+    const ped=$("#fp-ped",container);if(ped&&f&&activePackObj)ped.onclick=()=>packDialog(f,activePackObj,np=>{ppack=np?np.name:"all";if(FOLDER_VIEW)FOLDER_VIEW.initialPack=ppack==="all"?null:ppack;draw()});
+    const qi=$("#fp-q",container);if(qi)qi.oninput=debounce(e=>{pq=e.target.value;drawList()},80);
     drawList();
   };
   draw();
@@ -2010,9 +2030,9 @@ function attachPathGestures(box){
     el.addEventListener("contextmenu",e=>{e.preventDefault();cleanup();openEdit()});
     el.addEventListener("click",e=>{
       if(suppressClick){e.preventDefault();e.stopPropagation();return}
-      const key=kind==="folder"?el.dataset.fkey:el.dataset.pkey;
-      OPEN_PATH_KEY=OPEN_PATH_KEY===key?"":key;
-      drawFolders();
+      const f=folder(kind==="folder"?el.dataset.fid:el.dataset.pfid);
+      if(!f)return;
+      openFolderPreview(kind==="folder"?{kind:"folder",folderObj:f}:{kind:"folder",folderObj:f,initialPack:el.dataset.pname});
     });
   };
   $$(".path-banner[data-fidx]",box).forEach(el=>bindItem(el,"folder"));
@@ -2027,13 +2047,18 @@ function folderDialog(f,cb){
     body:`<label class="fld"><span>Klasör / Dosya adı</span><input id="d-n" maxlength="60" value="${f?esc(f.name):""}" placeholder="Örn. Seyahat"></label>
       <div class="fld"><span>Kapak görseli (dairesel)</span><div class="cov-pick"><div class="cov-prev" id="d-prev" style="--fc:${col}">${prevHtml()}</div><input type="file" id="d-img" accept="image/*" hidden><label class="btn ghost sm" for="d-img">${ico("image",15)} Görsel seç</label><button type="button" class="btn ghost sm" id="d-img-x" style="${img?"":"display:none"}">Kaldır</button></div></div>
       <div class="fld"><span>Simge</span><div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===ic?"on":""}" data-fic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div></div>
-      <div class="fld"><span>Renk</span>${colorRow(col)}</div>${f&&S.folders.length>1?`<button type="button" class="linkbtn danger" id="d-del">${ico("trash",16)} Klasörü sil</button>`:""}`,
+      <div class="fld"><span>Renk</span>${colorRow(col)}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        ${f?`<button type="button" class="linkbtn" id="d-sub">${ico("plus",16)} Yeni alt dosya ekle</button>`:""}
+        ${f&&S.folders.length>1?`<button type="button" class="linkbtn danger" id="d-del">${ico("trash",16)} Klasörü sil</button>`:""}
+      </div>`,
     onMount(el){
       const upd=()=>{const p=$("#d-prev",el);if(p){p.style.setProperty("--fc",col);p.innerHTML=prevHtml()}const x=$("#d-img-x",el);if(x)x.style.display=img?"":"none"};
       bindColors(el,c=>{col=c;upd()});
       $$("[data-fic]",el).forEach(b=>b.onclick=()=>{ic=b.dataset.fic;$$("[data-fic]",el).forEach(x=>x.classList.toggle("on",x===b));upd()});
       $("#d-img",el).onchange=e=>compressCoverImg(e.target.files[0],url=>{img=url;upd()});
       $("#d-img-x",el).onclick=()=>{img="";upd()};
+      const sub=$("#d-sub",el);if(sub)sub.onclick=()=>{el.remove();packDialog(f,null,cb)};
       const d=$("#d-del",el);if(d)d.onclick=()=>{el.remove();confirmBox("Klasör silinsin mi?","İçindeki kelimeler başka bir klasöre taşınır.","Sil",()=>{const to=S.folders.find(x=>x.id!==f.id);S.words.forEach(w=>{if(w.folderId===f.id)w.folderId=to.id});S.folders=S.folders.filter(x=>x!==f);WF="all";save();refresh();toast("Klasör silindi")})}},
     onOk(el){const n=$("#d-n",el).value.trim();if(!n){toast("Klasör adı yazın");return false}
       if(f){f.name=n;f.color=col;f.icon=ic;f.imgData=img}else{f={id:uid(),name:n,color:col,icon:ic,imgData:img,packs:[]};S.folders.push(f)}save();cb&&cb(f.id);refresh()}});
