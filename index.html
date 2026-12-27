@@ -1456,7 +1456,7 @@ function drawFolders(){
       if(!items.length){box.innerHTML=empty("Sonuç bulunamadı.","search");return}
       box.innerHTML=`<div class="fgrid">${items.map(({tc,f,ws,due,master,stars,avg})=>{
         const col=f?fcolor(f):tc.color,ic=f&&f.icon&&ICONS[f.icon]?f.icon:tc.icon;
-        return `<article class="fcard" style="--fc:${col}">
+        return `<article class="fcard" data-tprev="${tc.id}" style="--fc:${col};cursor:pointer">
           <div class="fc-top"><span class="fc-ic">${ico(ic,24)}</span><div><h3>${esc(tc.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div></div>
           <div class="fc-stats">
             ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${ws.length?"Güncel":"Hazır sınıf"}</span>`}
@@ -1477,6 +1477,12 @@ function drawFolders(){
         if(!f){f={id:uid(),name:tc.name,color:tc.color,icon:tc.icon};S.folders.push(f);save()}
         return f;
       };
+      $$("[data-tprev]",box).forEach(card=>card.onclick=e=>{
+        if(e.target.closest("button"))return;
+        const tc=THEME_CLASSES.find(x=>x.id===card.dataset.tprev);if(!tc)return;
+        const f=themeFolderFor(tc);
+        openFolderPreview({kind:"theme",tc,folderObj:f});
+      });
       $$("[data-tstudy]",box).forEach(b=>b.onclick=()=>{const f=ensureThemeFolder(b.dataset.tstudy);if(!f)return;S.settings.src="f:"+f.id;save();openModeSetup("fc")});
       $$("[data-topen]",box).forEach(b=>b.onclick=()=>{const f=ensureThemeFolder(b.dataset.topen);if(!f)return;WF="f:"+f.id;go("words")});
       $$("[data-tadd]",box).forEach(b=>b.onclick=()=>{const f=ensureThemeFolder(b.dataset.tadd);if(!f)return;WF="f:"+f.id;openForm(null,drawFolders)});
@@ -1492,7 +1498,7 @@ function drawFolders(){
     }).filter(x=>x.ws.length>0||(x.c.id!=="none"&&!q));
     if(q)items=items.filter(x=>x.c.name.toLowerCase().includes(q)||x.c.sub.toLowerCase().includes(q)||x.ws.some(w=>(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)));
     if(!items.length){box.innerHTML=empty("Sonuç bulunamadı.","search");return}
-    box.innerHTML=`<div class="fgrid">${items.map(({c,ws,due,master,stars,avg})=>`<article class="fcard" style="--fc:${c.color}">
+    box.innerHTML=`<div class="fgrid">${items.map(({c,ws,due,master,stars,avg})=>`<article class="fcard" data-pprev="${c.id}" style="--fc:${c.color};cursor:pointer">
       <div class="fc-top"><span class="fc-ic">${ico(c.icon,24)}</span><div><h3>${esc(c.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div></div>
       <div class="fc-stats">
         ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">Güncel</span>`}
@@ -1505,6 +1511,11 @@ function drawFolders(){
         <button class="btn ghost sm" data-popen="${c.id}" ${ws.length?"":"disabled"}>${ico("book",14)} Kelimeler</button>
       </div>
     </article>`).join("")}</div>`;
+    $$("[data-pprev]",box).forEach(card=>card.onclick=e=>{
+      if(e.target.closest("button"))return;
+      const pc=POS_CLASSES.find(x=>x.id===card.dataset.pprev);if(!pc)return;
+      openFolderPreview({kind:"pos",pc});
+    });
     $$("[data-pstudy]",box).forEach(b=>b.onclick=()=>{S.settings.src="p:"+b.dataset.pstudy;save();openModeSetup("fc")});
     $$("[data-popen]",box).forEach(b=>b.onclick=()=>{WF="p:"+b.dataset.popen;go("words")});
     return;
@@ -1522,7 +1533,7 @@ function drawFolders(){
   if(!items.length){box.innerHTML=empty(q?"Sonuç bulunamadı.":"Henüz klasör yok.","folder");return}
   box.innerHTML=`<div class="fgrid">${items.map(({f,ws,due,master,stars,avg})=>{
     const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
-    return `<article class="fcard" style="--fc:${col}">
+    return `<article class="fcard" data-fprev="${f.id}" style="--fc:${col};cursor:pointer">
       <div class="fc-top"><span class="fc-ic">${ico(ic,24)}</span><div><h3>${esc(f.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div><button class="ib sm" data-fed="${f.id}" aria-label="Düzenle">${ico("pen",16)}</button></div>
       <div class="fc-stats">
         ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">Güncel</span>`}
@@ -1538,10 +1549,74 @@ function drawFolders(){
       </div>
     </article>`;
   }).join("")}</div>`;
+  $$("[data-fprev]",box).forEach(card=>card.onclick=e=>{
+    if(e.target.closest("button"))return;
+    const f=folder(card.dataset.fprev);if(!f)return;
+    openFolderPreview({kind:"folder",folderObj:f});
+  });
   $$("[data-fed]",box).forEach(b=>b.onclick=()=>folderDialog(folder(b.dataset.fed)));
   $$("[data-fstudy]",box).forEach(b=>b.onclick=()=>{S.settings.src="f:"+b.dataset.fstudy;save();openModeSetup("fc")});
   $$("[data-fopen]",box).forEach(b=>b.onclick=()=>{WF="f:"+b.dataset.fopen;go("words")});
   $$("[data-fadd]",box).forEach(b=>b.onclick=()=>{WF="f:"+b.dataset.fadd;openForm(null,drawFolders)});
+}
+function openFolderPreview({kind,folderObj,tc,pc}){
+  const sh=openSheet({title:""});
+  let pq="",ppack="all";
+  const resolve=()=>{
+    if(kind==="pos"){
+      const ws=poolOf("p:"+pc.id);
+      return {title:pc.name,theme:"Sözcük Türü · "+pc.sub,col:pc.color,ic:pc.icon,ws,src:"p:"+pc.id,f:null};
+    }
+    const f=kind==="folder"?folder(folderObj.id):(themeFolderFor(tc)||folderObj);
+    const title=f?f.name:(tc?tc.name:"Klasör");
+    const col=f?fcolor(f):(tc?tc.color:"var(--acc)");
+    const ic=f&&f.icon&&ICONS[f.icon]?f.icon:(tc?tc.icon:"folder");
+    const ws=f?S.words.filter(w=>w.folderId===f.id):[];
+    const theme=kind==="theme"?"Konu Sınıfı":"Klasör";
+    return {title,theme,col,ic,ws,src:f?"f:"+f.id:null,f};
+  };
+  const draw=()=>{
+    const {title,theme,col,ic,ws,src,f}=resolve();
+    const due=ws.filter(isDue).length,master=ws.filter(w=>(w.lv||0)>=7).length,stars=ws.filter(w=>w.star).length;
+    const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
+    const packNames=[...new Set(ws.map(w=>String(w.pack||"").trim()).filter(Boolean))];
+    if(ppack!=="all"&&!packNames.includes(ppack))ppack="all";
+    sh.setTitle(title);
+    if(f)sh.setAction("Düzenle",()=>folderDialog(f,draw));
+    else sh.setAction("",null);
+    sh.body.innerHTML=`
+      <div class="wd-hero" style="--fc:${col}">
+        <div class="wd-top"><span class="tag" style="--tc:${col};gap:5px">${ico(ic,13)} ${esc(theme)}</span>${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${ws.length?"Güncel":"Boş"}</span>`}${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}${stars?`<span class="tag plain">${stars} ★</span>`:""}</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:14px;position:relative">
+          <span class="fc-ic" style="--fc:${col}">${ico(ic,24)}</span>
+          <div style="flex:1;min-width:0"><h2 style="font-size:clamp(22px,5vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(title)}</h2><p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${ws.length} kelime · %${avg} ustalık</p></div>
+        </div>
+        <div class="lvbar"><div class="lvb"><i style="width:${Math.max(ws.length?4:0,avg)}%;background:${col}"></i></div><span>%${avg}</span></div>
+        <div style="display:flex;gap:8px;margin-top:14px;position:relative">
+          <button class="btn primary sm" id="fp-study" style="flex:1;background:${col};box-shadow:0 8px 18px -8px ${col}" ${ws.length?"":"disabled"}>${ico("play",15)} Çalış</button>
+          ${kind!=="pos"?`<button class="btn ghost sm" id="fp-add" style="flex:1">${ico("plus",15)} Kelime Ekle</button>`:""}
+          <button class="btn ghost sm" id="fp-open" style="flex:1" ${src?"":"disabled"}>${ico("book",15)} Tümünü Gör</button>
+        </div>
+      </div>
+      ${packNames.length?`<div class="fchips" id="fp-packs" style="margin-bottom:10px"><button class="fc ${ppack==="all"?"on":""}" data-fpk="all">Tümü <span class="n">${ws.length}</span></button>${packNames.map(pn=>`<button class="fc ${ppack===pn?"on":""}" data-fpk="${esc(pn)}">${esc(pn)} <span class="n">${ws.filter(w=>w.pack===pn).length}</span></button>`).join("")}</div>`:""}
+      ${ws.length>5?`<div class="search" style="margin-bottom:12px">${ico("search",18)}<input id="fp-q" type="search" placeholder="Bu klasörde ara" value="${esc(pq)}" aria-label="Bu klasörde ara"></div>`:""}
+      <div id="fp-list"></div>`;
+    const drawList=()=>{
+      const q=pq.trim().toLowerCase();
+      let list=ws.slice().reverse();
+      if(ppack!=="all")list=list.filter(w=>w.pack===ppack);
+      if(q)list=list.filter(w=>(w.en+" "+w.trs.join(" ")+" "+w.syn.join(" ")).toLowerCase().includes(q));
+      $("#fp-list",sh.body).innerHTML=list.length?`<div class="list">${list.map(wrow).join("")}</div><p class="count-note">${list.length} kelime</p>`:empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",ic);
+    };
+    const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon};S.folders.push(nf);save();return nf}return null};
+    $("#fp-study",sh.body).onclick=()=>{const useSrc=src||(ensureF()?"f:"+ensureF().id:null);if(!useSrc)return;S.settings.src=useSrc;save();sh.close();openModeSetup("fc")};
+    const addBtn=$("#fp-add",sh.body);if(addBtn)addBtn.onclick=()=>{const tf=ensureF();if(!tf)return;WF="f:"+tf.id;openForm(null,draw)};
+    $("#fp-open",sh.body).onclick=()=>{if(!src)return;WF=src;sh.close();go("words")};
+    $$("[data-fpk]",sh.body).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;$$("[data-fpk]",sh.body).forEach(x=>x.classList.toggle("on",x===b));drawList()});
+    const qi=$("#fp-q",sh.body);if(qi)qi.oninput=e=>{pq=e.target.value;drawList()};
+    drawList();
+  };
+  draw();
 }
 
 /* ================= Study tab ================= */
@@ -2966,6 +3041,31 @@ function parseDateMs(v){
   if(/^\d+$/.test(s))return +s;
   const t=Date.parse(s);return Number.isFinite(t)?t:0;
 }
+function parseCsvRows(text,sep){
+  const rows=[];let row=[],cur="",q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"'){if(q&&text[i+1]==='"'){cur+='"';i++}else q=!q}
+    else if(c===sep&&!q){row.push(cur.trim());cur=""}
+    else if((c==="\n"||c==="\r")&&!q){
+      if(c==="\r"&&text[i+1]==="\n")i++;
+      row.push(cur.trim());
+      if(row.some(x=>x!==""))rows.push(row);
+      row=[];cur="";
+    }else cur+=c;
+  }
+  row.push(cur.trim());
+  if(row.some(x=>x!==""))rows.push(row);
+  return rows;
+}
+function detectCsvSection(line){
+  const s=normHeader(String(line||"").replace(/^[#=\-\[\]\s]+|[#=\-\[\]\s]+$/g,""));
+  if(/^(kelimeler|words)$/.test(s))return "words";
+  if(/^(cumleler|sentences)$/.test(s))return "sents";
+  if(/^(dusunce bulutlari|bulutlar|clouds|thought clouds)$/.test(s))return "clouds";
+  if(/^(denemeler|essays|metinler)$/.test(s))return "essays";
+  return "";
+}
 function parseImportText(text,filename){
   const raw=String(text||"").replace(/^\uFEFF/,"").trim();
   if(!raw)throw new Error("Dosya boş");
@@ -2977,77 +3077,202 @@ function parseImportText(text,filename){
     if(!Array.isArray(data.words))data.words=[];
     return {kind:"json",name:filename,data};
   }
-  const lines=raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
-  if(!lines.length)throw new Error("Dosya boş");
-  const sep=lines[0].includes("\t")?"\t":(lines[0].includes(";")&&!lines[0].includes(","))?";":",";
-  const first=parseCsvLine(lines[0],sep).map(normHeader);
-  const hasHeader=!!(first[0]&&(first[0].includes("ingilizce")||first[0]==="en"||first[0]==="word"||first[0]==="kelime"));
-  const colIdx={en:0,tr:1,trAll:-1,pos:2,folder:3,lv:4,ex:5,syn:6,daily:-1,ant:7,v2:-1,v3:-1,ving:-1,defEn:-1,defTr:-1,ok:-1,ko:-1,star:-1,at:-1};
-  if(hasHeader){
-    Object.keys(colIdx).forEach(k=>colIdx[k]=-1);
-    first.forEach((h,idx)=>{
-      if(colIdx.defEn<0&&(h.includes("ingilizce tanim")||h==="defen"||h.includes("english def")))colIdx.defEn=idx;
-      else if(colIdx.defTr<0&&(h.includes("turkce tanim")||h==="deftr"||h.includes("turkish def")))colIdx.defTr=idx;
-      else if(colIdx.en<0&&(h==="ingilizce"||h==="en"||h==="word"||h==="kelime"))colIdx.en=idx;
-      else if(colIdx.trAll<0&&(h.includes("tum anlam")||h==="trs"||h==="all meanings"))colIdx.trAll=idx;
-      else if(colIdx.tr<0&&(h.includes("ana anlam")||h==="turkce"||h==="tr"||h.includes("anlam")||h.includes("meaning")))colIdx.tr=idx;
-      else if(colIdx.syn<0&&(h.includes("es anlam")||h.includes("syn")))colIdx.syn=idx;
-      else if(colIdx.daily<0&&(h.includes("gunluk dil")||h==="daily"||h==="slang"))colIdx.daily=idx;
-      else if(colIdx.ant<0&&(h.includes("zit anlam")||h.includes("ant")))colIdx.ant=idx;
-      else if(colIdx.v2<0&&h==="v2")colIdx.v2=idx;
-      else if(colIdx.v3<0&&h==="v3")colIdx.v3=idx;
-      else if(colIdx.ving<0&&(h==="v-ing"||h==="ving"||h==="ing"))colIdx.ving=idx;
-      else if(colIdx.ex<0&&(h.includes("ornek")||h.includes("example")||h.includes("cumle")||h.includes("sentence")||h==="ex"||h==="exs"))colIdx.ex=idx;
-      else if(colIdx.pos<0&&(h==="pos"||h==="tur"||h.includes("sinif")||h==="type"))colIdx.pos=idx;
-      else if(colIdx.folder<0&&(h.includes("klasor")||h.includes("folder")||h.includes("kategori")||h.includes("dosya")))colIdx.folder=idx;
-      else if(colIdx.lv<0&&(h==="lv"||h.includes("seviye")||h.includes("level")))colIdx.lv=idx;
-      else if(colIdx.ok<0&&(h==="dogru"||h==="ok"||h==="correct"))colIdx.ok=idx;
-      else if(colIdx.ko<0&&(h==="yanlis"||h==="ko"||h==="wrong"))colIdx.ko=idx;
-      else if(colIdx.star<0&&(h.includes("yildiz")||h==="star"||h==="starred"||h==="imp"))colIdx.star=idx;
-      else if(colIdx.at<0&&(h.includes("eklenme")||h.includes("tarih")||h==="date"||h==="at"))colIdx.at=idx;
-    });
-    if(colIdx.en<0)colIdx.en=0;
-    if(colIdx.tr<0&&colIdx.trAll<0)colIdx.tr=1;
-  }
-  const getCol=(cols,i)=>i>=0?(cols[i]||"").trim():"";
-  const words=[],act={};
+  // Split into sections if # Cümleler / # Düşünce Bulutları / # Denemeler markers exist
+  const rawLines=raw.split(/\r?\n/);
+  const blocks=[];let curSec="",curBuf=[];
+  const flush=()=>{const txt=curBuf.join("\n").trim();if(txt)blocks.push({sec:curSec,txt});curBuf=[]};
+  rawLines.forEach(l=>{
+    const trimmed=l.trim();
+    const isMarker=(trimmed.startsWith("#")||trimmed.startsWith("---")||trimmed.startsWith("===")||trimmed.startsWith("["))&&detectCsvSection(trimmed);
+    if(isMarker){flush();curSec=isMarker}
+    else curBuf.push(l);
+  });
+  flush();
+  if(!blocks.length)throw new Error("Dosya boş");
+
+  const words=[],sents=[],clouds=[],essays=[],gtopics=[],act={};
+  const gtopicMap={};
   let totalOk=0,totalKo=0;
-  for(let i=hasHeader?1:0;i<lines.length;i++){
-    const cols=parseCsvLine(lines[i],sep);
-    const en=getCol(cols,colIdx.en);
-    const trMain=getCol(cols,colIdx.tr),trAllRaw=getCol(cols,colIdx.trAll);
-    const trs=splitTermList([].concat(trMain?[trMain]:[],trAllRaw?splitTermList(trAllRaw):[]));
-    if(!en||!trs.length)continue;
-    const pos=parsePos(getCol(cols,colIdx.pos));
-    const fName=getCol(cols,colIdx.folder);
-    const lvCol=getCol(cols,colIdx.lv);
-    const lv=/^\d+$/.test(lvCol)?Math.min(LV_MAX,Math.max(0,+lvCol)):0;
-    const okCol=getCol(cols,colIdx.ok),koCol=getCol(cols,colIdx.ko);
-    const ok=/^\d+$/.test(okCol)?Math.max(0,+okCol):0;
-    const ko=/^\d+$/.test(koCol)?Math.max(0,+koCol):0;
-    totalOk+=ok;totalKo+=ko;
-    const starVal=normHeader(getCol(cols,colIdx.star));
-    const star=/^(evet|yes|true|1|\*|★)$/.test(starVal);
-    const at=parseDateMs(getCol(cols,colIdx.at));
-    if(at>0&&(ok>0||ko>0||lv>0)){const d=dk(at);act[d]=(act[d]||0)+Math.max(1,ok+ko)}
-    const syn=splitTermList([].concat(splitTermList(getCol(cols,colIdx.syn)),splitTermList(getCol(cols,colIdx.daily)))).filter(s=>s.toLowerCase()!==en.toLowerCase());
-    const ant=splitTermList(getCol(cols,colIdx.ant)).filter(a=>a.toLowerCase()!==en.toLowerCase());
-    const synSet=new Set([...syn,...ant].map(x=>x.toLowerCase()));
-    const exRaw=getCol(cols,colIdx.ex);
-    const exs=exRaw?exRaw.split(/\s*\|\s*/).map(s=>s.trim()).filter(s=>s&&!synSet.has(s.toLowerCase())):[];
-    const vf={v2:getCol(cols,colIdx.v2),v3:getCol(cols,colIdx.v3),ing:getCol(cols,colIdx.ving)};
-    const defEn=getCol(cols,colIdx.defEn),defTr=getCol(cols,colIdx.defTr);
-    words.push({id:uid(),en,trs,tr:trs.join(", "),pos,folderName:fName,exs,syn,ant,vf,defEn,defTr,lv,ok,ko,at,due:0,star});
-  }
-  if(!words.length)throw new Error("İçe aktarılacak kelime bulunamadı (en az: İngilizce, Türkçe)");
+
+  const parseWordBlock=(txt)=>{
+    const firstLine=(txt.split(/\r?\n/).find(l=>l.trim())||"");
+    const sep=firstLine.includes("\t")?"\t":(firstLine.includes(";")&&!firstLine.includes(","))?";":",";
+    const rows=parseCsvRows(txt,sep);
+    if(!rows.length)return;
+    const first=rows[0].map(normHeader);
+    const hasHeader=!!(first[0]&&(first[0].includes("ingilizce")||first[0]==="en"||first[0]==="word"||first[0]==="kelime"));
+    const colIdx={en:0,tr:1,trAll:-1,pos:2,folder:3,pack:-1,lv:4,ex:5,syn:6,daily:-1,ant:7,v2:-1,v3:-1,ving:-1,defEn:-1,defTr:-1,ok:-1,ko:-1,star:-1,at:-1};
+    if(hasHeader){
+      Object.keys(colIdx).forEach(k=>colIdx[k]=-1);
+      first.forEach((h,idx)=>{
+        if(colIdx.defEn<0&&(h.includes("ingilizce tanim")||h==="defen"||h.includes("english def")))colIdx.defEn=idx;
+        else if(colIdx.defTr<0&&(h.includes("turkce tanim")||h==="deftr"||h.includes("turkish def")))colIdx.defTr=idx;
+        else if(colIdx.en<0&&(h==="ingilizce"||h==="en"||h==="word"||h==="kelime"))colIdx.en=idx;
+        else if(colIdx.trAll<0&&(h.includes("tum anlam")||h==="trs"||h==="all meanings"))colIdx.trAll=idx;
+        else if(colIdx.tr<0&&(h.includes("ana anlam")||h==="turkce"||h==="tr"||h.includes("anlam")||h.includes("meaning")))colIdx.tr=idx;
+        else if(colIdx.syn<0&&(h.includes("es anlam")||h.includes("syn")))colIdx.syn=idx;
+        else if(colIdx.daily<0&&(h.includes("gunluk dil")||h==="daily"||h==="slang"))colIdx.daily=idx;
+        else if(colIdx.ant<0&&(h.includes("zit anlam")||h.includes("ant")))colIdx.ant=idx;
+        else if(colIdx.v2<0&&h==="v2")colIdx.v2=idx;
+        else if(colIdx.v3<0&&h==="v3")colIdx.v3=idx;
+        else if(colIdx.ving<0&&(h==="v-ing"||h==="ving"||h==="ing"))colIdx.ving=idx;
+        else if(colIdx.ex<0&&(h.includes("ornek")||h.includes("example")||h.includes("cumle")||h.includes("sentence")||h==="ex"||h==="exs"))colIdx.ex=idx;
+        else if(colIdx.pos<0&&(h==="pos"||h==="tur"||h.includes("sinif")||h==="type"))colIdx.pos=idx;
+        else if(colIdx.pack<0&&(h==="paket"||h==="pack"||h.includes("alt baslik")||h.includes("subpack")))colIdx.pack=idx;
+        else if(colIdx.folder<0&&(h.includes("klasor")||h.includes("folder")||h.includes("kategori")||h.includes("dosya")))colIdx.folder=idx;
+        else if(colIdx.lv<0&&(h==="lv"||h.includes("seviye")||h.includes("level")))colIdx.lv=idx;
+        else if(colIdx.ok<0&&(h==="dogru"||h==="ok"||h==="correct"))colIdx.ok=idx;
+        else if(colIdx.ko<0&&(h==="yanlis"||h==="ko"||h==="wrong"))colIdx.ko=idx;
+        else if(colIdx.star<0&&(h.includes("yildiz")||h==="star"||h==="starred"||h==="imp"))colIdx.star=idx;
+        else if(colIdx.at<0&&(h.includes("eklenme")||h.includes("tarih")||h==="date"||h==="at"))colIdx.at=idx;
+      });
+      if(colIdx.en<0)colIdx.en=0;
+      if(colIdx.tr<0&&colIdx.trAll<0)colIdx.tr=1;
+    }
+    const getCol=(cols,i)=>i>=0?(cols[i]||"").trim():"";
+    for(let i=hasHeader?1:0;i<rows.length;i++){
+      const cols=rows[i];
+      const en=getCol(cols,colIdx.en);
+      const trMain=getCol(cols,colIdx.tr),trAllRaw=getCol(cols,colIdx.trAll);
+      const trs=splitTermList([].concat(trMain?[trMain]:[],trAllRaw?splitTermList(trAllRaw):[]));
+      if(!en||!trs.length)continue;
+      const pos=parsePos(getCol(cols,colIdx.pos));
+      const fName=getCol(cols,colIdx.folder);
+      const pack=getCol(cols,colIdx.pack);
+      const lvCol=getCol(cols,colIdx.lv);
+      const lv=/^\d+$/.test(lvCol)?Math.min(LV_MAX,Math.max(0,+lvCol)):0;
+      const okCol=getCol(cols,colIdx.ok),koCol=getCol(cols,colIdx.ko);
+      const ok=/^\d+$/.test(okCol)?Math.max(0,+okCol):0;
+      const ko=/^\d+$/.test(koCol)?Math.max(0,+koCol):0;
+      totalOk+=ok;totalKo+=ko;
+      const starVal=normHeader(getCol(cols,colIdx.star));
+      const star=/^(evet|yes|true|1|\*|★)$/.test(starVal);
+      const at=parseDateMs(getCol(cols,colIdx.at));
+      if(at>0&&(ok>0||ko>0||lv>0)){const d=dk(at);act[d]=(act[d]||0)+Math.max(1,ok+ko)}
+      const syn=splitTermList([].concat(splitTermList(getCol(cols,colIdx.syn)),splitTermList(getCol(cols,colIdx.daily)))).filter(s=>s.toLowerCase()!==en.toLowerCase());
+      const ant=splitTermList(getCol(cols,colIdx.ant)).filter(a=>a.toLowerCase()!==en.toLowerCase());
+      const synSet=new Set([...syn,...ant].map(x=>x.toLowerCase()));
+      const exRaw=getCol(cols,colIdx.ex);
+      const exs=exRaw?exRaw.split(/\s*\|\s*/).map(s=>s.trim()).filter(s=>s&&!synSet.has(s.toLowerCase())):[];
+      const vf={v2:getCol(cols,colIdx.v2),v3:getCol(cols,colIdx.v3),ing:getCol(cols,colIdx.ving)};
+      const defEn=getCol(cols,colIdx.defEn),defTr=getCol(cols,colIdx.defTr);
+      words.push({id:uid(),en,trs,tr:trs.join(", "),pos,folderName:fName,pack,exs,syn,ant,vf,defEn,defTr,lv,ok,ko,at,due:0,star});
+    }
+  };
+
+  const parseSentBlock=(txt)=>{
+    const firstLine=(txt.split(/\r?\n/).find(l=>l.trim())||"");
+    const sep=firstLine.includes("\t")?"\t":(firstLine.includes(";")&&!firstLine.includes(","))?";":",";
+    const rows=parseCsvRows(txt,sep);if(!rows.length)return;
+    const h0=rows[0].map(normHeader);
+    const ci={text:0,tr:1,tense:2,topics:3,at:4};
+    const isHdr=h0.some(h=>h.includes("cumle")||h.includes("sentence")||h==="text");
+    if(isHdr){
+      Object.keys(ci).forEach(k=>ci[k]=-1);
+      h0.forEach((h,i)=>{
+        if(ci.text<0&&(h.includes("cumle")||h.includes("sentence")||h==="text"||h==="ingilizce"))ci.text=i;
+        else if(ci.tr<0&&(h.includes("ceviri")||h.includes("turkce")||h==="tr"))ci.tr=i;
+        else if(ci.tense<0&&(h.includes("zaman")||h.includes("tense")))ci.tense=i;
+        else if(ci.topics<0&&(h.includes("konu")||h.includes("topic")))ci.topics=i;
+        else if(ci.at<0&&(h.includes("tarih")||h==="date"||h==="at"))ci.at=i;
+      });
+      if(ci.text<0)ci.text=0;
+    }
+    const g=(r,i)=>i>=0?(r[i]||"").trim():"";
+    for(let i=isHdr?1:0;i<rows.length;i++){
+      const r=rows[i],t=g(r,ci.text);if(!t)continue;
+      const tr=g(r,ci.tr),tRaw=g(r,ci.tense),tpNames=splitTermList(g(r,ci.topics));
+      const tIds=tpNames.map(nm=>{const k=nm.toLowerCase();if(!gtopicMap[k]){const id="gt_"+uid();gtopicMap[k]=id;gtopics.push({id,name:nm})}return gtopicMap[k]});
+      const tnMatch=S.tenses.find(x=>x.id===tRaw||x.name.toLowerCase()===tRaw.toLowerCase());
+      sents.push({id:uid(),text:t,tr,tense:tnMatch?tnMatch.id:mapTense(tRaw),topics:tIds,at:parseDateMs(g(r,ci.at))||Date.now()});
+    }
+  };
+
+  const parseCloudBlock=(txt)=>{
+    const firstLine=(txt.split(/\r?\n/).find(l=>l.trim())||"");
+    const sep=firstLine.includes("\t")?"\t":(firstLine.includes(";")&&!firstLine.includes(","))?";":",";
+    const rows=parseCsvRows(txt,sep);if(!rows.length)return;
+    const h0=rows[0].map(normHeader);
+    const ci={name:0,color:1,words:2,notes:3};
+    const isHdr=h0.some(h=>h.includes("bulut")||h.includes("cloud")||h==="ad"||h==="name");
+    if(isHdr){
+      Object.keys(ci).forEach(k=>ci[k]=-1);
+      h0.forEach((h,i)=>{
+        if(ci.name<0&&(h.includes("bulut")||h.includes("cloud")||h==="ad"||h==="name"||h==="baslik"))ci.name=i;
+        else if(ci.color<0&&(h.includes("renk")||h==="color"))ci.color=i;
+        else if(ci.words<0&&(h.includes("kelime")||h==="words"))ci.words=i;
+        else if(ci.notes<0&&(h.includes("not")||h.includes("fikir")||h==="notes"))ci.notes=i;
+      });
+      if(ci.name<0)ci.name=0;
+    }
+    const g=(r,i)=>i>=0?(r[i]||"").trim():"";
+    for(let i=isHdr?1:0;i<rows.length;i++){
+      const r=rows[i],name=g(r,ci.name);if(!name)continue;
+      const color=g(r,ci.color)||"#ec4899";
+      const wordNames=splitTermList(g(r,ci.words));
+      const notes=splitTermList(g(r,ci.notes)).map(tx=>({id:"n_"+uid(),text:tx,parent:null}));
+      clouds.push({id:uid(),name,color,words:[],wordNames,kids:{},notes});
+    }
+  };
+
+  const parseEssayBlock=(txt)=>{
+    const firstLine=(txt.split(/\r?\n/).find(l=>l.trim())||"");
+    const sep=firstLine.includes("\t")?"\t":(firstLine.includes(";")&&!firstLine.includes(","))?";":",";
+    const rows=parseCsvRows(txt,sep);if(!rows.length)return;
+    const h0=rows[0].map(normHeader);
+    const ci={title:0,topic:1,note:2,text:3,at:4};
+    const isHdr=h0.some(h=>h.includes("baslik")||h.includes("title")||h.includes("metin")||h.includes("deneme")||h.includes("essay"));
+    if(isHdr){
+      Object.keys(ci).forEach(k=>ci[k]=-1);
+      h0.forEach((h,i)=>{
+        if(ci.title<0&&(h.includes("baslik")||h.includes("title")))ci.title=i;
+        else if(ci.topic<0&&(h.includes("konu")||h.includes("topic")))ci.topic=i;
+        else if(ci.note<0&&(h.includes("not")||h.includes("surum")||h==="note"))ci.note=i;
+        else if(ci.text<0&&(h.includes("metin")||h.includes("deneme")||h.includes("essay")||h==="text"||h==="icerik"))ci.text=i;
+        else if(ci.at<0&&(h.includes("tarih")||h==="date"||h==="at"))ci.at=i;
+      });
+      if(ci.title<0)ci.title=0;
+      if(ci.text<0)ci.text=1;
+    }
+    const g=(r,i)=>i>=0?(r[i]||"").trim():"";
+    const byTitle={};
+    for(let i=isHdr?1:0;i<rows.length;i++){
+      const r=rows[i],title=g(r,ci.title),body=g(r,ci.text);
+      if(!title||!body)continue;
+      const at=parseDateMs(g(r,ci.at))||Date.now();
+      const ver={id:"ev_"+uid(),text:body.replace(/\\n/g,"\n"),note:g(r,ci.note)||"İlk sürüm",at};
+      const k=title.toLowerCase();
+      if(!byTitle[k]){byTitle[k]={id:"e_"+uid(),title,topic:g(r,ci.topic),created:at,updated:at,versions:[ver]};essays.push(byTitle[k])}
+      else{byTitle[k].versions.push(ver);byTitle[k].updated=Math.max(byTitle[k].updated,at)}
+    }
+  };
+
+  blocks.forEach(({sec,txt})=>{
+    if(sec==="sents")return parseSentBlock(txt);
+    if(sec==="clouds")return parseCloudBlock(txt);
+    if(sec==="essays")return parseEssayBlock(txt);
+    if(sec==="words")return parseWordBlock(txt);
+    // Auto-detect standalone CSV type from header
+    const fl=(txt.split(/\r?\n/).find(l=>l.trim())||"");
+    const sep=fl.includes("\t")?"\t":(fl.includes(";")&&!fl.includes(","))?";":",";
+    const h0=parseCsvLine(fl,sep).map(normHeader);
+    if(h0.some(h=>h.includes("bulut")||h.includes("cloud"))&&!h0.some(h=>h==="ingilizce"||h==="word"))parseCloudBlock(txt);
+    else if(h0.some(h=>h.includes("deneme")||h.includes("essay")||(h.includes("baslik")&&h0.some(x=>x.includes("metin")||x==="text"))))parseEssayBlock(txt);
+    else if(h0.some(h=>h==="cumle"||h==="sentence")&&!h0.some(h=>h==="ingilizce"||h==="word"||h.includes("ana anlam")))parseSentBlock(txt);
+    else parseWordBlock(txt);
+  });
+
+  if(!words.length&&!sents.length&&!clouds.length&&!essays.length)throw new Error("İçe aktarılacak kayıt bulunamadı");
   const fNames=[...new Set(words.map(w=>w.folderName).filter(Boolean))];
   const folders=fNames.map((name,i)=>{
     const tc=matchThemeClass(name);
-    return {id:"imp_f_"+i,name,color:tc?tc.color:PALETTE[i%PALETTE.length],icon:tc?tc.icon:""};
+    const pNames=[...new Set(words.filter(w=>w.folderName===name&&w.pack).map(w=>w.pack))];
+    const packs=pNames.length?pNames.map((pn,pi)=>({id:"pk_"+i+"_"+pi,name:pn,color:PALETTE[(i+pi)%PALETTE.length],icon:"folder"})):undefined;
+    return {id:"imp_f_"+i,name,color:tc?tc.color:PALETTE[i%PALETTE.length],icon:tc?tc.icon:"",packs};
   });
   const fByName=Object.fromEntries(folders.map(f=>[f.name.toLowerCase(),f.id]));
   words.forEach(w=>{w.folderId=fByName[(w.folderName||"").toLowerCase()]||(folders[0]?folders[0].id:"f1");delete w.folderName});
-  return {kind:"csv",name:filename,data:{folders:folders.length?folders:[{id:"f1",name:"Genel",color:"#3366ff"}],words,sents:[],gtopics:[],clouds:[],essays:[],act,stats:{c:totalOk,w:totalKo}}};
+  return {kind:"csv",name:filename,data:{folders:folders.length?folders:[{id:"f1",name:"Genel",color:"#3366ff"}],words,sents,gtopics,clouds,essays,act,stats:{c:totalOk,w:totalKo}}};
 }
 function analyzeImport(data){
   const exist=new Set(S.words.map(w=>w.en.toLowerCase().trim()));
@@ -3194,6 +3419,7 @@ function mergeImportData(data,updateExisting){
       if(target&&!target.parent)target.parent=wIdMap[n.parent]||nIdMap[n.parent]||null;
     });
     (c.words||[]).forEach(id=>{const nid=wIdMap[id];if(nid&&!ex.words.includes(nid))ex.words.push(nid)});
+    (c.wordNames||[]).forEach(nm=>{const m=wByEn[String(nm||"").toLowerCase().trim()];if(m&&!ex.words.includes(m.id))ex.words.push(m.id)});
     Object.keys(c.kids||{}).forEach(pid=>{const npid=wIdMap[pid]||nIdMap[pid];if(!npid)return;ex.kids[npid]=ex.kids[npid]||[];(c.kids[pid]||[]).forEach(kid=>{const nkid=wIdMap[kid];if(nkid&&!ex.kids[npid].includes(nkid))ex.kids[npid].push(nkid)})});
   });
   const eByTitle={};S.essays.forEach(e=>{eByTitle[e.title.trim().toLowerCase()]=e});
@@ -3227,12 +3453,25 @@ function downloadFile(name,content,mime){
   a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
-function exportCsv(words){
+function exportCsv(words,includeAll=true){
   const q=v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`;
-  const rows=[["İngilizce","Türkçe","Tür","Klasör","Seviye","Örnek Cümle","Eş Anlamlı","Zıt Anlamlı"].map(q).join(",")];
+  const rows=[["İngilizce","Ana anlam","Tüm anlamlar","Tür","Klasör","Paket","Eş anlamlılar","Zıt anlamlılar","V2","V3","V-ing","Örnek cümle","İngilizce tanım","Türkçe tanım","Seviye","Doğru","Yanlış","Yıldızlı","Eklenme tarihi"].map(q).join(",")];
   words.forEach(w=>{
-    rows.push([w.en,w.trs.join(", "),posName(w.pos),(folder(w.folderId)||{}).name||"",w.lv||0,examples(w).map(x=>x.text).join(" | "),w.syn.join(", "),w.ant.join(", ")].map(q).join(","));
+    const vf=w.vf||{};
+    rows.push([w.en,w.trs[0]||"",w.trs.join(" | "),posName(w.pos),(folder(w.folderId)||{}).name||"",w.pack||"",w.syn.join(", "),w.ant.join(", "),vf.v2||"",vf.v3||"",vf.ing||"",examples(w).map(x=>x.text).join(" | "),w.defEn||"",w.defTr||"",w.lv||0,w.ok||0,w.ko||0,w.star?"evet":"",w.at?dk(w.at):""].map(q).join(","));
   });
+  if(includeAll&&S.sents.length){
+    rows.push("","# Cümleler",["Cümle","Çeviri","Zaman","Konu","Tarih"].map(q).join(","));
+    S.sents.forEach(s=>rows.push([s.text,s.tr||"",tenseName(s.tense),(s.topics||[]).map(t=>tname(t)).filter(Boolean).join(", "),s.at?dk(s.at):""].map(q).join(",")));
+  }
+  if(includeAll&&S.clouds.length){
+    rows.push("","# Düşünce Bulutları",["Bulut","Renk","Kelimeler","Notlar"].map(q).join(","));
+    S.clouds.forEach(c=>rows.push([c.name,c.color||"#ec4899",cloudAll(c).map(id=>find(id)?.en).filter(Boolean).join(" | "),(c.notes||[]).map(n=>n.text).filter(Boolean).join(" | ")].map(q).join(",")));
+  }
+  if(includeAll&&S.essays.length){
+    rows.push("","# Denemeler",["Başlık","Konu","Sürüm Notu","Metin","Tarih"].map(q).join(","));
+    S.essays.forEach(e=>(e.versions||[]).forEach(v=>rows.push([e.title,e.topic||"",v.note||"",v.text||"",v.at?dk(v.at):""].map(q).join(","))));
+  }
   return "\uFEFF"+rows.join("\r\n");
 }
 function copyFallback(text){
