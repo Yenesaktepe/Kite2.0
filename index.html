@@ -534,9 +534,11 @@ details.more summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--a
 details.more summary::after{content:"+";font-size:20px;line-height:1}
 details.more[open] summary::after{content:"–"}
 details.more[open]{padding-bottom:4px}
-.imgpick{display:flex;align-items:center;gap:14px;padding:12px;border:1.5px dashed var(--line2);border-radius:18px;margin-bottom:16px;cursor:pointer;color:var(--sub);transition:background .15s}
+.imgpick{display:flex;align-items:center;gap:14px;padding:12px;border:1.5px dashed var(--line2);border-radius:18px;margin-bottom:16px;cursor:pointer;color:var(--sub);transition:background .15s,border-color .15s,transform .15s}
 .imgpick:hover{background:var(--chip)}
-.imgpick>div{flex:1}
+.imgpick.dragover{background:color-mix(in srgb,var(--acc) 10%,var(--card));border-color:var(--acc);border-style:solid;transform:scale(1.01)}
+.wd-hero.dragover{outline:2px dashed var(--acc);outline-offset:-3px;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 14%,transparent)}
+.imgpick>div{flex:1;min-width:0}
 .imgpick b{display:block;color:var(--text);font-size:15px}
 .imgpick small{font-size:13px}
 .imgpick img{width:60px;height:60px;object-fit:cover;border-radius:13px}
@@ -2143,6 +2145,10 @@ function openWord(id){
       if(MINI_WORD_ID===w.id)MINI_WORD_ID=null;
       S.words=S.words.filter(x=>x!==w);S.clouds.forEach(c=>removeFromCloud(c,w.id));S.words.forEach(x=>{if(x.parentId===w.id)x.parentId=null});save();sh.close();toast("Kelime silindi")});
   };
+  bindImageDropPaste(sh,()=> $(".wd-hero",sh.body)||sh.body,u=>{
+    if(!find(w.id))return;
+    w.imgData=u;save();draw();toast("Görsel eklendi");
+  });
   draw();
 }
 function addToCloud(w){
@@ -2156,6 +2162,60 @@ function addToCloud(w){
 
 /* ================= Add / edit form ================= */
 function readImg(file){return new Promise((res,rej)=>{if(!file||!/^image\//.test(file.type))return rej(new Error("type"));const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,560/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.8))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function extractImgFromTransfer(dt,allowPlainUrl){
+  if(!dt)return Promise.resolve(null);
+  const files=dt.files?Array.from(dt.files):[];
+  const imgFile=files.find(f=>/^image\//.test(f.type));
+  if(imgFile)return readImg(imgFile);
+  if(dt.items){
+    for(const it of Array.from(dt.items)){
+      if(it.kind==="file"&&/^image\//.test(it.type)){
+        const f=it.getAsFile();
+        if(f)return readImg(f);
+      }
+    }
+  }
+  const html=dt.getData?dt.getData("text/html"):"";
+  const m=html&&html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  if(m&&/^(data:image\/|https?:\/\/)/i.test(m[1]))return Promise.resolve(m[1]);
+  const uri=(dt.getData?dt.getData("text/uri-list"):"")||(allowPlainUrl&&dt.getData?dt.getData("text/plain"):"");
+  const clean=String(uri||"").split(/\r?\n/).map(s=>s.trim()).find(s=>s&&!s.startsWith("#"))||"";
+  if(/^data:image\//i.test(clean))return Promise.resolve(clean);
+  if(/^https?:\/\/.+\.(png|jpe?g|gif|webp|avif|svg)(\?.*)?$/i.test(clean))return Promise.resolve(clean);
+  return Promise.resolve(null);
+}
+function bindImageDropPaste(sh,getHighlightEl,onImg){
+  let depth=0;
+  const setOver=on=>{const h=typeof getHighlightEl==="function"?getHighlightEl():getHighlightEl;if(h)h.classList.toggle("dragover",!!on)};
+  const onDragEnter=e=>{if(!e.dataTransfer)return;e.preventDefault();depth++;setOver(true)};
+  const onDragOver=e=>{if(!e.dataTransfer)return;e.preventDefault();e.dataTransfer.dropEffect="copy";setOver(true)};
+  const onDragLeave=e=>{depth=Math.max(0,depth-1);if(!depth)setOver(false)};
+  const onDrop=e=>{
+    e.preventDefault();depth=0;setOver(false);
+    extractImgFromTransfer(e.dataTransfer,true).then(u=>{
+      if(u)onImg(u);
+      else toast("Sürüklenen dosya görsel değil");
+    }).catch(()=>toast("Görsel okunamadı"));
+  };
+  sh.body.addEventListener("dragenter",onDragEnter);
+  sh.body.addEventListener("dragover",onDragOver);
+  sh.body.addEventListener("dragleave",onDragLeave);
+  sh.body.addEventListener("drop",onDrop);
+  const onPaste=e=>{
+    if(sh.closed||stack[stack.length-1]!==sh)return;
+    const ae=document.activeElement;
+    const inText=ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.isContentEditable);
+    const dt=e.clipboardData;if(!dt)return;
+    const hasImgFile=(dt.files&&Array.from(dt.files).some(f=>/^image\//.test(f.type)))||(dt.items&&Array.from(dt.items).some(it=>it.kind==="file"&&/^image\//.test(it.type)));
+    if(!hasImgFile&&inText)return;
+    extractImgFromTransfer(dt,!inText).then(u=>{
+      if(u){e.preventDefault();onImg(u)}
+    }).catch(()=>toast("Görsel yapıştırılamadı"));
+  };
+  window.addEventListener("paste",onPaste);
+  const prevClose=sh.onClose;
+  sh.onClose=()=>{window.removeEventListener("paste",onPaste);prevClose&&prevClose()};
+}
 function openForm(w,after,prefill){
   const isNew=!w;
   const d=w||{en:prefill||"",trs:[],pos:"",folderId:WF.startsWith("f:")&&folder(WF.slice(2))?WF.slice(2):S.folders[0].id,syn:[],ant:[],exs:[],vf:{}};
@@ -2181,10 +2241,28 @@ function openForm(w,after,prefill){
     <button class="btn primary lg block" type="submit">${ico("check",18)} ${isNew?"Kelimeyi ekle":"Kaydet"}</button>
   </form>`;
   const fm=$("#f-form",sh.body);
-  const ipaint=()=>{$("#f-ip",sh.body).innerHTML=img?`<img src="${img}" alt=""><div><b>Görsel eklendi</b><small>Değiştirmek için dokun</small></div><button type="button" class="ib sm" id="f-irm" aria-label="Görseli kaldır">${ico("close",16)}</button>`:`<span class="ip-ic">${ico("image",24)}</span><div><b>Görsel ekle</b><small>Kelimeyi hatırlamana yardımcı olur</small></div>`;
-    const rm=$("#f-irm",sh.body);if(rm)rm.onclick=e=>{e.preventDefault();e.stopPropagation();img="";ipaint()}};
+  const ipaint=()=>{
+    const ip=$("#f-ip",sh.body);
+    ip.innerHTML=img
+      ?`<img src="${img}" alt=""><div><b>Görsel eklendi</b><small>Değiştirmek için dokun, sürükle veya yapıştır</small></div><button type="button" class="ib sm" id="f-irm" aria-label="Görseli kaldır">${ico("close",16)}</button>`
+      :`<span class="ip-ic">${ico("image",24)}</span><div><b>Görsel ekle</b><small>Seç, sürükle bırak veya yapıştır (Ctrl/⌘V)</small></div>${navigator.clipboard&&navigator.clipboard.read?`<button type="button" class="btn ghost sm" id="f-ipaste" style="flex:none">Yapıştır</button>`:""}`;
+    const rm=$("#f-irm",sh.body);if(rm)rm.onclick=e=>{e.preventDefault();e.stopPropagation();img="";ipaint()};
+    const pb=$("#f-ipaste",sh.body);
+    if(pb)pb.onclick=async e=>{
+      e.preventDefault();e.stopPropagation();
+      try{
+        const items=await navigator.clipboard.read();
+        for(const it of items){
+          const t=it.types.find(x=>/^image\//.test(x));
+          if(t){const blob=await it.getType(t);const u=await readImg(blob);img=u;ipaint();toast("Görsel yapıştırıldı");return}
+        }
+        toast("Panoda görsel bulunamadı");
+      }catch(_){toast("Görseli Ctrl/⌘V ile yapıştırabilirsin")}
+    };
+  };
   ipaint();
   $("#f-file",sh.body).onchange=e=>{const f=e.target.files[0];e.target.value="";readImg(f).then(u=>{img=u;ipaint()}).catch(()=>toast("Görsel okunamadı"))};
+  bindImageDropPaste(sh,()=>$("#f-ip",sh.body),u=>{img=u;ipaint();toast("Görsel eklendi")});
   const fsel=$("#f-fold",sh.body);let lastF=fsel.value;
   fsel.onchange=()=>{if(fsel.value==="__new"){fsel.value=lastF;folderDialog(null,id=>{fsel.innerHTML=fopts(id);lastF=id})}else lastF=fsel.value};
   const submit=()=>{
