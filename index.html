@@ -183,7 +183,8 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 .fcard:hover{transform:translateY(-4px);box-shadow:0 16px 34px -14px color-mix(in srgb,var(--fc) 42%,transparent),var(--sh)}
 .fcard::before{content:"";position:absolute;inset:0 0 auto;height:96px;background:radial-gradient(240px 96px at 0% 0%,color-mix(in srgb,var(--fc) 20%,transparent),transparent 75%),linear-gradient(180deg,color-mix(in srgb,var(--fc) 10%,transparent),transparent);pointer-events:none}
 .fc-top{display:flex;align-items:center;gap:13px;position:relative}
-.fc-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 75%,#fff),var(--fc));color:#fff;box-shadow:0 12px 22px -10px var(--fc),inset 0 1px 0 rgba(255,255,255,.35);flex:none}
+.fc-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 75%,#fff),var(--fc));color:#fff;box-shadow:0 12px 22px -10px var(--fc),inset 0 1px 0 rgba(255,255,255,.35);flex:none;overflow:hidden}
+.fc-ic img{width:100%;height:100%;object-fit:cover;display:block}
 .fc-top>div{flex:1;min-width:0}
 .fc-top h3{font-size:19.5px;font-weight:800;letter-spacing:-.028em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fc-top small{color:var(--sub);font-size:12.5px;font-weight:700}
@@ -198,6 +199,74 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 .ficons{display:flex;flex-wrap:wrap;gap:8px}
 .fic{width:38px;height:38px;border-radius:11px;background:var(--chip);display:grid;place-items:center;color:var(--sub);transition:background .15s,color .15s,transform .15s}
 .fic.on{background:var(--acc);color:#fff;transform:scale(1.06)}
+
+/* Compact top-bar segmented toggle */
+.top-seg{display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:var(--chip);gap:2px}
+.top-seg button{height:28px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--sub);transition:background .18s,color .18s,box-shadow .18s}
+.top-seg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px -2px rgba(0,0,0,.14)}
+
+/* Duolingo-style Vertical Circular Learning Path (Dosyalar) */
+.path-wrap{display:flex;flex-direction:column;gap:8px;padding:6px 0 18px;max-width:560px;margin:0 auto;position:relative}
+.path-unit{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 0 18px}
+.path-unit:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-6px;width:3px;height:26px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,var(--line2) 0 5px,transparent 5px 10px);border-radius:3px}
+.path-banner{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:24px;background:var(--card);box-shadow:var(--sh);
+  border:1px solid color-mix(in srgb,var(--fc) 18%,var(--line));position:relative;overflow:hidden;cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.path-banner:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px color-mix(in srgb,var(--fc) 45%,transparent),var(--sh)}
+.path-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 100px at 0% 50%,color-mix(in srgb,var(--fc) 18%,transparent),transparent 75%);pointer-events:none}
+.pn-ring{position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center}
+.pn-ring>svg{position:absolute;inset:0;width:100%;height:100%}
+.pn-disc{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;position:relative;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 72%,#fff),var(--fc));
+  box-shadow:0 10px 20px -8px var(--fc),inset 0 2px 0 rgba(255,255,255,.35)}
+.pn-disc img{width:100%;height:100%;object-fit:cover;display:block}
+.pn-info{flex:1;min-width:0;position:relative}
+.pn-step{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--fc);margin-bottom:2px}
+.pn-info h3{font-size:17.5px;font-weight:800;letter-spacing:-.025em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pn-info small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:3px}
+.pn-ctrls{display:flex;flex-direction:column;gap:4px;position:relative;flex:none}
+.pn-ctrl-row{display:flex;gap:4px;justify-content:flex-end}
+.pn-ib{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--chip);color:var(--sub);font-size:12px;font-weight:800;transition:background .15s,color .15s,transform .15s}
+.pn-ib:hover{background:color-mix(in srgb,var(--fc) 16%,var(--chip));color:var(--fc)}
+.pn-ib:active{transform:scale(.9)}
+.pn-ib:disabled{opacity:.3;pointer-events:none}
+.path-subs{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;padding:16px 0 4px;position:relative}
+.path-subs::before{content:"";position:absolute;top:0;bottom:14px;left:50%;width:3px;transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--fc) 38%,var(--line2)) 0 6px,transparent 6px 12px);border-radius:3px}
+.psub-row{position:relative;display:flex;align-items:center;gap:12px;z-index:1;transition:transform .2s}
+.psub-row:nth-child(odd){transform:translateX(-22px)}
+.psub-row:nth-child(even){transform:translateX(22px)}
+.psub-node{display:flex;align-items:center;gap:11px;padding:7px 14px 7px 7px;border-radius:999px;background:var(--card);box-shadow:var(--sh);
+  border:1px solid color-mix(in srgb,var(--pc,var(--fc)) 22%,var(--line));cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s;max-width:min(82vw,340px)}
+.psub-node:hover{transform:scale(1.03);box-shadow:0 12px 24px -12px color-mix(in srgb,var(--pc,var(--fc)) 48%,transparent),var(--sh)}
+.psub-node:active{transform:scale(.97)}
+.psub-ring{position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center}
+.psub-ring>svg{position:absolute;inset:0;width:100%;height:100%}
+.psub-disc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--pc,var(--fc)) 72%,#fff),var(--pc,var(--fc)));
+  box-shadow:0 6px 14px -6px var(--pc,var(--fc))}
+.psub-disc img{width:100%;height:100%;object-fit:cover;display:block}
+.psub-txt{min-width:0;text-align:left}
+.psub-txt b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px}
+.psub-txt small{display:block;font-size:11.5px;font-weight:600;color:var(--sub)}
+.psub-add{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1.5px dashed color-mix(in srgb,var(--fc) 45%,var(--line2));
+  color:var(--sub);font-size:12.5px;font-weight:700;position:relative;z-index:1;transition:border-color .15s,color .15s,transform .15s}
+.psub-add:hover{border-color:var(--fc);color:var(--fc);transform:translateY(-1px)}
+
+/* Home Circular Files Strip */
+.home-path{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.home-path::-webkit-scrollbar{display:none}
+.hp-item{flex:none;width:82px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;transition:transform .18s}
+.hp-item:hover{transform:translateY(-3px)}
+.hp-item:active{transform:scale(.95)}
+.hp-item .pn-ring{width:68px;height:68px}
+.hp-item .pn-disc{width:54px;height:54px}
+.hp-item b{font-size:12px;font-weight:700;line-height:1.2;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+.hp-item small{font-size:11px;font-weight:600;color:var(--sub)}
+
+/* Cover image preview in folder/pack dialog */
+.cov-pick{display:flex;align-items:center;gap:12px}
+.cov-prev{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--fc,var(--acc)) 72%,#fff),var(--fc,var(--acc)));box-shadow:0 8px 16px -8px var(--fc,var(--acc))}
+.cov-prev img{width:100%;height:100%;object-fit:cover;display:block}
 .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mcol{display:flex;flex-direction:column;gap:8px}
 .mcard{min-height:60px;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-weight:700;font-size:14.5px;text-align:center;display:grid;place-items:center;border:2px solid transparent;transition:transform .15s,border-color .15s,background .15s,opacity .25s;word-break:break-word}
@@ -1415,6 +1484,12 @@ function renderHome(v){
   const recent=S.words.slice(-8).reverse();
   const wdots=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return `<i class="${(S.act[dk(d)]||0)?"on":""} ${k===6?"now":""}"></i>`}).join("");
   const wc=wod?fcolor(folder(wod.folderId)):"var(--acc)";
+  const fGroups={};S.words.forEach(w=>{(fGroups[w.folderId]||(fGroups[w.folderId]=[])).push(w)});
+  const homeFiles=S.folders.slice(0,8).map(f=>{
+    const ws=fGroups[f.id]||[],col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
+    const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
+    return `<button class="hp-item" data-hfile="${f.id}" style="--fc:${col}"><div class="pn-ring">${ringSvg(avg/100,30,4)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,22)}</span></div><b>${esc(f.name)}</b><small>${ws.length} kelime</small></button>`;
+  }).join("");
   v.innerHTML=`
   <header class="top home-top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><button class="streak ${st?"lit":""}" id="h-st" aria-label="Gün serisi">${ico("flame",24)}<b>${st}</b></button></header>
   <section class="card hero">
@@ -1426,16 +1501,20 @@ function renderHome(v){
   </section>
   <div class="sec-h sec-plans"><h2>Çalışma planları</h2><button class="linkbtn" data-tab-go="study">Tümü ${ico("chev",14)}</button></div>
   <div class="hscroll">${["fc","qz","sb","clz","wr","ls","mt","tf","sy","sp","dk"].map(k=>modeTile(k)).join("")}</div>
+  ${S.folders.length?`<div class="sec-h"><h2>Dosyalar</h2><button class="linkbtn" id="h-files-all">Tümü ${ico("chev",14)}</button></div>
+  <div class="home-path">${homeFiles}</div>`:""}
   ${wod?`<div class="sec-h sec-wod" style="--wc:${wc}"><h2>Günün kelimesi</h2></div>
   <section class="card wod" data-word="${wod.id}" style="--wc:${wc}"><div class="wod-t"><span class="tag" style="--tc:${wc}">${esc(posName(wod.pos)||(folder(wod.folderId)||{}).name||"")}</span><h3 style="margin-top:8px">${esc(wod.en)}</h3><p>${esc(wod.trs.join(", "))}</p>${ex?`<p class="ex">“${esc(ex.text)}”</p>`:""}</div><button class="ib round acc" data-say="${esc(wod.en)}" aria-label="Dinle" style="width:52px;height:52px">${ico("speaker",24)}</button></section>`:""}
   <div class="sec-h sec-rec"><h2>Son eklenenler</h2><button class="linkbtn" data-tab-go="words">Tümü ${ico("chev",14)}</button></div>
   <div class="chips">${recent.map(w=>`<button class="chip" data-word="${w.id}" style="background:var(--card);box-shadow:var(--sh)">${esc(w.en)} <small>${esc(w.trs[0]||"")}</small></button>`).join("")}</div>`;
   $("#h-go").onclick=quickReview;
   $("#h-st").onclick=()=>triggerFlameFx(st);
+  const hfa=$("#h-files-all",v);if(hfa)hfa.onclick=()=>{FTAB="files";go("folders")};
+  $$("[data-hfile]",v).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.hfile);if(f)openFolderPreview({kind:"folder",folderObj:f})});
 }
 
 /* ================= Folders tab ================= */
-let FQ="",FTAB="folders",FCLS="themes";
+let FQ="",FTAB="folders";
 const THEME_CLASSES=[
   {id:"tc_acad",name:"Academic English, Transitions, Connectors",color:"#ff9500",icon:"book",aliases:["academic","transitions","connectors"]},
   {id:"tc_cog",name:"Cognition, Perception, Communication",color:"#ff3b30",icon:"bulb",aliases:["cognition","perception","communication"]},
@@ -1474,120 +1553,99 @@ const POS_CLASSES=[
   {id:"none",name:"Belirtilmemiş",sub:"Türü henüz seçilmemiş kelimeler",color:"#8e8e93",icon:"folder"}
 ];
 function renderFolders(v){
+  if(FTAB!=="folders"&&FTAB!=="files")FTAB="folders";
   const totalDue=S.words.filter(isDue).length;
-  v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.folders.length} klasör · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>Klasörler</h1></div><button class="btn primary sm" id="f-new">${ico("plus",17)} Yeni</button></header>
-  <div class="search">${ico("search",19)}<input id="f-q" type="search" placeholder="${FTAB==="classes"?"Sınıf veya kelime ara":"Klasör veya kelime ara"}" value="${esc(FQ)}" aria-label="Ara"></div>
-  <div class="seg wide" id="f-tabs" style="margin-bottom:14px">${[["folders","Klasörler"],["classes","Sınıflar"]].map(([k,n])=>`<button class="${FTAB===k?"on":""}" data-ftab="${k}">${n}</button>`).join("")}</div>
-  <div id="f-sub"></div>
+  v.innerHTML=`<header class="top" style="align-items:center;gap:10px;flex-wrap:wrap">
+    <div style="flex:1;min-width:140px"><p class="eyebrow">${S.folders.length} ${FTAB==="files"?"dosya":"klasör"} · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>${FTAB==="files"?"Dosyalar":"Klasörler"}</h1></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="top-seg" id="f-tabs" role="tablist">${[["folders","Klasörler"],["files","Dosyalar"]].map(([k,n])=>`<button role="tab" class="${FTAB===k?"on":""}" data-ftab="${k}">${n}</button>`).join("")}</div>
+      <button class="btn primary sm" id="f-new">${ico("plus",16)} Yeni</button>
+    </div>
+  </header>
+  <div class="search">${ico("search",19)}<input id="f-q" type="search" placeholder="${FTAB==="files"?"Dosya, alt dosya veya kelime ara":"Klasör veya kelime ara"}" value="${esc(FQ)}" aria-label="Ara"></div>
   <div id="f-list"></div>`;
   $("#f-new").onclick=()=>folderDialog(null,()=>renderFolders(v));
-  $("#f-q").oninput=e=>{FQ=e.target.value;drawFolders()};
-  $$("[data-ftab]",v).forEach(b=>b.onclick=()=>{FTAB=b.dataset.ftab;$$("[data-ftab]",v).forEach(x=>x.classList.toggle("on",x===b));const inp=$("#f-q",v);if(inp)inp.placeholder=FTAB==="classes"?"Sınıf veya kelime ara":"Klasör veya kelime ara";drawFolders()});
+  $("#f-q").oninput=debounce(e=>{FQ=e.target.value;drawFolders()},80);
+  $$("[data-ftab]",v).forEach(b=>b.onclick=()=>{FTAB=b.dataset.ftab;renderFolders(v)});
   drawFolders();
 }
 function drawFolders(){
   const q=FQ.trim().toLowerCase();
-  const sub=$("#f-sub"),box=$("#f-list");
-  if(FTAB==="classes"){
-    sub.innerHTML=`<div class="fchips" style="margin-bottom:12px"><button class="fc ${FCLS==="themes"?"on":""}" data-fcls="themes">Konu Sınıfları <span class="n">${THEME_CLASSES.length}</span></button><button class="fc ${FCLS==="pos"?"on":""}" data-fcls="pos">Sözcük Türleri <span class="n">${POS_CLASSES.length-1}</span></button></div>`;
-    $$("[data-fcls]",sub).forEach(b=>b.onclick=()=>{FCLS=b.dataset.fcls;drawFolders()});
-    if(FCLS==="themes"){
-      let items=THEME_CLASSES.map(tc=>{
-        const f=themeFolderFor(tc);
-        const ws=f?S.words.filter(w=>w.folderId===f.id):[];
-        const due=ws.filter(isDue).length;
-        const master=ws.filter(w=>(w.lv||0)>=7).length;
-        const stars=ws.filter(w=>w.star).length;
-        const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
-        return {tc,f,ws,due,master,stars,avg};
-      });
-      if(q)items=items.filter(x=>x.tc.name.toLowerCase().includes(q)||x.ws.some(w=>(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)));
-      if(!items.length){box.innerHTML=empty("Sonuç bulunamadı.","search");return}
-      box.innerHTML=`<div class="fgrid">${items.map(({tc,f,ws,due,master,stars,avg})=>{
-        const col=f?fcolor(f):tc.color,ic=f&&f.icon&&ICONS[f.icon]?f.icon:tc.icon;
-        return `<article class="fcard" data-tprev="${tc.id}" style="--fc:${col};cursor:pointer">
-          <div class="fc-top"><span class="fc-ic">${ico(ic,24)}</span><div><h3>${esc(tc.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div></div>
-          <div class="fc-stats">
-            ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${ws.length?"Güncel":"Hazır sınıf"}</span>`}
-            ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
-          </div>
-          <div class="fc-prog"><div class="pbar"><i style="width:${avg}%;background:${col}"></i></div><span>%${avg}</span></div>
-          <div class="fc-words">${ws.slice(0,4).map(w=>`<button class="chip" data-word="${w.id}">${esc(w.en)}</button>`).join("")}${ws.length>4?`<span class="chip" style="background:transparent;color:var(--sub)">+${ws.length-4}</span>`:""}${!ws.length?`<span class="sub" style="font-size:13px">Dosya yüklendiğinde otomatik eşlenir</span>`:""}</div>
-          <div class="fc-acts">
-            <button class="btn primary sm" data-tstudy="${tc.id}" ${ws.length?"":"disabled"}>${ico("play",14)} Çalış</button>
-            <button class="btn ghost sm" data-topen="${tc.id}" ${f?"":"disabled"}>${ico("book",14)} Kelimeler</button>
-            <button class="btn ghost sm" data-tadd="${tc.id}">${ico("plus",14)} Ekle</button>
-          </div>
-        </article>`;
-      }).join("")}</div>`;
-      const ensureThemeFolder=tid=>{
-        const tc=THEME_CLASSES.find(x=>x.id===tid);if(!tc)return null;
-        let f=themeFolderFor(tc);
-        if(!f){f={id:uid(),name:tc.name,color:tc.color,icon:tc.icon};S.folders.push(f);save()}
-        return f;
-      };
-      $$("[data-tprev]",box).forEach(card=>card.onclick=e=>{
-        if(e.target.closest("button"))return;
-        const tc=THEME_CLASSES.find(x=>x.id===card.dataset.tprev);if(!tc)return;
-        const f=themeFolderFor(tc);
-        openFolderPreview({kind:"theme",tc,folderObj:f});
-      });
-      $$("[data-tstudy]",box).forEach(b=>b.onclick=()=>{const f=ensureThemeFolder(b.dataset.tstudy);if(!f)return;S.settings.src="f:"+f.id;save();openModeSetup("fc")});
-      $$("[data-topen]",box).forEach(b=>b.onclick=()=>{const f=ensureThemeFolder(b.dataset.topen);if(!f)return;WF="f:"+f.id;go("words")});
-      $$("[data-tadd]",box).forEach(b=>b.onclick=()=>{const f=ensureThemeFolder(b.dataset.tadd);if(!f)return;WF="f:"+f.id;openForm(null,drawFolders)});
-      return;
-    }
-    let items=POS_CLASSES.map(c=>{
-      const ws=poolOf("p:"+c.id);
-      const due=ws.filter(isDue).length;
-      const master=ws.filter(w=>(w.lv||0)>=7).length;
-      const stars=ws.filter(w=>w.star).length;
-      const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
-      return {c,ws,due,master,stars,avg};
-    }).filter(x=>x.ws.length>0||(x.c.id!=="none"&&!q));
-    if(q)items=items.filter(x=>x.c.name.toLowerCase().includes(q)||x.c.sub.toLowerCase().includes(q)||x.ws.some(w=>(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)));
-    if(!items.length){box.innerHTML=empty("Sonuç bulunamadı.","search");return}
-    box.innerHTML=`<div class="fgrid">${items.map(({c,ws,due,master,stars,avg})=>`<article class="fcard" data-pprev="${c.id}" style="--fc:${c.color};cursor:pointer">
-      <div class="fc-top"><span class="fc-ic">${ico(c.icon,24)}</span><div><h3>${esc(c.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div></div>
-      <div class="fc-stats">
-        ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">Güncel</span>`}
-        ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
-      </div>
-      <div class="fc-prog"><div class="pbar"><i style="width:${avg}%;background:${c.color}"></i></div><span>%${avg}</span></div>
-      <div class="fc-words">${ws.slice(0,4).map(w=>`<button class="chip" data-word="${w.id}">${esc(w.en)}</button>`).join("")}${ws.length>4?`<span class="chip" style="background:transparent;color:var(--sub)">+${ws.length-4}</span>`:""}${!ws.length?`<span class="sub" style="font-size:13px">${esc(c.sub)}</span>`:""}</div>
-      <div class="fc-acts">
-        <button class="btn primary sm" data-pstudy="${c.id}" ${ws.length?"":"disabled"}>${ico("play",14)} Çalış</button>
-        <button class="btn ghost sm" data-popen="${c.id}" ${ws.length?"":"disabled"}>${ico("book",14)} Kelimeler</button>
-      </div>
-    </article>`).join("")}</div>`;
-    $$("[data-pprev]",box).forEach(card=>card.onclick=e=>{
-      if(e.target.closest("button"))return;
-      const pc=POS_CLASSES.find(x=>x.id===card.dataset.pprev);if(!pc)return;
-      openFolderPreview({kind:"pos",pc});
-    });
-    $$("[data-pstudy]",box).forEach(b=>b.onclick=()=>{S.settings.src="p:"+b.dataset.pstudy;save();openModeSetup("fc")});
-    $$("[data-popen]",box).forEach(b=>b.onclick=()=>{WF="p:"+b.dataset.popen;go("words")});
-    return;
-  }
-  sub.innerHTML="";
+  const box=$("#f-list");
+  const byFolder={};
+  S.words.forEach(w=>{(byFolder[w.folderId]||(byFolder[w.folderId]=[])).push(w)});
   let items=S.folders.map((f,idx)=>{
-    const ws=S.words.filter(w=>w.folderId===f.id);
+    const ws=byFolder[f.id]||[];
     const due=ws.filter(isDue).length;
     const master=ws.filter(w=>(w.lv||0)>=7).length;
     const stars=ws.filter(w=>w.star).length;
     const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
-    return {f,idx,ws,due,master,stars,avg};
+    const packs=folderPacksOf(f);
+    return {f,idx,ws,due,master,stars,avg,packs};
   });
-  if(q)items=items.filter(x=>x.f.name.toLowerCase().includes(q)||x.ws.some(w=>(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)));
-  if(!items.length){box.innerHTML=empty(q?"Sonuç bulunamadı.":"Henüz klasör yok.","folder");return}
-  box.innerHTML=`<div class="fgrid">${items.map(({f,ws,due,master,stars,avg})=>{
+  if(q)items=items.filter(x=>x.f.name.toLowerCase().includes(q)||x.packs.some(p=>p.name.toLowerCase().includes(q))||x.ws.some(w=>(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)));
+  if(!items.length){box.innerHTML=empty(q?"Sonuç bulunamadı.":"Henüz dosya yok.","folder");return}
+
+  if(FTAB==="files"){
+    box.innerHTML=`<div class="path-wrap">${items.map(({f,idx,ws,due,master,avg,packs},stepNo)=>{
+      const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
+      const subHtml=packs.map((p,pi)=>{
+        const pws=ws.filter(w=>w.pack===p.name);
+        const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
+        const pcol=p.color||col,pic=p.icon&&ICONS[p.icon]?p.icon:ic;
+        return `<div class="psub-row">
+          <div class="psub-node" data-pprev-f="${f.id}" data-pprev-p="${esc(p.name)}" style="--pc:${pcol};--fc:${col}" role="button" tabindex="0">
+            <div class="psub-ring">${ringSvg(pavg/100,23,3.5)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,18)}</span></div>
+            <div class="psub-txt"><b>${esc(p.name)}</b><small>${pws.length} kelime · %${pavg}</small></div>
+            <button type="button" class="pn-ib" data-ped-f="${f.id}" data-ped-i="${pi}" aria-label="Alt dosyayı düzenle" title="Düzenle">${ico("pen",13)}</button>
+            <button type="button" class="pn-ib" data-pmv-f="${f.id}" data-pmv-i="${pi}" data-pmv-d="-1" ${pi===0?"disabled":""} aria-label="Yukarı taşı" title="Yukarı">↑</button>
+            <button type="button" class="pn-ib" data-pmv-f="${f.id}" data-pmv-i="${pi}" data-pmv-d="1" ${pi===packs.length-1?"disabled":""} aria-label="Aşağı taşı" title="Aşağı">↓</button>
+          </div>
+        </div>`;
+      }).join("");
+      return `<section class="path-unit" style="--fc:${col}">
+        <div class="path-banner" data-fprev="${f.id}" role="button" tabindex="0">
+          <div class="pn-ring">${ringSvg(avg/100,34,4.5)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,24)}</span></div>
+          <div class="pn-info">
+            <span class="pn-step">Bölüm ${stepNo+1}${due?` · ${due} tekrar`:""}</span>
+            <h3>${esc(f.name)}</h3>
+            <small>${ws.length} kelime · %${avg} ustalık${packs.length?` · ${packs.length} alt dosya`:""}</small>
+          </div>
+          <div class="pn-ctrls">
+            <div class="pn-ctrl-row">
+              <button type="button" class="pn-ib" data-fmv="${idx}" data-fd="-1" ${idx===0?"disabled":""} aria-label="Yukarı taşı" title="Yukarı">↑</button>
+              <button type="button" class="pn-ib" data-fmv="${idx}" data-fd="1" ${idx===S.folders.length-1?"disabled":""} aria-label="Aşağı taşı" title="Aşağı">↓</button>
+            </div>
+            <div class="pn-ctrl-row">
+              <button type="button" class="pn-ib" data-pnew="${f.id}" aria-label="Alt dosya ekle" title="Alt dosya ekle">${ico("plus",14)}</button>
+              <button type="button" class="pn-ib" data-fed="${f.id}" aria-label="Düzenle" title="Düzenle">${ico("pen",13)}</button>
+            </div>
+          </div>
+        </div>
+        <div class="path-subs">
+          ${subHtml}
+          <button type="button" class="psub-add" data-pnew="${f.id}">${ico("plus",14)} Alt dosya ekle</button>
+        </div>
+      </section>`;
+    }).join("")}</div>`;
+    $$("[data-fprev]",box).forEach(el=>el.onclick=e=>{if(e.target.closest("button"))return;const f=folder(el.dataset.fprev);if(f)openFolderPreview({kind:"folder",folderObj:f})});
+    $$("[data-pprev-f]",box).forEach(el=>el.onclick=e=>{if(e.target.closest("button"))return;const f=folder(el.dataset.pprevF);if(f)openFolderPreview({kind:"folder",folderObj:f,initialPack:el.dataset.pprevP})});
+    $$("[data-fed]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();folderDialog(folder(b.dataset.fed))});
+    $$("[data-pnew]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();packDialog(folder(b.dataset.pnew),null)});
+    $$("[data-ped-f]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.pedF);const pk=f&&folderPacksOf(f)[+b.dataset.pedI];if(f&&pk)packDialog(f,pk)});
+    $$("[data-fmv]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();moveFolder(+b.dataset.fmv,+b.dataset.fd)});
+    $$("[data-pmv-f]",box).forEach(b=>b.onclick=e=>{e.stopPropagation();const f=folder(b.dataset.pmvF);if(f)movePack(f,+b.dataset.pmvI,+b.dataset.pmvD)});
+    return;
+  }
+
+  box.innerHTML=`<div class="fgrid">${items.map(({f,ws,due,master,stars,avg,packs})=>{
     const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
     return `<article class="fcard" data-fprev="${f.id}" style="--fc:${col};cursor:pointer">
-      <div class="fc-top"><span class="fc-ic">${ico(ic,24)}</span><div><h3>${esc(f.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div><button class="ib sm" data-fed="${f.id}" aria-label="Düzenle">${ico("pen",16)}</button></div>
+      <div class="fc-top"><span class="fc-ic">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,24)}</span><div><h3>${esc(f.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div><button class="ib sm" data-fed="${f.id}" aria-label="Düzenle">${ico("pen",16)}</button></div>
       <div class="fc-stats">
         ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">Güncel</span>`}
         ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
-        ${Array.isArray(f.packs)&&f.packs.length?`<span class="tag plain">${f.packs.length} alt başlık</span>`:""}
+        ${packs.length?`<span class="tag plain">${packs.length} alt dosya</span>`:""}
       </div>
       <div class="fc-prog"><div class="pbar"><i style="width:${avg}%;background:${col}"></i></div><span>%${avg}</span></div>
       <div class="fc-words">${ws.slice(0,4).map(w=>`<button class="chip" data-word="${w.id}">${esc(w.en)}</button>`).join("")}${ws.length>4?`<span class="chip" style="background:transparent;color:var(--sub)">+${ws.length-4}</span>`:""}${!ws.length?`<span class="sub" style="font-size:13px">Boş klasör</span>`:""}</div>
@@ -1608,60 +1666,71 @@ function drawFolders(){
   $$("[data-fopen]",box).forEach(b=>b.onclick=()=>{WF="f:"+b.dataset.fopen;go("words")});
   $$("[data-fadd]",box).forEach(b=>b.onclick=()=>{WF="f:"+b.dataset.fadd;openForm(null,drawFolders)});
 }
-function openFolderPreview({kind,folderObj,tc,pc}){
+function openFolderPreview({kind,folderObj,tc,pc,initialPack}){
   const sh=openSheet({title:""});
-  let pq="",ppack="all";
+  let pq="",ppack=initialPack||"all";
   const resolve=()=>{
     if(kind==="pos"){
       const ws=poolOf("p:"+pc.id);
-      return {title:pc.name,theme:"Sözcük Türü · "+pc.sub,col:pc.color,ic:pc.icon,ws,src:"p:"+pc.id,f:null};
+      return {title:pc.name,theme:"Sözcük Türü · "+pc.sub,col:pc.color,ic:pc.icon,img:"",ws,src:"p:"+pc.id,f:null,packs:[]};
     }
     const f=kind==="folder"?folder(folderObj.id):(themeFolderFor(tc)||folderObj);
     const title=f?f.name:(tc?tc.name:"Klasör");
     const col=f?fcolor(f):(tc?tc.color:"var(--acc)");
     const ic=f&&f.icon&&ICONS[f.icon]?f.icon:(tc?tc.icon:"folder");
+    const img=f&&f.imgData?f.imgData:"";
     const ws=f?S.words.filter(w=>w.folderId===f.id):[];
-    const theme=kind==="theme"?"Konu Sınıfı":"Klasör";
-    return {title,theme,col,ic,ws,src:f?"f:"+f.id:null,f};
+    const packs=f?folderPacksOf(f):[];
+    const theme=kind==="theme"?"Konu Sınıfı":"Dosya & Klasör";
+    return {title,theme,col,ic,img,ws,src:f?"f:"+f.id:null,f,packs};
   };
   const draw=()=>{
-    const {title,theme,col,ic,ws,src,f}=resolve();
-    const due=ws.filter(isDue).length,master=ws.filter(w=>(w.lv||0)>=7).length,stars=ws.filter(w=>w.star).length;
-    const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
-    const packNames=[...new Set(ws.map(w=>String(w.pack||"").trim()).filter(Boolean))];
-    if(ppack!=="all"&&!packNames.includes(ppack))ppack="all";
-    sh.setTitle(title);
-    if(f)sh.setAction("Düzenle",()=>folderDialog(f,draw));
+    const {title,theme,col,ic,img,ws,src,f,packs}=resolve();
+    const activePackObj=ppack!=="all"?packs.find(p=>p.name===ppack):null;
+    if(ppack!=="all"&&!activePackObj)ppack="all";
+    const viewWs=activePackObj?ws.filter(w=>w.pack===activePackObj.name):ws;
+    const due=viewWs.filter(isDue).length,master=viewWs.filter(w=>(w.lv||0)>=7).length,stars=viewWs.filter(w=>w.star).length;
+    const avg=viewWs.length?Math.round(viewWs.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(viewWs.length*10)*100):0;
+    const hCol=activePackObj&&activePackObj.color?activePackObj.color:col;
+    const hIc=activePackObj&&activePackObj.icon&&ICONS[activePackObj.icon]?activePackObj.icon:ic;
+    const hImg=activePackObj&&activePackObj.imgData?activePackObj.imgData:img;
+    const hTitle=activePackObj?activePackObj.name:title;
+    const hTheme=activePackObj?`${title} · Alt dosya`:theme;
+    sh.setTitle(hTitle);
+    if(activePackObj&&f)sh.setAction("Düzenle",()=>packDialog(f,activePackObj,np=>{ppack=np?np.name:"all";draw()}));
+    else if(f)sh.setAction("Düzenle",()=>folderDialog(f,draw));
     else sh.setAction("",null);
     sh.body.innerHTML=`
-      <div class="wd-hero" style="--fc:${col}">
-        <div class="wd-top"><span class="tag" style="--tc:${col};gap:5px">${ico(ic,13)} ${esc(theme)}</span>${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${ws.length?"Güncel":"Boş"}</span>`}${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}${stars?`<span class="tag plain">${stars} ★</span>`:""}</div>
+      <div class="wd-hero" style="--fc:${hCol}">
+        <div class="wd-top"><span class="tag" style="--tc:${hCol};gap:5px">${ico(hIc,13)} ${esc(hTheme)}</span>${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${viewWs.length?"Güncel":"Boş"}</span>`}${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}${stars?`<span class="tag plain">${stars} ★</span>`:""}</div>
         <div style="display:flex;align-items:center;gap:14px;margin-top:14px;position:relative">
-          <span class="fc-ic" style="--fc:${col}">${ico(ic,24)}</span>
-          <div style="flex:1;min-width:0"><h2 style="font-size:clamp(22px,5vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(title)}</h2><p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${ws.length} kelime · %${avg} ustalık</p></div>
+          <div class="pn-ring" style="--fc:${hCol};width:66px;height:66px">${ringSvg(avg/100,29,4)}<span class="pn-disc" style="width:52px;height:52px">${hImg?`<img src="${hImg}" alt="">`:ico(hIc,22)}</span></div>
+          <div style="flex:1;min-width:0"><h2 style="font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(hTitle)}</h2><p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${viewWs.length} kelime · %${avg} ustalık</p></div>
         </div>
-        <div class="lvbar"><div class="lvb"><i style="width:${Math.max(ws.length?4:0,avg)}%;background:${col}"></i></div><span>%${avg}</span></div>
+        <div class="lvbar"><div class="lvb"><i style="width:${Math.max(viewWs.length?4:0,avg)}%;background:${hCol}"></i></div><span>%${avg}</span></div>
         <div style="display:flex;gap:8px;margin-top:14px;position:relative">
-          <button class="btn primary sm" id="fp-study" style="flex:1;background:${col};box-shadow:0 8px 18px -8px ${col}" ${ws.length?"":"disabled"}>${ico("play",15)} Çalış</button>
+          <button class="btn primary sm" id="fp-study" style="flex:1;background:${hCol};box-shadow:0 8px 18px -8px ${hCol}" ${viewWs.length?"":"disabled"}>${ico("play",15)} Çalış</button>
           ${kind!=="pos"?`<button class="btn ghost sm" id="fp-add" style="flex:1">${ico("plus",15)} Kelime Ekle</button>`:""}
           <button class="btn ghost sm" id="fp-open" style="flex:1" ${src?"":"disabled"}>${ico("book",15)} Tümünü Gör</button>
         </div>
       </div>
-      ${packNames.length?`<div class="fchips" id="fp-packs" style="margin-bottom:10px"><button class="fc ${ppack==="all"?"on":""}" data-fpk="all">Tümü <span class="n">${ws.length}</span></button>${packNames.map(pn=>`<button class="fc ${ppack===pn?"on":""}" data-fpk="${esc(pn)}">${esc(pn)} <span class="n">${ws.filter(w=>w.pack===pn).length}</span></button>`).join("")}</div>`:""}
-      ${ws.length>5?`<div class="search" style="margin-bottom:12px">${ico("search",18)}<input id="fp-q" type="search" placeholder="Bu klasörde ara" value="${esc(pq)}" aria-label="Bu klasörde ara"></div>`:""}
+      ${f?`<div class="fchips" id="fp-packs" style="margin-bottom:10px"><button class="fc ${ppack==="all"?"on":""}" data-fpk="all">Tümü <span class="n">${ws.length}</span></button>${packs.map(p=>`<button class="fc ${ppack===p.name?"on":""}" data-fpk="${esc(p.name)}"><i class="dot" style="--dc:${p.color||col}"></i>${esc(p.name)} <span class="n">${ws.filter(w=>w.pack===p.name).length}</span></button>`).join("")}<button class="fc" id="fp-pnew">${ico("plus",14)} Alt dosya</button></div>`:""}
+      ${activePackObj&&f?`<div class="fedit" style="margin:-2px 0 10px"><button class="linkbtn" id="fp-ped">${ico("pen",14)} “${esc(activePackObj.name)}” alt dosyasını yeniden adlandır / görsel ekle</button></div>`:""}
+      ${viewWs.length>5?`<div class="search" style="margin-bottom:12px">${ico("search",18)}<input id="fp-q" type="search" placeholder="Bu listede ara" value="${esc(pq)}" aria-label="Bu listede ara"></div>`:""}
       <div id="fp-list"></div>`;
     const drawList=()=>{
       const q=pq.trim().toLowerCase();
-      let list=ws.slice().reverse();
-      if(ppack!=="all")list=list.filter(w=>w.pack===ppack);
+      let list=viewWs.slice().reverse();
       if(q)list=list.filter(w=>(w.en+" "+w.trs.join(" ")+" "+w.syn.join(" ")).toLowerCase().includes(q));
-      mountChunkedList($("#fp-list",sh.body),list,wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",ic),`${list.length} kelime`);
+      mountChunkedList($("#fp-list",sh.body),list,wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",hIc),`${list.length} kelime`);
     };
-    const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon};S.folders.push(nf);save();return nf}return null};
+    const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon,packs:[]};S.folders.push(nf);save();return nf}return null};
     $("#fp-study",sh.body).onclick=()=>{const useSrc=src||(ensureF()?"f:"+ensureF().id:null);if(!useSrc)return;S.settings.src=useSrc;save();sh.close();openModeSetup("fc")};
     const addBtn=$("#fp-add",sh.body);if(addBtn)addBtn.onclick=()=>{const tf=ensureF();if(!tf)return;WF="f:"+tf.id;openForm(null,draw)};
     $("#fp-open",sh.body).onclick=()=>{if(!src)return;WF=src;sh.close();go("words")};
-    $$("[data-fpk]",sh.body).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;$$("[data-fpk]",sh.body).forEach(x=>x.classList.toggle("on",x===b));drawList()});
+    $$("[data-fpk]",sh.body).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;draw()});
+    const pnew=$("#fp-pnew",sh.body);if(pnew&&f)pnew.onclick=()=>packDialog(f,null,np=>{if(np)ppack=np.name;draw()});
+    const ped=$("#fp-ped",sh.body);if(ped&&f&&activePackObj)ped.onclick=()=>packDialog(f,activePackObj,np=>{ppack=np?np.name:"all";draw()});
     const qi=$("#fp-q",sh.body);if(qi)qi.oninput=debounce(e=>{pq=e.target.value;drawList()},80);
     drawList();
   };
@@ -1774,17 +1843,106 @@ function drawWL(){
   mountChunkedList($("#w-l"),ws,wrow,emptyHtml,`${ws.length} kelime`);
   const qa=$("#w-qa");if(qa)qa.onclick=()=>openForm(null,null,WQ.trim());
 }
+function compressCoverImg(file,cb){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const sz=200,c=document.createElement("canvas");c.width=sz;c.height=sz;
+      const ctx=c.getContext("2d");
+      const m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
+      ctx.drawImage(img,sx,sy,m,m,0,0,sz,sz);
+      cb(c.toDataURL("image/jpeg",0.82));
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+function folderPacksOf(f){
+  if(!f)return [];
+  const list=Array.isArray(f.packs)?f.packs.slice():[];
+  const names=new Set(list.map(p=>String(p.name||"").toLowerCase().trim()));
+  S.words.forEach(w=>{
+    if(w.folderId!==f.id)return;
+    const pn=String(w.pack||"").trim();
+    if(pn&&!names.has(pn.toLowerCase())){
+      names.add(pn.toLowerCase());
+      list.push({id:"pk_"+uid(),name:pn,color:fcolor(f),icon:f.icon||"folder",imgData:""});
+    }
+  });
+  f.packs=list;
+  return list;
+}
+function moveFolder(idx,delta){
+  const ni=idx+delta;
+  if(ni<0||ni>=S.folders.length)return;
+  const t=S.folders[idx];S.folders[idx]=S.folders[ni];S.folders[ni]=t;
+  save();refresh();
+}
+function movePack(f,idx,delta){
+  const list=folderPacksOf(f);
+  const ni=idx+delta;
+  if(ni<0||ni>=list.length)return;
+  const t=list[idx];list[idx]=list[ni];list[ni]=t;
+  f.packs=list;save();refresh();
+}
 function folderDialog(f,cb){
   let col=f?fcolor(f):PALETTE[S.folders.length%PALETTE.length];
   let ic=f&&f.icon&&ICONS[f.icon]?f.icon:"folder";
+  let img=f&&f.imgData?f.imgData:"";
+  const prevHtml=()=>img?`<img src="${img}" alt="">`:ico(ic,24);
   dialog({title:f?"Klasörü düzenle":"Yeni klasör",ok:"Kaydet",
-    body:`<label class="fld"><span>Klasör adı</span><input id="d-n" maxlength="40" value="${f?esc(f.name):""}" placeholder="Örn. Seyahat"></label>
+    body:`<label class="fld"><span>Klasör / Dosya adı</span><input id="d-n" maxlength="60" value="${f?esc(f.name):""}" placeholder="Örn. Seyahat"></label>
+      <div class="fld"><span>Kapak görseli (dairesel)</span><div class="cov-pick"><div class="cov-prev" id="d-prev" style="--fc:${col}">${prevHtml()}</div><input type="file" id="d-img" accept="image/*" hidden><label class="btn ghost sm" for="d-img">${ico("image",15)} Görsel seç</label><button type="button" class="btn ghost sm" id="d-img-x" style="${img?"":"display:none"}">Kaldır</button></div></div>
       <div class="fld"><span>Simge</span><div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===ic?"on":""}" data-fic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div></div>
       <div class="fld"><span>Renk</span>${colorRow(col)}</div>${f&&S.folders.length>1?`<button type="button" class="linkbtn danger" id="d-del">${ico("trash",16)} Klasörü sil</button>`:""}`,
-    onMount(el){bindColors(el,c=>col=c);$$("[data-fic]",el).forEach(b=>b.onclick=()=>{ic=b.dataset.fic;$$("[data-fic]",el).forEach(x=>x.classList.toggle("on",x===b))});
+    onMount(el){
+      const upd=()=>{const p=$("#d-prev",el);if(p){p.style.setProperty("--fc",col);p.innerHTML=prevHtml()}const x=$("#d-img-x",el);if(x)x.style.display=img?"":"none"};
+      bindColors(el,c=>{col=c;upd()});
+      $$("[data-fic]",el).forEach(b=>b.onclick=()=>{ic=b.dataset.fic;$$("[data-fic]",el).forEach(x=>x.classList.toggle("on",x===b));upd()});
+      $("#d-img",el).onchange=e=>compressCoverImg(e.target.files[0],url=>{img=url;upd()});
+      $("#d-img-x",el).onclick=()=>{img="";upd()};
       const d=$("#d-del",el);if(d)d.onclick=()=>{el.remove();confirmBox("Klasör silinsin mi?","İçindeki kelimeler başka bir klasöre taşınır.","Sil",()=>{const to=S.folders.find(x=>x.id!==f.id);S.words.forEach(w=>{if(w.folderId===f.id)w.folderId=to.id});S.folders=S.folders.filter(x=>x!==f);WF="all";save();refresh();toast("Klasör silindi")})}},
     onOk(el){const n=$("#d-n",el).value.trim();if(!n){toast("Klasör adı yazın");return false}
-      if(f){f.name=n;f.color=col;f.icon=ic}else{f={id:uid(),name:n,color:col,icon:ic};S.folders.push(f)}save();cb&&cb(f.id);refresh()}});
+      if(f){f.name=n;f.color=col;f.icon=ic;f.imgData=img}else{f={id:uid(),name:n,color:col,icon:ic,imgData:img,packs:[]};S.folders.push(f)}save();cb&&cb(f.id);refresh()}});
+}
+function packDialog(f,p,cb){
+  if(!f)return;
+  const list=folderPacksOf(f);
+  let col=p&&p.color?p.color:fcolor(f);
+  let ic=p&&p.icon&&ICONS[p.icon]?p.icon:(f.icon&&ICONS[f.icon]?f.icon:"folder");
+  let img=p&&p.imgData?p.imgData:"";
+  const prevHtml=()=>img?`<img src="${img}" alt="">`:ico(ic,24);
+  dialog({title:p?"Alt dosyayı düzenle":"Yeni alt dosya",ok:"Kaydet",
+    body:`<label class="fld"><span>Alt dosya adı</span><input id="dp-n" maxlength="60" value="${p?esc(p.name):""}" placeholder="Örn. Temel Duygular"></label>
+      <div class="fld"><span>Kapak görseli (dairesel)</span><div class="cov-pick"><div class="cov-prev" id="dp-prev" style="--fc:${col}">${prevHtml()}</div><input type="file" id="dp-img" accept="image/*" hidden><label class="btn ghost sm" for="dp-img">${ico("image",15)} Görsel seç</label><button type="button" class="btn ghost sm" id="dp-img-x" style="${img?"":"display:none"}">Kaldır</button></div></div>
+      <div class="fld"><span>Simge</span><div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===ic?"on":""}" data-fic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div></div>
+      <div class="fld"><span>Renk</span>${colorRow(col)}</div>${p?`<button type="button" class="linkbtn danger" id="dp-del">${ico("trash",16)} Alt dosyayı sil</button>`:""}`,
+    onMount(el){
+      const upd=()=>{const pr=$("#dp-prev",el);if(pr){pr.style.setProperty("--fc",col);pr.innerHTML=prevHtml()}const x=$("#dp-img-x",el);if(x)x.style.display=img?"":"none"};
+      bindColors(el,c=>{col=c;upd()});
+      $$("[data-fic]",el).forEach(b=>b.onclick=()=>{ic=b.dataset.fic;$$("[data-fic]",el).forEach(x=>x.classList.toggle("on",x===b));upd()});
+      $("#dp-img",el).onchange=e=>compressCoverImg(e.target.files[0],url=>{img=url;upd()});
+      $("#dp-img-x",el).onclick=()=>{img="";upd()};
+      const d=$("#dp-del",el);if(d)d.onclick=()=>{el.remove();confirmBox("Alt dosya silinsin mi?","İçindeki kelimeler silinmez, ana klasörde kalır.","Sil",()=>{
+        const oldName=p.name;
+        f.packs=list.filter(x=>x!==p);
+        S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName)w.pack=""});
+        save();cb&&cb(null);refresh();toast("Alt dosya silindi");
+      })}},
+    onOk(el){
+      const n=$("#dp-n",el).value.trim();if(!n){toast("Alt dosya adı yazın");return false}
+      if(p){
+        const oldName=p.name;
+        p.name=n;p.color=col;p.icon=ic;p.imgData=img;
+        if(oldName!==n)S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName)w.pack=n});
+      }else{
+        p={id:"pk_"+uid(),name:n,color:col,icon:ic,imgData:img};
+        list.push(p);f.packs=list;
+      }
+      save();cb&&cb(p);refresh();toast(p?"Alt dosya kaydedildi":"");
+    }});
 }
 
 /* ================= Word detail ================= */
