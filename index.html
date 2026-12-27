@@ -1363,7 +1363,33 @@ function renderHome(v){
 }
 
 /* ================= Folders tab ================= */
-let FQ="",FTAB="folders";
+let FQ="",FTAB="folders",FCLS="themes";
+const THEME_CLASSES=[
+  {id:"tc_acad",name:"Academic English, Transitions, Connectors",color:"#ff9500",icon:"book",aliases:["academic","transitions","connectors"]},
+  {id:"tc_cog",name:"Cognition, Perception, Communication",color:"#ff3b30",icon:"bulb",aliases:["cognition","perception","communication"]},
+  {id:"tc_chg",name:"Change, Growth, Action Verbs",color:"#ff6b35",icon:"spark",aliases:["change","growth","action verbs"]},
+  {id:"tc_emo",name:"Emotions, Personality, Psychology",color:"#ff2d55",icon:"heart",aliases:["duygular","emotions","personality","psychology"]},
+  {id:"tc_biz",name:"Business, Economy, Finance",color:"#00b8d9",icon:"briefcase",aliases:["iş hayatı","business","economy","finance"]},
+  {id:"tc_gov",name:"Governance, Law, Society",color:"#64748b",icon:"globe",aliases:["governance","law","society"]},
+  {id:"tc_hlth",name:"Health, Human Body, Demography",color:"#34c759",icon:"star",aliases:["health","human body","demography"]},
+  {id:"tc_urb",name:"Urbanization, Architecture, Places",color:"#af52de",icon:"home",aliases:["urbanization","architecture","places"]},
+  {id:"tc_hous",name:"Household Items, Everyday Objects",color:"#ec4899",icon:"home",aliases:["household","everyday objects"]},
+  {id:"tc_nat",name:"Nature, Environment, Weather",color:"#17a35e",icon:"globe",aliases:["nature","environment","weather"]},
+  {id:"tc_occ",name:"Occupations, Roles",color:"#007aff",icon:"briefcase",aliases:["occupations","roles"]},
+  {id:"tc_wild",name:"Wildlife, Animals, Insects",color:"#e5484d",icon:"spark",aliases:["wildlife","animals","insects"]},
+  {id:"tc_trns",name:"Transportation, Vehicles",color:"#0ea5b7",icon:"globe",aliases:["ulaşım","seyahat","transportation","vehicles"]},
+  {id:"tc_food",name:"Food, Beverages, Nutrition",color:"#f97316",icon:"flame",aliases:["food","beverages","nutrition"]},
+  {id:"tc_idm",name:"Idioms and phrases",color:"#5856d6",icon:"sentence",aliases:["idioms","phrases"]}
+];
+function matchThemeClass(name){
+  const k=String(name||"").toLowerCase().trim();
+  if(!k)return null;
+  return THEME_CLASSES.find(t=>t.name.toLowerCase()===k||(t.aliases||[]).some(a=>k===a||k.includes(a)))||null;
+}
+function themeFolderFor(tc){
+  const k=tc.name.toLowerCase();
+  return S.folders.find(f=>f.name.toLowerCase().trim()===k)||S.folders.find(f=>(tc.aliases||[]).some(a=>f.name.toLowerCase().trim()===a))||null;
+}
 const POS_CLASSES=[
   {id:"verb",name:"Fiiller",sub:"Eylem ve hareket kelimeleri",color:"#007aff",icon:"spark"},
   {id:"noun",name:"İsimler",sub:"Varlık, kavram ve nesne adları",color:"#00b8d9",icon:"book"},
@@ -1380,6 +1406,7 @@ function renderFolders(v){
   v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.folders.length} klasör · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>Klasörler</h1></div><button class="btn primary sm" id="f-new">${ico("plus",17)} Yeni</button></header>
   <div class="search">${ico("search",19)}<input id="f-q" type="search" placeholder="${FTAB==="classes"?"Sınıf veya kelime ara":"Klasör veya kelime ara"}" value="${esc(FQ)}" aria-label="Ara"></div>
   <div class="seg wide" id="f-tabs" style="margin-bottom:14px">${[["folders","Klasörler"],["classes","Sınıflar"]].map(([k,n])=>`<button class="${FTAB===k?"on":""}" data-ftab="${k}">${n}</button>`).join("")}</div>
+  <div id="f-sub"></div>
   <div id="f-list"></div>`;
   $("#f-new").onclick=()=>folderDialog(null,()=>renderFolders(v));
   $("#f-q").oninput=e=>{FQ=e.target.value;drawFolders()};
@@ -1388,8 +1415,50 @@ function renderFolders(v){
 }
 function drawFolders(){
   const q=FQ.trim().toLowerCase();
-  const box=$("#f-list");
+  const sub=$("#f-sub"),box=$("#f-list");
   if(FTAB==="classes"){
+    sub.innerHTML=`<div class="fchips" style="margin-bottom:12px"><button class="fc ${FCLS==="themes"?"on":""}" data-fcls="themes">Konu Sınıfları <span class="n">${THEME_CLASSES.length}</span></button><button class="fc ${FCLS==="pos"?"on":""}" data-fcls="pos">Sözcük Türleri <span class="n">${POS_CLASSES.length-1}</span></button></div>`;
+    $$("[data-fcls]",sub).forEach(b=>b.onclick=()=>{FCLS=b.dataset.fcls;drawFolders()});
+    if(FCLS==="themes"){
+      let items=THEME_CLASSES.map(tc=>{
+        const f=themeFolderFor(tc);
+        const ws=f?S.words.filter(w=>w.folderId===f.id):[];
+        const due=ws.filter(isDue).length;
+        const master=ws.filter(w=>(w.lv||0)>=7).length;
+        const stars=ws.filter(w=>w.star).length;
+        const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
+        return {tc,f,ws,due,master,stars,avg};
+      });
+      if(q)items=items.filter(x=>x.tc.name.toLowerCase().includes(q)||x.ws.some(w=>(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)));
+      if(!items.length){box.innerHTML=empty("Sonuç bulunamadı.","search");return}
+      box.innerHTML=`<div class="fgrid">${items.map(({tc,f,ws,due,master,stars,avg})=>{
+        const col=f?fcolor(f):tc.color,ic=f&&f.icon&&ICONS[f.icon]?f.icon:tc.icon;
+        return `<article class="fcard" style="--fc:${col}">
+          <div class="fc-top"><span class="fc-ic">${ico(ic,24)}</span><div><h3>${esc(tc.name)}</h3><small>${ws.length} kelime${stars?` · ${stars} ★`:""}</small></div></div>
+          <div class="fc-stats">
+            ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${ws.length?"Güncel":"Hazır sınıf"}</span>`}
+            ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
+          </div>
+          <div class="fc-prog"><div class="pbar"><i style="width:${avg}%;background:${col}"></i></div><span>%${avg}</span></div>
+          <div class="fc-words">${ws.slice(0,4).map(w=>`<button class="chip" data-word="${w.id}">${esc(w.en)}</button>`).join("")}${ws.length>4?`<span class="chip" style="background:transparent;color:var(--sub)">+${ws.length-4}</span>`:""}${!ws.length?`<span class="sub" style="font-size:13px">Dosya yüklendiğinde otomatik eşlenir</span>`:""}</div>
+          <div class="fc-acts">
+            <button class="btn primary sm" data-tstudy="${tc.id}" ${ws.length?"":"disabled"}>${ico("play",14)} Çalış</button>
+            <button class="btn ghost sm" data-topen="${tc.id}" ${f?"":"disabled"}>${ico("book",14)} Kelimeler</button>
+            <button class="btn ghost sm" data-tadd="${tc.id}">${ico("plus",14)} Ekle</button>
+          </div>
+        </article>`;
+      }).join("")}</div>`;
+      const ensureThemeFolder=tid=>{
+        const tc=THEME_CLASSES.find(x=>x.id===tid);if(!tc)return null;
+        let f=themeFolderFor(tc);
+        if(!f){f={id:uid(),name:tc.name,color:tc.color,icon:tc.icon};S.folders.push(f);save()}
+        return f;
+      };
+      $$("[data-tstudy]",box).forEach(b=>b.onclick=()=>{const f=ensureThemeFolder(b.dataset.tstudy);if(!f)return;S.settings.src="f:"+f.id;save();openModeSetup("fc")});
+      $$("[data-topen]",box).forEach(b=>b.onclick=()=>{const f=ensureThemeFolder(b.dataset.topen);if(!f)return;WF="f:"+f.id;go("words")});
+      $$("[data-tadd]",box).forEach(b=>b.onclick=()=>{const f=ensureThemeFolder(b.dataset.tadd);if(!f)return;WF="f:"+f.id;openForm(null,drawFolders)});
+      return;
+    }
     let items=POS_CLASSES.map(c=>{
       const ws=poolOf("p:"+c.id);
       const due=ws.filter(isDue).length;
@@ -1417,6 +1486,7 @@ function drawFolders(){
     $$("[data-popen]",box).forEach(b=>b.onclick=()=>{WF="p:"+b.dataset.popen;go("words")});
     return;
   }
+  sub.innerHTML="";
   let items=S.folders.map((f,idx)=>{
     const ws=S.words.filter(w=>w.folderId===f.id);
     const due=ws.filter(isDue).length;
@@ -2750,12 +2820,24 @@ function parseCsvLine(line,sep){
   out.push(cur.trim());return out;
 }
 function splitTermList(v){
-  const arr=Array.isArray(v)?v:String(v||"").split(/\s*[,;|]\s*/);
+  const rawArr=Array.isArray(v)?v:(String(v||"").includes("|")?String(v||"").split(/\s*\|\s*/):String(v||"").split(/\s*[,;]\s*/));
   const out=[],seen=new Set();
-  arr.forEach(x=>{const s=String(x||"").trim();const k=s.toLowerCase();if(s&&!seen.has(k)){seen.add(k);out.push(s)}});
+  rawArr.forEach(x=>{
+    const s=String(x||"").replace(/\s*\|\s*/g,", ").trim();
+    const k=s.toLowerCase();
+    if(s&&!seen.has(k)){seen.add(k);out.push(s)}
+  });
   return out;
 }
 function normHeader(s){return String(s||"").toLowerCase().replace(/\u0307/g,"").replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").trim()}
+const POS_ALIASES={verb:"verb",fiil:"verb",noun:"noun",isim:"noun",adj:"adj",adjective:"adj",sifat:"adj",adv:"adv",adverb:"adv",zarf:"adv",conj:"conj",conjunction:"conj",baglac:"conj",prep:"prep",preposition:"prep",edat:"prep",pron:"pron",pronoun:"pron",zamir:"pron",phrase:"phrase",phr:"phrase",kalip:"phrase",idiom:"phrase"};
+function parsePos(v){const k=normHeader(v);return POS_ALIASES[k]||""}
+function parseDateMs(v){
+  const s=String(v||"").trim();if(!s)return 0;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const t=Date.parse(s+"T12:00:00");return Number.isFinite(t)?t:0}
+  if(/^\d+$/.test(s))return +s;
+  const t=Date.parse(s);return Number.isFinite(t)?t:0;
+}
 function parseImportText(text,filename){
   const raw=String(text||"").replace(/^\uFEFF/,"").trim();
   if(!raw)throw new Error("Dosya boş");
@@ -2769,49 +2851,75 @@ function parseImportText(text,filename){
   }
   const lines=raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
   if(!lines.length)throw new Error("Dosya boş");
-  const sep=lines[0].includes("\t")?"\t":lines[0].includes(";")?";":",";
+  const sep=lines[0].includes("\t")?"\t":(lines[0].includes(";")&&!lines[0].includes(","))?";":",";
   const first=parseCsvLine(lines[0],sep).map(normHeader);
   const hasHeader=!!(first[0]&&(first[0].includes("ingilizce")||first[0]==="en"||first[0]==="word"||first[0]==="kelime"));
-  const colIdx={en:0,tr:1,pos:2,folder:3,lv:4,ex:5,syn:6,ant:7};
+  const colIdx={en:0,tr:1,trAll:-1,pos:2,folder:3,lv:4,ex:5,syn:6,daily:-1,ant:7,v2:-1,v3:-1,ving:-1,defEn:-1,defTr:-1,ok:-1,ko:-1,star:-1,at:-1};
   if(hasHeader){
-    colIdx.en=-1;colIdx.tr=-1;colIdx.pos=-1;colIdx.folder=-1;colIdx.lv=-1;colIdx.ex=-1;colIdx.syn=-1;colIdx.ant=-1;
+    Object.keys(colIdx).forEach(k=>colIdx[k]=-1);
     first.forEach((h,idx)=>{
-      if(colIdx.en<0&&(h.includes("ingilizce")||h==="en"||h==="word"||h==="kelime"))colIdx.en=idx;
-      else if(colIdx.tr<0&&(h.includes("turkce")||h==="tr"||h.includes("anlam")||h.includes("meaning")))colIdx.tr=idx;
+      if(colIdx.defEn<0&&(h.includes("ingilizce tanim")||h==="defen"||h.includes("english def")))colIdx.defEn=idx;
+      else if(colIdx.defTr<0&&(h.includes("turkce tanim")||h==="deftr"||h.includes("turkish def")))colIdx.defTr=idx;
+      else if(colIdx.en<0&&(h==="ingilizce"||h==="en"||h==="word"||h==="kelime"))colIdx.en=idx;
+      else if(colIdx.trAll<0&&(h.includes("tum anlam")||h==="trs"||h==="all meanings"))colIdx.trAll=idx;
+      else if(colIdx.tr<0&&(h.includes("ana anlam")||h==="turkce"||h==="tr"||h.includes("anlam")||h.includes("meaning")))colIdx.tr=idx;
       else if(colIdx.syn<0&&(h.includes("es anlam")||h.includes("syn")))colIdx.syn=idx;
+      else if(colIdx.daily<0&&(h.includes("gunluk dil")||h==="daily"||h==="slang"))colIdx.daily=idx;
       else if(colIdx.ant<0&&(h.includes("zit anlam")||h.includes("ant")))colIdx.ant=idx;
+      else if(colIdx.v2<0&&h==="v2")colIdx.v2=idx;
+      else if(colIdx.v3<0&&h==="v3")colIdx.v3=idx;
+      else if(colIdx.ving<0&&(h==="v-ing"||h==="ving"||h==="ing"))colIdx.ving=idx;
       else if(colIdx.ex<0&&(h.includes("ornek")||h.includes("example")||h.includes("cumle")||h.includes("sentence")||h==="ex"||h==="exs"))colIdx.ex=idx;
-      else if(colIdx.pos<0&&(h==="pos"||h.includes("tur")||h.includes("sinif")||h==="type"))colIdx.pos=idx;
+      else if(colIdx.pos<0&&(h==="pos"||h==="tur"||h.includes("sinif")||h==="type"))colIdx.pos=idx;
       else if(colIdx.folder<0&&(h.includes("klasor")||h.includes("folder")||h.includes("kategori")||h.includes("dosya")))colIdx.folder=idx;
       else if(colIdx.lv<0&&(h==="lv"||h.includes("seviye")||h.includes("level")))colIdx.lv=idx;
+      else if(colIdx.ok<0&&(h==="dogru"||h==="ok"||h==="correct"))colIdx.ok=idx;
+      else if(colIdx.ko<0&&(h==="yanlis"||h==="ko"||h==="wrong"))colIdx.ko=idx;
+      else if(colIdx.star<0&&(h.includes("yildiz")||h==="star"||h==="starred"||h==="imp"))colIdx.star=idx;
+      else if(colIdx.at<0&&(h.includes("eklenme")||h.includes("tarih")||h==="date"||h==="at"))colIdx.at=idx;
     });
     if(colIdx.en<0)colIdx.en=0;
-    if(colIdx.tr<0)colIdx.tr=1;
+    if(colIdx.tr<0&&colIdx.trAll<0)colIdx.tr=1;
   }
   const getCol=(cols,i)=>i>=0?(cols[i]||"").trim():"";
-  const words=[];
+  const words=[],act={};
+  let totalOk=0,totalKo=0;
   for(let i=hasHeader?1:0;i<lines.length;i++){
     const cols=parseCsvLine(lines[i],sep);
-    const en=getCol(cols,colIdx.en),tr=getCol(cols,colIdx.tr);
-    if(!en||!tr)continue;
-    const posRaw=getCol(cols,colIdx.pos).toLowerCase();
-    const pos=POS.find(p=>p[0]===posRaw||p[1].toLowerCase()===posRaw)?.[0]||"";
+    const en=getCol(cols,colIdx.en);
+    const trMain=getCol(cols,colIdx.tr),trAllRaw=getCol(cols,colIdx.trAll);
+    const trs=splitTermList([].concat(trMain?[trMain]:[],trAllRaw?splitTermList(trAllRaw):[]));
+    if(!en||!trs.length)continue;
+    const pos=parsePos(getCol(cols,colIdx.pos));
     const fName=getCol(cols,colIdx.folder);
     const lvCol=getCol(cols,colIdx.lv);
     const lv=/^\d+$/.test(lvCol)?Math.min(LV_MAX,Math.max(0,+lvCol)):0;
-    const syn=splitTermList(getCol(cols,colIdx.syn)).filter(s=>s.toLowerCase()!==en.toLowerCase());
+    const okCol=getCol(cols,colIdx.ok),koCol=getCol(cols,colIdx.ko);
+    const ok=/^\d+$/.test(okCol)?Math.max(0,+okCol):0;
+    const ko=/^\d+$/.test(koCol)?Math.max(0,+koCol):0;
+    totalOk+=ok;totalKo+=ko;
+    const starVal=normHeader(getCol(cols,colIdx.star));
+    const star=/^(evet|yes|true|1|\*|★)$/.test(starVal);
+    const at=parseDateMs(getCol(cols,colIdx.at));
+    if(at>0&&(ok>0||ko>0||lv>0)){const d=dk(at);act[d]=(act[d]||0)+Math.max(1,ok+ko)}
+    const syn=splitTermList([].concat(splitTermList(getCol(cols,colIdx.syn)),splitTermList(getCol(cols,colIdx.daily)))).filter(s=>s.toLowerCase()!==en.toLowerCase());
     const ant=splitTermList(getCol(cols,colIdx.ant)).filter(a=>a.toLowerCase()!==en.toLowerCase());
     const synSet=new Set([...syn,...ant].map(x=>x.toLowerCase()));
     const exRaw=getCol(cols,colIdx.ex);
     const exs=exRaw?exRaw.split(/\s*\|\s*/).map(s=>s.trim()).filter(s=>s&&!synSet.has(s.toLowerCase())):[];
-    words.push({id:uid(),en,trs:tr.split(/\s*[,;]\s*/).filter(Boolean),tr,pos,folderName:fName,exs,syn,ant,lv,ok:0,ko:0,at:0,due:0,star:false});
+    const vf={v2:getCol(cols,colIdx.v2),v3:getCol(cols,colIdx.v3),ing:getCol(cols,colIdx.ving)};
+    const defEn=getCol(cols,colIdx.defEn),defTr=getCol(cols,colIdx.defTr);
+    words.push({id:uid(),en,trs,tr:trs.join(", "),pos,folderName:fName,exs,syn,ant,vf,defEn,defTr,lv,ok,ko,at,due:0,star});
   }
   if(!words.length)throw new Error("İçe aktarılacak kelime bulunamadı (en az: İngilizce, Türkçe)");
   const fNames=[...new Set(words.map(w=>w.folderName).filter(Boolean))];
-  const folders=fNames.map((name,i)=>({id:"imp_f_"+i,name,color:PALETTE[i%PALETTE.length]}));
+  const folders=fNames.map((name,i)=>{
+    const tc=matchThemeClass(name);
+    return {id:"imp_f_"+i,name,color:tc?tc.color:PALETTE[i%PALETTE.length],icon:tc?tc.icon:""};
+  });
   const fByName=Object.fromEntries(folders.map(f=>[f.name.toLowerCase(),f.id]));
   words.forEach(w=>{w.folderId=fByName[(w.folderName||"").toLowerCase()]||(folders[0]?folders[0].id:"f1");delete w.folderName});
-  return {kind:"csv",name:filename,data:{folders:folders.length?folders:[{id:"f1",name:"Genel",color:"#3366ff"}],words,sents:[],gtopics:[],clouds:[],essays:[],act:{}}};
+  return {kind:"csv",name:filename,data:{folders:folders.length?folders:[{id:"f1",name:"Genel",color:"#3366ff"}],words,sents:[],gtopics:[],clouds:[],essays:[],act,stats:{c:totalOk,w:totalKo}}};
 }
 function analyzeImport(data){
   const exist=new Set(S.words.map(w=>w.en.toLowerCase().trim()));
