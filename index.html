@@ -84,10 +84,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
   background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(900px 520px at 0% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%),radial-gradient(700px 500px at 100% 0%,color-mix(in srgb,var(--c-cl) 6%,transparent),transparent 60%)}
-#status-veil{position:fixed;top:0;left:0;right:0;z-index:55;pointer-events:none;display:flex;flex-direction:column}
+#status-veil{position:fixed;top:0;left:0;right:0;z-index:18;pointer-events:none;display:flex;flex-direction:column}
 #status-veil .sv-solid{height:env(safe-area-inset-top,0px);background:var(--bg);flex:none}
-#status-veil .sv-fade{height:24px;background:linear-gradient(to bottom,var(--bg),transparent);flex:none}
-@media(pointer:coarse),(display-mode:standalone){#status-veil .sv-solid{min-height:24px}}
+#status-veil .sv-fade{height:10px;background:linear-gradient(to bottom,var(--bg),transparent);flex:none}
+@media(pointer:coarse),(display-mode:standalone){#status-veil .sv-solid{min-height:24px}#view{padding-top:calc(max(24px,env(safe-area-inset-top)) + 16px)}}
+.top,.top-acts{position:relative;z-index:22}
 .wrow,.sncard{content-visibility:auto;contain-intrinsic-size:64px}
 body.locked{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -215,7 +216,7 @@ h1,h2,h3,h4,p{margin:0}
   #path-fab.on .pf-in{background:linear-gradient(145deg,#22c55e,#17a35e);color:#fff;box-shadow:0 8px 18px -6px rgba(23,163,94,.65)}
   #path-fab:hover{transform:translateY(-2px) scale(1.06);color:var(--text)}
   #path-fab.on:hover .pf-in{color:#fff}
-  #view{padding-top:34px;padding-bottom:60px}
+  #view{padding-top:calc(max(24px,env(safe-area-inset-top)) + 16px);padding-bottom:60px}
   #view.path-mode{padding:0}
   #toast{bottom:30px!important}
 }
@@ -4909,6 +4910,7 @@ function renderSyncCard(){
       </div>
       ${kc.errorMsg?`<div class="sync-alert" role="alert">${esc(kc.errorMsg)}</div>`:""}
       <div class="sync-acts">
+        <button class="btn primary sm" id="sync-push">${ico("cloud",15)} Buluta Yedekle</button>
         <button class="btn ghost sm" id="sync-now">${ico("spark",15)} Şimdi Eşitle</button>
         <button class="btn ghost sm" id="sync-out">Çıkış Yap</button>
       </div>
@@ -5071,7 +5073,8 @@ function renderMe(v){
   <p class="foot">${isCloud?"Kite · Bulut senkronizasyonu aktif":"Kite · Yerel depolama"}</p>`;
   const sin=$("#sync-in",v);if(sin)sin.onclick=()=>window.KiteCloud&&window.KiteCloud.signIn();
   const sout=$("#sync-out",v);if(sout)sout.onclick=()=>window.KiteCloud&&window.KiteCloud.signOut();
-  const snow=$("#sync-now",v);if(snow)snow.onclick=()=>window.KiteCloud&&window.KiteCloud.syncNow();
+  const spush=$("#sync-push",v);if(spush)spush.onclick=()=>window.KiteCloud&&window.KiteCloud.backupNow();
+  const snow=$("#sync-now",v);if(snow)snow.onclick=()=>window.KiteCloud&&window.KiteCloud.pullNow();
   $$("[data-sr]",v).forEach(b=>b.onclick=()=>{STAT_RANGE=b.dataset.sr;renderMe(v)});
   const bindHm=()=>{$$("[data-hmk]",v).forEach(c=>{const show=()=>{const r=$("#hm-read",v);if(r)r.textContent=`${fmtKey(c.dataset.hmk)} · ${c.dataset.hmn} çalışma`};c.onclick=show;c.onmouseenter=show})};
   bindHm();
@@ -6369,6 +6372,129 @@ const KC = {
     if (!auth.currentUser || isInitialSync) return;
     clearTimeout(pushTimer);
     pushBuckets(false, true).catch(() => {});
+  },
+  async backupNow() {
+    const user = auth.currentUser;
+    if (!user) {
+      if (window._kiteBridge) window._kiteBridge.toast("Önce Google hesabınla giriş yap");
+      return;
+    }
+    if (!navigator.onLine) {
+      KC.status = "offline";
+      KC.errorMsg = "İnternet bağlantısı yok.";
+      notifyUI();
+      if (window._kiteBridge) window._kiteBridge.toast("İnternet bağlantısı yok");
+      return;
+    }
+    if (syncInFlight) return;
+    syncInFlight = true;
+    clearTimeout(pushTimer);
+    clearTimeout(initWatchdog);
+    isInitialSync = false;
+    initialDone = true;
+    KC.status = "syncing";
+    KC.errorMsg = "";
+    notifyUI();
+    try {
+      await pushBuckets(true, true);
+      const st = window._kiteBridge.getState();
+      const totalW = (st.words || []).length;
+      const d = new Date();
+      const tk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const td = Number(st.act && st.act[tk]) || 0;
+      KC.cloudWords = totalW;
+      KC.status = "synced";
+      KC.lastSync = Date.now();
+      KC.errorMsg = "";
+      notifyUI();
+      if (window._kiteBridge) window._kiteBridge.toast(`Buluta yedeklendi · ${totalW} kelime, bugün ${td} tekrar ☁️`);
+    } catch (err) {
+      try { handleFirestoreError(err, OperationType.WRITE, `users/${user.uid}/buckets`); } catch (_) {}
+      if (window._kiteBridge) window._kiteBridge.toast(KC.errorMsg || "Yedekleme başarısız oldu");
+    } finally {
+      syncInFlight = false;
+      if (KC.status === "syncing") {
+        KC.status = "synced";
+        notifyUI();
+      }
+    }
+  },
+  async pullNow() {
+    const user = auth.currentUser;
+    if (!user) {
+      if (window._kiteBridge) window._kiteBridge.toast("Önce Google hesabınla giriş yap");
+      return;
+    }
+    if (!navigator.onLine) {
+      KC.status = "offline";
+      KC.errorMsg = "İnternet bağlantısı yok.";
+      notifyUI();
+      if (window._kiteBridge) window._kiteBridge.toast("İnternet bağlantısı yok");
+      return;
+    }
+    if (syncInFlight) return;
+    syncInFlight = true;
+    clearTimeout(pushTimer);
+    clearTimeout(initWatchdog);
+    isInitialSync = false;
+    initialDone = true;
+    KC.status = "syncing";
+    KC.errorMsg = "";
+    notifyUI();
+    try {
+      const colRef = collection(db, "users", user.uid, "buckets");
+      const snap = await withTimeout(getDocs(colRef), 9000);
+      const cloudDocs = {};
+      snap.forEach(d => {
+        const data = d.data();
+        if (data && typeof data.payload === "string" && BUCKETS.includes(d.id)) {
+          lastServerHash[d.id] = data.payload;
+          try { cloudDocs[d.id] = JSON.parse(data.payload); } catch (e) {}
+        }
+      });
+      if (Object.keys(cloudDocs).length === 0) {
+        await pushBuckets(true, true);
+        if (window._kiteBridge) window._kiteBridge.toast("Bulutta yedek yoktu, bu cihazın verileri yüklendi ☁️");
+      } else {
+        const cur = Object.assign({}, window._kiteBridge.getState());
+        if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
+          const m = cloudDocs.meta;
+          if (Array.isArray(m.folders) && m.folders.length) cur.folders = m.folders;
+          if (Array.isArray(m.gtopics)) cur.gtopics = m.gtopics;
+          if (Array.isArray(m.tenses) && m.tenses.length) cur.tenses = m.tenses;
+          if (m.act && typeof m.act === "object") cur.act = m.act;
+          if (m.settings && typeof m.settings === "object") cur.settings = Object.assign({}, cur.settings || {}, m.settings);
+          if (m.stats && typeof m.stats === "object") cur.stats = m.stats;
+          if (m._del && typeof m._del === "object") cur._del = m._del;
+          if (typeof m._metaAt === "number") cur._metaAt = m._metaAt;
+        }
+        if (Array.isArray(cloudDocs.words)) cur.words = cloudDocs.words;
+        if (Array.isArray(cloudDocs.sents)) cur.sents = cloudDocs.sents;
+        if (Array.isArray(cloudDocs.clouds)) cur.clouds = cloudDocs.clouds;
+        if (Array.isArray(cloudDocs.essays)) cur.essays = cloudDocs.essays;
+        delete cur.seeded;
+        window._kiteBridge.applyCloudState(cur);
+        const totalW = (cur.words || []).length;
+        const d = new Date();
+        const tk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const td = Number(cur.act && cur.act[tk]) || 0;
+        KC.cloudWords = totalW;
+        if (window._kiteBridge) window._kiteBridge.toast(`Buluttan çekildi · ${totalW} kelime, bugün ${td} tekrar ☁️`);
+      }
+      KC.status = "synced";
+      KC.lastSync = Date.now();
+      KC.errorMsg = "";
+      notifyUI();
+    } catch (err) {
+      try { handleFirestoreError(err, OperationType.GET, `users/${user.uid}/buckets`); } catch (_) {}
+      if (window._kiteBridge) window._kiteBridge.toast(KC.errorMsg || "Buluttan veri çekilemedi");
+    } finally {
+      syncInFlight = false;
+      if (KC.status === "syncing") {
+        KC.status = "synced";
+        notifyUI();
+      }
+    }
   },
   async syncNow(quiet = false) {
     const user = auth.currentUser;
