@@ -104,7 +104,7 @@ h1,h2,h3,h4,p{margin:0}
   box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 14px 36px -10px rgba(0,0,0,.22)}
 :is([data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) #tabbar,
 :is([data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) #mode-dock,
-:is([data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) #profile-fab{
+:is([data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) #path-fab{
   background:color-mix(in srgb,var(--card) 58%,transparent);border-color:rgba(255,255,255,.16);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 38px -10px rgba(0,0,0,.55)}
 .tb{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:var(--sub);background:transparent;position:relative;flex:none;
@@ -138,14 +138,28 @@ h1,h2,h3,h4,p{margin:0}
 @keyframes slideR{from{transform:translate(-14px,-2px);opacity:0}to{transform:translateY(-2px);opacity:1}}
 @keyframes slideL{from{transform:translate(14px,-2px);opacity:0}to{transform:translateY(-2px);opacity:1}}
 
-#profile-fab{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--sub);flex:none;position:relative;
+#path-fab{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--sub);flex:none;position:relative;
   background:color-mix(in srgb,var(--card) 56%,transparent);
   backdrop-filter:saturate(220%) blur(28px);-webkit-backdrop-filter:saturate(220%) blur(28px);
   border:1px solid rgba(255,255,255,.46);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 14px 36px -10px rgba(0,0,0,.22);
   transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s}
-#profile-fab:active{transform:scale(.91)}
-#profile-fab.on{background:var(--text);color:var(--bg);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+#path-fab:active{transform:scale(.91)}
+#path-fab.on{background:linear-gradient(145deg,#22c55e,#17a35e);color:#fff;border-color:transparent;box-shadow:0 10px 24px -8px rgba(23,163,94,.65)}
+#path-fab.on .i{stroke-width:2.25}
+
+.top-acts{display:inline-flex;align-items:center;gap:8px;flex:none}
+.top-prof{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--sub);flex:none;position:relative;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);
+  transition:transform .18s cubic-bezier(.22,1,.36,1),background .18s,color .18s,border-color .18s}
+.top-prof:hover{transform:scale(1.06);color:var(--text);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.top-prof:active{transform:scale(.92)}
+.top-prof.on{background:var(--text);color:var(--bg);border-color:transparent}
+.top-prof .pf-av{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--card)}
+.top-prof .pf-init{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#5856d6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.top-prof .pf-dot{position:absolute;right:3px;bottom:3px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--card);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.top-prof .pf-dot.busy{background:var(--acc)}
+.top-prof .pf-dot.err{background:var(--bad)}
 
 #view{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(92px + env(safe-area-inset-bottom))}
 #view.wide{max-width:1120px}
@@ -175,18 +189,19 @@ h1,h2,h3,h4,p{margin:0}
   .md-btn:active{transform:scale(.91)}
   .md-btn.on{background:var(--mc,var(--acc));color:#fff;box-shadow:0 8px 18px -6px var(--mc,var(--acc))}
   .md-btn.on .i{stroke-width:2.25}
-  #profile-fab{position:fixed;right:22px;bottom:20px;z-index:25;width:50px;height:50px;background:var(--card);box-shadow:var(--sh)}
-  #profile-fab:hover{transform:translateY(-2px) scale(1.06);color:var(--text)}
+  #path-fab{position:fixed;right:22px;bottom:20px;z-index:25;width:52px;height:52px;background:var(--card);box-shadow:var(--sh)}
+  #path-fab:hover{transform:translateY(-2px) scale(1.06);color:var(--text)}
+  #path-fab.on:hover{color:#fff}
   #view{padding-top:34px;padding-bottom:60px}
   #toast{bottom:30px!important}
 }
 @media(min-width:960px) and (hover:hover) and (pointer:fine){
-  .md-btn::after,#profile-fab::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) translateY(4px);
+  .md-btn::after,#path-fab::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) translateY(4px);
     padding:5px 10px;border-radius:9px;background:var(--text);color:var(--bg);font-size:11.5px;font-weight:700;white-space:nowrap;
     opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;box-shadow:0 8px 20px -6px rgba(0,0,0,.25)}
-  #profile-fab::after{left:auto;right:0;transform:translateY(4px)}
+  #path-fab::after{left:auto;right:0;transform:translateY(4px)}
   .md-btn:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
-  #profile-fab:hover::after{opacity:1;transform:translateY(0)}
+  #path-fab:hover::after{opacity:1;transform:translateY(0)}
 }
 
 /* ---------- Minimized Word Mini-Player (Subtle Radial Gradient Card) ---------- */
@@ -272,7 +287,7 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 .fcard .fc-acts{display:flex;align-items:center;gap:6px;padding-top:10px;border-top:.5px solid var(--line)}
 .fcard .fc-acts .btn,.fcard .fc-acts .btn.sm{flex:1;height:30px;font-size:12px;font-weight:700;border-radius:10px;padding:0 7px;gap:4px;min-width:0}
 .fcard .fc-acts .btn.primary{background:var(--fc);box-shadow:0 6px 14px -6px var(--fc)}
-.ficons{display:flex;flex-wrap:wrap;gap:7px;max-height:140px;overflow-y:auto;padding:2px}
+.ficons{display:flex;flex-wrap:wrap;gap:7px;max-height:184px;overflow-y:auto;padding:4px 2px}
 .fic{width:36px;height:36px;border-radius:11px;background:var(--chip);display:grid;place-items:center;color:var(--sub);transition:background .15s,color .15s,transform .15s}
 .fic.on{background:var(--acc);color:#fff;transform:scale(1.06)}
 .sw-custom{position:relative;background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#00b8d9,#007aff,#af52de,#ff2d55,#ff3b30)!important;overflow:hidden;cursor:pointer}
@@ -283,17 +298,18 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 .top-seg button{height:28px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--sub);transition:background .18s,color .18s,box-shadow .18s}
 .top-seg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px -2px rgba(0,0,0,.14)}
 
-/* Duolingo-style Vertical Circular Learning Path (Dosyalar) */
-.path-wrap{display:flex;flex-direction:column;gap:8px;padding:6px 0 24px;max-width:560px;margin:0 auto;position:relative}
-.path-unit{width:100%;position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 0 18px;transition:transform .18s}
-.path-unit:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-6px;width:3px;height:26px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,var(--line2) 0 5px,transparent 5px 10px);border-radius:3px}
+/* Duolingo-style Winding Adventure Learning Path (Yolculuk) */
+.path-wrap{display:flex;flex-direction:column;gap:14px;padding:6px 0 36px;max-width:600px;margin:0 auto;position:relative;overflow-x:clip}
+.path-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.path-unit{width:100%;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:6px 0 12px;transition:transform .18s}
 .path-unit.drop-before::before,.psub-row.drop-before::before{content:"";position:absolute;top:-4px;left:12%;right:12%;height:4px;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
 .path-unit.drop-after::after,.psub-row.drop-after::after{content:"";position:absolute;bottom:-4px;left:12%;right:12%;height:4px;width:auto;transform:none;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
-.path-banner{width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:24px;background:var(--card);box-shadow:var(--sh);
-  border:1px solid color-mix(in srgb,var(--fc) 18%,var(--line));position:relative;overflow:hidden;cursor:pointer;
+.path-node-wrap{width:100%;display:flex;justify-content:center;position:relative;z-index:2;transform:translateX(var(--wx,0px));transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.path-banner{width:min(86%,390px);display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:24px;background:var(--card);box-shadow:var(--sh);
+  border:1px solid color-mix(in srgb,var(--fc) 22%,var(--line));position:relative;overflow:hidden;cursor:pointer;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;
   transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s}
-.path-banner:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px color-mix(in srgb,var(--fc) 45%,transparent),var(--sh)}
+.path-banner:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 14px 28px -14px color-mix(in srgb,var(--fc) 45%,transparent),var(--sh)}
 .path-banner.open{border-color:color-mix(in srgb,var(--fc) 55%,var(--line));box-shadow:0 12px 26px -14px color-mix(in srgb,var(--fc) 45%,transparent),var(--sh)}
 .path-banner.is-holding,.psub-node.is-holding{transform:scale(1.03)!important;box-shadow:0 18px 34px -12px rgba(0,0,0,.22)!important;border-color:var(--acc)!important;z-index:30}
 .path-banner.is-dragging,.psub-node.is-dragging{opacity:.94;box-shadow:0 22px 44px -10px rgba(0,0,0,.28)!important;border-color:var(--acc)!important;z-index:40;transition:none!important;cursor:grabbing}
@@ -306,23 +322,19 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 .pn-disc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .pn-info{flex:1;min-width:0;position:relative}
 .pn-step{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--fc);margin-bottom:2px}
-.pn-info h3{font-size:17.5px;font-weight:800;letter-spacing:-.025em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pn-info h3{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pn-info small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:3px}
 .path-actbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:440px;margin:10px 0 2px;padding:8px 10px;
   border-radius:18px;background:var(--card);border:1px solid color-mix(in srgb,var(--fc) 26%,var(--line));box-shadow:var(--sh);
   position:relative;z-index:3;animation:up .18s cubic-bezier(.22,1,.36,1)}
 .path-actbar .btn.primary{background:var(--fc);box-shadow:0 8px 18px -8px var(--fc)}
-.path-subs{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;padding:16px 0 4px;position:relative}
-.path-subs::before{content:"";position:absolute;top:0;bottom:14px;left:50%;width:3px;transform:translateX(-50%);
-  background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--fc) 38%,var(--line2)) 0 6px,transparent 6px 12px);border-radius:3px}
-.psub-row{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1;transition:transform .2s}
-.psub-row:nth-child(odd){transform:translateX(-22px)}
-.psub-row:nth-child(even){transform:translateX(22px)}
+.path-subs{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;padding:18px 0 6px;position:relative;z-index:2}
+.psub-row{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;transform:translateX(var(--wx,0px));transition:transform .24s cubic-bezier(.22,1,.36,1)}
 .psub-row.open{transform:translateX(0);z-index:5}
 .psub-node{display:flex;align-items:center;gap:12px;padding:7px 18px 7px 7px;border-radius:999px;background:var(--card);box-shadow:var(--sh);
   border:1px solid color-mix(in srgb,var(--pc,var(--fc)) 22%,var(--line));cursor:pointer;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;
-  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,border-color .18s;max-width:min(82vw,320px)}
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,border-color .18s;max-width:min(80vw,310px)}
 .psub-node:hover{transform:scale(1.03);box-shadow:0 12px 24px -12px color-mix(in srgb,var(--pc,var(--fc)) 48%,transparent),var(--sh)}
 .psub-node.open{border-color:color-mix(in srgb,var(--pc,var(--fc)) 60%,var(--line))}
 .psub-node:active{transform:scale(.97)}
@@ -1022,11 +1034,6 @@ button.gi:hover,label.gi:hover{background:color-mix(in srgb,var(--chip) 60%,tran
 .g-btn:active{transform:scale(.97)}
 .sync-alert{font-size:13px;line-height:1.45;padding:10px 12px;border-radius:13px;background:color-mix(in srgb,var(--bad) 11%,transparent);color:var(--bad);font-weight:600}
 .sync-open{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:var(--acc);font-weight:700;text-decoration:underline}
-#profile-fab .pf-av{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--card)}
-#profile-fab .pf-init{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#5856d6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
-#profile-fab .pf-dot{position:absolute;right:9px;bottom:9px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--card);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-#profile-fab .pf-dot.busy{background:var(--acc)}
-#profile-fab .pf-dot.err{background:var(--bad)}
 
 @keyframes up{from{transform:translateY(10px);opacity:0}}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
@@ -1045,7 +1052,7 @@ button.gi:hover,label.gi:hover{background:color-mix(in srgb,var(--chip) 60%,tran
     <button class="tb-add" id="tab-add" aria-label="Kelime ekle"></button>
     <div class="sb-nav" id="sb-nav"></div>
   </nav>
-  <button id="profile-fab" aria-label="Profil ve Ayarlar" data-tip="Profil & Ayarlar"></button>
+  <button id="path-fab" aria-label="Yolculuk (Eğitim Yolu)" data-tip="Yolculuk"></button>
 </div>
 <main id="view"></main>
 <div id="sheets"></div>
@@ -1152,9 +1159,92 @@ const ICONS={
   anchor:'<circle cx="12" cy="6" r="2"/><path d="M12 8v13M5 13a7 7 0 0 0 14 0M8 10h8"/>',
   flag:'<path d="M5 4v17M5 4h11l-2 4 2 4H5"/>',
   gem:'<path d="M6 4h12l4 5-10 11L2 9zM2 9h20M12 4l-3 5 3 11 3-11z"/>',
-  feather:'<path d="M20 4c-5 0-9 3-12 8l-4 8 8-4c5-3 8-7 8-12zM8 16l7-7"/>'
+  feather:'<path d="M20 4c-5 0-9 3-12 8l-4 8 8-4c5-3 8-7 8-12zM8 16l7-7"/>',
+  route:'<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h5.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H15"/>',
+  map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
+  mappin:'<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
+  luggage:'<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 11v5M15 11v5M7 20v1M17 20v1"/>',
+  tent:'<path d="M3 20l9-16 9 16zM9 20l3-6 3 6M2 20h20"/>',
+  castle:'<path d="M4 21V9h4v3h8V9h4v12zM4 9V5h2v2h2V5h2v4M14 9V5h2v2h2V5h2v4M10 21v-5a2 2 0 0 1 4 0v5"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
+  bridge:'<path d="M3 16h18M4 16V9M20 16V9M4 9c3 4 5 5 8 5s5-1 8-5M8 12v4M12 14v2M16 12v4"/>',
+  island:'<path d="M3 19c2.5-2 6-3 9-3s6.5 1 9 3M12 16V9M12 9c-2-2-5-2-7 0M12 9c2-2 5-2 7 0M12 9c-1-3-3-4-5-3M12 9c1-3 3-4 5-3"/>',
+  bus:'<rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 11h16M7 15h.01M17 15h.01M6 18v2M18 18v2"/>',
+  sailboat:'<path d="M3 18h18l-2 3H5zM12 3v12M12 4l7 11h-7zM12 7l-6 8h6z"/>',
+  snowflake:'<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+  wind:'<path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h8a2 2 0 1 1-2 2"/>',
+  rainbow:'<path d="M3 18a9 9 0 0 1 18 0M6 18a6 6 0 0 1 12 0M9 18a3 3 0 0 1 6 0"/>',
+  flower:'<circle cx="12" cy="12" r="2.5"/><path d="M12 4a2.5 2.5 0 0 1 2.5 2.5c0 1.4-2.5 3-2.5 3s-2.5-1.6-2.5-3A2.5 2.5 0 0 1 12 4zM12 20a2.5 2.5 0 0 1-2.5-2.5c0-1.4 2.5-3 2.5-3s2.5 1.6 2.5 3A2.5 2.5 0 0 1 12 20zM4 12a2.5 2.5 0 0 1 2.5-2.5c1.4 0 3 2.5 3 2.5s-1.6 2.5-3 2.5A2.5 2.5 0 0 1 4 12zM20 12a2.5 2.5 0 0 1-2.5 2.5c-1.4 0-3-2.5-3-2.5s1.6-2.5 3-2.5A2.5 2.5 0 0 1 20 12z"/>',
+  cactus:'<path d="M12 21V5a2 2 0 0 0-4 0v7H6a2 2 0 0 1-2-2V8M12 13h4a2 2 0 0 0 2-2V9M8 21h8"/>',
+  wave:'<path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>',
+  planet:'<circle cx="12" cy="12" r="6"/><path d="M3 15c3 1.5 15-3 18-6"/>',
+  telescope:'<path d="M4 11l14-5 2 5-14 5zM10 14l-3 7M13 13l3 8M11 13v8"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  droplet:'<path d="M12 3s6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 6-11 6-11z"/>',
+  sunrise:'<path d="M12 3v4M5.6 7.6l2.8 2.8M18.4 7.6l-2.8 2.8M3 17h18M7 17a5 5 0 0 1 10 0M5 21h14"/>',
+  bird:'<path d="M16 7h.01M3 18c4-1 6-3 7-6 1-4 4-6 7-6 1 0 2 .5 3 1.5-1 1-2 1.5-3 1.5 0 5-4 9-10 9z"/>',
+  fish:'<path d="M6 12c2-4 7-5 11-2 2 1.5 2 2.5 0 4-4 3-9 2-11-2zM6 12L3 9v6zM15 11h.01"/>',
+  cat:'<path d="M5 11V5l4 3h6l4-3v6a7 7 0 0 1-14 0zM9 12h.01M15 12h.01M10 15c1 1 3 1 4 0"/>',
+  dog:'<path d="M7 10V6l-3 2v4M17 10V6l3 2v4M7 10a5 5 0 0 1 10 0v3a5 5 0 0 1-10 0zM10 12h.01M14 12h.01M11 15h2"/>',
+  butterfly:'<path d="M12 7v11M12 11c-2-5-8-6-8-1 0 3 3 4 5 3-3 1-4 4-2 6 2 1 5-1 5-4M12 11c2-5 8-6 8-1 0 3-3 4-5 3 3 1 4 4 2 6-2 1-5-1-5-4"/>',
+  bug:'<rect x="8" y="8" width="8" height="10" rx="4"/><path d="M10 8V6a2 2 0 0 1 4 0v2M8 12H4M20 12h-4M8 16l-3 2M16 16l3 2M8 10L5 8M16 10l3-2"/>',
+  pizza:'<path d="M12 3L3 20l17-6zM8 14h.01M12 11h.01M13 15h.01"/>',
+  cake:'<path d="M4 14h16v6H4zM6 10h12v4H6zM12 5v5M12 3.5a1 1 0 1 0 0 .01"/>',
+  wine:'<path d="M8 3h8l-1 6a3 3 0 0 1-6 0zM12 12v8M8 20h8"/>',
+  carrot:'<path d="M15 9l-8 8-3 3 3-3 8-8a3 3 0 1 0-4.2-4.2L5 10.6M15 5l4-2M17 7l3 1"/>',
+  icecream:'<path d="M8 11a4 4 0 0 1 8 0zM8 11l4 10 4-10M12 7a2 2 0 0 1 2-2"/>',
+  cup:'<path d="M6 8h12l-1.5 11a2 2 0 0 1-2 1.7h-5a2 2 0 0 1-2-1.7zM9 4h6M12 4v4"/>',
+  ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10zM12 3v4M20.5 9.5L16 10M17.5 19l-3-4.5M6.5 19l3-4.5M3.5 9.5L8 10"/>',
+  medal:'<circle cx="12" cy="15" r="5"/><path d="M8 3l4 7 4-7M9.5 3L12 8l2.5-5"/>',
+  chess:'<path d="M8 20h8M9 17h6l-1-6h-4zM9 7a3 3 0 1 1 6 0c0 1.3-.8 2.4-2 2.8h-2C9.8 9.4 9 8.3 9 7z"/>',
+  dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/>',
+  guitar:'<path d="M15 4l5 5-2 2-5-5zM13 8l-4 4a4.5 4.5 0 1 0 3 3l4-4M8.5 15.5h.01"/>',
+  headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+  brush:'<path d="M19 4l-9 9M10 13c-2.5 0-4 1.5-4 4 0 1.5-1 2.5-2 3 3 1 6-.5 7-3 .5-1.5 0-3-1-4z"/>',
+  scissors:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.5L19 16M8.2 15.5L19 8"/>',
+  ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM10 7v10"/>',
+  mask:'<path d="M3 7c4-2 14-2 18 0v4c0 5-4 9-9 9s-9-4-9-9zM8 11h2M14 11h2M9 15c1.5 1 4.5 1 6 0"/>',
+  bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',
+  notebook:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/>',
+  pencil:'<path d="M16 3l5 5-12 12H4v-5zM13 6l5 5"/>',
+  ruler:'<path d="M4 16L16 4l4 4L8 20zM9 11l2 2M12 8l2 2M6 14l2 2"/>',
+  calculator:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+  microscope:'<path d="M6 20h12M10 4l4 2-3 7-4-2zM12 11a5 5 0 0 1 3 9M8 15h6"/>',
+  atom:'<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/>',
+  dna:'<path d="M7 4c0 4 10 4 10 8s-10 4-10 8M17 4c0 4-10 4-10 8s10 4 10 8M8 7h8M8 17h8"/>',
+  magnet:'<path d="M6 4v8a6 6 0 0 0 12 0V4h-3v8a3 3 0 0 1-6 0V4zM6 8h3M15 8h3"/>',
+  glasses:'<circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M10.5 13h3M3.5 12L5 7M20.5 12L19 7"/>',
+  laptop:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>',
+  phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+  tv:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M12 18v3"/>',
+  wifi:'<path d="M3 9a13 13 0 0 1 18 0M6 12.5a9 9 0 0 1 12 0M9.5 16a4 4 0 0 1 5 0M12 19.5h.01"/>',
+  database:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+  terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 3-3 3M13 16h4"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.3 5.3a1.5 1.5 0 0 0 2.1 2.1l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.1-2.1z"/>',
+  hammer:'<path d="M14 4l6 6-3 3-6-6zM11 7L4 14l3 3 7-7"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+  hourglass:'<path d="M6 3h12M6 21h12M7 3v3a5 5 0 0 0 5 5 5 5 0 0 0 5-5V3M7 21v-3a5 5 0 0 1 5-5 5 5 0 0 1 5 5v3"/>',
+  smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.8 6 1.8 7 0M9 10h.01M15 10h.01"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5"/><circle cx="16.5" cy="9" r="2.5"/><path d="M16.5 14.5c2 0 3.8 1.2 4.5 4"/>',
+  shirt:'<path d="M7 4l5 2 5-2 4 4-3 3-1-1v10H7V10l-1 1-3-3z"/>',
+  bag:'<path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8H8.5a2 2 0 1 1 0-4C11 4 12 8 12 8zM12 8h3.5a2 2 0 1 0 0-4C13 4 12 8 12 8z"/>',
+  ring:'<circle cx="12" cy="14" r="6"/><path d="M9 6l3 2 3-2-1.5-2h-3z"/>',
+  umbrella:'<path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 1-4 0M12 3v1"/>',
+  lamp:'<path d="M8 4h8l3 8H5zM12 12v8M8 20h8"/>',
+  sofa:'<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v6H3zM5 17v2M19 17v2"/>',
+  bed:'<path d="M3 18V7M3 14h18v4M3 11h7a3 3 0 0 1 3 3M21 14v-2a2 2 0 0 0-2-2h-6"/>',
+  candle:'<rect x="9" y="10" width="6" height="10" rx="1"/><path d="M12 10V8M12 3c1.5 2 2 3 0 4.5-2-1.5-1.5-2.5 0-4.5z"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M16 12h5v3h-5a1.5 1.5 0 0 1 0-3z"/>',
+  creditcard:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+  megaphone:'<path d="M4 11v2a2 2 0 0 0 2 2h2l7 4V5l-7 4H6a2 2 0 0 0-2 2zM18 9a4 4 0 0 1 0 6"/>',
+  newspaper:'<rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2h-1M7 8h7M7 12h7M7 16h4"/>',
+  radio:'<rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M6 8l10-4M7 14h.01M15 14a2 2 0 1 0 0 .01"/>',
+  signpost:'<path d="M12 3v18M6 6h10l2 2.5-2 2.5H6zM18 12H8l-2 2.5L8 17h10z"/>',
+  handshake:'<path d="M3 12l4-4 4 2 4-2 6 4-4 5-4-1-4 1z"/>'
 };
-const F_ICONS=["folder","book","globe","briefcase","heart","star","coffee","bulb","target","music","flame","spark","trophy","home","grad","plane","leaf","camera","code","crown","compass","rocket","film","shield","utensils","paw","clock","layers","car","ship","bike","train","sun","rain","mountain","tree","brain","med","dumbbell","apple","cart","coin","bank","scale","key","lock","bell","mail","chat","mic","palette","gamepad","flask","cpu","anchor","flag","gem","feather"];
+const F_ICONS=["folder","book","globe","briefcase","heart","star","coffee","bulb","target","music","flame","spark","trophy","home","grad","plane","leaf","camera","code","crown","compass","rocket","film","shield","utensils","paw","clock","layers","car","ship","bike","train","sun","rain","mountain","tree","brain","med","dumbbell","apple","cart","coin","bank","scale","key","lock","bell","mail","chat","mic","palette","gamepad","flask","cpu","anchor","flag","gem","feather","route","map","mappin","luggage","tent","castle","building","bridge","island","bus","sailboat","moon","cloud","snowflake","wind","rainbow","flower","cactus","wave","planet","telescope","bolt","droplet","sunrise","bird","fish","cat","dog","butterfly","bug","pizza","cake","wine","carrot","icecream","cup","ball","medal","chess","dice","guitar","headphones","brush","scissors","ticket","mask","bookmark","notebook","pencil","ruler","calculator","microscope","atom","dna","magnet","glasses","laptop","phone","tv","wifi","database","terminal","wrench","hammer","gear","calendar","hourglass","smile","users","shirt","bag","gift","ring","umbrella","lamp","sofa","bed","candle","wallet","creditcard","megaphone","newspaper","radio","signpost","handshake"];
 const ico=(n,s=22)=>`<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${ICONS[n]||""}</svg>`;
 
 /* ================= Data ================= */
@@ -1502,6 +1592,7 @@ const APP_MODES=[
 const ROUTE_META={
   home:{name:"Bugün",color:"#007aff",cta:"Kelime"},
   folders:{name:"Klasörler",color:"#007aff",cta:"Yeni klasör"},
+  path:{name:"Yolculuk",color:"#17a35e",cta:"Yeni bölüm"},
   study:{name:"Çalış",color:"#007aff",cta:"Kelime"},
   me:{name:"Profil",color:"#007aff",cta:"Kelime"},
   words:{name:"Kelimeler",color:"#007aff",cta:"Kelime"},
@@ -1569,19 +1660,34 @@ function renderDock(){
     stepMode(1);
   };
 }
-function renderProfileFab(){
-  const fab=$("#profile-fab");if(!fab)return;
+function profBtnInner(){
   const kc=window.KiteCloud,u=kc&&kc.user;
   if(u){
     const init=esc((u.displayName||u.email||"K").trim()[0].toUpperCase());
     const dotCls=kc.status==="syncing"?"busy":(kc.status==="error"?"err":"");
-    fab.innerHTML=(u.photoURL?`<img class="pf-av" src="${esc(u.photoURL)}" alt="${esc(u.displayName||"Profil")}" referrerpolicy="no-referrer">`:`<span class="pf-init">${init}</span>`)+`<i class="pf-dot ${dotCls}" aria-hidden="true"></i>`;
-  }else{
-    fab.innerHTML=ico("user",21);
+    return (u.photoURL?`<img class="pf-av" src="${esc(u.photoURL)}" alt="${esc(u.displayName||"Profil")}" referrerpolicy="no-referrer">`:`<span class="pf-init">${init}</span>`)+`<i class="pf-dot ${dotCls}" aria-hidden="true"></i>`;
   }
-  fab.classList.toggle("on",ROUTE==="me");
-  fab.setAttribute("aria-current",ROUTE==="me"?"page":"false");
-  fab.onclick=()=>navigate(ROUTE==="me"?"home":"me");
+  return ico("user",20);
+}
+function topProfBtnHtml(){
+  return `<button class="top-prof ${ROUTE==="me"?"on":""}" data-go-me aria-label="Profil ve Ayarlar" title="Profil & Ayarlar">${profBtnInner()}</button>`;
+}
+function renderProfileFab(){
+  const pfab=$("#path-fab");
+  if(pfab){
+    pfab.innerHTML=ico("route",22);
+    pfab.classList.toggle("on",ROUTE==="path");
+    pfab.setAttribute("aria-current",ROUTE==="path"?"page":"false");
+    pfab.onclick=()=>{
+      if(ROUTE==="path"&&(FOLDER_VIEW||INLINE_STUDY)){closeInlineStudy(true);FOLDER_VIEW=null;refresh();return}
+      navigate("path");
+    };
+  }
+  $$("[data-go-me]").forEach(btn=>{
+    btn.innerHTML=profBtnInner();
+    btn.classList.toggle("on",ROUTE==="me");
+    btn.setAttribute("aria-current",ROUTE==="me"?"page":"false");
+  });
 }
 function renderSidebar(){
   const meta=ROUTE_META[ROUTE]||ROUTE_META.home;
@@ -1592,7 +1698,7 @@ function renderSidebar(){
   add.innerHTML=ico("plus",22)+`<span>${meta.cta}</span>`;
   add.setAttribute("aria-label",meta.cta);
   add.onclick=()=>{
-    if(ROUTE==="folders")folderDialog(null,()=>refresh());
+    if(ROUTE==="folders"||ROUTE==="path")folderDialog(null,()=>refresh());
     else if(ROUTE==="cloud")cloudDialog(null,c=>{if(c){CLOUD_ID=c.id;refresh()}});
     else if(ROUTE==="sent"){SENT_COMPOSE=true;refresh();setTimeout(()=>{const ta=$("#sn-qtext");if(ta)ta.focus()},60)}
     else if(ROUTE==="essay")openEssayEditor(null,false);
@@ -1620,7 +1726,7 @@ function closeInlineStudy(silent){
 function navigate(r){
   if(!VALID_ROUTES.has(r))r="home";
   closeInlineStudy(true);
-  if(r!=="folders")FOLDER_VIEW=null;
+  if(r!=="folders"&&r!=="path")FOLDER_VIEW=null;
   ROUTE=r;
   if(APP_MODES.some(m=>m.id===r))LAST_MODE=r;
   try{localStorage.setItem(ROUTE_KEY,r)}catch(e){}
@@ -1655,7 +1761,7 @@ function refresh(){
   const v=$("#view");
   const isWide=(ROUTE==="cloud"&&CLOUD_ID)||(ROUTE==="essay"&&ESSAY_ID);
   v.classList.toggle("wide",!!isWide);
-  const map={home:renderHome,words:renderWords,folders:renderFolders,study:renderStudy,me:renderMe,cloud:renderCloudMode,sent:renderSentenceMode,essay:renderEssayMode};
+  const map={home:renderHome,words:renderWords,folders:renderFolders,path:renderPath,study:renderStudy,me:renderMe,cloud:renderCloudMode,sent:renderSentenceMode,essay:renderEssayMode};
   (map[ROUTE]||renderHome)(v);
   renderDock();renderProfileFab();renderSidebar();renderWordMini();
 }
@@ -1747,7 +1853,7 @@ function renderHome(v){
   const due=S.words.filter(isDue),t=S.act[today()]||0,g=S.settings.goal,st=streak(),wod=wordOfDay();
   const hr=new Date().getHours(),greet=hr<6?"İyi geceler":hr<12?"Günaydın":hr<18?"İyi günler":"İyi akşamlar";
   if(!S.words.length){
-    v.innerHTML=`<header class="top home-top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div></header>
+    v.innerHTML=`<header class="top home-top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
     <section class="card onb">${ico("book",44)}<h2>Defterin boş</h2><p>İlk kelimeni ekle veya örneklerle başla.</p><div class="acts"><button class="btn primary lg" id="o-add">${ico("plus",18)} Kelime ekle</button><button class="btn ghost lg" id="o-seed">Örnekleri yükle</button></div></section>`;
     $("#o-add").onclick=()=>openForm(null);$("#o-seed").onclick=()=>{S=norm(seed());save();refresh();toast("Örnek kelimeler yüklendi")};
     return;
@@ -1767,7 +1873,7 @@ function renderHome(v){
   const recEssay=S.essays.length?S.essays.slice().sort((a,b)=>(a.updated||a.created||0)-(b.updated||b.created||0))[0]:null;
   const recEssayVer=recEssay&&recEssay.versions&&recEssay.versions.length?recEssay.versions[recEssay.versions.length-1]:null;
   v.innerHTML=`
-  <header class="top home-top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><button class="streak ${st?"lit":""}" id="h-st" aria-label="Gün serisi">${ico("flame",24)}<b>${st}</b></button></header>
+  <header class="top home-top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><div class="top-acts"><button class="streak ${st?"lit":""}" id="h-st" aria-label="Gün serisi">${ico("flame",24)}<b>${st}</b></button>${topProfBtnHtml()}</div></header>
   <section class="card hero">
     <div class="ring">${ringSvg(t/g,42,9)}<div><b>${t}</b><small>/ ${g}</small></div></div>
     <div class="hero-t"><h2>${t>=g?"Hedef tamam 🎉":"Bugünkü hedefin"}</h2>
@@ -1784,7 +1890,7 @@ function renderHome(v){
   </div>
   <div class="sec-h sec-plans"><h2>Çalışma planları</h2><button class="linkbtn" data-tab-go="study">Tümü ${ico("chev",14)}</button></div>
   <div class="hscroll">${["fc","qz","sb","clz","wr","ls","mt","tf","sy","sp","dk"].map(k=>modeTile(k)).join("")}</div>
-  ${S.folders.length?`<div class="sec-h"><h2>Dosyalar</h2><button class="linkbtn" id="h-files-all">Tümü ${ico("chev",14)}</button></div>
+  ${S.folders.length?`<div class="sec-h"><h2>Yolculuk</h2><button class="linkbtn" id="h-files-all">Tümü ${ico("chev",14)}</button></div>
   <div class="home-path">${homeFiles}</div>`:""}
   ${recSent||recEssay?`<div class="sec-h"><h2>Tekrar önerileri</h2></div>
   <div class="spot-grid">
@@ -1811,14 +1917,14 @@ function renderHome(v){
   $("#qa-cloud").onclick=()=>cloudDialog(null,c=>{if(c){CLOUD_ID=c.id;navigate("cloud")}});
   $("#qa-sent").onclick=()=>{SENT_COMPOSE=true;navigate("sent");setTimeout(()=>{const ta=$("#sn-qtext");if(ta)ta.focus()},60)};
   $("#qa-essay").onclick=()=>openEssayEditor(null,false);
-  const hfa=$("#h-files-all",v);if(hfa)hfa.onclick=()=>{FTAB="files";go("folders")};
+  const hfa=$("#h-files-all",v);if(hfa)hfa.onclick=()=>navigate("path");
   $$("[data-hfile]",v).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.hfile);if(f)openFolderPreview({kind:"folder",folderObj:f})});
   const rs=$("#h-rec-sent",v);if(rs&&recSent)rs.onclick=e=>{if(e.target.closest("[data-say]"))return;navigate("sent")};
   const re=$("#h-rec-essay",v);if(re&&recEssay)re.onclick=()=>{ESSAY_ID=recEssay.id;navigate("essay")};
 }
 
-/* ================= Folders tab ================= */
-let FQ="",FTAB="folders";
+/* ================= Folders tab & Yolculuk (Learning Path) ================= */
+let FQ="",PQ="";
 const THEME_CLASSES=[
   {id:"tc_acad",name:"Academic English, Transitions, Connectors",color:"#ff9500",icon:"book",aliases:["academic","transitions","connectors"]},
   {id:"tc_cog",name:"Cognition, Perception, Communication",color:"#ff3b30",icon:"bulb",aliases:["cognition","perception","communication"]},
@@ -1857,31 +1963,7 @@ const POS_CLASSES=[
   {id:"none",name:"Belirtilmemiş",sub:"Türü henüz seçilmemiş kelimeler",color:"#8e8e93",icon:"folder"}
 ];
 let FOLDER_VIEW=null;
-function renderFolders(v){
-  if(FOLDER_VIEW&&window.innerWidth>=760){
-    renderFolderDetailInto(v,FOLDER_VIEW,true,null);
-    return;
-  }
-  if(FTAB!=="folders"&&FTAB!=="files")FTAB="folders";
-  const totalDue=S.words.filter(isDue).length;
-  v.innerHTML=`<header class="top" style="align-items:center;gap:10px;flex-wrap:wrap">
-    <div style="flex:1;min-width:140px"><p class="eyebrow">${S.folders.length} ${FTAB==="files"?"dosya":"klasör"} · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>${FTAB==="files"?"Dosyalar":"Klasörler"}</h1></div>
-    <div style="display:flex;align-items:center;gap:8px">
-      <div class="top-seg" id="f-tabs" role="tablist">${[["folders","Klasörler"],["files","Dosyalar"]].map(([k,n])=>`<button role="tab" class="${FTAB===k?"on":""}" data-ftab="${k}">${n}</button>`).join("")}</div>
-      <button class="btn primary sm" id="f-new">${ico("plus",16)} Yeni</button>
-    </div>
-  </header>
-  <div class="search">${ico("search",19)}<input id="f-q" type="search" placeholder="${FTAB==="files"?"Dosya, alt dosya veya kelime ara":"Klasör veya kelime ara"}" value="${esc(FQ)}" aria-label="Ara"></div>
-  <div id="f-list"></div>`;
-  $("#f-new").onclick=()=>folderDialog(null,()=>renderFolders(v));
-  $("#f-q").oninput=debounce(e=>{FQ=e.target.value;drawFolders()},80);
-  $$("[data-ftab]",v).forEach(b=>b.onclick=()=>{FTAB=b.dataset.ftab;renderFolders(v)});
-  drawFolders();
-}
-function drawFolders(){
-  const q=FQ.trim().toLowerCase();
-  const box=$("#f-list");
-  if(!box)return;
+function buildFolderItems(q){
   const byFolder={};
   S.words.forEach(w=>{(byFolder[w.folderId]||(byFolder[w.folderId]=[])).push(w)});
   let items=S.folders.map((f,idx)=>{
@@ -1894,42 +1976,33 @@ function drawFolders(){
     return {f,idx,ws,due,master,stars,avg,packs};
   });
   if(q)items=items.filter(x=>x.f.name.toLowerCase().includes(q)||x.packs.some(p=>p.name.toLowerCase().includes(q))||x.ws.some(w=>(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)));
-  if(!items.length){box.innerHTML=empty(q?"Sonuç bulunamadı.":"Henüz dosya yok.","folder");return}
-
-  if(FTAB==="files"){
-    box.innerHTML=`<div class="path-wrap">${items.map(({f,idx,ws,due,master,avg,packs},stepNo)=>{
-      const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
-      const subHtml=packs.map((p,pi)=>{
-        const pws=ws.filter(w=>w.pack===p.name);
-        const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
-        const pcol=p.color||col,pic=p.icon&&ICONS[p.icon]?p.icon:ic;
-        return `<div class="psub-row" data-psub-row="${pi}" data-pfid="${f.id}">
-          <div class="psub-node" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" style="--pc:${pcol};--fc:${col}" role="button" tabindex="0">
-            <div class="psub-ring">${ringSvg(pavg/100,23,3.5)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,18)}</span></div>
-            <div class="psub-txt"><b>${esc(p.name)}</b><small>${pws.length} kelime · %${pavg}</small></div>
-          </div>
-        </div>`;
-      }).join("");
-      const isDone=ws.length>0&&avg>=80;
-      const msNum=String(stepNo+1).padStart(2,"0");
-      return `<section class="path-unit" data-funit="${idx}" data-fid="${f.id}" style="--fc:${col}">
-        <div class="ms-head"><span class="ms-pill ${isDone?"done":""}">${ico(isDone?"check":"crown",13)} Dönüm Noktası ${msNum}${isDone?" · Tamamlandı":""}</span></div>
-        <div class="path-banner ms-card" data-fid="${f.id}" data-fidx="${idx}" role="button" tabindex="0">
-          <div class="pn-ring">${ringSvg(avg/100,34,4.5)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,24)}</span></div>
-          <div class="pn-info">
-            <span class="pn-step">Bölüm ${stepNo+1}${due?` · ${due} tekrar`:""}</span>
-            <h3>${esc(f.name)}</h3>
-            <small>${ws.length} kelime · %${avg} ustalık${packs.length?` · ${packs.length} alt dosya`:""}</small>
-            <div class="pn-mbar"><i style="width:${Math.max(ws.length&&avg?6:0,avg)}%"></i></div>
-          </div>
-        </div>
-        ${packs.length?`<div class="path-subs" data-psubs="${f.id}">${subHtml}</div>`:""}
-      </section>`;
-    }).join("")}</div>`;
-    attachPathGestures(box);
+  return items;
+}
+function renderFolders(v){
+  if(FOLDER_VIEW&&window.innerWidth>=760){
+    renderFolderDetailInto(v,FOLDER_VIEW,true,null);
     return;
   }
-
+  const totalDue=S.words.filter(isDue).length;
+  v.innerHTML=`<header class="top" style="align-items:center;gap:10px;flex-wrap:wrap">
+    <div style="flex:1;min-width:140px"><p class="eyebrow">${S.folders.length} klasör · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>Klasörler</h1></div>
+    <div class="top-acts">
+      <button class="btn primary sm" id="f-new">${ico("plus",16)} Yeni</button>
+      ${topProfBtnHtml()}
+    </div>
+  </header>
+  <div class="search">${ico("search",19)}<input id="f-q" type="search" placeholder="Klasör veya kelime ara" value="${esc(FQ)}" aria-label="Ara"></div>
+  <div id="f-list"></div>`;
+  $("#f-new").onclick=()=>folderDialog(null,()=>renderFolders(v));
+  $("#f-q").oninput=debounce(e=>{FQ=e.target.value;drawFolders()},80);
+  drawFolders();
+}
+function drawFolders(){
+  const q=FQ.trim().toLowerCase();
+  const box=$("#f-list");
+  if(!box)return;
+  const items=buildFolderItems(q);
+  if(!items.length){box.innerHTML=empty(q?"Sonuç bulunamadı.":"Henüz klasör yok.","folder");return}
   box.innerHTML=`<div class="fgrid">${items.map(({f,ws,due,master,stars,avg,packs})=>{
     const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
     return `<article class="fcard" data-fprev="${f.id}" style="--fc:${col};cursor:pointer">
@@ -1958,11 +2031,118 @@ function drawFolders(){
   $$("[data-fopen]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.fopen);if(f)openFolderPreview({kind:"folder",folderObj:f})});
   $$("[data-fadd]",box).forEach(b=>b.onclick=()=>{WF="f:"+b.dataset.fadd;openForm(null,drawFolders)});
 }
+function renderPath(v){
+  if(FOLDER_VIEW&&window.innerWidth>=760){
+    renderFolderDetailInto(v,FOLDER_VIEW,true,null);
+    return;
+  }
+  const totalDue=S.words.filter(isDue).length;
+  v.innerHTML=`<header class="top" style="align-items:center;gap:10px;flex-wrap:wrap">
+    <div style="flex:1;min-width:140px"><p class="eyebrow">Eğitim Yolu · ${S.folders.length} bölüm · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>Yolculuk</h1></div>
+    <div class="top-acts">
+      <button class="btn primary sm" id="p-new" style="background:#17a35e;box-shadow:0 8px 18px -8px #17a35e">${ico("plus",16)} Yeni</button>
+      ${topProfBtnHtml()}
+    </div>
+  </header>
+  <div class="search">${ico("search",19)}<input id="p-q" type="search" placeholder="Bölüm, alt dosya veya kelime ara" value="${esc(PQ)}" aria-label="Yolculukta ara"></div>
+  <div id="p-list"></div>`;
+  $("#p-new").onclick=()=>folderDialog(null,()=>renderPath(v));
+  $("#p-q").oninput=debounce(e=>{PQ=e.target.value;drawPath()},80);
+  drawPath();
+}
+function drawAdventureTrail(wrap){
+  if(!wrap)return;
+  const svg=$(".path-trail",wrap);
+  if(!svg)return;
+  const wr=wrap.getBoundingClientRect();
+  if(!wr.width||!wr.height)return;
+  const stops=$$(".pn-ring,.psub-ring",wrap);
+  if(stops.length<2){svg.innerHTML="";return}
+  const pts=stops.map(el=>{
+    const r=el.getBoundingClientRect();
+    const host=el.closest("[data-tcol]");
+    return {
+      x:r.left-wr.left+r.width/2,
+      y:r.top-wr.top+r.height/2,
+      col:(host&&host.dataset.tcol)||"var(--acc)"
+    };
+  });
+  let base="",dashes="",dots="";
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i],b=pts[i+1];
+    const dy=b.y-a.y;
+    const midY=a.y+dy*0.5;
+    let c1x=a.x,c2x=b.x;
+    if(Math.abs(b.x-a.x)<22){
+      const sway=(i%2===0?1:-1)*Math.min(54,Math.max(26,wr.width*0.12));
+      c1x=a.x+sway;
+      c2x=b.x-sway;
+    }
+    const d=`M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${c1x.toFixed(1)} ${midY.toFixed(1)}, ${c2x.toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    base+=`<path d="${d}" fill="none" stroke="${a.col}" stroke-opacity=".14" stroke-width="14" stroke-linecap="round"/>`;
+    dashes+=`<path d="${d}" fill="none" stroke="${a.col}" stroke-opacity=".55" stroke-width="3.5" stroke-dasharray="8 8" stroke-linecap="round"/>`;
+    const mx=(a.x+3*c1x+3*c2x+b.x)/8;
+    dots+=`<circle cx="${mx.toFixed(1)}" cy="${midY.toFixed(1)}" r="4" fill="${a.col}" fill-opacity=".42"/>`;
+  }
+  svg.setAttribute("viewBox",`0 0 ${Math.ceil(wr.width)} ${Math.ceil(wr.height)}`);
+  svg.innerHTML=base+dashes+dots;
+}
+function drawPath(){
+  const q=PQ.trim().toLowerCase();
+  const box=$("#p-list");
+  if(!box)return;
+  const items=buildFolderItems(q);
+  if(!items.length){box.innerHTML=empty(q?"Sonuç bulunamadı.":"Henüz bölüm yok.","route");return}
+  const mob=window.innerWidth<600;
+  const ampMain=mob?20:54;
+  const ampSub=mob?38:78;
+  let waveIdx=0;
+  const nextWx=amp=>{const v=Math.round(Math.sin(waveIdx*1.25+0.4)*amp);waveIdx++;return v};
+  box.innerHTML=`<div class="path-wrap"><svg class="path-trail" aria-hidden="true"></svg>${items.map(({f,idx,ws,due,master,avg,packs},stepNo)=>{
+    const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
+    const mainWx=nextWx(ampMain);
+    const subHtml=packs.map((p,pi)=>{
+      const pws=ws.filter(w=>w.pack===p.name);
+      const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
+      const pcol=p.color||col,pic=p.icon&&ICONS[p.icon]?p.icon:ic;
+      const subWx=nextWx(ampSub);
+      return `<div class="psub-row" data-psub-row="${pi}" data-pfid="${f.id}" style="--wx:${subWx}px">
+        <div class="psub-node" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" data-tcol="${pcol}" style="--pc:${pcol};--fc:${col}" role="button" tabindex="0">
+          <div class="psub-ring">${ringSvg(pavg/100,23,3.5)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,18)}</span></div>
+          <div class="psub-txt"><b>${esc(p.name)}</b><small>${pws.length} kelime · %${pavg}</small></div>
+        </div>
+      </div>`;
+    }).join("");
+    const isDone=ws.length>0&&avg>=80;
+    const msNum=String(stepNo+1).padStart(2,"0");
+    return `<section class="path-unit" data-funit="${idx}" data-fid="${f.id}" style="--fc:${col}">
+      <div class="ms-head"><span class="ms-pill ${isDone?"done":""}">${ico(isDone?"check":"crown",13)} Dönüm Noktası ${msNum}${isDone?" · Tamamlandı":""}</span></div>
+      <div class="path-node-wrap" style="--wx:${mainWx}px">
+        <div class="path-banner ms-card" data-fid="${f.id}" data-fidx="${idx}" data-tcol="${col}" role="button" tabindex="0">
+          <div class="pn-ring">${ringSvg(avg/100,34,4.5)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,24)}</span></div>
+          <div class="pn-info">
+            <span class="pn-step">Bölüm ${stepNo+1}${due?` · ${due} tekrar`:""}</span>
+            <h3>${esc(f.name)}</h3>
+            <small>${ws.length} kelime · %${avg} ustalık${packs.length?` · ${packs.length} alt dosya`:""}</small>
+            <div class="pn-mbar"><i style="width:${Math.max(ws.length&&avg?6:0,avg)}%"></i></div>
+          </div>
+        </div>
+      </div>
+      ${packs.length?`<div class="path-subs" data-psubs="${f.id}">${subHtml}</div>`:""}
+    </section>`;
+  }).join("")}</div>`;
+  attachPathGestures(box);
+  const wrap=$(".path-wrap",box);
+  requestAnimationFrame(()=>drawAdventureTrail(wrap));
+}
+window.addEventListener("resize",debounce(()=>{const w=$(".path-wrap");if(w)drawAdventureTrail(w)},120));
 function openFolderPreview(opts){
   if(window.innerWidth>=760){
     FOLDER_VIEW=Object.assign({},opts);
-    ROUTE="folders";
-    try{localStorage.setItem(ROUTE_KEY,"folders")}catch(e){}
+    if(ROUTE!=="path"&&ROUTE!=="folders"){
+      ROUTE="folders";
+      try{localStorage.setItem(ROUTE_KEY,"folders")}catch(e){}
+    }
     refresh();
     window.scrollTo({top:0});
     return;
@@ -2010,7 +2190,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     }
     container.innerHTML=`
       ${isPage?`<div class="fv-top">
-        <button type="button" class="fv-back" id="fv-back">${ico("back",17)} ${FTAB==="files"?"Dosyalar":"Klasörler"}</button>
+        <button type="button" class="fv-back" id="fv-back">${ico("back",17)} ${ROUTE==="path"?"Yolculuk":"Klasörler"}</button>
         ${f?`<button type="button" class="btn ghost sm" id="fv-edit">${ico("pen",15)} Düzenle</button>`:""}
       </div>`:""}
       <div class="wd-hero" style="--fc:${hCol}">
@@ -2103,7 +2283,7 @@ function panelCard(k){
 }
 function renderStudy(v){
   const due=S.words.filter(isDue).length;
-  v.innerHTML=`<header class="top"><div><h1>Çalış</h1></div></header>
+  v.innerHTML=`<header class="top"><div><h1>Çalış</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
   <button class="card quick" id="s-q"><span class="q-ic">${ico("flame",24)}</span><div><b>Hızlı tekrar</b><small>${due?`${due} kelime bekliyor`:"Serbest çalışma"}</small></div>${ico("chev",20)}</button>
   <div class="sec-h"><h2>Kelime çalışmaları</h2></div>
   <div class="grid2">${["fc","qz","wr","ls","mt","tf"].map(k=>modeTile(k)).join("")}</div>
@@ -2117,7 +2297,7 @@ function renderStudy(v){
 /* ================= Words tab ================= */
 let WF="all",WQ="";
 function renderWords(v){
-  v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.words.length} kelime · ${S.folders.length} klasör</p><h1>Kelimeler</h1></div><div style="display:flex;gap:8px;align-items:center"><button class="ib round" id="w-io" data-io="in" aria-label="İçe ve Dışa Aktar" style="width:36px;height:36px;background:var(--card);box-shadow:var(--sh)">${ico("dl",18)}</button><button class="btn primary sm" id="w-add">${ico("plus",17)} Kelime</button></div></header>
+  v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.words.length} kelime · ${S.folders.length} klasör</p><h1>Kelimeler</h1></div><div class="top-acts"><button class="ib round" id="w-io" data-io="in" aria-label="İçe ve Dışa Aktar" style="width:36px;height:36px;background:var(--card);box-shadow:var(--sh)">${ico("dl",18)}</button><button class="btn primary sm" id="w-add">${ico("plus",17)} Kelime</button>${topProfBtnHtml()}</div></header>
   <div class="search">${ico("search",19)}<input id="w-q" type="search" placeholder="Kelimelerde ara" value="${esc(WQ)}" aria-label="Kelimelerde ara"></div>
   <div class="fchips" id="w-f"></div><div id="w-fe"></div><div id="w-l"></div>`;
   $("#w-add").onclick=()=>openForm(null);
@@ -2256,7 +2436,7 @@ function reorderFolder(from,to){
   const [item]=S.folders.splice(from,1);
   const dst=Math.max(0,Math.min(S.folders.length,to));
   S.folders.splice(dst,0,item);
-  save();drawFolders();toast("Sıra güncellendi");
+  save();if(ROUTE==="path")drawPath();else drawFolders();toast("Sıra güncellendi");
 }
 function reorderPack(f,from,to){
   const list=folderPacksOf(f);
@@ -2264,7 +2444,7 @@ function reorderPack(f,from,to){
   const [item]=list.splice(from,1);
   const dst=Math.max(0,Math.min(list.length,to));
   list.splice(dst,0,item);
-  f.packs=list;save();drawFolders();toast("Sıra güncellendi");
+  f.packs=list;save();if(ROUTE==="path")drawPath();else drawFolders();toast("Sıra güncellendi");
 }
 function attachPathGestures(box){
   const HOLD_MS=220,EDIT_MS=520;
@@ -2372,7 +2552,7 @@ function folderDialog(f,cb){
   dialog({title:f?"Klasörü düzenle":"Yeni klasör",ok:"Kaydet",
     body:`<label class="fld"><span>Klasör / Dosya adı</span><input id="d-n" maxlength="60" value="${f?esc(f.name):""}" placeholder="Örn. Seyahat"></label>
       <div class="fld"><span>Kapak görseli (dairesel)</span><div class="cov-pick"><div class="cov-prev" id="d-prev" style="--fc:${col}">${prevHtml()}</div><input type="file" id="d-img" accept="image/*" hidden><label class="btn ghost sm" for="d-img">${ico("image",15)} Görsel seç</label><button type="button" class="btn ghost sm" id="d-img-x" style="${img?"":"display:none"}">Kaldır</button></div></div>
-      <div class="fld"><span>Simge</span><div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===ic?"on":""}" data-fic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div></div>
+      <div class="fld"><span>Simge (${F_ICONS.length})</span><div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===ic?"on":""}" data-fic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div></div>
       <div class="fld"><span>Renk</span>${colorRow(col)}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
         ${f?`<button type="button" class="linkbtn" id="d-sub">${ico("plus",16)} Yeni alt dosya ekle</button>`:""}
@@ -2399,7 +2579,7 @@ function packDialog(f,p,cb){
   dialog({title:p?"Alt dosyayı düzenle":"Yeni alt dosya",ok:"Kaydet",
     body:`<label class="fld"><span>Alt dosya adı</span><input id="dp-n" maxlength="60" value="${p?esc(p.name):""}" placeholder="Örn. Temel Duygular"></label>
       <div class="fld"><span>Kapak görseli (dairesel)</span><div class="cov-pick"><div class="cov-prev" id="dp-prev" style="--fc:${col}">${prevHtml()}</div><input type="file" id="dp-img" accept="image/*" hidden><label class="btn ghost sm" for="dp-img">${ico("image",15)} Görsel seç</label><button type="button" class="btn ghost sm" id="dp-img-x" style="${img?"":"display:none"}">Kaldır</button></div></div>
-      <div class="fld"><span>Simge</span><div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===ic?"on":""}" data-fic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div></div>
+      <div class="fld"><span>Simge (${F_ICONS.length})</span><div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===ic?"on":""}" data-fic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div></div>
       <div class="fld"><span>Renk</span>${colorRow(col)}</div>
       ${p?`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <button type="button" class="linkbtn" id="dp-assign">${ico("layers",16)} Klasörden kelime seç</button>
@@ -3288,9 +3468,10 @@ function renderSentenceMode(v){
   v.innerHTML=`
     <header class="top">
       <div><p class="eyebrow">${S.sents.length} cümle · ${linkedWordIds.size} kelime bağlı</p><h1>Cümleler</h1></div>
-      <div style="display:flex;gap:8px;align-items:center">
+      <div class="top-acts">
         <button class="ib round ${hasFilter?"acc":""}" id="snm-filter" aria-label="Konu ve zaman ayarları" style="width:36px;height:36px;${hasFilter?"background:color-mix(in srgb,var(--c-sn) 16%,transparent);color:var(--c-sn)":"background:var(--card);box-shadow:var(--sh)"}">${ico("sliders",18)}</button>
         <button class="btn primary sm" id="snm-toggle" style="background:var(--c-sn);box-shadow:0 8px 18px -8px var(--c-sn)">${ico("plus",17)} ${SENT_COMPOSE?"Kapat":"Cümle"}</button>
+        ${topProfBtnHtml()}
       </div>
     </header>
     ${SENT_COMPOSE?`<section class="sn-comp" style="--mc:var(--c-sn)">
@@ -3431,7 +3612,7 @@ function renderCloudMode(v){
     });
     const nW=S.clouds.filter(c=>cloudAll(c).length).length;
     const nN=S.clouds.filter(c=>(c.notes||[]).length).length;
-    v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.clouds.length} bulut · ${totalW} kelime${totalN?` · ${totalN} fikir`:""}</p><h1>Düşünce Bulutu</h1></div><button class="btn primary sm" id="clm-new" style="background:var(--c-cl);box-shadow:0 8px 18px -8px var(--c-cl)">${ico("plus",17)} Yeni Bulut</button></header>
+    v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.clouds.length} bulut · ${totalW} kelime${totalN?` · ${totalN} fikir`:""}</p><h1>Düşünce Bulutu</h1></div><div class="top-acts"><button class="btn primary sm" id="clm-new" style="background:var(--c-cl);box-shadow:0 8px 18px -8px var(--c-cl)">${ico("plus",17)} Yeni Bulut</button>${topProfBtnHtml()}</div></header>
       <div class="search">${ico("search",19)}<input id="clm-q" type="search" placeholder="Düşüncelerde ara" value="${esc(CL_Q)}" aria-label="Düşüncelerde ara"></div>
       <div class="fchips">
         <button class="fc ${CL_F==="all"?"on":""}" data-clf="all">Tümü <span class="n">${S.clouds.length}</span></button>
@@ -3687,7 +3868,7 @@ function renderEssayMode(v){
     v.innerHTML=`
       <header class="top">
         <div><p class="eyebrow">${S.essays.length} deneme · ${totalVers} sürüm</p><h1>Denemeler</h1></div>
-        <button class="btn primary sm" id="esm-new" style="background:var(--c-es);box-shadow:0 8px 18px -8px var(--c-es)">${ico("plus",17)} Deneme</button>
+        <div class="top-acts"><button class="btn primary sm" id="esm-new" style="background:var(--c-es);box-shadow:0 8px 18px -8px var(--c-es)">${ico("plus",17)} Deneme</button>${topProfBtnHtml()}</div>
       </header>
       <div class="search">${ico("search",19)}<input id="esm-q" type="search" placeholder="Denemelerde ara" value="${esc(ES_Q)}" aria-label="Denemelerde ara"></div>
       <div class="fchips">
@@ -3922,7 +4103,7 @@ function renderMe(v){
 
   const th=S.settings.theme,tts=S.settings.tts;
   const isCloud=!!(window.KiteCloud&&window.KiteCloud.user);
-  v.innerHTML=`<header class="top"><div><h1>Profil</h1></div></header>
+  v.innerHTML=`<header class="top"><div><h1>Profil & Ayarlar</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
   ${renderSyncCard()}
   <div class="stats4">
     <div class="stat" style="--sc:var(--c-fc)"><span class="si">${ico("book",20)}</span><b>${n}</b><small>Toplam kelime</small></div>
@@ -4587,6 +4768,7 @@ document.addEventListener("click",e=>{
   const qs=e.target.closest("[data-qstar]");if(qs){e.preventDefault();e.stopPropagation();const wd=find(qs.dataset.qstar);if(wd){wd.star=!wd.star;save();qs.classList.toggle("on",wd.star);qs.setAttribute("aria-pressed",wd.star?"true":"false");toast(wd.star?"Yıldızlılara eklendi":"Yıldız kaldırıldı")}return}
   const w=e.target.closest("[data-word]");if(w&&find(w.dataset.word)){openWord(w.dataset.word);return}
   const md=e.target.closest("[data-mode]");if(md){openMode(md.dataset.mode);return}
+  const gm=e.target.closest("[data-go-me]");if(gm){navigate(ROUTE==="me"?"home":"me");return}
   const tg=e.target.closest("[data-tab-go]");if(tg){go(tg.dataset.tabGo)}
 });
 document.addEventListener("keydown",e=>{
