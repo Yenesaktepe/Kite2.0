@@ -84,8 +84,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
   background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(900px 520px at 0% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%),radial-gradient(700px 500px at 100% 0%,color-mix(in srgb,var(--c-cl) 6%,transparent),transparent 60%)}
-body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 46px);z-index:22;pointer-events:none;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 96%,transparent) 0%,color-mix(in srgb,var(--bg) 76%,transparent) 38%,color-mix(in srgb,var(--bg) 28%,transparent) 72%,transparent 100%)}
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(max(20px,env(safe-area-inset-top)) + 36px);z-index:28;pointer-events:none;
+  background:linear-gradient(180deg,var(--bg) 0px,var(--bg) max(18px,env(safe-area-inset-top)),color-mix(in srgb,var(--bg) 70%,transparent) calc(max(18px,env(safe-area-inset-top)) + 14px),transparent 100%)}
 .wrow,.sncard{content-visibility:auto;contain-intrinsic-size:64px}
 body.locked{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -691,7 +691,7 @@ button.chip:hover{background:var(--line2)}
 .fc .dot{margin:0}
 .fedit{display:flex;gap:16px;margin:-4px 2px 12px;flex-wrap:wrap}
 .list{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
-.wrow{display:flex;align-items:center;gap:12px;padding:11px 8px 11px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s;width:100%;text-align:left}
+.wrow{display:flex;align-items:center;gap:12px;padding:11px 8px 11px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s;width:100%;text-align:left;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .wrow:last-child{border-bottom:0}
 .wrow:hover{background:color-mix(in srgb,var(--chip) 60%,transparent)}
 .wr-t{flex:1;min-width:0}
@@ -1092,6 +1092,36 @@ button.gi:hover,label.gi:hover{background:color-mix(in srgb,var(--chip) 60%,tran
 
 @keyframes up{from{transform:translateY(10px);opacity:0}}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
+/* Long-Press Multi-Select & Batch Folder Move */
+.wrow-chk{display:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none;place-items:center;color:#fff;transition:background .15s,border-color .15s,transform .15s}
+body.bulk-on .wrow{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.bulk-on .wrow-chk{display:grid}
+.wrow.sel{background:color-mix(in srgb,var(--acc) 10%,var(--card))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 45%,transparent)}
+.wrow.sel .wrow-chk{background:var(--acc);border-color:var(--acc);transform:scale(1.06)}
+#bulk-bar{position:fixed;left:16px;right:16px;bottom:92px;z-index:68;max-width:480px;margin:0 auto;
+  display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-radius:999px;
+  background:var(--text);color:var(--bg);box-shadow:0 18px 42px -10px rgba(0,0,0,.42);
+  transform:translateY(28px) scale(.95);opacity:0;pointer-events:none;
+  transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s}
+#bulk-bar.on{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
+#bulk-bar .bb-cnt{font-size:13.5px;font-weight:800;white-space:nowrap;margin-right:auto}
+#bulk-bar .bb-btn{height:34px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg);transition:transform .14s,background .14s}
+#bulk-bar .bb-btn:active{transform:scale(.94)}
+#bulk-bar .bb-btn.pri{background:var(--acc);color:#fff}
+#bulk-bar .bb-x{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--bg);opacity:.78;flex:none}
+#bulk-bar .bb-x:hover{opacity:1;background:color-mix(in srgb,var(--bg) 14%,transparent)}
+@media(min-width:960px){#bulk-bar{bottom:24px;left:calc(248px + 24px);right:24px}}
+.bm-list{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:2px 0}
+.bm-item{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:var(--chip);border:1.5px solid transparent;transition:border-color .15s,background .15s}
+.bm-item.on{border-color:var(--fc,var(--acc));background:color-mix(in srgb,var(--fc,var(--acc)) 11%,var(--card))}
+.bm-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer}
+.bm-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 75%,#fff),var(--fc))}
+.bm-row b{flex:1;min-width:0;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.bm-row small{font-size:12px;font-weight:700;color:var(--sub);flex:none}
+.bm-packs{display:flex;flex-wrap:wrap;gap:6px;padding-left:44px}
+.bm-pk{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--sub);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.bm-pk.on{background:var(--fc,var(--acc));color:#fff;border-color:transparent}
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.35);opacity:0}}
@@ -1112,6 +1142,7 @@ button.gi:hover,label.gi:hover{background:color-mix(in srgb,var(--chip) 60%,tran
 <main id="view"></main>
 <div id="sheets"></div>
 <div id="flame-fx" aria-hidden="true"></div>
+<div id="bulk-bar" role="region" aria-label="Toplu kelime seçimi"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
@@ -1608,7 +1639,7 @@ function openSheet({title="",cls="",onClose=null}={}){
   const sh={el,body:$(".sh-b",el),onKey:null,onClose,
     setTitle(t){$(".sh-t",el).textContent=t},
     setAction(label,fn){const a=$(".sh-a",el);a.innerHTML=label?`<button class="tbtn">${label}</button>`:"";if(label)a.firstChild.onclick=fn},
-    close(){if(sh.closed)return;sh.closed=true;el.classList.remove("on");setTimeout(()=>el.remove(),420);const i=stack.indexOf(sh);if(i>-1)stack.splice(i,1);if(!stack.length)document.body.classList.remove("locked");try{speechSynthesis.cancel()}catch(e){}sh.onClose&&sh.onClose();refresh()}};
+    close(){if(sh.closed)return;sh.closed=true;exitBulkSelect();el.classList.remove("on");setTimeout(()=>el.remove(),420);const i=stack.indexOf(sh);if(i>-1)stack.splice(i,1);if(!stack.length)document.body.classList.remove("locked");try{speechSynthesis.cancel()}catch(e){}sh.onClose&&sh.onClose();refresh()}};
   sh.setTitle(title);
   $(".sh-x",el).onclick=()=>sh.close();
   el.addEventListener("click",e=>{if(e.target===el)sh.close()});
@@ -1794,6 +1825,7 @@ function closeInlineStudy(silent){
 }
 function navigate(r){
   if(!VALID_ROUTES.has(r))r="home";
+  exitBulkSelect();
   closeInlineStudy(true);
   if(r!=="folders"&&r!=="path")FOLDER_VIEW=null;
   ROUTE=r;
@@ -2332,7 +2364,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       mountChunkedList($("#fp-list",container),list,wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",hIc),`${list.length} kelime`);
     };
     const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon,packs:[]};S.folders.push(nf);save();return nf}return null};
-    const backBtn=$("#fv-back",container);if(backBtn)backBtn.onclick=()=>{FOLDER_VIEW=null;refresh()};
+    const backBtn=$("#fv-back",container);if(backBtn)backBtn.onclick=()=>{exitBulkSelect();FOLDER_VIEW=null;refresh()};
     const editBtn=$("#fv-edit",container);if(editBtn)editBtn.onclick=openEdit;
     $("#fp-study",container).onclick=()=>{if(!viewWs.length)return;if(sh)sh.close();startDirectQuiz(viewWs,hTitle,hCol)};
     const assignBtn=$("#fp-assign",container);if(assignBtn&&f&&activePackObj)assignBtn.onclick=()=>openPackAssignDialog(f,activePackObj,draw);
@@ -2343,6 +2375,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     const qi=$("#fp-q",container);if(qi)qi.oninput=debounce(e=>{pq=e.target.value;drawList()},80);
     drawList();
   };
+  container._redraw=draw;
   draw();
 }
 
@@ -2443,7 +2476,103 @@ function drawWF(){
   else if(WF!=="all"&&poolOf(WF).length){fe.innerHTML=`<div class="fedit"><button class="linkbtn" id="w-fs">${ico("play",14)} Bu listeyi çalış</button></div>`;$("#w-fs").onclick=()=>{S.settings.src=WF;openModeSetup("fc")}}
   else fe.innerHTML="";
 }
-function wrow(w){return `<div class="wrow" data-word="${w.id}" role="button" tabindex="0">${lvMini(w.lv)}<div class="wr-t"><b>${esc(w.en)}</b>${w.pos?`<em>${esc(posName(w.pos))}</em>`:""}<small>${esc(w.trs.join(", "))}</small></div>${w.star?`<span class="st">${ico("star",16)}</span>`:""}<button class="ib sm" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",18)}</button></div>`}
+const BULK_SEL=new Set();
+let BULK_ROOT=null,BULK_SUPPRESS=false;
+function wrow(w){const on=BULK_SEL.has(w.id);return `<div class="wrow${on?" sel":""}" data-word="${w.id}" role="button" tabindex="0"><span class="wrow-chk" aria-hidden="true">${ico("check",13)}</span>${lvMini(w.lv)}<div class="wr-t"><b>${esc(w.en)}</b>${w.pos?`<em>${esc(posName(w.pos))}</em>`:""}<small>${esc(w.trs.join(", "))}</small></div>${w.star?`<span class="st">${ico("star",16)}</span>`:""}<button class="ib sm" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",18)}</button></div>`}
+function syncBulkDom(){
+  const n=BULK_SEL.size;
+  document.body.classList.toggle("bulk-on",n>0);
+  $$(".wrow[data-word]").forEach(r=>r.classList.toggle("sel",BULK_SEL.has(r.dataset.word)));
+  const bar=$("#bulk-bar");
+  if(!bar)return;
+  if(!n){bar.classList.remove("on");return}
+  bar.innerHTML=`<span class="bb-cnt">${n} seçildi</span>
+    <button type="button" class="bb-btn" id="bb-all">Tümü</button>
+    <button type="button" class="bb-btn pri" id="bb-move">${ico("folder",15)} Klasöre Taşı</button>
+    <button type="button" class="bb-x" id="bb-x" aria-label="Seçimi iptal et">${ico("close",16)}</button>`;
+  bar.classList.add("on");
+  $("#bb-all",bar).onclick=()=>{
+    const scope=BULK_ROOT&&document.contains(BULK_ROOT)?BULK_ROOT:document;
+    const rows=$$(".wrow[data-word]",scope);
+    const allSel=rows.length>0&&rows.every(r=>BULK_SEL.has(r.dataset.word));
+    if(allSel)rows.forEach(r=>BULK_SEL.delete(r.dataset.word));
+    else rows.forEach(r=>BULK_SEL.add(r.dataset.word));
+    syncBulkDom();
+  };
+  $("#bb-move",bar).onclick=openBulkMoveDialog;
+  $("#bb-x",bar).onclick=exitBulkSelect;
+}
+function enterBulkSelect(id,rowEl){
+  if(!id||!find(id))return;
+  BULK_ROOT=(rowEl&&(rowEl.closest(".sh-b")||rowEl.closest("#view")))||$("#view");
+  BULK_SEL.add(id);
+  if(navigator.vibrate)try{navigator.vibrate(14)}catch(_){}
+  syncBulkDom();
+}
+function toggleBulkWord(id){
+  if(!id)return;
+  if(BULK_SEL.has(id))BULK_SEL.delete(id);
+  else BULK_SEL.add(id);
+  if(!BULK_SEL.size)BULK_ROOT=null;
+  syncBulkDom();
+}
+function exitBulkSelect(){
+  if(!BULK_SEL.size&&!document.body.classList.contains("bulk-on"))return;
+  BULK_SEL.clear();BULK_ROOT=null;
+  syncBulkDom();
+}
+function openBulkMoveDialog(){
+  const ids=[...BULK_SEL].filter(id=>!!find(id));
+  if(!ids.length){exitBulkSelect();return}
+  let selFid=S.folders[0]?S.folders[0].id:"",selPack="",mq="";
+  const dlg=dialog({title:`${ids.length} kelimeyi taşı`,ok:`Taşı (${ids.length})`,
+    body:`<div class="search" style="margin-bottom:10px;height:40px">${ico("search",16)}<input id="bm-q" type="search" placeholder="Klasör veya alt dosya ara"></div>
+      <div class="bm-list" id="bm-list"></div>`,
+    onMount(el){
+      const draw=()=>{
+        const q=mq.trim().toLowerCase();
+        const box=$("#bm-list",el);
+        const fs=S.folders.filter(f=>!q||f.name.toLowerCase().includes(q)||folderPacksOf(f).some(p=>p.name.toLowerCase().includes(q)));
+        if(!fs.length){box.innerHTML=`<p class="sub" style="text-align:center;padding:18px 0">Klasör bulunamadı.</p>`;return}
+        box.innerHTML=fs.map(f=>{
+          const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder",packs=folderPacksOf(f),on=selFid===f.id;
+          const cnt=S.words.filter(w=>w.folderId===f.id).length;
+          return `<div class="bm-item ${on?"on":""}" style="--fc:${col}">
+            <button type="button" class="bm-row" data-bmf="${f.id}">
+              <span class="bm-ic">${ico(ic,17)}</span>
+              <b>${esc(f.name)}</b>
+              <small>${cnt}</small>
+            </button>
+            ${on&&packs.length?`<div class="bm-packs">
+              <button type="button" class="bm-pk ${!selPack?"on":""}" data-bmp="">Ana klasör</button>
+              ${packs.map(p=>`<button type="button" class="bm-pk ${selPack===p.name?"on":""}" data-bmp="${esc(p.name)}">${esc(p.name)}</button>`).join("")}
+            </div>`:""}
+          </div>`;
+        }).join("");
+        $$("[data-bmf]",box).forEach(b=>b.onclick=()=>{if(selFid!==b.dataset.bmf){selFid=b.dataset.bmf;selPack=""}draw()});
+        $$("[data-bmp]",box).forEach(b=>b.onclick=()=>{selPack=b.dataset.bmp;draw()});
+      };
+      $("#bm-q",el).oninput=e=>{mq=e.target.value;draw()};
+      draw();
+    },
+    onOk(){
+      const targetF=folder(selFid);
+      if(!targetF){toast("Bir klasör seçin");return false}
+      ids.forEach(id=>{
+        const w=find(id);
+        if(!w)return;
+        w.folderId=targetF.id;
+        w.pack=selPack||"";
+      });
+      const prevRoot=BULK_ROOT;
+      save();exitBulkSelect();
+      if(prevRoot&&typeof prevRoot._redraw==="function")prevRoot._redraw();
+      refresh();
+      toast(`${ids.length} kelime → ${targetF.name}${selPack?" / "+selPack:""}`);
+    }
+  });
+  return dlg;
+}
 function drawWL(){
   const q=WQ.trim().toLowerCase();
   let ws=poolOf(WF).slice().reverse();
@@ -4879,19 +5008,51 @@ const mq=matchMedia("(prefers-color-scheme: dark)");
 const THEME_BG={light:"#f2f2f7",dark:"#000000",midnight:"#070b16",ocean:"#081621",paper:"#f5efe2",forest:"#edf4ef",sunset:"#faf1f0"};
 function applyTheme(){const t=S.settings.theme||"auto";const r=t==="auto"?(mq.matches?"dark":"light"):(THEME_BG[t]?t:"light");document.documentElement.dataset.theme=r;const m=$('meta[name="theme-color"]');if(m)m.content=THEME_BG[r]||"#f2f2f7"}
 try{mq.addEventListener("change",applyTheme)}catch(e){}
+(()=>{
+  let lpTimer=null,lpX=0,lpY=0;
+  const clrLp=()=>{if(lpTimer){clearTimeout(lpTimer);lpTimer=null}};
+  document.addEventListener("pointerdown",e=>{
+    if(e.button>0||BULK_SEL.size>0)return;
+    if(e.target.closest("[data-say]"))return;
+    const row=e.target.closest(".wrow[data-word]");
+    if(!row||!find(row.dataset.word))return;
+    lpX=e.clientX;lpY=e.clientY;
+    clrLp();
+    lpTimer=setTimeout(()=>{
+      lpTimer=null;
+      BULK_SUPPRESS=true;
+      setTimeout(()=>{BULK_SUPPRESS=false},500);
+      enterBulkSelect(row.dataset.word,row);
+    },420);
+  });
+  document.addEventListener("pointermove",e=>{
+    if(!lpTimer)return;
+    if(Math.hypot(e.clientX-lpX,e.clientY-lpY)>10)clrLp();
+  },{passive:true});
+  document.addEventListener("pointerup",clrLp,{passive:true});
+  document.addEventListener("pointercancel",clrLp,{passive:true});
+  document.addEventListener("contextmenu",e=>{
+    if(e.target.closest(".wrow[data-word]")&&(lpTimer||BULK_SEL.size>0||BULK_SUPPRESS))e.preventDefault();
+  });
+})();
 document.addEventListener("click",e=>{
   const io=e.target.closest("[data-io]");if(io){openImportExport(io.dataset.io||"in");return}
   const s=e.target.closest("[data-say]");if(s){e.preventDefault();e.stopPropagation();speak(s.dataset.say);return}
   const m=e.target.closest("[data-w]");if(m&&find(m.dataset.w)){e.stopPropagation();openWord(m.dataset.w);return}
   const qs=e.target.closest("[data-qstar]");if(qs){e.preventDefault();e.stopPropagation();const wd=find(qs.dataset.qstar);if(wd){wd.star=!wd.star;save();qs.classList.toggle("on",wd.star);qs.setAttribute("aria-pressed",wd.star?"true":"false");toast(wd.star?"Yıldızlılara eklendi":"Yıldız kaldırıldı")}return}
-  const w=e.target.closest("[data-word]");if(w&&find(w.dataset.word)){openWord(w.dataset.word);return}
+  const w=e.target.closest("[data-word]");
+  if(w&&w.classList.contains("wrow")){
+    if(BULK_SUPPRESS){BULK_SUPPRESS=false;e.preventDefault();e.stopPropagation();return}
+    if(BULK_SEL.size>0){e.preventDefault();e.stopPropagation();toggleBulkWord(w.dataset.word);return}
+  }
+  if(w&&find(w.dataset.word)){openWord(w.dataset.word);return}
   const md=e.target.closest("[data-mode]");if(md){openMode(md.dataset.mode);return}
   const gm=e.target.closest("[data-go-me]");if(gm){navigate(ROUTE==="me"?"home":"me");return}
   const tg=e.target.closest("[data-tab-go]");if(tg){go(tg.dataset.tabGo)}
 });
 document.addEventListener("keydown",e=>{
   const d=$$(".dlg");
-  if(e.key==="Escape"){if(d.length){d[d.length-1].remove();return}if(stack.length){stack[stack.length-1].close();return}if(INLINE_STUDY&&!INLINE_STUDY.closed){INLINE_STUDY.close();return}}
+  if(e.key==="Escape"){if(d.length){d[d.length-1].remove();return}if(BULK_SEL.size){exitBulkSelect();return}if(stack.length){stack[stack.length-1].close();return}if(INLINE_STUDY&&!INLINE_STUDY.closed){INLINE_STUDY.close();return}}
   if(d.length)return;
   if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("wrow")){e.target.click();return}
   const top=stack[stack.length-1]||(INLINE_STUDY&&!INLINE_STUDY.closed?INLINE_STUDY:null),tag=(document.activeElement||{}).tagName||"";
