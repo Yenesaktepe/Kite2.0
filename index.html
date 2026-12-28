@@ -5830,7 +5830,6 @@ applyTheme();initTabs();navigate(ROUTE);save(true);
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut as fbSignOut, onAuthStateChanged, setPersistence, browserLocalPersistence, indexedDBLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { initializeFirestore, getFirestore, memoryLocalCache, doc, collection, getDoc, getDocs, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBgzbMCvDGLKeSZOs3F2qHoqYLpPCkUfHI",
@@ -5842,7 +5841,7 @@ const firebaseConfig = {
   firestoreDatabaseId: "kite-db"
 };
 
-const OperationType = { CREATE: "create", UPDATE: "update", DELETE: "delete", LIST: "list", GET: "get", WRITE: "write" };
+const FS_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents`;
 const BUCKETS = ["meta", "words", "sents", "clouds", "essays"];
 const DEV_KEY = "kite-device-id";
 const AUTH_HINT_KEY = "kite-auth-hint";
@@ -5859,36 +5858,21 @@ try {
 DEVICE_ID = DEVICE_ID.slice(0, 64);
 
 const app = initializeApp(firebaseConfig);
-let db;
-try {
-  db = initializeFirestore(app, {
-    experimentalAutoDetectLongPolling: true,
-    localCache: memoryLocalCache()
-  }, firebaseConfig.firestoreDatabaseId);
-} catch (e) {
-  db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-}
 const auth = getAuth(app);
 const persistenceReady = setPersistence(auth, browserLocalPersistence)
   .catch(() => setPersistence(auth, indexedDBLocalPersistence).catch(() => {}));
 
-let unsubBuckets = null;
+let pollTimer = null;
 let pushTimer = null;
-let initWatchdog = null;
 let lastServerHash = {};
+let lastServerStamp = {};
 let isInitialSync = false;
 let initialDone = false;
 let syncInFlight = false;
+let pushInFlight = false;
+let pendingPushAgain = false;
 const utf8Enc = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
 const utf8Len = (str) => utf8Enc ? utf8Enc.encode(str).length : str.length * 2;
-
-function withTimeout(promise, ms = 10000) {
-  let tid;
-  const timeout = new Promise((_, rej) => {
-    tid = setTimeout(() => rej(new Error("sync-timeout")), ms);
-  });
-  return Promise.race([promise, timeout]).finally(() => clearTimeout(tid));
-}
 
 function readAuthHint() {
   try { return JSON.parse(localStorage.getItem(AUTH_HINT_KEY) || "null"); } catch (e) { return null; }
@@ -5900,40 +5884,162 @@ function writeAuthHint(u) {
   } catch (e) {}
 }
 
-function handleFirestoreError(error, operationType, path) {
-  const u = auth.currentUser;
-  const msg = error instanceof Error ? error.message : String(error);
-  const errInfo = {
-    error: msg,
-    operationType,
-    path,
-    authInfo: {
-      userId: u ? u.uid : null,
-      email: u ? u.email : null
-    }
-  };
-  console.error("Firestore Error:", JSON.stringify(errInfo));
-  if (!navigator.onLine || msg.includes("the client is offline")) {
-    KC.status = "offline";
-    KC.errorMsg = "Çevrimdışı — bağlantı gelince eşitlenecek.";
-  } else if (msg === "sync-timeout") {
-    KC.status = "error";
-    KC.errorMsg = "Bağlantı zaman aşımına uğradı. Tekrar dene.";
-  } else if (msg.includes("800KB")) {
-    KC.status = "error";
-    KC.errorMsg = "Veri boyutu bulut limitini aşıyor (görseller küçültülüyor).";
-  } else {
-    KC.status = "error";
-    KC.errorMsg = "Bulut eşitleme hatası: " + msg.slice(0, 90);
-  }
-  notifyUI();
-  throw new Error(JSON.stringify(errInfo));
-}
-
 function notifyUI() {
   if (window._kiteBridge && window._kiteBridge.refreshUI) window._kiteBridge.refreshUI();
 }
 
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/* ---------- Fast Stateless Firestore REST Client ---------- */
+async function fsFetch(pathAndQuery, options = {}, retryAuth = true) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("not-signed-in");
+  const token = await user.getIdToken(!retryAuth);
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const tid = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+  try {
+    const res = await fetch(`${FS_BASE}/${pathAndQuery}`, {
+      method: options.method || "GET",
+      headers: Object.assign({
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      }, options.headers || {}),
+      body: options.body || undefined,
+      signal: ctrl ? ctrl.signal : undefined,
+      keepalive: !!options.keepalive
+    });
+    if (res.status === 401 && retryAuth) {
+      return fsFetch(pathAndQuery, options, false);
+    }
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      let errMsg = `HTTP ${res.status}`;
+      try {
+        const j = await res.json();
+        if (j && j.error && j.error.message) errMsg = `${res.status}: ${j.error.message}`;
+      } catch (_) {}
+      throw new Error(errMsg);
+    }
+    return await res.json();
+  } catch (err) {
+    if (err && err.name === "AbortError") throw new Error("sync-timeout");
+    throw err;
+  } finally {
+    if (tid) clearTimeout(tid);
+  }
+}
+
+function fsVal(f) {
+  if (!f || typeof f !== "object") return undefined;
+  if ("stringValue" in f) return f.stringValue;
+  if ("integerValue" in f) return Number(f.integerValue);
+  if ("doubleValue" in f) return Number(f.doubleValue);
+  if ("booleanValue" in f) return !!f.booleanValue;
+  return undefined;
+}
+
+function parseFsBucketDoc(doc) {
+  if (!doc || !doc.name || !doc.fields) return null;
+  const id = doc.name.split("/").pop();
+  if (!BUCKETS.includes(id)) return null;
+  return {
+    id,
+    payload: fsVal(doc.fields.payload),
+    itemCount: fsVal(doc.fields.itemCount) || 0,
+    deviceId: fsVal(doc.fields.deviceId) || "",
+    updatedAt: fsVal(doc.fields.updatedAt) || 0
+  };
+}
+
+async function listServerBuckets(uid, metaOnly = false) {
+  const qs = metaOnly
+    ? "pageSize=20&mask.fieldPaths=updatedAt&mask.fieldPaths=deviceId&mask.fieldPaths=itemCount"
+    : "pageSize=20";
+  const res = await fsFetch(`users/${uid}/buckets?${qs}`);
+  const docs = res && Array.isArray(res.documents) ? res.documents : [];
+  return docs.map(parseFsBucketDoc).filter(Boolean);
+}
+
+async function getServerBucket(uid, id) {
+  const doc = await fsFetch(`users/${uid}/buckets/${id}`);
+  return parseFsBucketDoc(doc);
+}
+
+async function writeServerBucket(uid, b, now, keepalive = false) {
+  const body = JSON.stringify({
+    fields: {
+      ownerId: { stringValue: uid },
+      bucketId: { stringValue: b.id },
+      payload: { stringValue: b.payload },
+      itemCount: { integerValue: String(Math.floor(b.count)) },
+      deviceId: { stringValue: DEVICE_ID },
+      updatedAt: { integerValue: String(Math.floor(now)) }
+    }
+  });
+  const canKeepalive = keepalive && utf8Len(body) < 60000;
+  await fsFetch(`users/${uid}/buckets/${b.id}`, {
+    method: "PATCH",
+    body,
+    keepalive: canKeepalive
+  });
+}
+
+async function upsertUserProfile(user) {
+  const now = Date.now();
+  let createdAt = now;
+  try {
+    const existing = await fsFetch(`users/${user.uid}?mask.fieldPaths=createdAt`);
+    if (existing && existing.fields && existing.fields.createdAt) {
+      const c = fsVal(existing.fields.createdAt);
+      if (typeof c === "number" && c >= 0) createdAt = c;
+    }
+  } catch (_) {
+    return;
+  }
+  const email = String(user.email || "").trim().slice(0, 320);
+  if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$/.test(email)) return;
+  const photo = String(user.photoURL || "").trim().slice(0, 2048);
+  const safePhoto = /^https?:\/\//.test(photo) ? photo : "";
+  try {
+    await fsFetch(`users/${user.uid}`, {
+      method: "PATCH",
+      body: JSON.stringify({
+        fields: {
+          uid: { stringValue: user.uid },
+          displayName: { stringValue: String(user.displayName || "Kite Kullanıcısı").trim().slice(0, 120) },
+          email: { stringValue: email },
+          photoURL: { stringValue: safePhoto },
+          createdAt: { integerValue: String(Math.floor(createdAt)) },
+          updatedAt: { integerValue: String(Math.floor(now)) }
+        }
+      })
+    });
+  } catch (_) {}
+}
+
+function handleSyncError(error) {
+  const msg = error instanceof Error ? error.message : String(error);
+  console.error("KiteCloud Sync Error:", msg);
+  if (!navigator.onLine || msg.includes("Failed to fetch") || msg.includes("NetworkError")) {
+    KC.status = "offline";
+    KC.errorMsg = "Çevrimdışı — internet gelince otomatik eşitlenecek.";
+  } else if (msg === "sync-timeout") {
+    KC.status = "error";
+    KC.errorMsg = "Sunucu yanıt vermedi. Tekrar dene.";
+  } else if (msg.includes("800KB")) {
+    KC.status = "error";
+    KC.errorMsg = "Veri boyutu bulut limitini aşıyor.";
+  } else {
+    KC.status = "error";
+    KC.errorMsg = "Eşitleme hatası: " + msg.slice(0, 90);
+  }
+  notifyUI();
+}
+
+/* ---------- Bucket Extraction, UTF-8 Compaction & Smart Merge ---------- */
 function extractBucket(S, id) {
   if (id === "meta") {
     return {
@@ -6120,45 +6226,15 @@ function smartMergeState(cloudDocs, localS) {
   return next;
 }
 
-async function upsertUserProfile(user) {
-  const path = `users/${user.uid}`;
-  const ref = doc(db, "users", user.uid);
-  const now = Date.now();
-  let createdAt = now;
-  try {
-    const snap = await withTimeout(getDoc(ref), 6000);
-    if (snap.exists() && typeof snap.data().createdAt === "number") {
-      createdAt = snap.data().createdAt;
-    }
-  } catch (err) {
-    return;
-  }
-  const email = String(user.email || "").trim().slice(0, 320);
-  if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$/.test(email)) return;
-  const photo = String(user.photoURL || "").trim().slice(0, 2048);
-  const safePhoto = /^https?:\/\//.test(photo) ? photo : "";
-  try {
-    await withTimeout(setDoc(ref, {
-      uid: user.uid,
-      displayName: String(user.displayName || "Kite Kullanıcısı").trim().slice(0, 120),
-      email,
-      photoURL: safePhoto,
-      createdAt,
-      updatedAt: now
-    }), 6000);
-  } catch (err) {}
-}
-
-function applySnapshotAndMerge(snapshot) {
+function applyBucketsAndMerge(bucketList) {
   const localS = window._kiteBridge.getState();
   const cloudDocs = {};
-  snapshot.forEach(d => {
-    const data = d.data();
-    if (data && typeof data.payload === "string" && BUCKETS.includes(d.id)) {
-      lastServerHash[d.id] = data.payload;
-      try { cloudDocs[d.id] = JSON.parse(data.payload); } catch (e) {}
-    }
-  });
+  for (const b of bucketList) {
+    if (!b || typeof b.payload !== "string") continue;
+    lastServerHash[b.id] = b.payload;
+    lastServerStamp[b.id] = `${b.updatedAt}:${b.deviceId}`;
+    try { cloudDocs[b.id] = JSON.parse(b.payload); } catch (_) {}
+  }
   if (Array.isArray(cloudDocs.words)) KC.cloudWords = cloudDocs.words.length;
   if (Object.keys(cloudDocs).length === 0) return { empty: true, changed: false };
   const beforeSig = JSON.stringify([localS.folders, localS.words, localS.sents, localS.clouds, localS.essays, localS.act, localS.stats]);
@@ -6171,9 +6247,10 @@ function applySnapshotAndMerge(snapshot) {
   return { empty: false, changed: false };
 }
 
-async function pushBuckets(forceAll = false, silent = false) {
+async function pushBuckets(forceAll = false, silent = false, keepalive = false) {
   const user = auth.currentUser;
   if (!user || !window._kiteBridge || isInitialSync) return false;
+  if (pushInFlight) { pendingPushAgain = true; return false; }
   const S = window._kiteBridge.getState();
   const toWrite = [];
   for (const id of BUCKETS) {
@@ -6191,40 +6268,78 @@ async function pushBuckets(forceAll = false, silent = false) {
     notifyUI();
     return false;
   }
+  pushInFlight = true;
   if (!silent) {
     KC.status = "syncing";
     KC.errorMsg = "";
     notifyUI();
   }
   const now = Date.now();
-  await withTimeout(Promise.all(toWrite.map(async (b) => {
-    const path = `users/${user.uid}/buckets/${b.id}`;
-    try {
-      await setDoc(doc(db, "users", user.uid, "buckets", b.id), {
-        ownerId: user.uid,
-        bucketId: b.id,
-        payload: b.payload,
-        itemCount: b.count,
-        deviceId: DEVICE_ID,
-        updatedAt: now
-      });
+  try {
+    await Promise.all(toWrite.map(async (b) => {
+      await writeServerBucket(user.uid, b, now, keepalive);
       lastServerHash[b.id] = b.payload;
-    } catch (err) {
-      handleFirestoreError(err, OperationType.WRITE, path);
+      lastServerStamp[b.id] = `${now}:${DEVICE_ID}`;
+    }));
+    KC.cloudWords = (S.words || []).length;
+    KC.status = "synced";
+    KC.lastSync = Date.now();
+    KC.errorMsg = "";
+    notifyUI();
+    return true;
+  } catch (err) {
+    handleSyncError(err);
+    throw err;
+  } finally {
+    pushInFlight = false;
+    if (pendingPushAgain) {
+      pendingPushAgain = false;
+      setTimeout(() => { pushBuckets(false, true).catch(() => {}); }, 250);
     }
-  })), 10000);
-  KC.cloudWords = (S.words || []).length;
-  KC.status = "synced";
-  KC.lastSync = Date.now();
-  KC.errorMsg = "";
-  notifyUI();
-  return true;
+  }
 }
 
-function startCloudSync(user) {
+async function pollRemoteChanges() {
+  const user = auth.currentUser;
+  if (!user || !initialDone || syncInFlight || pushInFlight || !navigator.onLine) return;
+  if (document.visibilityState !== "visible") return;
+  try {
+    const headers = await listServerBuckets(user.uid, true);
+    const changedIds = [];
+    for (const h of headers) {
+      const stamp = `${h.updatedAt}:${h.deviceId}`;
+      if (h.deviceId !== DEVICE_ID && lastServerStamp[h.id] !== stamp) {
+        changedIds.push(h.id);
+      }
+    }
+    if (!changedIds.length) return;
+    const fetched = await Promise.all(changedIds.map(id => getServerBucket(user.uid, id)));
+    const valid = fetched.filter(Boolean);
+    if (!valid.length) return;
+    const res = applyBucketsAndMerge(valid);
+    KC.status = "synced";
+    KC.lastSync = Date.now();
+    KC.errorMsg = "";
+    notifyUI();
+    if (res.changed) {
+      pushBuckets(false, true).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+function startPolling() {
+  stopPolling();
+  pollTimer = setInterval(() => { pollRemoteChanges(); }, 5000);
+}
+
+async function startCloudSync(user) {
+  stopPolling();
   isInitialSync = true;
   initialDone = false;
-  clearTimeout(initWatchdog);
   KC.status = navigator.onLine ? "syncing" : "offline";
   KC.errorMsg = "";
   KC.needsBrowserOpen = false;
@@ -6232,80 +6347,29 @@ function startCloudSync(user) {
 
   upsertUserProfile(user).catch(() => {});
 
-  const bucketsPath = `users/${user.uid}/buckets`;
-  const colRef = collection(db, "users", user.uid, "buckets");
-
-  const finishInitial = async (snapshot) => {
-    if (initialDone) return;
+  try {
+    const list = await listServerBuckets(user.uid, false);
+    const res = applyBucketsAndMerge(list);
+    isInitialSync = false;
     initialDone = true;
-    clearTimeout(initWatchdog);
-    try {
-      const res = applySnapshotAndMerge(snapshot);
-      isInitialSync = false;
-      if (res.empty) {
-        await pushBuckets(true, true);
-        if (window._kiteBridge) window._kiteBridge.toast("Verilerin buluta yüklendi ☁️");
-      } else {
-        await pushBuckets(false, true);
-      }
-      KC.status = "synced";
-      KC.lastSync = Date.now();
-      KC.errorMsg = "";
-      notifyUI();
-    } catch (err) {
-      isInitialSync = false;
-      try { handleFirestoreError(err, OperationType.WRITE, bucketsPath); } catch (_) {}
+    if (res.empty) {
+      await pushBuckets(true, true);
+      if (window._kiteBridge) window._kiteBridge.toast("Verilerin buluta yüklendi ☁️");
+    } else {
+      await pushBuckets(false, true);
     }
-  };
-
-  initWatchdog = setTimeout(async () => {
-    if (initialDone || !auth.currentUser) return;
-    try {
-      const snap = await withTimeout(getDocs(colRef), 8000);
-      await finishInitial(snap);
-    } catch (err) {
-      isInitialSync = false;
-      initialDone = true;
-      KC.status = navigator.onLine ? "error" : "offline";
-      KC.errorMsg = navigator.onLine ? "İlk eşitleme zaman aşımına uğradı. 'Şimdi Eşitle'ye dokun." : "Çevrimdışı";
-      notifyUI();
-    }
-  }, 5000);
-
-  if (unsubBuckets) unsubBuckets();
-  unsubBuckets = onSnapshot(
-    colRef,
-    async (snapshot) => {
-      if (!initialDone) {
-        await finishInitial(snapshot);
-        return;
-      }
-      let hasRemoteDiff = false;
-      snapshot.docChanges().forEach((chg) => {
-        if (chg.type !== "added" && chg.type !== "modified") return;
-        const id = chg.doc.id;
-        const d = chg.doc.data();
-        if (!BUCKETS.includes(id) || !d || typeof d.payload !== "string") return;
-        if (d.deviceId === DEVICE_ID) { lastServerHash[id] = d.payload; return; }
-        if (lastServerHash[id] !== d.payload) hasRemoteDiff = true;
-      });
-      if (hasRemoteDiff) {
-        const res = applySnapshotAndMerge(snapshot);
-        KC.status = "synced";
-        KC.lastSync = Date.now();
-        KC.errorMsg = "";
-        notifyUI();
-        if (res.changed) {
-          pushBuckets(false, true).catch(() => {});
-        }
-      }
-    },
-    (err) => {
-      clearTimeout(initWatchdog);
-      isInitialSync = false;
-      try { handleFirestoreError(err, OperationType.LIST, bucketsPath); } catch (_) {}
-    }
-  );
+    KC.cloudWords = (window._kiteBridge.getState().words || []).length;
+    KC.status = "synced";
+    KC.lastSync = Date.now();
+    KC.errorMsg = "";
+    notifyUI();
+    startPolling();
+  } catch (err) {
+    isInitialSync = false;
+    initialDone = true;
+    handleSyncError(err);
+    startPolling();
+  }
 }
 
 const hintUser = readAuthHint();
@@ -6347,10 +6411,10 @@ const KC = {
     }
   },
   async signOut() {
-    if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
+    stopPolling();
     clearTimeout(pushTimer);
-    clearTimeout(initWatchdog);
     lastServerHash = {};
+    lastServerStamp = {};
     isInitialSync = false;
     initialDone = false;
     writeAuthHint(null);
@@ -6366,12 +6430,12 @@ const KC = {
   schedulePush() {
     if (!auth.currentUser || isInitialSync) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => { pushBuckets(false).catch(() => {}); }, 250);
+    pushTimer = setTimeout(() => { pushBuckets(false, true).catch(() => {}); }, 350);
   },
   flush() {
     if (!auth.currentUser || isInitialSync) return;
     clearTimeout(pushTimer);
-    pushBuckets(false, true).catch(() => {});
+    pushBuckets(false, true, true).catch(() => {});
   },
   async backupNow() {
     const user = auth.currentUser;
@@ -6389,7 +6453,6 @@ const KC = {
     if (syncInFlight) return;
     syncInFlight = true;
     clearTimeout(pushTimer);
-    clearTimeout(initWatchdog);
     isInitialSync = false;
     initialDone = true;
     KC.status = "syncing";
@@ -6399,9 +6462,7 @@ const KC = {
       await pushBuckets(true, true);
       const st = window._kiteBridge.getState();
       const totalW = (st.words || []).length;
-      const d = new Date();
-      const tk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      const td = Number(st.act && st.act[tk]) || 0;
+      const td = Number(st.act && st.act[todayKey()]) || 0;
       KC.cloudWords = totalW;
       KC.status = "synced";
       KC.lastSync = Date.now();
@@ -6409,14 +6470,10 @@ const KC = {
       notifyUI();
       if (window._kiteBridge) window._kiteBridge.toast(`Buluta yedeklendi · ${totalW} kelime, bugün ${td} tekrar ☁️`);
     } catch (err) {
-      try { handleFirestoreError(err, OperationType.WRITE, `users/${user.uid}/buckets`); } catch (_) {}
       if (window._kiteBridge) window._kiteBridge.toast(KC.errorMsg || "Yedekleme başarısız oldu");
     } finally {
       syncInFlight = false;
-      if (KC.status === "syncing") {
-        KC.status = "synced";
-        notifyUI();
-      }
+      if (KC.status === "syncing") { KC.status = "synced"; notifyUI(); }
     }
   },
   async pullNow() {
@@ -6435,23 +6492,20 @@ const KC = {
     if (syncInFlight) return;
     syncInFlight = true;
     clearTimeout(pushTimer);
-    clearTimeout(initWatchdog);
     isInitialSync = false;
     initialDone = true;
     KC.status = "syncing";
     KC.errorMsg = "";
     notifyUI();
     try {
-      const colRef = collection(db, "users", user.uid, "buckets");
-      const snap = await withTimeout(getDocs(colRef), 9000);
+      const list = await listServerBuckets(user.uid, false);
       const cloudDocs = {};
-      snap.forEach(d => {
-        const data = d.data();
-        if (data && typeof data.payload === "string" && BUCKETS.includes(d.id)) {
-          lastServerHash[d.id] = data.payload;
-          try { cloudDocs[d.id] = JSON.parse(data.payload); } catch (e) {}
-        }
-      });
+      for (const b of list) {
+        if (!b || typeof b.payload !== "string") continue;
+        lastServerHash[b.id] = b.payload;
+        lastServerStamp[b.id] = `${b.updatedAt}:${b.deviceId}`;
+        try { cloudDocs[b.id] = JSON.parse(b.payload); } catch (_) {}
+      }
       if (Object.keys(cloudDocs).length === 0) {
         await pushBuckets(true, true);
         if (window._kiteBridge) window._kiteBridge.toast("Bulutta yedek yoktu, bu cihazın verileri yüklendi ☁️");
@@ -6475,71 +6529,39 @@ const KC = {
         delete cur.seeded;
         window._kiteBridge.applyCloudState(cur);
         const totalW = (cur.words || []).length;
-        const d = new Date();
-        const tk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        const td = Number(cur.act && cur.act[tk]) || 0;
+        const td = Number(cur.act && cur.act[todayKey()]) || 0;
         KC.cloudWords = totalW;
-        if (window._kiteBridge) window._kiteBridge.toast(`Buluttan çekildi · ${totalW} kelime, bugün ${td} tekrar ☁️`);
+        if (window._kiteBridge) window._kiteBridge.toast(`Buluttan eşitlendi · ${totalW} kelime, bugün ${td} tekrar ☁️`);
       }
       KC.status = "synced";
       KC.lastSync = Date.now();
       KC.errorMsg = "";
       notifyUI();
     } catch (err) {
-      try { handleFirestoreError(err, OperationType.GET, `users/${user.uid}/buckets`); } catch (_) {}
+      handleSyncError(err);
       if (window._kiteBridge) window._kiteBridge.toast(KC.errorMsg || "Buluttan veri çekilemedi");
     } finally {
       syncInFlight = false;
-      if (KC.status === "syncing") {
-        KC.status = "synced";
-        notifyUI();
-      }
+      if (KC.status === "syncing") { KC.status = "synced"; notifyUI(); }
     }
   },
   async syncNow(quiet = false) {
     const user = auth.currentUser;
-    if (!user) {
-      if (!quiet && window._kiteBridge) window._kiteBridge.toast("Önce Google hesabınla giriş yap");
-      return;
-    }
-    if (!navigator.onLine) {
-      KC.status = "offline";
-      KC.errorMsg = "İnternet bağlantısı yok.";
-      notifyUI();
-      if (!quiet && window._kiteBridge) window._kiteBridge.toast("İnternet bağlantısı yok");
-      return;
-    }
-    if (syncInFlight) return;
+    if (!user || !navigator.onLine || syncInFlight) return;
     syncInFlight = true;
-    clearTimeout(initWatchdog);
-    isInitialSync = false;
-    initialDone = true;
-    if (!quiet) {
-      KC.status = "syncing";
-      KC.errorMsg = "";
-      notifyUI();
-    }
     try {
-      const colRef = collection(db, "users", user.uid, "buckets");
-      const snap = await withTimeout(getDocs(colRef), 9000);
-      const res = applySnapshotAndMerge(snap);
+      const list = await listServerBuckets(user.uid, false);
+      const res = applyBucketsAndMerge(list);
       await pushBuckets(res.empty, true);
-      const totalW = (window._kiteBridge.getState().words || []).length;
-      KC.cloudWords = totalW;
+      KC.cloudWords = (window._kiteBridge.getState().words || []).length;
       KC.status = "synced";
       KC.lastSync = Date.now();
       KC.errorMsg = "";
       notifyUI();
-      if (!quiet && window._kiteBridge) window._kiteBridge.toast(`Bulutla eşitlendi · ${totalW} kelime ☁️`);
     } catch (err) {
-      try { handleFirestoreError(err, OperationType.GET, `users/${user.uid}/buckets`); } catch (_) {}
-      if (!quiet && window._kiteBridge) window._kiteBridge.toast(KC.errorMsg || "Eşitleme zaman aşımına uğradı");
+      if (!quiet) handleSyncError(err);
     } finally {
       syncInFlight = false;
-      if (KC.status === "syncing") {
-        KC.status = "synced";
-        notifyUI();
-      }
     }
   }
 };
@@ -6549,8 +6571,11 @@ if (hintUser) notifyUI();
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") KC.flush();
   else if (document.visibilityState === "visible" && auth.currentUser && navigator.onLine && initialDone) {
-    KC.syncNow(true).catch(() => {});
+    pollRemoteChanges();
   }
+});
+window.addEventListener("focus", () => {
+  if (auth.currentUser && navigator.onLine && initialDone) pollRemoteChanges();
 });
 window.addEventListener("pagehide", () => KC.flush());
 window.addEventListener("online", () => {
@@ -6562,10 +6587,10 @@ window.addEventListener("offline", () => {
 
 persistenceReady.finally(() => {
   onAuthStateChanged(auth, (user) => {
-    if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
+    stopPolling();
     clearTimeout(pushTimer);
-    clearTimeout(initWatchdog);
     lastServerHash = {};
+    lastServerStamp = {};
     const uObj = user ? { uid: user.uid, displayName: user.displayName || "", email: user.email || "", photoURL: user.photoURL || "" } : null;
     KC.user = uObj;
     writeAuthHint(uObj);
