@@ -1132,6 +1132,40 @@ body.bulk-on .wrow-chk{display:grid}
 .bm-grp{font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--sub);padding:6px 4px 2px}
 .bm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .bm-scope{font-size:12px;font-weight:700;color:var(--acc);padding:4px 10px;border-radius:999px;background:var(--acc-s)}
+/* Inline Folder Edit Mode */
+.wd-hero.editing{box-shadow:0 0 0 2px color-mix(in srgb,var(--fc,var(--acc)) 55%,transparent),var(--sh)}
+.fe-logo-btn{position:relative;border-radius:50%;padding:0;flex:none;cursor:pointer;transition:transform .16s}
+.fe-logo-btn:active{transform:scale(.94)}
+.fe-logo-btn .fe-badge{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--fc,var(--acc));color:#fff;border:2px solid var(--card);display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.fe-title-btn{display:inline-flex;align-items:center;gap:6px;text-align:left;max-width:100%;padding:3px 8px 3px 4px;margin:-3px 0 -3px -4px;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--fc,var(--acc)) 55%,transparent);background:color-mix(in srgb,var(--fc,var(--acc)) 7%,transparent);cursor:pointer;transition:background .15s}
+.fe-title-btn:hover{background:color-mix(in srgb,var(--fc,var(--acc)) 14%,transparent)}
+.fe-title-inp{width:100%;font-size:clamp(20px,4.8vw,25px);font-weight:800;letter-spacing:-.03em;line-height:1.15;padding:4px 10px;border-radius:12px;border:2px solid var(--fc,var(--acc));background:var(--card);color:var(--text);outline:none}
+.fe-col-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;font-size:12px;font-weight:800;background:var(--card);border:1.5px solid color-mix(in srgb,var(--fc,var(--acc)) 45%,var(--line));color:var(--text);cursor:pointer;transition:transform .14s}
+.fe-col-pill:active{transform:scale(.95)}
+.fe-col-dot{width:15px;height:15px;border-radius:50%;background:var(--fc,var(--acc));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.fe-drawer{margin-top:12px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--card) 92%,var(--bg));border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;animation:fadeIn .18s ease}
+.fe-drawer-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--sub)}
+.fe-drawer .ficons{max-height:176px}
+.fe-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+/* Word Quick Sub-Folder Badge & Anchored Popover */
+.wrow-pk{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--sub);background:var(--chip);flex:none;max-width:118px;transition:background .15s,color .15s,transform .14s}
+.wrow-pk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow-pk.has{color:var(--acc);background:var(--acc-s)}
+.wrow-pk:active{transform:scale(.93)}
+.wrow.dragging{opacity:.42;transform:scale(.98)}
+.fc.drop-over,.fcard.drop-over{transform:scale(1.08)!important;box-shadow:0 0 0 2.5px var(--acc),0 10px 24px -8px color-mix(in srgb,var(--acc) 55%,transparent)!important;background:var(--acc)!important;color:#fff!important}
+.fc.drop-over .n,.fc.drop-over .dot{color:#fff!important}
+#drag-ghost{position:fixed;left:0;top:0;z-index:95;pointer-events:none;padding:8px 14px;border-radius:999px;background:var(--acc);color:#fff;font-size:13.5px;font-weight:800;display:none;align-items:center;gap:6px;box-shadow:0 14px 32px -6px rgba(0,0,0,.38);transform:translate(-50%,-120%);white-space:nowrap}
+#drag-ghost.on{display:inline-flex}
+#qpack-pop{position:fixed;z-index:88;min-width:205px;max-width:265px;max-height:300px;overflow-y:auto;padding:6px;border-radius:18px;background:var(--card);border:1px solid var(--line2);box-shadow:0 18px 46px -10px rgba(0,0,0,.34);display:none;flex-direction:column;gap:2px}
+#qpack-pop.on{display:flex;animation:fadeIn .14s ease}
+.qp-hdr{font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--sub);padding:5px 9px 4px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.qp-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 9px;border-radius:12px;font-size:13px;font-weight:700;color:var(--text);text-align:left;transition:background .12s}
+.qp-item:hover,.qp-item:active{background:var(--chip)}
+.qp-item.on{background:var(--acc-s);color:var(--acc)}
+.qp-item b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.qp-dot{width:10px;height:10px;border-radius:50%;background:var(--fc,var(--acc));flex:none}
+.qp-sep{height:1px;background:var(--line);margin:4px 6px}
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.35);opacity:0}}
@@ -1153,6 +1187,8 @@ body.bulk-on .wrow-chk{display:grid}
 <div id="sheets"></div>
 <div id="flame-fx" aria-hidden="true"></div>
 <div id="bulk-bar" role="region" aria-label="Toplu kelime seçimi"></div>
+<div id="qpack-pop" role="menu" aria-label="Alt klasöre ata"></div>
+<div id="drag-ghost" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
@@ -1649,7 +1685,7 @@ function openSheet({title="",cls="",onClose=null}={}){
   const sh={el,body:$(".sh-b",el),onKey:null,onClose,
     setTitle(t){$(".sh-t",el).textContent=t},
     setAction(label,fn){const a=$(".sh-a",el);a.innerHTML=label?`<button class="tbtn">${label}</button>`:"";if(label)a.firstChild.onclick=fn},
-    close(){if(sh.closed)return;sh.closed=true;exitBulkSelect();el.classList.remove("on");setTimeout(()=>el.remove(),420);const i=stack.indexOf(sh);if(i>-1)stack.splice(i,1);if(!stack.length)document.body.classList.remove("locked");try{speechSynthesis.cancel()}catch(e){}sh.onClose&&sh.onClose();refresh()}};
+    close(){if(sh.closed)return;sh.closed=true;exitBulkSelect();closeQuickPackPop();el.classList.remove("on");setTimeout(()=>el.remove(),420);const i=stack.indexOf(sh);if(i>-1)stack.splice(i,1);if(!stack.length)document.body.classList.remove("locked");try{speechSynthesis.cancel()}catch(e){}sh.onClose&&sh.onClose();refresh()}};
   sh.setTitle(title);
   $(".sh-x",el).onclick=()=>sh.close();
   el.addEventListener("click",e=>{if(e.target===el)sh.close()});
@@ -1835,7 +1871,7 @@ function closeInlineStudy(silent){
 }
 function navigate(r){
   if(!VALID_ROUTES.has(r))r="home";
-  exitBulkSelect();
+  exitBulkSelect();closeQuickPackPop();
   closeInlineStudy(true);
   if(r!=="folders"&&r!=="path")FOLDER_VIEW=null;
   ROUTE=r;
@@ -2308,7 +2344,7 @@ function openFolderPreview(opts){
   renderFolderDetailInto(sh.body,opts,false,sh);
 }
 function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isPage,sh){
-  let pq="",ppack=initialPack||"all";
+  let pq="",ppack=initialPack||"all",editing=false,editTab="";
   const resolve=()=>{
     if(kind==="pos"){
       const ws=poolOf("p:"+pc.id);
@@ -2327,6 +2363,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
   const draw=()=>{
     const {title,theme,col,ic,img,ws,src,f,packs}=resolve();
     container._folderId=f?f.id:null;
+    container._editing=!!(editing&&f);
     const activePackObj=ppack!=="all"?packs.find(p=>p.name===ppack):null;
     if(ppack!=="all"&&!activePackObj)ppack="all";
     const viewWs=activePackObj?ws.filter(w=>w.pack===activePackObj.name):ws;
@@ -2337,33 +2374,58 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     const hImg=activePackObj&&activePackObj.imgData?activePackObj.imgData:img;
     const hTitle=activePackObj?activePackObj.name:title;
     const hTheme=activePackObj?`${title} · Alt dosya`:theme;
-    const openEdit=()=>{
-      if(activePackObj&&f)packDialog(f,activePackObj,np=>{ppack=np?np.name:"all";if(FOLDER_VIEW)FOLDER_VIEW.initialPack=ppack==="all"?null:ppack;draw()});
-      else if(f)folderDialog(f,draw);
-    };
+    const targetObj=activePackObj||f;
+    const toggleEdit=()=>{if(!f)return;editing=!editing;editTab="";draw()};
     if(sh){
       sh.setTitle(hTitle);
-      if(f)sh.setAction("Düzenle",openEdit);
+      if(f)sh.setAction(editing?"Bitti":"Düzenle",toggleEdit);
       else sh.setAction("",null);
     }
+    const logoRing=`<div class="pn-ring" style="--fc:${hCol};width:66px;height:66px">${ringSvg(avg/100,29,4)}<span class="pn-disc" style="width:52px;height:52px">${hImg?`<img src="${hImg}" alt="">`:ico(hIc,22)}</span></div>`;
+    const drawerHtml=editing&&f&&editTab==="icon"?`<div class="fe-drawer" id="fe-drawer">
+      <div class="fe-drawer-h"><span>Logo & Kapak (${F_ICONS.length} simge)</span><button type="button" class="linkbtn" id="fe-dx">Kapat</button></div>
+      <div class="cov-pick"><input type="file" id="fe-img" accept="image/*" hidden><label class="btn ghost sm" for="fe-img">${ico("image",15)} Görsel seç</label>${hImg?`<button type="button" class="btn ghost sm" id="fe-img-x">Görseli kaldır</button>`:""}</div>
+      <div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===hIc&&!hImg?"on":""}" data-feic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div>
+    </div>`:editing&&f&&editTab==="color"?`<div class="fe-drawer" id="fe-drawer">
+      <div class="fe-drawer-h"><span>Renk seç</span><button type="button" class="linkbtn" id="fe-dx">Kapat</button></div>
+      ${colorRow(hCol)}
+    </div>`:"";
     container.innerHTML=`
       ${isPage?`<div class="fv-top">
         <button type="button" class="fv-back" id="fv-back">${ico("back",17)} ${ROUTE==="path"?"Yolculuk":"Klasörler"}</button>
-        ${f?`<button type="button" class="btn ghost sm" id="fv-edit">${ico("pen",15)} Düzenle</button>`:""}
+        ${f?`<button type="button" class="btn ${editing?"primary":"ghost"} sm" id="fv-edit">${ico(editing?"check":"pen",15)} ${editing?"Bitti":"Düzenle"}</button>`:""}
       </div>`:""}
-      <div class="wd-hero" style="--fc:${hCol}">
-        <div class="wd-top"><span class="tag" style="--tc:${hCol};gap:5px">${ico(hIc,13)} ${esc(hTheme)}</span>${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${viewWs.length?"Güncel":"Boş"}</span>`}${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}${stars?`<span class="tag plain">${stars} ★</span>`:""}</div>
-        <div style="display:flex;align-items:center;gap:14px;margin-top:14px;position:relative">
-          <div class="pn-ring" style="--fc:${hCol};width:66px;height:66px">${ringSvg(avg/100,29,4)}<span class="pn-disc" style="width:52px;height:52px">${hImg?`<img src="${hImg}" alt="">`:ico(hIc,22)}</span></div>
-          <div style="flex:1;min-width:0"><h2 style="font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(hTitle)}</h2><p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${viewWs.length} kelime · %${avg} ustalık</p></div>
+      <div class="wd-hero${editing&&f?" editing":""}" style="--fc:${hCol}">
+        <div class="wd-top">
+          <span class="tag" style="--tc:${hCol};gap:5px">${ico(hIc,13)} ${esc(hTheme)}</span>
+          ${editing&&f?`<button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button>`:""}
+          ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${viewWs.length?"Güncel":"Boş"}</span>`}
+          ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
+          ${stars?`<span class="tag plain">${stars} ★</span>`:""}
         </div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:14px;position:relative">
+          ${editing&&f?`<button type="button" class="fe-logo-btn" id="fe-logo-btn" aria-label="Logoyu değiştir">${logoRing}<span class="fe-badge">${ico("pen",12)}</span></button>`:logoRing}
+          <div style="flex:1;min-width:0">
+            ${editing&&f&&editTab==="title"
+              ?`<input id="fe-title-inp" class="fe-title-inp" maxlength="60" value="${esc(hTitle)}" aria-label="Başlığı düzenle">`
+              :editing&&f
+                ?`<button type="button" class="fe-title-btn" id="fe-title-btn" aria-label="Başlığı düzenle"><h2 style="font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(hTitle)}</h2>${ico("pen",14)}</button>`
+                :`<h2 style="font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(hTitle)}</h2>`}
+            <p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime · %${avg} ustalık`}</p>
+          </div>
+        </div>
+        ${drawerHtml}
+        ${editing&&f?`<div class="fe-foot">
+          <button type="button" class="linkbtn" id="fe-sub">${ico("plus",15)} Yeni alt klasör</button>
+          ${activePackObj?`<button type="button" class="linkbtn danger" id="fe-del">${ico("trash",15)} Alt dosyayı sil</button>`:S.folders.length>1?`<button type="button" class="linkbtn danger" id="fe-del">${ico("trash",15)} Klasörü sil</button>`:""}
+        </div>`:`
         <div class="lvbar"><div class="lvb"><i style="width:${Math.max(viewWs.length?4:0,avg)}%;background:${hCol}"></i></div><span>%${avg}</span></div>
         <div style="display:flex;gap:8px;margin-top:14px;position:relative;flex-wrap:wrap">
           <button class="btn primary sm" id="fp-study" style="flex:1;background:${hCol};box-shadow:0 8px 18px -8px ${hCol}" ${viewWs.length?"":"disabled"}>${ico("quiz",15)} Quiz'e Başla</button>
           ${activePackObj&&f?`<button class="btn ghost sm" id="fp-assign" style="flex:1">${ico("layers",15)} Klasörden Seç</button>`:""}
           ${kind!=="pos"?`<button class="btn ghost sm" id="fp-add" style="flex:1">${ico("plus",15)} Kelime Ekle</button>`:""}
           ${!isPage?`<button class="btn ghost sm" id="fp-open" style="flex:1" ${src?"":"disabled"}>${ico("book",15)} Tümünü Gör</button>`:""}
-        </div>
+        </div>`}
       </div>
       ${f?`<div class="fchips" id="fp-packs" style="margin-bottom:10px"><button class="fc ${ppack==="all"?"on":""}" data-fpk="all">Tümü <span class="n">${ws.length}</span></button>${packs.map(p=>`<button class="fc ${ppack===p.name?"on":""}" data-fpk="${esc(p.name)}"><i class="dot" style="--dc:${p.color||col}"></i>${esc(p.name)} <span class="n">${ws.filter(w=>w.pack===p.name).length}</span></button>`).join("")}<button class="fc fc-add-ic" id="fp-pnew" title="Yeni alt dosya" aria-label="Yeni alt dosya">${ico("plus",15)}</button></div>`:""}
       ${viewWs.length>5?`<div class="search" style="margin-bottom:12px">${ico("search",18)}<input id="fp-q" type="search" placeholder="Bu listede ara" value="${esc(pq)}" aria-label="Bu listede ara"></div>`:""}
@@ -2375,13 +2437,71 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       mountChunkedList($("#fp-list",container),list,wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",hIc),`${list.length} kelime`);
     };
     const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon,packs:[]};S.folders.push(nf);save();return nf}return null};
-    const backBtn=$("#fv-back",container);if(backBtn)backBtn.onclick=()=>{exitBulkSelect();FOLDER_VIEW=null;refresh()};
-    const editBtn=$("#fv-edit",container);if(editBtn)editBtn.onclick=openEdit;
-    $("#fp-study",container).onclick=()=>{if(!viewWs.length)return;if(sh)sh.close();startDirectQuiz(viewWs,hTitle,hCol)};
+    const backBtn=$("#fv-back",container);if(backBtn)backBtn.onclick=()=>{exitBulkSelect();closeQuickPackPop();FOLDER_VIEW=null;refresh()};
+    const editBtn=$("#fv-edit",container);if(editBtn)editBtn.onclick=toggleEdit;
+    const logoBtn=$("#fe-logo-btn",container);if(logoBtn)logoBtn.onclick=()=>{editTab=editTab==="icon"?"":"icon";draw()};
+    const colBtn=$("#fe-col-btn",container);if(colBtn)colBtn.onclick=()=>{editTab=editTab==="color"?"":"color";draw()};
+    const titleBtn=$("#fe-title-btn",container);if(titleBtn)titleBtn.onclick=()=>{editTab="title";draw()};
+    const titleInp=$("#fe-title-inp",container);
+    if(titleInp){
+      setTimeout(()=>{titleInp.focus();titleInp.select()},10);
+      const commitTitle=()=>{
+        const nv=titleInp.value.trim();
+        if(nv&&targetObj&&nv!==hTitle){
+          if(activePackObj&&f){
+            const oldName=activePackObj.name;
+            activePackObj.name=nv;
+            S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName)w.pack=nv});
+            ppack=nv;
+            if(FOLDER_VIEW)FOLDER_VIEW.initialPack=nv;
+            setLastPath(f.id,nv);
+          }else if(f){
+            f.name=nv;
+          }
+          save();
+          toast("Başlık güncellendi");
+        }
+        editTab="";
+        draw();
+      };
+      titleInp.onblur=commitTitle;
+      titleInp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();titleInp.blur()}else if(e.key==="Escape"){e.stopPropagation();editTab="";draw()}};
+    }
+    const dx=$("#fe-dx",container);if(dx)dx.onclick=()=>{editTab="";draw()};
+    if(editing&&f&&editTab==="icon"&&targetObj){
+      $$("[data-feic]",container).forEach(b=>b.onclick=()=>{targetObj.icon=b.dataset.feic;targetObj.imgData="";save();draw()});
+      const fi=$("#fe-img",container);if(fi)fi.onchange=e=>compressCoverImg(e.target.files[0],url=>{targetObj.imgData=url;save();draw()});
+      const fx=$("#fe-img-x",container);if(fx)fx.onclick=()=>{targetObj.imgData="";save();draw()};
+    }
+    if(editing&&f&&editTab==="color"&&targetObj){
+      bindColors($("#fe-drawer",container),c=>{targetObj.color=c;save();draw()});
+    }
+    const feSub=$("#fe-sub",container);if(feSub&&f)feSub.onclick=()=>packDialog(f,null,np=>{if(np){ppack=np.name;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=np.name}draw()});
+    const feDel=$("#fe-del",container);
+    if(feDel&&f)feDel.onclick=()=>{
+      if(activePackObj){
+        confirmBox("Alt dosya silinsin mi?","İçindeki kelimeler silinmez, ana klasörde kalır.","Sil",()=>{
+          const oldName=activePackObj.name;
+          f.packs=folderPacksOf(f).filter(x=>x!==activePackObj);
+          S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName)w.pack=""});
+          ppack="all";editing=false;editTab="";
+          if(FOLDER_VIEW)FOLDER_VIEW.initialPack=null;
+          save();draw();toast("Alt dosya silindi");
+        });
+      }else if(S.folders.length>1){
+        confirmBox("Klasör silinsin mi?","İçindeki kelimeler başka bir klasöre taşınır.","Sil",()=>{
+          const to=S.folders.find(x=>x.id!==f.id);
+          S.words.forEach(w=>{if(w.folderId===f.id)w.folderId=to.id});
+          S.folders=S.folders.filter(x=>x!==f);
+          WF="all";FOLDER_VIEW=null;save();if(sh)sh.close();refresh();toast("Klasör silindi");
+        });
+      }
+    };
+    const studyBtn=$("#fp-study",container);if(studyBtn)studyBtn.onclick=()=>{if(!viewWs.length)return;if(sh)sh.close();startDirectQuiz(viewWs,hTitle,hCol)};
     const assignBtn=$("#fp-assign",container);if(assignBtn&&f&&activePackObj)assignBtn.onclick=()=>openPackAssignDialog(f,activePackObj,draw);
     const addBtn=$("#fp-add",container);if(addBtn)addBtn.onclick=()=>{const tf=ensureF();if(!tf)return;WF="f:"+tf.id;openForm(null,draw,"",activePackObj?activePackObj.name:"")};
     const openBtn=$("#fp-open",container);if(openBtn)openBtn.onclick=()=>{if(!src)return;WF=src;if(sh)sh.close();go("words")};
-    $$("[data-fpk]",container).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=ppack==="all"?null:ppack;if(f)setLastPath(f.id,ppack==="all"?"":ppack);draw()});
+    $$("[data-fpk]",container).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;editTab="";if(FOLDER_VIEW)FOLDER_VIEW.initialPack=ppack==="all"?null:ppack;if(f)setLastPath(f.id,ppack==="all"?"":ppack);draw()});
     const pnew=$("#fp-pnew",container);if(pnew&&f)pnew.onclick=()=>packDialog(f,null,np=>{if(np){ppack=np.name;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=np.name}draw()});
     const qi=$("#fp-q",container);if(qi)qi.oninput=debounce(e=>{pq=e.target.value;drawList()},80);
     drawList();
@@ -2489,7 +2609,61 @@ function drawWF(){
 }
 const BULK_SEL=new Set();
 let BULK_ROOT=null,BULK_SUPPRESS=false;
-function wrow(w){const on=BULK_SEL.has(w.id);return `<div class="wrow${on?" sel":""}" data-word="${w.id}" role="button" tabindex="0"><span class="wrow-chk" aria-hidden="true">${ico("check",13)}</span>${lvMini(w.lv)}<div class="wr-t"><b>${esc(w.en)}</b>${w.pos?`<em>${esc(posName(w.pos))}</em>`:""}<small>${esc(w.trs.join(", "))}</small></div>${w.star?`<span class="st">${ico("star",16)}</span>`:""}<button class="ib sm" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",18)}</button></div>`}
+function wrow(w){const on=BULK_SEL.has(w.id);return `<div class="wrow${on?" sel":""}" data-word="${w.id}" role="button" tabindex="0"><span class="wrow-chk" aria-hidden="true">${ico("check",13)}</span>${lvMini(w.lv)}<div class="wr-t"><b>${esc(w.en)}</b>${w.pos?`<em>${esc(posName(w.pos))}</em>`:""}<small>${esc(w.trs.join(", "))}</small></div><button type="button" class="wrow-pk${w.pack?" has":""}" data-qpack="${w.id}" aria-label="${esc(w.en)} alt klasör">${ico("layers",12)}${w.pack?`<span>${esc(w.pack)}</span>`:""}</button>${w.star?`<span class="st">${ico("star",16)}</span>`:""}<button class="ib sm" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",18)}</button></div>`}
+let QPACK_WID=null;
+function closeQuickPackPop(){
+  const pop=$("#qpack-pop");
+  if(pop)pop.classList.remove("on");
+  QPACK_WID=null;
+}
+function openQuickPackPop(wordId,anchorEl){
+  const w=find(wordId),pop=$("#qpack-pop");
+  if(!w||!pop)return;
+  if(QPACK_WID===wordId&&pop.classList.contains("on")){closeQuickPackPop();return}
+  const root=(anchorEl&&(anchorEl.closest(".sh-b")||anchorEl.closest("#view")))||$("#view");
+  const f=(root&&root._folderId?folder(root._folderId):null)||folder(w.folderId)||S.folders[0];
+  if(!f)return;
+  const packs=folderPacksOf(f);
+  QPACK_WID=wordId;
+  pop.innerHTML=`<div class="qp-hdr"><span>${esc(f.name)}</span></div>
+    ${packs.map(p=>`<button type="button" class="qp-item${w.folderId===f.id&&w.pack===p.name?" on":""}" data-qps="${esc(p.name)}"><i class="qp-dot" style="--fc:${p.color||fcolor(f)}"></i><b>${esc(p.name)}</b>${w.folderId===f.id&&w.pack===p.name?ico("check",14):""}</button>`).join("")}
+    <button type="button" class="qp-item${w.folderId===f.id&&!w.pack?" on":""}" data-qps=""><i class="qp-dot" style="--fc:${fcolor(f)}"></i><b>Ana klasör (Tümü)</b>${w.folderId===f.id&&!w.pack?ico("check",14):""}</button>
+    <div class="qp-sep"></div>
+    <button type="button" class="qp-item" id="qp-new">${ico("plus",14)}<b>Yeni alt klasör</b></button>`;
+  pop.classList.add("on");
+  const r=anchorEl.getBoundingClientRect();
+  const pw=pop.offsetWidth||220,ph=pop.offsetHeight||180;
+  let left=r.right-pw;
+  if(left<10)left=Math.min(window.innerWidth-pw-10,Math.max(10,r.left));
+  let top=r.bottom+6;
+  if(top+ph>window.innerHeight-14)top=Math.max(12,r.top-ph-6);
+  pop.style.left=left+"px";
+  pop.style.top=top+"px";
+  $$("[data-qps]",pop).forEach(b=>b.onclick=ev=>{
+    ev.stopPropagation();
+    const pn=b.dataset.qps||"";
+    w.folderId=f.id;
+    w.pack=pn;
+    save();
+    closeQuickPackPop();
+    if(root&&typeof root._redraw==="function")root._redraw();
+    refresh();
+    toast(`${w.en} → ${pn||f.name}`);
+  });
+  const qn=$("#qp-new",pop);
+  if(qn)qn.onclick=ev=>{
+    ev.stopPropagation();
+    closeQuickPackPop();
+    packDialog(f,null,np=>{
+      if(np&&np.name){
+        w.folderId=f.id;w.pack=np.name;save();
+        if(root&&typeof root._redraw==="function")root._redraw();
+        refresh();
+        toast(`${w.en} → ${np.name}`);
+      }
+    });
+  };
+}
 function syncBulkDom(){
   const n=BULK_SEL.size;
   document.body.classList.toggle("bulk-on",n>0);
@@ -5096,33 +5270,125 @@ const THEME_BG={light:"#f2f2f7",dark:"#000000",midnight:"#070b16",ocean:"#081621
 function applyTheme(){const t=S.settings.theme||"auto";const r=t==="auto"?(mq.matches?"dark":"light"):(THEME_BG[t]?t:"light");document.documentElement.dataset.theme=r;const m=$('meta[name="theme-color"]');if(m)m.content=THEME_BG[r]||"#f2f2f7"}
 try{mq.addEventListener("change",applyTheme)}catch(e){}
 (()=>{
-  let lpTimer=null,lpX=0,lpY=0;
-  const clrLp=()=>{if(lpTimer){clearTimeout(lpTimer);lpTimer=null}};
+  let lpTimer=null,drTimer=null,lpX=0,lpY=0,downRow=null,downId=null,dragReady=false,dragging=false,overEl=null;
+  const clrTimers=()=>{if(lpTimer){clearTimeout(lpTimer);lpTimer=null}if(drTimer){clearTimeout(drTimer);drTimer=null}};
+  const clrOver=()=>{if(overEl){overEl.classList.remove("drop-over");overEl=null}};
+  const endDrag=(doDrop)=>{
+    clrTimers();
+    const ghost=$("#drag-ghost");
+    if(ghost)ghost.classList.remove("on");
+    if(downRow)downRow.classList.remove("dragging");
+    const target=doDrop?overEl:null;
+    const srcRow=downRow,srcId=downId;
+    clrOver();
+    if(dragging){
+      BULK_SUPPRESS=true;
+      setTimeout(()=>{BULK_SUPPRESS=false},350);
+    }
+    dragging=false;dragReady=false;downRow=null;downId=null;
+    if(!target||!srcId)return;
+    const ids=(BULK_SEL.size>0&&BULK_SEL.has(srcId))?[...BULK_SEL].filter(id=>!!find(id)):[srcId];
+    if(!ids.length)return;
+    const root=(srcRow&&(srcRow.closest(".sh-b")||srcRow.closest("#view")))||$("#view");
+    if(target.hasAttribute("data-fpk")){
+      const fpk=target.dataset.fpk;
+      const f=(root&&root._folderId?folder(root._folderId):null)||folder(find(ids[0]).folderId);
+      if(!f)return;
+      const pn=fpk==="all"?"":fpk;
+      ids.forEach(id=>{const wd=find(id);if(wd){wd.folderId=f.id;wd.pack=pn}});
+      save();
+      if(BULK_SEL.size)exitBulkSelect();
+      if(root&&typeof root._redraw==="function")root._redraw();
+      refresh();
+      toast(ids.length>1?`${ids.length} kelime → ${pn||"Ana klasör"}`:`${find(ids[0]).en} → ${pn||"Ana klasör"}`);
+    }else if(target.hasAttribute("data-f")&&target.dataset.f.startsWith("f:")){
+      const tf=folder(target.dataset.f.slice(2));
+      if(!tf)return;
+      ids.forEach(id=>{const wd=find(id);if(wd){wd.folderId=tf.id;wd.pack=""}});
+      save();
+      if(BULK_SEL.size)exitBulkSelect();
+      refresh();
+      toast(ids.length>1?`${ids.length} kelime → ${tf.name}`:`${find(ids[0]).en} → ${tf.name}`);
+    }else if(target.hasAttribute("data-fprev")){
+      const tf=folder(target.dataset.fprev);
+      if(!tf)return;
+      ids.forEach(id=>{const wd=find(id);if(wd){wd.folderId=tf.id;wd.pack=""}});
+      save();
+      if(BULK_SEL.size)exitBulkSelect();
+      refresh();
+      toast(ids.length>1?`${ids.length} kelime → ${tf.name}`:`${find(ids[0]).en} → ${tf.name}`);
+    }
+  };
   document.addEventListener("pointerdown",e=>{
-    if(e.button>0||BULK_SEL.size>0)return;
-    if(e.target.closest("[data-say]"))return;
+    if(e.button>0)return;
+    if(e.target.closest("[data-say],[data-qpack]"))return;
     const row=e.target.closest(".wrow[data-word]");
     if(!row||!find(row.dataset.word))return;
-    lpX=e.clientX;lpY=e.clientY;
-    clrLp();
-    lpTimer=setTimeout(()=>{
-      lpTimer=null;
-      BULK_SUPPRESS=true;
-      setTimeout(()=>{BULK_SUPPRESS=false},500);
-      enterBulkSelect(row.dataset.word,row);
-    },420);
+    downRow=row;downId=row.dataset.word;lpX=e.clientX;lpY=e.clientY;
+    dragging=false;dragReady=e.pointerType==="mouse";
+    clrTimers();
+    if(!dragReady){
+      drTimer=setTimeout(()=>{
+        drTimer=null;
+        dragReady=true;
+        if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}
+      },240);
+    }
+    if(BULK_SEL.size===0){
+      lpTimer=setTimeout(()=>{
+        lpTimer=null;
+        if(dragging)return;
+        BULK_SUPPRESS=true;
+        setTimeout(()=>{BULK_SUPPRESS=false},500);
+        enterBulkSelect(row.dataset.word,row);
+      },440);
+    }
   });
   document.addEventListener("pointermove",e=>{
-    if(!lpTimer)return;
-    if(Math.hypot(e.clientX-lpX,e.clientY-lpY)>10)clrLp();
-  },{passive:true});
-  document.addEventListener("pointerup",clrLp,{passive:true});
-  document.addEventListener("pointercancel",clrLp,{passive:true});
+    if(!downRow)return;
+    const dist=Math.hypot(e.clientX-lpX,e.clientY-lpY);
+    if(!dragging){
+      if(dist>8){
+        if(lpTimer){clearTimeout(lpTimer);lpTimer=null}
+        if(dragReady){
+          dragging=true;
+          downRow.classList.add("dragging");
+          const ghost=$("#drag-ghost");
+          if(ghost){
+            const cnt=(BULK_SEL.size>0&&BULK_SEL.has(downId))?BULK_SEL.size:1;
+            const wd=find(downId);
+            ghost.innerHTML=`${ico("layers",14)} ${cnt>1?cnt+" kelime":esc(wd?wd.en:"")}`;
+            ghost.style.left=e.clientX+"px";
+            ghost.style.top=e.clientY+"px";
+            ghost.classList.add("on");
+          }
+          closeQuickPackPop();
+        }else{
+          clrTimers();downRow=null;downId=null;
+          return;
+        }
+      }else return;
+    }
+    e.preventDefault();
+    const ghost=$("#drag-ghost");
+    if(ghost){ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px"}
+    const els=document.elementsFromPoint(e.clientX,e.clientY);
+    let hit=null;
+    for(const el of els){
+      const cand=el.closest&&el.closest("[data-fpk],[data-f^='f:'],[data-fprev]");
+      if(cand){hit=cand;break}
+    }
+    if(hit!==overEl){clrOver();if(hit){overEl=hit;overEl.classList.add("drop-over")}}
+  },{passive:false});
+  document.addEventListener("pointerup",()=>endDrag(true),{passive:true});
+  document.addEventListener("pointercancel",()=>endDrag(false),{passive:true});
   document.addEventListener("contextmenu",e=>{
-    if(e.target.closest(".wrow[data-word]")&&(lpTimer||BULK_SEL.size>0||BULK_SUPPRESS))e.preventDefault();
+    if(e.target.closest(".wrow[data-word]")&&(lpTimer||drTimer||dragging||BULK_SEL.size>0||BULK_SUPPRESS))e.preventDefault();
   });
 })();
 document.addEventListener("click",e=>{
+  if(!e.target.closest("#qpack-pop,[data-qpack]"))closeQuickPackPop();
+  const qp=e.target.closest("[data-qpack]");if(qp){e.preventDefault();e.stopPropagation();openQuickPackPop(qp.dataset.qpack,qp);return}
   const io=e.target.closest("[data-io]");if(io){openImportExport(io.dataset.io||"in");return}
   const s=e.target.closest("[data-say]");if(s){e.preventDefault();e.stopPropagation();speak(s.dataset.say);return}
   const m=e.target.closest("[data-w]");if(m&&find(m.dataset.w)){e.stopPropagation();openWord(m.dataset.w);return}
@@ -5131,6 +5397,8 @@ document.addEventListener("click",e=>{
   if(w&&w.classList.contains("wrow")){
     if(BULK_SUPPRESS){BULK_SUPPRESS=false;e.preventDefault();e.stopPropagation();return}
     if(BULK_SEL.size>0){e.preventDefault();e.stopPropagation();toggleBulkWord(w.dataset.word);return}
+    const root=w.closest(".sh-b")||w.closest("#view");
+    if(root&&root._editing){e.preventDefault();e.stopPropagation();openQuickPackPop(w.dataset.word,w);return}
   }
   if(w&&find(w.dataset.word)){openWord(w.dataset.word);return}
   const md=e.target.closest("[data-mode]");if(md){openMode(md.dataset.mode);return}
@@ -5139,7 +5407,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
   const d=$$(".dlg");
-  if(e.key==="Escape"){if(d.length){d[d.length-1].remove();return}if(BULK_SEL.size){exitBulkSelect();return}if(stack.length){stack[stack.length-1].close();return}if(INLINE_STUDY&&!INLINE_STUDY.closed){INLINE_STUDY.close();return}}
+  if(e.key==="Escape"){if(QPACK_WID){closeQuickPackPop();return}if(d.length){d[d.length-1].remove();return}if(BULK_SEL.size){exitBulkSelect();return}if(stack.length){stack[stack.length-1].close();return}if(INLINE_STUDY&&!INLINE_STUDY.closed){INLINE_STUDY.close();return}}
   if(d.length)return;
   if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("wrow")){e.target.click();return}
   const top=stack[stack.length-1]||(INLINE_STUDY&&!INLINE_STUDY.closed?INLINE_STUDY:null),tag=(document.activeElement||{}).tagName||"";
