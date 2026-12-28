@@ -519,15 +519,53 @@ button.chip:hover{background:var(--line2)}
 .path-banner.ms-card{border-left:4px solid var(--fc);padding:16px 18px}
 .pn-mbar{height:5px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:8px;max-width:220px}
 .pn-mbar i{display:block;height:100%;border-radius:99px;background:var(--fc);transition:width .5s ease}
-/* Theme Swatch Grid in Profile */
-.th-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 14px}
-@media(min-width:560px){.th-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.th-opt{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:14px;background:var(--chip);border:1.5px solid transparent;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+/* Compact Single-Row Theme Strip in Profile */
+.th-grid{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-overflow-scrolling:touch}
+.th-grid::-webkit-scrollbar{display:none}
+.th-opt{flex:1 0 56px;max-width:74px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:12px;background:var(--chip);border:1.5px solid transparent;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
 .th-opt:hover{transform:translateY(-1px)}
-.th-opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
-.th-dot{width:24px;height:24px;border-radius:50%;flex:none;border:2px solid rgba(128,128,128,.22);position:relative;overflow:hidden}
+.th-opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--card))}
+.th-dot{width:20px;height:20px;border-radius:50%;flex:none;border:1.5px solid rgba(128,128,128,.25);position:relative;overflow:hidden}
 .th-dot i{position:absolute;right:0;bottom:0;width:50%;height:100%}
-.th-opt b{font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-opt b{font-size:10px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.1}
+/* Expanded Statistics & All-Days Activity Dashboard */
+.act-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.act-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(min-width:560px){.act-sum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.act-kpi{padding:10px 12px;border-radius:14px;background:var(--chip);display:flex;flex-direction:column;gap:2px}
+.act-kpi b{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.act-kpi small{font-size:11px;font-weight:600;color:var(--sub)}
+.bars.scroll30{overflow-x:auto;gap:5px;padding-bottom:4px;scrollbar-width:thin}
+.bars.scroll30 .bar{flex:none;width:24px}
+.bars.scroll30 .bar span{font-size:9.5px}
+.hmap-wrap{margin-top:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.hmap{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;width:max-content}
+.hm-c{width:13px;height:13px;border-radius:3.5px;background:var(--chip);border:0;padding:0;cursor:pointer;transition:transform .12s}
+.hm-c:hover{transform:scale(1.25);outline:1.5px solid var(--acc)}
+.hm-c.l1{background:color-mix(in srgb,var(--acc) 28%,var(--chip))}
+.hm-c.l2{background:color-mix(in srgb,var(--acc) 55%,var(--chip))}
+.hm-c.l3{background:color-mix(in srgb,var(--acc) 80%,var(--chip))}
+.hm-c.l4{background:var(--acc)}
+.hm-c.today{box-shadow:0 0 0 1.5px var(--text)}
+.hm-tip{font-size:12px;font-weight:700;color:var(--sub);margin-top:8px;min-height:18px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hm-leg{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--sub)}
+.hm-leg i{width:10px;height:10px;border-radius:2.5px;display:inline-block}
+.day-log{margin-top:12px;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.day-row{display:grid;grid-template-columns:108px 1fr 48px;align-items:center;gap:10px;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:11px;background:color-mix(in srgb,var(--chip) 65%,transparent)}
+.day-row span{color:var(--sub);white-space:nowrap}
+.day-row .dbar{height:7px;border-radius:99px;background:var(--chip);overflow:hidden}
+.day-row .dbar i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.day-row b{text-align:right;color:var(--text)}
+.sb-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.sb-row{display:flex;flex-direction:column;gap:4px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
+.sb-top span{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-top small{color:var(--sub);font-weight:600;flex:none}
+.sb-bar{height:7px;border-radius:99px;background:var(--chip);overflow:hidden}
+.sb-bar i{display:block;height:100%;border-radius:99px}
+.stat-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stat-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:12px;background:var(--chip);font-size:12.5px;font-weight:700;color:var(--text)}
+.stat-pill small{color:var(--sub);font-weight:600}
 .wod{display:flex;align-items:center;gap:16px;cursor:pointer;position:relative;overflow:hidden;padding:22px;border-radius:26px;background:linear-gradient(135deg,var(--card) 45%,color-mix(in srgb,var(--wc,var(--acc)) 11%,var(--card)))}
 .wod-t{flex:1;min-width:0}
 .wod h3{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
@@ -3715,41 +3753,134 @@ function renderSyncCard(){
     </div>
   </section>`;
 }
+let STAT_RANGE="all";
+function calcBestStreak(){
+  const keys=Object.keys(S.act||{}).filter(k=>(S.act[k]||0)>0).sort();
+  if(!keys.length)return 0;
+  let best=1,cur=1;
+  for(let i=1;i<keys.length;i++){
+    const a=new Date(keys[i-1]+"T00:00:00"),b=new Date(keys[i]+"T00:00:00");
+    const diff=Math.round((b-a)/DAY);
+    if(diff===1){cur++;if(cur>best)best=cur}else if(diff>1)cur=1;
+  }
+  return best;
+}
 function renderMe(v){
   const n=S.words.length,master=S.words.filter(w=>w.lv>=7).length;
+  const dueN=S.words.filter(isDue).length,starN=S.words.filter(w=>w.star).length,imgN=S.words.filter(w=>w.imgData).length;
+  const avgLv=n?Math.round(S.words.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(n*10)*100):0;
   const ok=Math.max(S.words.reduce((a,w)=>a+(w.ok||0),0),Number(S.stats&&S.stats.c)||0);
   const ko=Math.max(S.words.reduce((a,w)=>a+(w.ko||0),0),Number(S.stats&&S.stats.w)||0);
-  const acc=ok+ko?Math.round(ok/(ok+ko)*100):0,st=streak();
-  const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return {d,n:S.act[dk(d)]||0}});
-  const mx=Math.max(S.settings.goal,...days.map(x=>x.n));
+  const acc=ok+ko?Math.round(ok/(ok+ko)*100):0,st=streak(),bestSt=Math.max(st,calcBestStreak());
   const DN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+  const MN=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+  const fmtKey=k=>{const d=new Date(k+"T00:00:00");return `${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()} · ${DN[d.getDay()]}`};
+  const actEntries=Object.entries(S.act||{}).filter(([,c])=>Number(c)>0).map(([k,c])=>({k,n:Number(c)})).sort((a,b)=>b.k.localeCompare(a.k));
+  const totalAct=actEntries.reduce((a,x)=>a+x.n,0);
+  const activeDays=actEntries.length;
+  const avgAct=activeDays?Math.round(totalAct/activeDays):0;
+  const bestDay=actEntries.reduce((b,x)=>!b||x.n>b.n?x:b,null);
+  const maxDay=Math.max(S.settings.goal,bestDay?bestDay.n:1);
+  const goalDays=actEntries.filter(x=>x.n>=S.settings.goal).length;
+
+  const buildActivityBody=()=>{
+    if(STAT_RANGE==="7"){
+      const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);return {d,n:S.act[dk(d)]||0}});
+      const mx=Math.max(S.settings.goal,...days.map(x=>x.n));
+      return `<div class="bars">${days.map((x,k)=>`<div class="bar ${k===6?"today":""}"><em>${x.n||""}</em><i style="height:${Math.round(x.n/mx*100)}%"></i><span>${k===6?"Bugün":DN[x.d.getDay()]}</span></div>`).join("")}</div>`;
+    }
+    if(STAT_RANGE==="30"){
+      const days=[...Array(30)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-29+k);return {d,k:dk(d),n:S.act[dk(d)]||0}});
+      const mx=Math.max(S.settings.goal,...days.map(x=>x.n));
+      return `<div class="bars scroll30">${days.map((x,k)=>`<div class="bar ${k===29?"today":""}" title="${fmtKey(x.k)}: ${x.n} tekrar"><em>${x.n||""}</em><i style="height:${Math.round(x.n/mx*100)}%"></i><span>${x.d.getDate()}</span></div>`).join("")}</div>`;
+    }
+    // All Days: Calendar Heatmap + Chronological All-Days Log
+    const endD=new Date();endD.setHours(0,0,0,0);
+    const oldestKey=actEntries.length?actEntries[actEntries.length-1].k:today();
+    const minStart=new Date(endD);minStart.setDate(minStart.getDate()-97);
+    const oldD=new Date(oldestKey+"T00:00:00");
+    const startD=oldD<minStart?new Date(oldD):minStart;
+    startD.setDate(startD.getDate()-startD.getDay()); // align to Sunday
+    const cells=[];
+    const cur=new Date(startD);
+    const td=today();
+    const g=Math.max(1,S.settings.goal);
+    while(cur<=endD){
+      const k=dk(cur),cnt=S.act[k]||0;
+      const lv=!cnt?"":cnt>=g*1.5?"l4":cnt>=g?"l3":cnt>=Math.max(2,g*0.4)?"l2":"l1";
+      cells.push(`<button type="button" class="hm-c ${lv} ${k===td?"today":""}" data-hmk="${k}" data-hmn="${cnt}" title="${fmtKey(k)} · ${cnt} tekrar" aria-label="${fmtKey(k)} ${cnt} tekrar"></button>`);
+      cur.setDate(cur.getDate()+1);
+    }
+    const logHtml=actEntries.length
+      ?`<div class="day-log">${actEntries.map(x=>`<div class="day-row"><span>${x.k===td?"Bugün":fmtKey(x.k).replace(/ \d{4}/,"")}</span><div class="dbar"><i style="width:${Math.max(4,Math.round(x.n/maxDay*100))}%"></i></div><b>${x.n}</b></div>`).join("")}</div>`
+      :`<p class="sub" style="margin-top:12px;font-size:13px">Henüz kayıtlı çalışma günü yok.</p>`;
+    return `<div class="hmap-wrap"><div class="hmap">${cells.join("")}</div></div>
+      <div class="hm-tip"><span id="hm-read">Bir güne dokunarak detay gör (${activeDays} aktif gün)</span><span class="hm-leg">Az <i style="background:var(--chip)"></i><i style="background:color-mix(in srgb,var(--acc) 35%,var(--chip))"></i><i style="background:color-mix(in srgb,var(--acc) 70%,var(--chip))"></i><i style="background:var(--acc)"></i> Çok</span></div>
+      ${logHtml}`;
+  };
+
   const bands=[["Yeni",0,1,"#e5484d"],["Öğreniyor",2,3,"#ff7a1a"],["İyi",4,5,"#e3a008"],["Çok iyi",6,7,"#17a35e"],["Uzman+",8,10,"#0ea5b7"]].map(b=>({n:b[0],c:b[3],k:S.words.filter(w=>w.lv>=b[1]&&w.lv<=b[2]).length}));
+  const fGroups={};S.words.forEach(w=>{(fGroups[w.folderId]||(fGroups[w.folderId]=[])).push(w)});
+  const fStats=S.folders.map(f=>{
+    const ws=fGroups[f.id]||[];
+    const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
+    return {name:f.name,col:fcolor(f),cnt:ws.length,avg};
+  }).filter(x=>x.cnt>0).sort((a,b)=>b.cnt-a.cnt).slice(0,8);
+  const posCounts=POS.filter((p,i,a)=>a.findIndex(x=>x[1]===p[1])===i).map(([k,lbl])=>({
+    lbl,cnt:S.words.filter(w=>w.pos===k||(k==="phrase"&&w.pos==="phr")).length
+  })).filter(x=>x.cnt>0).sort((a,b)=>b.cnt-a.cnt);
+
   const th=S.settings.theme,tts=S.settings.tts;
   const isCloud=!!(window.KiteCloud&&window.KiteCloud.user);
   v.innerHTML=`<header class="top"><div><h1>Profil</h1></div></header>
   ${renderSyncCard()}
   <div class="stats4">
     <div class="stat" style="--sc:var(--c-fc)"><span class="si">${ico("book",20)}</span><b>${n}</b><small>Toplam kelime</small></div>
-    <div class="stat" style="--sc:var(--c-wr)"><span class="si">${ico("trophy",20)}</span><b>${master}</b><small>Ustalaşılan</small></div>
-    <div class="stat" style="--sc:var(--c-sn)"><span class="si">${ico("target",20)}</span><b>${acc}%</b><small>Doğruluk</small></div>
-    <div class="stat" style="--sc:var(--c-qz)"><span class="si">${ico("flame",20)}</span><b>${st}</b><small>Günlük seri</small></div>
+    <div class="stat" style="--sc:var(--c-wr)"><span class="si">${ico("trophy",20)}</span><b>${master}</b><small>Ustalaşılan (%${avgLv})</small></div>
+    <div class="stat" style="--sc:var(--c-sn)"><span class="si">${ico("target",20)}</span><b>${acc}%</b><small>${ok} doğru · ${ko} yanlış</small></div>
+    <div class="stat" style="--sc:var(--c-qz)"><span class="si">${ico("flame",20)}</span><b>${st}</b><small>Seri · En iyi ${bestSt}</small></div>
   </div>
-  <section class="card"><h3>Son 7 gün</h3><div class="bars">${days.map((x,k)=>`<div class="bar ${k===6?"today":""}"><em>${x.n||""}</em><i style="height:${Math.round(x.n/mx*100)}%"></i><span>${k===6?"Bugün":DN[x.d.getDay()]}</span></div>`).join("")}</div></section>
+  <section class="card">
+    <div class="act-head">
+      <h3>Çalışma geçmişi</h3>
+      <div class="top-seg" id="st-rng">${[["7","7 Gün"],["30","30 Gün"],["all","Tüm Günler"]].map(([k,l])=>`<button type="button" class="${STAT_RANGE===k?"on":""}" data-sr="${k}">${l}</button>`).join("")}</div>
+    </div>
+    <div class="act-sum">
+      <div class="act-kpi"><b>${totalAct}</b><small>Toplam çalışma</small></div>
+      <div class="act-kpi"><b>${activeDays} gün</b><small>Hedef tutan: ${goalDays}</small></div>
+      <div class="act-kpi"><b>${avgAct}</b><small>Günlük ortalama</small></div>
+      <div class="act-kpi"><b>${bestDay?bestDay.n:0}</b><small>${bestDay?fmtKey(bestDay.k).split(" · ")[0]:"En iyi gün"}</small></div>
+    </div>
+    <div id="st-act-body">${buildActivityBody()}</div>
+  </section>
   <section class="card"><h3>Seviye dağılımı</h3><div class="dist">${n?bands.filter(b=>b.k).map(b=>`<i style="width:${b.k/n*100}%;background:${b.c}"></i>`).join(""):""}</div><div class="legend">${bands.map(b=>`<span><i class="dot" style="--dc:${b.c}"></i>${b.n} · ${b.k}</span>`).join("")}</div></section>
+  ${fStats.length?`<section class="card"><h3>Klasörlere göre ustalık</h3><div class="sb-list">${fStats.map(f=>`<div class="sb-row"><div class="sb-top"><span><i class="dot" style="--dc:${f.col}"></i>${esc(f.name)}</span><small>${f.cnt} kelime · %${f.avg}</small></div><div class="sb-bar"><i style="width:${Math.max(4,f.avg)}%;background:${f.col}"></i></div></div>`).join("")}</div></section>`:""}
+  <section class="card">
+    <h3>İçerik & Tür özeti</h3>
+    <div class="stat-pills">
+      <span class="stat-pill">${ico("clock",14)} ${dueN} <small>tekrar bekliyor</small></span>
+      <span class="stat-pill">${ico("star",14)} ${starN} <small>yıldızlı</small></span>
+      <span class="stat-pill">${ico("image",14)} ${imgN} <small>görselli</small></span>
+      <span class="stat-pill">${ico("sentence",14)} ${S.sents.length} <small>cümle</small></span>
+      <span class="stat-pill">${ico("cloud",14)} ${S.clouds.length} <small>bulut</small></span>
+      <span class="stat-pill">${ico("doc",14)} ${S.essays.length} <small>deneme</small></span>
+      ${posCounts.map(p=>`<span class="stat-pill">${p.cnt} <small>${esc(p.lbl)}</small></span>`).join("")}
+    </div>
+  </section>
   <h3 class="grp-t">Ayarlar</h3>
   <div class="group">
-    <div class="gi" style="flex-direction:column;align-items:stretch;gap:6px;padding:12px 14px 4px">
+    <div class="gi" style="flex-direction:column;align-items:stretch;gap:8px;padding:10px 14px">
       <span class="l"><span class="gic" style="--gc:#64748b">${ico("moon",18)}</span>Tema</span>
       <div class="th-grid" id="p-th">${[
-        ["auto","Otomatik","#f2f2f7","#1c1c1e"],
+        ["auto","Oto","#f2f2f7","#1c1c1e"],
         ["light","Açık","#f2f2f7","#007aff"],
         ["dark","Koyu","#000000","#0a84ff"],
-        ["midnight","Gece Yarısı","#070b16","#6366f1"],
+        ["midnight","Gece","#070b16","#6366f1"],
         ["ocean","Okyanus","#081621","#38bdf8"],
         ["paper","Sepya","#f5efe2","#c96a1b"],
         ["forest","Orman","#edf4ef","#198754"],
-        ["sunset","Gün Batımı","#faf1f0","#e85d75"]
-      ].map(([k,l,c1,c2])=>`<button type="button" class="th-opt ${th===k?"on":""}" data-th="${k}"><span class="th-dot" style="background:${c1}"><i style="background:${c2}"></i></span><b>${l}</b></button>`).join("")}</div>
+        ["sunset","Gün Bat.","#faf1f0","#e85d75"]
+      ].map(([k,l,c1,c2])=>`<button type="button" class="th-opt ${th===k?"on":""}" data-th="${k}" title="${l}"><span class="th-dot" style="background:${c1}"><i style="background:${c2}"></i></span><b>${l}</b></button>`).join("")}</div>
     </div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-qz)">${ico("target",18)}</span>Günlük hedef</span><div class="stepper"><button id="p-gm" aria-label="Azalt">−</button><b id="p-g">${S.settings.goal}</b><button id="p-gp" aria-label="Artır">+</button></div></div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-ls)">${ico("speaker",18)}</span>Okuma hızı</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="p-rate" min="0.5" max="1.3" step="0.1" value="${tts.rate||.9}" aria-label="Okuma hızı"><button class="ib sm" data-say="This is how I sound." aria-label="Sesi dene">${ico("play",16)}</button></span></div>
@@ -3767,6 +3898,9 @@ function renderMe(v){
   const sin=$("#sync-in",v);if(sin)sin.onclick=()=>window.KiteCloud&&window.KiteCloud.signIn();
   const sout=$("#sync-out",v);if(sout)sout.onclick=()=>window.KiteCloud&&window.KiteCloud.signOut();
   const snow=$("#sync-now",v);if(snow)snow.onclick=()=>window.KiteCloud&&window.KiteCloud.syncNow();
+  $$("[data-sr]",v).forEach(b=>b.onclick=()=>{STAT_RANGE=b.dataset.sr;renderMe(v)});
+  const bindHm=()=>{$$("[data-hmk]",v).forEach(c=>{const show=()=>{const r=$("#hm-read",v);if(r)r.textContent=`${fmtKey(c.dataset.hmk)} · ${c.dataset.hmn} çalışma`};c.onclick=show;c.onmouseenter=show})};
+  bindHm();
   $$("[data-th]",v).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderMe(v)});
   const setG=d=>{S.settings.goal=Math.max(5,Math.min(200,S.settings.goal+d));save();$("#p-g").textContent=S.settings.goal};
   $("#p-gm").onclick=()=>setG(-5);$("#p-gp").onclick=()=>setG(5);
