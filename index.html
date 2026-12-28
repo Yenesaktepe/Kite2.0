@@ -1098,30 +1098,40 @@ body.bulk-on .wrow{user-select:none;-webkit-user-select:none;-webkit-touch-callo
 body.bulk-on .wrow-chk{display:grid}
 .wrow.sel{background:color-mix(in srgb,var(--acc) 10%,var(--card))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 45%,transparent)}
 .wrow.sel .wrow-chk{background:var(--acc);border-color:var(--acc);transform:scale(1.06)}
-#bulk-bar{position:fixed;left:16px;right:16px;bottom:92px;z-index:68;max-width:480px;margin:0 auto;
-  display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-radius:999px;
+#bulk-bar{position:fixed;left:14px;right:14px;bottom:92px;z-index:68;max-width:560px;margin:0 auto;
+  display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;border-radius:999px;
   background:var(--text);color:var(--bg);box-shadow:0 18px 42px -10px rgba(0,0,0,.42);
   transform:translateY(28px) scale(.95);opacity:0;pointer-events:none;
   transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s}
 #bulk-bar.on{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
-#bulk-bar .bb-cnt{font-size:13.5px;font-weight:800;white-space:nowrap;margin-right:auto}
-#bulk-bar .bb-btn{height:34px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
-  background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg);transition:transform .14s,background .14s}
+#bulk-bar .bb-cnt{font-size:13px;font-weight:800;white-space:nowrap;margin-right:auto;display:inline-flex;align-items:center;gap:4px}
+#bulk-bar .bb-badge{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center}
+#bulk-bar .bb-full{display:none}
+@media(min-width:480px){#bulk-bar{gap:8px;padding:8px 10px 8px 14px}#bulk-bar .bb-full{display:inline}}
+#bulk-bar .bb-btn{height:34px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  background:color-mix(in srgb,var(--bg) 16%,transparent);color:var(--bg);transition:transform .14s,background .14s;flex:none}
+@media(min-width:480px){#bulk-bar .bb-btn{padding:0 12px;font-size:12.5px;gap:5px}}
 #bulk-bar .bb-btn:active{transform:scale(.94)}
 #bulk-bar .bb-btn.pri{background:var(--acc);color:#fff}
-#bulk-bar .bb-x{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--bg);opacity:.78;flex:none}
+#bulk-bar .bb-x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--bg);opacity:.78;flex:none}
 #bulk-bar .bb-x:hover{opacity:1;background:color-mix(in srgb,var(--bg) 14%,transparent)}
 @media(min-width:960px){#bulk-bar{bottom:24px;left:calc(248px + 24px);right:24px}}
 .bm-list{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:2px 0}
 .bm-item{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:var(--chip);border:1.5px solid transparent;transition:border-color .15s,background .15s}
 .bm-item.on{border-color:var(--fc,var(--acc));background:color-mix(in srgb,var(--fc,var(--acc)) 11%,var(--card))}
+.bm-item.tap{cursor:pointer}
+.bm-item.tap:active{transform:scale(.98)}
 .bm-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer}
-.bm-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 75%,#fff),var(--fc))}
+.bm-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 75%,#fff),var(--fc));overflow:hidden}
+.bm-ic img{width:100%;height:100%;object-fit:cover}
 .bm-row b{flex:1;min-width:0;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
 .bm-row small{font-size:12px;font-weight:700;color:var(--sub);flex:none}
 .bm-packs{display:flex;flex-wrap:wrap;gap:6px;padding-left:44px}
 .bm-pk{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--sub);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .bm-pk.on{background:var(--fc,var(--acc));color:#fff;border-color:transparent}
+.bm-grp{font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--sub);padding:6px 4px 2px}
+.bm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.bm-scope{font-size:12px;font-weight:700;color:var(--acc);padding:4px 10px;border-radius:999px;background:var(--acc-s)}
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.35);opacity:0}}
@@ -2316,6 +2326,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
   };
   const draw=()=>{
     const {title,theme,col,ic,img,ws,src,f,packs}=resolve();
+    container._folderId=f?f.id:null;
     const activePackObj=ppack!=="all"?packs.find(p=>p.name===ppack):null;
     if(ppack!=="all"&&!activePackObj)ppack="all";
     const viewWs=activePackObj?ws.filter(w=>w.pack===activePackObj.name):ws;
@@ -2486,9 +2497,10 @@ function syncBulkDom(){
   const bar=$("#bulk-bar");
   if(!bar)return;
   if(!n){bar.classList.remove("on");return}
-  bar.innerHTML=`<span class="bb-cnt">${n} seçildi</span>
+  bar.innerHTML=`<span class="bb-cnt"><span class="bb-badge">${n}</span><span class="bb-full">seçildi</span></span>
     <button type="button" class="bb-btn" id="bb-all">Tümü</button>
-    <button type="button" class="bb-btn pri" id="bb-move">${ico("folder",15)} Klasöre Taşı</button>
+    <button type="button" class="bb-btn pri" id="bb-sub">${ico("layers",14)} Alt Klasör<span class="bb-full">e Taşı</span></button>
+    <button type="button" class="bb-btn" id="bb-move">${ico("folder",14)} Klasör<span class="bb-full">e Taşı</span></button>
     <button type="button" class="bb-x" id="bb-x" aria-label="Seçimi iptal et">${ico("close",16)}</button>`;
   bar.classList.add("on");
   $("#bb-all",bar).onclick=()=>{
@@ -2499,6 +2511,7 @@ function syncBulkDom(){
     else rows.forEach(r=>BULK_SEL.add(r.dataset.word));
     syncBulkDom();
   };
+  $("#bb-sub",bar).onclick=openBulkSubMoveDialog;
   $("#bb-move",bar).onclick=openBulkMoveDialog;
   $("#bb-x",bar).onclick=exitBulkSelect;
 }
@@ -2520,6 +2533,90 @@ function exitBulkSelect(){
   if(!BULK_SEL.size&&!document.body.classList.contains("bulk-on"))return;
   BULK_SEL.clear();BULK_ROOT=null;
   syncBulkDom();
+}
+function applyBulkMove(ids,targetF,targetPack){
+  ids.forEach(id=>{
+    const w=find(id);
+    if(!w)return;
+    w.folderId=targetF.id;
+    w.pack=targetPack||"";
+  });
+  const prevRoot=BULK_ROOT;
+  save();exitBulkSelect();
+  if(prevRoot&&typeof prevRoot._redraw==="function")prevRoot._redraw();
+  refresh();
+  toast(`${ids.length} kelime → ${targetPack?targetF.name+" / "+targetPack:targetF.name}`);
+}
+function openBulkSubMoveDialog(){
+  const ids=[...BULK_SEL].filter(id=>!!find(id));
+  if(!ids.length){exitBulkSelect();return}
+  const firstW=find(ids[0]);
+  const ctxF=(BULK_ROOT&&BULK_ROOT._folderId?folder(BULK_ROOT._folderId):null)||(firstW&&firstW.folderId?folder(firstW.folderId):null);
+  let showAll=!ctxF,sq="";
+  const dlg=dialog({title:`${ids.length} kelime → Alt Klasör`,ok:"Vazgeç",cancel:"",
+    body:`<div class="bm-bar" id="bms-bar"></div>
+      <div class="search" style="margin-bottom:10px;height:40px">${ico("search",16)}<input id="bms-q" type="search" placeholder="Alt klasör ara"></div>
+      <div class="bm-list" id="bms-list"></div>`,
+    onMount(el){
+      const closeDlg=()=>{el.classList.remove("on");setTimeout(()=>el.remove(),200)};
+      const rowHtml=(f,p,isRoot=false)=>{
+        const col=isRoot?fcolor(f):(p.color||fcolor(f));
+        const ic=isRoot?(f.icon&&ICONS[f.icon]?f.icon:"folder"):(p.icon&&ICONS[p.icon]?p.icon:"layers");
+        const img=isRoot?"":(p.imgData||"");
+        const name=isRoot?"Ana klasör (alt klasörsüz)":p.name;
+        const cnt=S.words.filter(w=>w.folderId===f.id&&(isRoot?!w.pack:w.pack===p.name)).length;
+        return `<button type="button" class="bm-item tap" data-subf="${f.id}" data-subp="${isRoot?"":esc(p.name)}" style="--fc:${col}">
+          <span class="bm-row">
+            <span class="bm-ic">${img?`<img src="${img}" alt="">`:ico(ic,17)}</span>
+            <b>${esc(name)}</b>
+            <small>${cnt}</small>
+          </span>
+        </button>`;
+      };
+      const draw=()=>{
+        const q=sq.trim().toLowerCase();
+        const barEl=$("#bms-bar",el),box=$("#bms-list",el);
+        const f=ctxF?folder(ctxF.id):null;
+        barEl.innerHTML=`${f&&!showAll?`<span class="tag" style="--tc:${fcolor(f)}">${ico(f.icon&&ICONS[f.icon]?f.icon:"folder",13)} ${esc(f.name)}</span>`:`<span class="tag plain">Tüm klasörler</span>`}
+          ${f?`<button type="button" class="bm-scope" id="bms-tog">${showAll?"Bu klasör":"Tüm klasörler"}</button>`:""}`;
+        const tog=$("#bms-tog",barEl);
+        if(tog)tog.onclick=()=>{showAll=!showAll;draw()};
+        let html="";
+        if(!showAll&&f){
+          const packs=folderPacksOf(f).filter(p=>!q||p.name.toLowerCase().includes(q));
+          html=packs.map(p=>rowHtml(f,p,false)).join("");
+          if(!q)html+=rowHtml(f,null,true);
+          if(!packs.length&&q)html=`<p class="sub" style="text-align:center;padding:16px 0">Eşleşen alt klasör yok.</p>`;
+          else if(!packs.length&&!q)html=`<p class="sub" style="text-align:center;padding:10px 0">Bu klasörde henüz alt klasör yok.</p>`+html;
+          html+=`<button type="button" class="btn ghost sm" id="bms-new" style="margin-top:4px;width:100%">${ico("plus",15)} Yeni alt klasör oluştur ve taşı</button>`;
+        }else{
+          const groups=S.folders.map(fl=>{
+            const ps=folderPacksOf(fl).filter(p=>!q||p.name.toLowerCase().includes(q)||fl.name.toLowerCase().includes(q));
+            return {fl,ps};
+          }).filter(g=>g.ps.length>0);
+          if(!groups.length)html=`<p class="sub" style="text-align:center;padding:18px 0">Alt klasör bulunamadı.</p>`;
+          else html=groups.map(({fl,ps})=>`<div class="bm-grp">${esc(fl.name)}</div>${ps.map(p=>rowHtml(fl,p,false)).join("")}`).join("");
+        }
+        box.innerHTML=html;
+        $$("[data-subf]",box).forEach(b=>b.onclick=()=>{
+          const tf=folder(b.dataset.subf);
+          if(!tf)return;
+          closeDlg();
+          applyBulkMove(ids,tf,b.dataset.subp||"");
+        });
+        const nb=$("#bms-new",box);
+        if(nb&&f)nb.onclick=()=>{
+          closeDlg();
+          packDialog(f,null,np=>{
+            if(np&&np.name)applyBulkMove(ids,f,np.name);
+          });
+        };
+      };
+      $("#bms-q",el).oninput=e=>{sq=e.target.value;draw()};
+      draw();
+    }
+  });
+  return dlg;
 }
 function openBulkMoveDialog(){
   const ids=[...BULK_SEL].filter(id=>!!find(id));
@@ -2558,17 +2655,7 @@ function openBulkMoveDialog(){
     onOk(){
       const targetF=folder(selFid);
       if(!targetF){toast("Bir klasör seçin");return false}
-      ids.forEach(id=>{
-        const w=find(id);
-        if(!w)return;
-        w.folderId=targetF.id;
-        w.pack=selPack||"";
-      });
-      const prevRoot=BULK_ROOT;
-      save();exitBulkSelect();
-      if(prevRoot&&typeof prevRoot._redraw==="function")prevRoot._redraw();
-      refresh();
-      toast(`${ids.length} kelime → ${targetF.name}${selPack?" / "+selPack:""}`);
+      applyBulkMove(ids,targetF,selPack||"");
     }
   });
   return dlg;
