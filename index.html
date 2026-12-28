@@ -94,7 +94,7 @@ h1,h2,h3,h4,p{margin:0}
 .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ---------- Unified iOS 26 Liquid Glass Pill (Mobile) / macOS Sidebar (Desktop) ---------- */
-#bottom-bar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;
+#bottom-bar{position:fixed;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:25;
   display:flex;align-items:center;justify-content:space-between;gap:2px;height:64px;padding:5px;max-width:420px;margin:0 auto;border-radius:999px;
   background:color-mix(in srgb,var(--card) 72%,transparent);
   backdrop-filter:saturate(220%) blur(28px);-webkit-backdrop-filter:saturate(220%) blur(28px);
@@ -144,20 +144,41 @@ h1,h2,h3,h4,p{margin:0}
 #path-fab.on .pf-in{background:color-mix(in srgb,#17a35e 16%,var(--chip));color:#17a35e;box-shadow:none}
 #path-fab.on .i{stroke-width:2.35}
 
-.top-acts{display:inline-flex;align-items:center;gap:8px;flex:none}
-.top-prof{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--sub);flex:none;position:relative;
+.top-acts{display:inline-flex;align-items:center;gap:7px;flex:none}
+.hdr-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--sub);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);
+  transition:transform .16s cubic-bezier(.22,1,.36,1),background .16s,color .16s,border-color .16s}
+.hdr-ic:hover{transform:scale(1.07);color:var(--text)}
+.hdr-ic:active{transform:scale(.9)}
+.hdr-ic.pri{background:var(--hc,var(--acc));color:#fff;border-color:transparent;box-shadow:0 6px 14px -6px var(--hc,var(--acc))}
+.hdr-ic.pri:hover{color:#fff;filter:brightness(1.06)}
+.hdr-ic.act{background:color-mix(in srgb,var(--hc,var(--acc)) 16%,var(--card));color:var(--hc,var(--acc));border-color:color-mix(in srgb,var(--hc,var(--acc)) 30%,transparent)}
+.top-prof{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--sub);flex:none;position:relative;
   background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);
   transition:transform .18s cubic-bezier(.22,1,.36,1),background .18s,color .18s,border-color .18s}
 .top-prof:hover{transform:scale(1.06);color:var(--text);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
 .top-prof:active{transform:scale(.92)}
 .top-prof.on{background:var(--text);color:var(--bg);border-color:transparent}
-.top-prof .pf-av{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--card)}
-.top-prof .pf-init{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#5856d6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
-.top-prof .pf-dot{position:absolute;right:3px;bottom:3px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--card);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.top-prof .pf-av{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--card)}
+.top-prof .pf-init{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#5856d6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.top-prof .pf-dot{position:absolute;right:2px;bottom:2px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid var(--card);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 .top-prof .pf-dot.busy{background:var(--acc)}
 .top-prof .pf-dot.err{background:var(--bad)}
 
-#view{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(98px + env(safe-area-inset-bottom))}
+.filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.filter-bar .fchips{margin:0;padding:2px 0;flex:1;min-width:0}
+.srch-wrap{display:inline-flex;align-items:center;flex:none;height:36px;width:36px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;
+  transition:width .24s cubic-bezier(.22,1,.36,1),flex .24s,border-color .16s}
+.srch-wrap .srch-btn{width:34px;height:34px;flex:none;display:grid;place-items:center;color:var(--sub)}
+.srch-wrap input{width:0;opacity:0;border:0;outline:0;background:none;font-size:14.5px;color:var(--text);padding:0;transition:opacity .18s}
+.srch-wrap .srch-x{display:none;width:28px;height:28px;margin-right:3px;border-radius:50%;place-items:center;color:var(--sub);flex:none}
+.srch-wrap.open{flex:1;width:auto;min-width:160px;border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.srch-wrap.open input{width:100%;min-width:0;flex:1;opacity:1;padding:0 4px}
+.srch-wrap.open .srch-x{display:grid}
+.srch-wrap.open~.fchips{display:none}
+@media(min-width:600px){.srch-wrap.open{flex:0 0 230px}.srch-wrap.open~.fchips{display:flex}}
+
+#view{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(106px + env(safe-area-inset-bottom))}
 #view.wide{max-width:1120px}
 #view.path-mode{max-width:none;padding:0;overflow:hidden;height:100dvh}
 #view.anim>*{animation:up .38s cubic-bezier(.22,1,.36,1) backwards}
@@ -206,7 +227,7 @@ h1,h2,h3,h4,p{margin:0}
 }
 
 /* ---------- Minimized Word Mini-Player (Subtle Radial Gradient Card) ---------- */
-#word-mini{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px) scale(.96);z-index:24;
+#word-mini{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px) scale(.96);z-index:24;
   width:min(calc(100vw - 24px),308px);height:52px;border-radius:999px;padding:6px 8px 6px 10px;
   display:flex;align-items:center;gap:9px;color:var(--text);cursor:pointer;overflow:hidden;
   background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
@@ -531,9 +552,9 @@ button.chip:hover{background:var(--line2)}
   box-shadow:0 18px 34px -14px color-mix(in srgb,var(--mc) 48%,transparent),var(--sh)}
 .hscroll:hover .mtile:not(:hover),.grid2:hover .mtile:not(:hover){opacity:.88}
 .mtile:active{transform:scale(.97)}
-.mt-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.48;filter:saturate(1.1);transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .25s}
-:is([data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .mt-art{opacity:.32}
-.mtile:hover .mt-art{transform:scale(1.07);opacity:.62}
+.mt-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--mc);opacity:.72;filter:saturate(1.15);transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .25s}
+:is([data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .mt-art{color:color-mix(in srgb,var(--mc) 58%,#fff);opacity:.56}
+.mtile:hover .mt-art{transform:scale(1.07);opacity:.88}
 .mt-tag{position:absolute;top:13px;left:13px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
   padding:4px 9px;border-radius:99px;color:var(--mc);
   background:color-mix(in srgb,var(--mc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--mc) 22%,transparent)}
@@ -1703,6 +1724,20 @@ function profBtnInner(){
 function topProfBtnHtml(){
   return `<button class="top-prof ${ROUTE==="me"?"on":""}" data-go-me aria-label="Profil ve Ayarlar" title="Profil & Ayarlar">${profBtnInner()}</button>`;
 }
+function srchPillHtml(id,ph,val){
+  const open=!!(val&&String(val).trim());
+  return `<div class="srch-wrap ${open?"open":""}" id="${id}-wrap"><button type="button" class="srch-btn" aria-label="${esc(ph)}">${ico("search",16)}</button><input id="${id}" type="search" placeholder="${esc(ph)}" value="${esc(val||"")}" aria-label="${esc(ph)}"><button type="button" class="srch-x" aria-label="Temizle">${ico("close",14)}</button></div>`;
+}
+function bindSrchPill(id,onVal,root=document){
+  const w=$("#"+id+"-wrap",root),inp=$("#"+id,root);
+  if(!w||!inp)return;
+  const open=()=>{w.classList.add("open");setTimeout(()=>inp.focus(),30)};
+  const close=()=>{if(!inp.value.trim())w.classList.remove("open")};
+  $(".srch-btn",w).onclick=open;
+  $(".srch-x",w).onclick=()=>{inp.value="";w.classList.remove("open");onVal("")};
+  inp.oninput=debounce(e=>onVal(e.target.value),80);
+  inp.onblur=()=>setTimeout(close,140);
+}
 function renderProfileFab(){
   const pfab=$("#path-fab");
   if(pfab){
@@ -1801,20 +1836,20 @@ function refresh(){
 
 /* ================= Modes ================= */
 const MODE_ART={
-  fc:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gfc" cx="75%" cy="20%" r="75%"><stop offset="0%" stop-color="#fff" stop-opacity=".45"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="155" cy="45" r="95" fill="url(#gfc)"/><g transform="translate(88 54) rotate(14)"><rect width="92" height="118" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></g><g transform="translate(52 44) rotate(-8)"><rect width="96" height="122" rx="18" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".48" stroke-width="2"/><rect x="18" y="34" width="56" height="8" rx="4" fill="#fff" fill-opacity=".65"/><rect x="18" y="52" width="38" height="6" rx="3" fill="#fff" fill-opacity=".35"/></g></svg>`,
-  qz:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="45" r="78" fill="#fff" fill-opacity=".14"/><circle cx="35" cy="145" r="55" fill="#fff" fill-opacity=".08"/><g transform="translate(46 56)"><rect x="0" y="0" width="50" height="44" rx="13" fill="#fff" fill-opacity=".26" stroke="#fff" stroke-opacity=".45" stroke-width="1.8"/><rect x="58" y="0" width="50" height="44" rx="13" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><rect x="0" y="52" width="50" height="44" rx="13" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><rect x="58" y="52" width="50" height="44" rx="13" fill="#fff" fill-opacity=".32" stroke="#fff" stroke-opacity=".65" stroke-width="2"/><path d="M74 74l6 6 12-13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
-  wr:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="40" r="85" fill="#fff" fill-opacity=".15"/><path d="M-10 135 Q 55 85 110 120 T 215 95" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/><path d="M-10 155 Q 65 105 125 140 T 215 118" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/><g transform="translate(105 42) rotate(32)"><rect x="-10" y="0" width="20" height="76" rx="8" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><polygon points="-10,76 10,76 0,98" fill="#fff" fill-opacity=".65"/></g></svg>`,
-  ls:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="96" r="76" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><circle cx="100" cy="96" r="52" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2.5"/><circle cx="100" cy="96" r="28" fill="#fff" fill-opacity=".22"/><g fill="#fff" fill-opacity=".7"><rect x="64" y="84" width="6" height="24" rx="3"/><rect x="78" y="72" width="6" height="48" rx="3"/><rect x="92" y="60" width="6" height="72" rx="3"/><rect x="106" y="74" width="6" height="44" rx="3"/><rect x="120" y="82" width="6" height="28" rx="3"/><rect x="134" y="88" width="6" height="16" rx="3"/></g></svg>`,
-  mt:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="58" cy="84" r="34" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".42" stroke-width="2"/><circle cx="144" cy="112" r="34" fill="#fff" fill-opacity=".24" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M88 92 C 106 96, 102 106, 114 108" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6"/><circle cx="138" cy="48" r="16" fill="#fff" fill-opacity=".12"/></svg>`,
-  tf:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="158" y1="24" x2="42" y2="176" stroke="#fff" stroke-opacity=".25" stroke-width="2.5" stroke-linecap="round"/><circle cx="66" cy="78" r="30" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M55 78l7 7 15-16" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="126" r="26" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="M130 118l16 16M146 118l-16 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
-  sp:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="115" cy="94" r="72" fill="#fff" fill-opacity=".10"/><circle cx="115" cy="94" r="52" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="4" stroke-dasharray="18 10"/><path d="M115 58v36l24 14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 66h34M24 88h42M32 110h30" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg>`,
-  dk:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="86" r="66" fill="#fff" fill-opacity=".12"/><rect x="82" y="46" width="36" height="58" rx="18" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/><path d="M64 88a36 36 0 0 0 72 0M100 124v20M84 144h32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></svg>`,
-  sb:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="45" r="78" fill="#fff" fill-opacity=".14"/><g transform="translate(26 56)"><rect x="0" y="0" width="58" height="28" rx="14" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".55" stroke-width="1.8"/><rect x="66" y="0" width="80" height="28" rx="14" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".38" stroke-width="1.6"/><rect x="16" y="38" width="76" height="28" rx="14" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".48" stroke-width="1.8"/><rect x="100" y="38" width="48" height="28" rx="14" fill="#fff" fill-opacity=".32" stroke="#fff" stroke-opacity=".65" stroke-width="2"/><rect x="34" y="76" width="90" height="28" rx="14" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="5 5"/></g></svg>`,
-  clz:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="42" cy="54" r="68" fill="#fff" fill-opacity=".12"/><g transform="translate(28 62)"><rect x="0" y="0" width="144" height="10" rx="5" fill="#fff" fill-opacity=".32"/><rect x="0" y="24" width="52" height="10" rx="5" fill="#fff" fill-opacity=".32"/><rect x="60" y="18" width="56" height="22" rx="8" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-dasharray="5 4"/><rect x="124" y="24" width="20" height="10" rx="5" fill="#fff" fill-opacity=".32"/><rect x="0" y="54" width="118" height="10" rx="5" fill="#fff" fill-opacity=".24"/><circle cx="122" cy="96" r="24" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M113 96l6 6 12-12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
-  st:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="152" cy="52" r="80" fill="#fff" fill-opacity=".14"/><g transform="translate(28 52)"><rect x="0" y="0" width="96" height="52" rx="16" fill="#fff" fill-opacity=".26" stroke="#fff" stroke-opacity=".52" stroke-width="2"/><rect x="16" y="18" width="56" height="7" rx="3.5" fill="#fff" fill-opacity=".7"/><rect x="16" y="31" width="38" height="6" rx="3" fill="#fff" fill-opacity=".4"/><rect x="48" y="64" width="96" height="52" rx="16" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><rect x="64" y="82" width="60" height="7" rx="3.5" fill="#fff" fill-opacity=".6"/><rect x="64" y="95" width="42" height="6" rx="3" fill="#fff" fill-opacity=".35"/><path d="M110 26 C 134 26, 134 52, 120 60" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2.6" stroke-linecap="round"/><path d="M34 90 C 12 90, 12 64, 24 56" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round"/></g></svg>`,
-  sl:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="92" r="74" fill="#fff" fill-opacity=".10"/><g transform="translate(30 62)"><path d="M26 24v26h18l24 18V6L44 24z" fill="#fff" fill-opacity=".32" stroke="#fff" stroke-opacity=".65" stroke-width="2" stroke-linejoin="round"/><path d="M84 22a22 22 0 0 1 0 30M98 12a36 36 0 0 1 0 50M112 2a50 50 0 0 1 0 70" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3.2" stroke-linecap="round"/><rect x="16" y="86" width="108" height="8" rx="4" fill="#fff" fill-opacity=".3"/></g></svg>`,
-  sy:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="64" cy="86" r="46" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><circle cx="136" cy="108" r="46" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M78 72h38m-10-9l10 9-10 9M122 122H84m10-9l-10 9 10 9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  sw:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="148" cy="48" r="78" fill="#fff" fill-opacity=".14"/><g transform="translate(36 48)"><rect x="0" y="0" width="128" height="114" rx="18" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".42" stroke-width="2"/><rect x="18" y="24" width="66" height="8" rx="4" fill="#fff" fill-opacity=".6"/><rect x="18" y="44" width="90" height="7" rx="3.5" fill="#fff" fill-opacity=".35"/><rect x="18" y="62" width="76" height="7" rx="3.5" fill="#fff" fill-opacity=".35"/><rect x="18" y="84" width="42" height="16" rx="8" fill="#fff" fill-opacity=".34"/><rect x="66" y="84" width="44" height="16" rx="8" fill="#fff" fill-opacity=".24"/></g></svg>`
+  fc:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gfc" cx="75%" cy="20%" r="75%"><stop offset="0%" stop-color="currentColor" stop-opacity=".35"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="155" cy="45" r="95" fill="url(#gfc)"/><g transform="translate(88 54) rotate(14)"><rect width="92" height="118" rx="18" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/></g><g transform="translate(52 44) rotate(-8)"><rect width="96" height="122" rx="18" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/><rect x="18" y="34" width="56" height="8" rx="4" fill="currentColor" fill-opacity=".65"/><rect x="18" y="52" width="38" height="6" rx="3" fill="currentColor" fill-opacity=".38"/></g></svg>`,
+  qz:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="45" r="78" fill="currentColor" fill-opacity=".14"/><circle cx="35" cy="145" r="55" fill="currentColor" fill-opacity=".08"/><g transform="translate(46 56)"><rect x="0" y="0" width="50" height="44" rx="13" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-opacity=".48" stroke-width="1.8"/><rect x="58" y="0" width="50" height="44" rx="13" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/><rect x="0" y="52" width="50" height="44" rx="13" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/><rect x="58" y="52" width="50" height="44" rx="13" fill="currentColor" fill-opacity=".30" stroke="currentColor" stroke-opacity=".68" stroke-width="2"/><path d="M74 74l6 6 12-13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
+  wr:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="40" r="85" fill="currentColor" fill-opacity=".15"/><path d="M-10 135 Q 55 85 110 120 T 215 95" fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width="4" stroke-linecap="round"/><path d="M-10 155 Q 65 105 125 140 T 215 118" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/><g transform="translate(105 42) rotate(32)"><rect x="-10" y="0" width="20" height="76" rx="8" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-opacity=".58" stroke-width="2"/><polygon points="-10,76 10,76 0,98" fill="currentColor" fill-opacity=".68"/></g></svg>`,
+  ls:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="96" r="76" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><circle cx="100" cy="96" r="52" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2.5"/><circle cx="100" cy="96" r="28" fill="currentColor" fill-opacity=".22"/><g fill="currentColor" fill-opacity=".72"><rect x="64" y="84" width="6" height="24" rx="3"/><rect x="78" y="72" width="6" height="48" rx="3"/><rect x="92" y="60" width="6" height="72" rx="3"/><rect x="106" y="74" width="6" height="44" rx="3"/><rect x="120" y="82" width="6" height="28" rx="3"/><rect x="134" y="88" width="6" height="16" rx="3"/></g></svg>`,
+  mt:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="58" cy="84" r="34" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-opacity=".46" stroke-width="2"/><circle cx="144" cy="112" r="34" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-opacity=".58" stroke-width="2"/><path d="M88 92 C 106 96, 102 106, 114 108" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 6"/><circle cx="138" cy="48" r="16" fill="currentColor" fill-opacity=".14"/></svg>`,
+  tf:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="158" y1="24" x2="42" y2="176" stroke="currentColor" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/><circle cx="66" cy="78" r="30" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-opacity=".54" stroke-width="2"/><path d="M55 78l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="126" r="26" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-opacity=".38" stroke-width="2"/><path d="M130 118l16 16M146 118l-16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
+  sp:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="115" cy="94" r="72" fill="currentColor" fill-opacity=".12"/><circle cx="115" cy="94" r="52" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="4" stroke-dasharray="18 10"/><path d="M115 58v36l24 14" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 66h34M24 88h42M32 110h30" stroke="currentColor" stroke-opacity=".38" stroke-width="3" stroke-linecap="round"/></svg>`,
+  dk:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="86" r="66" fill="currentColor" fill-opacity=".14"/><rect x="82" y="46" width="36" height="58" rx="18" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-opacity=".62" stroke-width="2.5"/><path d="M64 88a36 36 0 0 0 72 0M100 124v20M84 144h32" fill="none" stroke="currentColor" stroke-opacity=".58" stroke-width="3" stroke-linecap="round"/></svg>`,
+  sb:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="45" r="78" fill="currentColor" fill-opacity=".14"/><g transform="translate(26 56)"><rect x="0" y="0" width="58" height="28" rx="14" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-opacity=".58" stroke-width="1.8"/><rect x="66" y="0" width="80" height="28" rx="14" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-opacity=".42" stroke-width="1.6"/><rect x="16" y="38" width="76" height="28" rx="14" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-opacity=".52" stroke-width="1.8"/><rect x="100" y="38" width="48" height="28" rx="14" fill="currentColor" fill-opacity=".30" stroke="currentColor" stroke-opacity=".68" stroke-width="2"/><rect x="34" y="76" width="90" height="28" rx="14" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-opacity=".38" stroke-width="1.5" stroke-dasharray="5 5"/></g></svg>`,
+  clz:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="42" cy="54" r="68" fill="currentColor" fill-opacity=".14"/><g transform="translate(28 62)"><rect x="0" y="0" width="144" height="10" rx="5" fill="currentColor" fill-opacity=".34"/><rect x="0" y="24" width="52" height="10" rx="5" fill="currentColor" fill-opacity=".34"/><rect x="60" y="18" width="56" height="22" rx="8" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-opacity=".78" stroke-width="2" stroke-dasharray="5 4"/><rect x="124" y="24" width="20" height="10" rx="5" fill="currentColor" fill-opacity=".34"/><rect x="0" y="54" width="118" height="10" rx="5" fill="currentColor" fill-opacity=".26"/><circle cx="122" cy="96" r="24" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-opacity=".54" stroke-width="2"/><path d="M113 96l6 6 12-12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
+  st:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="152" cy="52" r="80" fill="currentColor" fill-opacity=".14"/><g transform="translate(28 52)"><rect x="0" y="0" width="96" height="52" rx="16" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-opacity=".56" stroke-width="2"/><rect x="16" y="18" width="56" height="7" rx="3.5" fill="currentColor" fill-opacity=".7"/><rect x="16" y="31" width="38" height="6" rx="3" fill="currentColor" fill-opacity=".42"/><rect x="48" y="64" width="96" height="52" rx="16" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-opacity=".48" stroke-width="2"/><rect x="64" y="82" width="60" height="7" rx="3.5" fill="currentColor" fill-opacity=".62"/><rect x="64" y="95" width="42" height="6" rx="3" fill="currentColor" fill-opacity=".38"/><path d="M110 26 C 134 26, 134 52, 120 60" fill="none" stroke="currentColor" stroke-opacity=".68" stroke-width="2.6" stroke-linecap="round"/><path d="M34 90 C 12 90, 12 64, 24 56" fill="none" stroke="currentColor" stroke-opacity=".54" stroke-width="2.6" stroke-linecap="round"/></g></svg>`,
+  sl:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="92" r="74" fill="currentColor" fill-opacity=".12"/><g transform="translate(30 62)"><path d="M26 24v26h18l24 18V6L44 24z" fill="currentColor" fill-opacity=".30" stroke="currentColor" stroke-opacity=".68" stroke-width="2" stroke-linejoin="round"/><path d="M84 22a22 22 0 0 1 0 30M98 12a36 36 0 0 1 0 50M112 2a50 50 0 0 1 0 70" fill="none" stroke="currentColor" stroke-opacity=".64" stroke-width="3.2" stroke-linecap="round"/><rect x="16" y="86" width="108" height="8" rx="4" fill="currentColor" fill-opacity=".34"/></g></svg>`,
+  sy:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="64" cy="86" r="46" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-opacity=".54" stroke-width="2"/><circle cx="136" cy="108" r="46" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-opacity=".48" stroke-width="2"/><path d="M78 72h38m-10-9l10 9-10 9M122 122H84m10-9l-10 9 10 9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  sw:`<svg class="mt-art" viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="148" cy="48" r="78" fill="currentColor" fill-opacity=".14"/><g transform="translate(36 48)"><rect x="0" y="0" width="128" height="114" rx="18" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-opacity=".46" stroke-width="2"/><rect x="18" y="24" width="66" height="8" rx="4" fill="currentColor" fill-opacity=".62"/><rect x="18" y="44" width="90" height="7" rx="3.5" fill="currentColor" fill-opacity=".38"/><rect x="18" y="62" width="76" height="7" rx="3.5" fill="currentColor" fill-opacity=".38"/><rect x="18" y="84" width="42" height="16" rx="8" fill="currentColor" fill-opacity=".36"/><rect x="66" y="84" width="44" height="16" rx="8" fill="currentColor" fill-opacity=".26"/></g></svg>`
 };
 const MODES={
   fc:{name:"Kartlar",tag:"HAFIZA",sub:"Çevir, hatırla, kaydır",icon:"cards",long:"Önde İngilizce kelime, arkada anlamı. Biliyorsan sağa, bilmiyorsan sola kaydır. Akıllı tekrar sistemi gerisini halleder."},
@@ -2059,18 +2094,17 @@ function renderFolders(v){
     renderFolderDetailInto(v,FOLDER_VIEW,true,null);
     return;
   }
-  const totalDue=S.words.filter(isDue).length;
-  v.innerHTML=`<header class="top" style="align-items:center;gap:10px;flex-wrap:wrap">
-    <div style="flex:1;min-width:140px"><p class="eyebrow">${S.folders.length} klasör · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>Klasörler</h1></div>
+  v.innerHTML=`<header class="top" style="align-items:center;gap:10px">
+    <div style="flex:1;min-width:120px"><h1>Klasörler</h1></div>
     <div class="top-acts">
-      <button class="btn primary sm" id="f-new">${ico("plus",16)} Yeni</button>
+      ${srchPillHtml("f-q","Klasör ara",FQ)}
+      <button type="button" class="hdr-ic pri" id="f-new" aria-label="Yeni klasör" title="Yeni klasör">${ico("plus",17)}</button>
       ${topProfBtnHtml()}
     </div>
   </header>
-  <div class="search">${ico("search",19)}<input id="f-q" type="search" placeholder="Klasör veya kelime ara" value="${esc(FQ)}" aria-label="Ara"></div>
   <div id="f-list"></div>`;
   $("#f-new").onclick=()=>folderDialog(null,()=>renderFolders(v));
-  $("#f-q").oninput=debounce(e=>{FQ=e.target.value;drawFolders()},80);
+  bindSrchPill("f-q",val=>{FQ=val;drawFolders()},v);
   drawFolders();
 }
 function drawFolders(){
@@ -2084,19 +2118,13 @@ function drawFolders(){
     return `<article class="fcard" data-fprev="${f.id}" style="--fc:${col}" role="button" tabindex="0">
       <span class="fc-ic">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,20)}</span>
       <div class="fc-meta"><h3>${esc(f.name)}</h3><small>${ws.length} kelime</small></div>
-      <div class="fc-btns">
-        <button type="button" class="fc-cbtn" data-fed="${f.id}" aria-label="Düzenle" title="Düzenle">${ico("pen",13)}</button>
-        <button type="button" class="fc-cbtn add" data-fadd="${f.id}" aria-label="Kelime ekle" title="Kelime ekle">${ico("plus",14)}</button>
-      </div>
     </article>`;
   }).join("")}</div>`;
   $$("[data-fprev]",box).forEach(card=>{
     const open=()=>{const f=folder(card.dataset.fprev);if(f)openFolderPreview({kind:"folder",folderObj:f})};
-    card.onclick=e=>{if(e.target.closest("button"))return;open()};
-    card.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest("button")){e.preventDefault();open()}};
+    card.onclick=()=>open();
+    card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
   });
-  $$("[data-fed]",box).forEach(b=>b.onclick=()=>folderDialog(folder(b.dataset.fed)));
-  $$("[data-fadd]",box).forEach(b=>b.onclick=()=>{WF="f:"+b.dataset.fadd;openForm(null,drawFolders)});
 }
 function renderPath(v){
   if(FOLDER_VIEW&&window.innerWidth>=760){
@@ -2381,11 +2409,11 @@ function renderStudy(v){
 /* ================= Words tab ================= */
 let WF="all",WQ="";
 function renderWords(v){
-  v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.words.length} kelime · ${S.folders.length} klasör</p><h1>Kelimeler</h1></div><div class="top-acts"><button class="ib round" id="w-io" data-io="in" aria-label="İçe ve Dışa Aktar" style="width:36px;height:36px;background:var(--card);box-shadow:var(--sh)">${ico("dl",18)}</button><button class="btn primary sm" id="w-add">${ico("plus",17)} Kelime</button>${topProfBtnHtml()}</div></header>
-  <div class="search">${ico("search",19)}<input id="w-q" type="search" placeholder="Kelimelerde ara" value="${esc(WQ)}" aria-label="Kelimelerde ara"></div>
-  <div class="fchips" id="w-f"></div><div id="w-fe"></div><div id="w-l"></div>`;
+  v.innerHTML=`<header class="top"><div><h1>Kelimeler</h1></div><div class="top-acts"><button type="button" class="hdr-ic" id="w-io" data-io="in" aria-label="İçe ve Dışa Aktar" title="İçe / Dışa Aktar">${ico("dl",16)}</button><button type="button" class="hdr-ic pri" id="w-add" aria-label="Kelime ekle" title="Kelime ekle">${ico("plus",17)}</button>${topProfBtnHtml()}</div></header>
+  <div class="filter-bar">${srchPillHtml("w-q","Kelimelerde ara",WQ)}<div class="fchips" id="w-f"></div></div>
+  <div id="w-fe"></div><div id="w-l"></div>`;
   $("#w-add").onclick=()=>openForm(null);
-  $("#w-q").oninput=debounce(e=>{WQ=e.target.value;drawWL()},80);
+  bindSrchPill("w-q",val=>{WQ=val;drawWL()},v);
   drawWF();drawWL();
 }
 function drawWF(){
@@ -3551,10 +3579,10 @@ function renderSentenceMode(v){
 
   v.innerHTML=`
     <header class="top">
-      <div><p class="eyebrow">${S.sents.length} cümle · ${linkedWordIds.size} kelime bağlı</p><h1>Cümleler</h1></div>
+      <div><h1>Cümleler</h1></div>
       <div class="top-acts">
-        <button class="ib round ${hasFilter?"acc":""}" id="snm-filter" aria-label="Konu ve zaman ayarları" style="width:36px;height:36px;${hasFilter?"background:color-mix(in srgb,var(--c-sn) 16%,transparent);color:var(--c-sn)":"background:var(--card);box-shadow:var(--sh)"}">${ico("sliders",18)}</button>
-        <button class="btn primary sm" id="snm-toggle" style="background:var(--c-sn);box-shadow:0 8px 18px -8px var(--c-sn)">${ico("plus",17)} ${SENT_COMPOSE?"Kapat":"Cümle"}</button>
+        <button type="button" class="hdr-ic ${hasFilter?"act":""}" id="snm-filter" style="--hc:var(--c-sn)" aria-label="Konu ve zaman ayarları" title="Konu & zaman">${ico("sliders",16)}</button>
+        <button type="button" class="hdr-ic pri" id="snm-toggle" style="--hc:var(--c-sn)" aria-label="${SENT_COMPOSE?"Kapat":"Cümle ekle"}" title="${SENT_COMPOSE?"Kapat":"Cümle ekle"}">${ico(SENT_COMPOSE?"close":"plus",17)}</button>
         ${topProfBtnHtml()}
       </div>
     </header>
@@ -3569,11 +3597,13 @@ function renderSentenceMode(v){
         <button class="btn ghost sm" id="sn-qclear">Temizle</button>
       </div>
     </section>`:""}
-    <div class="search">${ico("search",19)}<input id="snm-q" type="search" placeholder="Cümlelerde ara" value="${esc(SL_Q)}" aria-label="Cümlelerde ara"></div>
-    <div class="fchips" id="snm-fc">
-      <button class="fc ${!hasFilter?"on":""}" data-sall>Tümü <span class="n">${S.sents.length}</span></button>
-      ${S.tenses.map(t=>{const cnt=S.sents.filter(s=>s.tense===t.id).length;return cnt||SL_TN===t.id?`<button class="fc ${SL_TN===t.id?"on":""}" data-stnf="${t.id}"><i class="dot" style="--dc:var(--c-es)"></i>${esc(t.name)} <span class="n">${cnt}</span></button>`:""}).join("")}
-      ${S.gtopics.map(t=>{const cnt=S.sents.filter(s=>s.topics.includes(t.id)).length;return cnt||SL_T===t.id?`<button class="fc ${SL_T===t.id?"on":""}" data-stf="${t.id}"><i class="dot" style="--dc:var(--c-sn)"></i>${esc(t.name)} <span class="n">${cnt}</span></button>`:""}).join("")}
+    <div class="filter-bar">
+      ${srchPillHtml("snm-q","Cümlelerde ara",SL_Q)}
+      <div class="fchips" id="snm-fc">
+        <button class="fc ${!hasFilter?"on":""}" data-sall>Tümü <span class="n">${S.sents.length}</span></button>
+        ${S.tenses.map(t=>{const cnt=S.sents.filter(s=>s.tense===t.id).length;return cnt||SL_TN===t.id?`<button class="fc ${SL_TN===t.id?"on":""}" data-stnf="${t.id}"><i class="dot" style="--dc:var(--c-es)"></i>${esc(t.name)} <span class="n">${cnt}</span></button>`:""}).join("")}
+        ${S.gtopics.map(t=>{const cnt=S.sents.filter(s=>s.topics.includes(t.id)).length;return cnt||SL_T===t.id?`<button class="fc ${SL_T===t.id?"on":""}" data-stf="${t.id}"><i class="dot" style="--dc:var(--c-sn)"></i>${esc(t.name)} <span class="n">${cnt}</span></button>`:""}).join("")}
+      </div>
     </div>
     <div id="snm-list">${list.length?list.map(s=>{
       const ws=matchedWords(s.text);
@@ -3625,8 +3655,7 @@ function renderSentenceMode(v){
       setTimeout(()=>{const nta=$("#sn-qtext",v);if(nta)nta.focus()},40);
     };
   }
-  const qi=$("#snm-q",v);
-  qi.oninput=e=>{SL_Q=e.target.value;const p=qi.selectionStart;renderSentenceMode(v);const n=$("#snm-q",v);if(n){n.focus();n.setSelectionRange(p,p)}};
+  bindSrchPill("snm-q",val=>{const inp=$("#snm-q",v),p=inp?inp.selectionStart:val.length;SL_Q=val;renderSentenceMode(v);const n=$("#snm-q",v);if(n&&val){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}},v);
   $$("[data-se]",v).forEach(b=>b.onclick=()=>sentForm(S.sents.find(s=>s.id===b.dataset.se),()=>renderSentenceMode(v)));
 }
 
@@ -3696,20 +3725,21 @@ function renderCloudMode(v){
     });
     const nW=S.clouds.filter(c=>cloudAll(c).length).length;
     const nN=S.clouds.filter(c=>(c.notes||[]).length).length;
-    v.innerHTML=`<header class="top"><div><p class="eyebrow">${S.clouds.length} bulut · ${totalW} kelime${totalN?` · ${totalN} fikir`:""}</p><h1>Düşünce Bulutu</h1></div><div class="top-acts"><button class="btn primary sm" id="clm-new" style="background:var(--c-cl);box-shadow:0 8px 18px -8px var(--c-cl)">${ico("plus",17)} Yeni Bulut</button>${topProfBtnHtml()}</div></header>
-      <div class="search">${ico("search",19)}<input id="clm-q" type="search" placeholder="Düşüncelerde ara" value="${esc(CL_Q)}" aria-label="Düşüncelerde ara"></div>
-      <div class="fchips">
-        <button class="fc ${CL_F==="all"?"on":""}" data-clf="all">Tümü <span class="n">${S.clouds.length}</span></button>
-        <button class="fc ${CL_F==="words"?"on":""}" data-clf="words"><i class="dot" style="--dc:var(--acc)"></i>Kelimeli <span class="n">${nW}</span></button>
-        <button class="fc ${CL_F==="notes"?"on":""}" data-clf="notes"><i class="dot" style="--dc:var(--c-cl)"></i>Fikir notlu <span class="n">${nN}</span></button>
+    v.innerHTML=`<header class="top"><div><h1>Düşünce Bulutu</h1></div><div class="top-acts"><button type="button" class="hdr-ic pri" id="clm-new" style="--hc:var(--c-cl)" aria-label="Yeni Bulut" title="Yeni Bulut">${ico("plus",17)}</button>${topProfBtnHtml()}</div></header>
+      <div class="filter-bar">
+        ${srchPillHtml("clm-q","Düşüncelerde ara",CL_Q)}
+        <div class="fchips">
+          <button class="fc ${CL_F==="all"?"on":""}" data-clf="all">Tümü <span class="n">${S.clouds.length}</span></button>
+          <button class="fc ${CL_F==="words"?"on":""}" data-clf="words"><i class="dot" style="--dc:var(--acc)"></i>Kelimeli <span class="n">${nW}</span></button>
+          <button class="fc ${CL_F==="notes"?"on":""}" data-clf="notes"><i class="dot" style="--dc:var(--c-cl)"></i>Fikir notlu <span class="n">${nN}</span></button>
+        </div>
       </div>
       ${list.length?`<div class="clgrid">${list.map(cloudCard).join("")}${q||CL_F!=="all"?"":`<button class="clcard new" id="clm-add">${ico("plus",30)}<b>Yeni Bulut</b></button>`}</div>`:empty(q?"Aramana uygun düşünce bulutu yok.":"Bu filtrede düşünce bulutu yok.","cloud")}`;
     const add=()=>cloudDialog(null,c=>{if(c){CLOUD_ID=c.id;refresh()}});
     $("#clm-new",v).onclick=add;
     const ca=$("#clm-add",v);if(ca)ca.onclick=add;
     $$("[data-clf]",v).forEach(b=>b.onclick=()=>{CL_F=b.dataset.clf;renderCloudMode(v)});
-    const qi=$("#clm-q",v);
-    qi.oninput=e=>{CL_Q=e.target.value;const p=qi.selectionStart;renderCloudMode(v);const n=$("#clm-q",v);if(n){n.focus();n.setSelectionRange(p,p)}};
+    bindSrchPill("clm-q",val=>{const inp=$("#clm-q",v),p=inp?inp.selectionStart:val.length;CL_Q=val;renderCloudMode(v);const n=$("#clm-q",v);if(n&&val){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}},v);
     $$("[data-cloud]",v).forEach(b=>b.onclick=()=>{CLOUD_ID=b.dataset.cloud;refresh()});
     return;
   }
@@ -3951,15 +3981,17 @@ function renderEssayMode(v){
     const nSingle=S.essays.filter(e=>e.versions.length===1).length;
     v.innerHTML=`
       <header class="top">
-        <div><p class="eyebrow">${S.essays.length} deneme · ${totalVers} sürüm</p><h1>Denemeler</h1></div>
-        <div class="top-acts"><button class="btn primary sm" id="esm-new" style="background:var(--c-es);box-shadow:0 8px 18px -8px var(--c-es)">${ico("plus",17)} Deneme</button>${topProfBtnHtml()}</div>
+        <div><h1>Denemeler</h1></div>
+        <div class="top-acts"><button type="button" class="hdr-ic pri" id="esm-new" style="--hc:var(--c-es)" aria-label="Deneme ekle" title="Deneme ekle">${ico("plus",17)}</button>${topProfBtnHtml()}</div>
       </header>
-      <div class="search">${ico("search",19)}<input id="esm-q" type="search" placeholder="Denemelerde ara" value="${esc(ES_Q)}" aria-label="Denemelerde ara"></div>
-      <div class="fchips">
-        <button class="fc ${ES_F==="all"?"on":""}" data-esf="all">Tümü <span class="n">${S.essays.length}</span></button>
-        <button class="fc ${ES_F==="multi"?"on":""}" data-esf="multi"><i class="dot" style="--dc:var(--ok)"></i>Çok sürümlü <span class="n">${nMulti}</span></button>
-        <button class="fc ${ES_F==="single"?"on":""}" data-esf="single">Tek sürüm <span class="n">${nSingle}</span></button>
-        ${topics.map(tp=>`<button class="fc ${ES_F==="tp:"+tp?"on":""}" data-esf="tp:${esc(tp)}"><i class="dot" style="--dc:var(--c-es)"></i>${esc(tp)} <span class="n">${S.essays.filter(e=>(e.topic||"").trim()===tp).length}</span></button>`).join("")}
+      <div class="filter-bar">
+        ${srchPillHtml("esm-q","Denemelerde ara",ES_Q)}
+        <div class="fchips">
+          <button class="fc ${ES_F==="all"?"on":""}" data-esf="all">Tümü <span class="n">${S.essays.length}</span></button>
+          <button class="fc ${ES_F==="multi"?"on":""}" data-esf="multi"><i class="dot" style="--dc:var(--ok)"></i>Çok sürümlü <span class="n">${nMulti}</span></button>
+          <button class="fc ${ES_F==="single"?"on":""}" data-esf="single">Tek sürüm <span class="n">${nSingle}</span></button>
+          ${topics.map(tp=>`<button class="fc ${ES_F==="tp:"+tp?"on":""}" data-esf="tp:${esc(tp)}"><i class="dot" style="--dc:var(--c-es)"></i>${esc(tp)} <span class="n">${S.essays.filter(e=>(e.topic||"").trim()===tp).length}</span></button>`).join("")}
+        </div>
       </div>
       ${list.length?`<div class="es-grid">${list.map(e=>{
         const last=e.versions[e.versions.length-1];
@@ -3976,8 +4008,7 @@ function renderEssayMode(v){
       }).join("")}</div>`:empty(q?"Aramana uygun deneme yok.":"Bu filtrede henüz deneme yok.","doc")}`;
     $("#esm-new",v).onclick=()=>openEssayEditor(null,false);
     $$("[data-esf]",v).forEach(b=>b.onclick=()=>{ES_F=b.dataset.esf;renderEssayMode(v)});
-    const qi=$("#esm-q",v);
-    qi.oninput=e=>{ES_Q=e.target.value;const p=qi.selectionStart;renderEssayMode(v);const n=$("#esm-q",v);if(n){n.focus();n.setSelectionRange(p,p)}};
+    bindSrchPill("esm-q",val=>{const inp=$("#esm-q",v),p=inp?inp.selectionStart:val.length;ES_Q=val;renderEssayMode(v);const n=$("#esm-q",v);if(n&&val){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}},v);
     $$("[data-es]",v).forEach(b=>b.onclick=()=>{
       ESSAY_ID=b.dataset.es;
       const es=essayOf(ESSAY_ID);
