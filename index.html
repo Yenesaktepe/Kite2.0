@@ -1195,6 +1195,13 @@ body.bulk-on .wrow-chk{display:grid}
 .exm-row b{flex:1;min-width:0;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .exm-row small{font-size:12px;color:var(--sub);flex:none}
 .exm-tp{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:color-mix(in srgb,var(--c-exam) 14%,transparent);color:var(--c-exam);margin-bottom:10px}
+.logo-grid{display:flex;flex-wrap:wrap;gap:8px}
+.logo-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;min-width:58px;transition:border-color .15s,transform .14s,box-shadow .15s}
+.logo-opt:active{transform:scale(.94)}
+.logo-opt.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-s)}
+.logo-opt img,.logo-opt .lo-ic{width:38px;height:38px;border-radius:10px;object-fit:cover;display:grid;place-items:center;background:var(--chip);color:var(--sub)}
+.logo-opt b{font-size:10.5px;font-weight:700;color:var(--sub)}
+.logo-opt.on b{color:var(--acc)}
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.35);opacity:0}}
@@ -5058,6 +5065,16 @@ function renderMe(v){
         ["sunset","Gün Bat.","#faf1f0","#e85d75"]
       ].map(([k,l,c1,c2])=>`<button type="button" class="th-opt ${th===k?"on":""}" data-th="${k}" title="${l}"><span class="th-dot" style="background:${c1}"><i style="background:${c2}"></i></span><b>${l}</b></button>`).join("")}</div>
     </div>
+    <div class="gi" style="flex-direction:column;align-items:stretch;gap:8px;padding:10px 14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <span class="l"><span class="gic" style="--gc:var(--acc)">${ico("spark",18)}</span>Uygulama logosu</span>
+        <small class="sub" style="font-size:11.5px">${(S.settings.logo||"auto")==="auto"?"Gündüz mavi · Gece siyah":LOGO_LABELS[S.settings.logo]||"Özel"}</small>
+      </div>
+      <div class="logo-grid" id="p-logo">
+        ${[["auto","Temaya Göre"],["blue","Mavi"],["dark","Siyah"],["sunset","Gün Bat."],["emerald","Zümrüt"],["violet","Mor"]].map(([k,l])=>`<button type="button" class="logo-opt ${(S.settings.logo||"auto")===k?"on":""}" data-lg="${k}" title="${l}"><img src="${logoPreviewUrl(k)}" alt="${l}"><b>${l}</b></button>`).join("")}
+        <label class="logo-opt ${S.settings.logo==="custom"?"on":""}" title="Özel logo yükle">${S.settings.customLogo?`<img src="${S.settings.customLogo}" alt="Özel">`:`<span class="lo-ic">${ico("image",18)}</span>`}<b>Özel</b><input type="file" id="p-logo-file" accept="image/*" hidden></label>
+      </div>
+    </div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-qz)">${ico("target",18)}</span>Günlük hedef</span><div class="stepper"><button id="p-gm" aria-label="Azalt">−</button><b id="p-g">${S.settings.goal}</b><button id="p-gp" aria-label="Artır">+</button></div></div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-ls)">${ico("speaker",18)}</span>Okuma hızı</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="p-rate" min="0.5" max="1.3" step="0.1" value="${tts.rate||.9}" aria-label="Okuma hızı"><button class="ib sm" data-say="This is how I sound." aria-label="Sesi dene">${ico("play",16)}</button></span></div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-fc)">${ico("ear",18)}</span>Otomatik seslendir</span><input type="checkbox" class="tgl" id="p-auto" ${tts.auto?"checked":""} aria-label="Otomatik seslendir"></div>
@@ -5079,6 +5096,9 @@ function renderMe(v){
   const bindHm=()=>{$$("[data-hmk]",v).forEach(c=>{const show=()=>{const r=$("#hm-read",v);if(r)r.textContent=`${fmtKey(c.dataset.hmk)} · ${c.dataset.hmn} çalışma`};c.onclick=show;c.onmouseenter=show})};
   bindHm();
   $$("[data-th]",v).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderMe(v)});
+  $$("[data-lg]",v).forEach(b=>b.onclick=()=>{S.settings.logo=b.dataset.lg;save();applyAppLogo();renderMe(v);toast(b.dataset.lg==="auto"?"Logo temaya göre ayarlandı":"Uygulama logosu güncellendi")});
+  const lgFile=$("#p-logo-file",v);
+  if(lgFile)lgFile.onchange=e=>{const f=e.target.files[0];if(!f)return;compressCoverImg(f,url=>{S.settings.customLogo=url;S.settings.logo="custom";save();applyAppLogo();renderMe(v);toast("Özel logo uygulandı")})};
   const setG=d=>{S.settings.goal=Math.max(5,Math.min(200,S.settings.goal+d));save();$("#p-g").textContent=S.settings.goal};
   $("#p-gm").onclick=()=>setG(-5);$("#p-gp").onclick=()=>setG(5);
   $("#p-rate").oninput=e=>{tts.rate=+e.target.value;save()};
@@ -5662,10 +5682,54 @@ function openImportExport(tab0){
   draw();
 }
 
-/* ================= Theme & boot ================= */
+/* ================= Theme, Dynamic Logo & boot ================= */
 const mq=matchMedia("(prefers-color-scheme: dark)");
 const THEME_BG={light:"#f2f2f7",dark:"#000000",midnight:"#070b16",ocean:"#081621",paper:"#f5efe2",forest:"#edf4ef",sunset:"#faf1f0"};
-function applyTheme(){const t=S.settings.theme||"auto";const r=t==="auto"?(mq.matches?"dark":"light"):(THEME_BG[t]?t:"light");document.documentElement.dataset.theme=r;const m=$('meta[name="theme-color"]');if(m)m.content=THEME_BG[r]||"#f2f2f7"}
+const LOGO_LABELS={auto:"Temaya Göre",blue:"Mavi",dark:"Siyah",sunset:"Gün Batımı",emerald:"Zümrüt",violet:"Mor",custom:"Özel"};
+const LOGO_PAL={
+  blue:["#38bdf8","#007aff","#ffffff","#bae6fd"],
+  dark:["#232329","#050507","#f5f5f7","#38bdf8"],
+  sunset:["#fb7185","#ea580c","#ffffff","#fed7aa"],
+  emerald:["#34d399","#059669","#ffffff","#a7f3d0"],
+  violet:["#a78bfa","#4f46e5","#ffffff","#ddd6fe"]
+};
+function buildLogoSvg(key){
+  const [c1,c2,fg,acc]=LOGO_PAL[key]||LOGO_PAL.blue;
+  const isBlk=key==="dark";
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="180" height="180" rx="42" fill="url(#g)"/>${isBlk?`<rect x="3" y="3" width="174" height="174" rx="39" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/>`:""}<polygon points="90,26 140,78 90,130 40,78" fill="${fg}" fill-opacity=".96"/><polygon points="90,26 140,78 90,78" fill="${acc}" fill-opacity=".42"/><line x1="90" y1="26" x2="90" y2="130" stroke="${c2}" stroke-opacity=".28" stroke-width="3"/><line x1="40" y1="78" x2="140" y2="78" stroke="${c2}" stroke-opacity=".24" stroke-width="3"/><path d="M90 130 Q 102 146 84 158" fill="none" stroke="${fg}" stroke-width="5" stroke-linecap="round" stroke-opacity=".9"/></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function logoPreviewUrl(k){
+  if(k==="auto"){
+    const darkSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><defs><clipPath id="cl"><rect width="90" height="180"/></clipPath><clipPath id="cr"><rect x="90" width="90" height="180"/></clipPath></defs><rect width="180" height="180" rx="42" fill="#007aff" clip-path="url(#cl)"/><rect width="180" height="180" rx="42" fill="#0a0a0d" clip-path="url(#cr)"/><polygon points="90,30 136,78 90,126 44,78" fill="#fff"/><path d="M90 126 Q 100 144 84 156" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
+    return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(darkSvg);
+  }
+  return buildLogoSvg(k);
+}
+function applyAppLogo(resolvedTheme){
+  const r=resolvedTheme||document.documentElement.dataset.theme||(mq.matches?"dark":"light");
+  const isDark=r==="dark"||r==="midnight"||r==="ocean";
+  const mode=S.settings.logo||"auto";
+  const src=(mode==="custom"&&S.settings.customLogo)?S.settings.customLogo:buildLogoSvg(mode==="auto"?(isDark?"dark":"blue"):mode);
+  const bi=$(".brand i img");if(bi)bi.src=src;
+  const setIcons=url=>{
+    let ic=$('link[rel="icon"]');if(!ic){ic=document.createElement("link");ic.rel="icon";document.head.appendChild(ic)}
+    ic.href=url;
+    let ap=$('link[rel="apple-touch-icon"]');if(!ap){ap=document.createElement("link");ap.rel="apple-touch-icon";document.head.appendChild(ap)}
+    ap.href=url;
+  };
+  if(src.startsWith("data:image/svg+xml")){
+    setIcons(src);
+    try{
+      const im=new Image();
+      im.onload=()=>{const c=document.createElement("canvas");c.width=180;c.height=180;c.getContext("2d").drawImage(im,0,0,180,180);const png=c.toDataURL("image/png");const ap=$('link[rel="apple-touch-icon"]');if(ap)ap.href=png};
+      im.src=src;
+    }catch(_){}
+  }else{
+    setIcons(src);
+  }
+}
+function applyTheme(){const t=S.settings.theme||"auto";const r=t==="auto"?(mq.matches?"dark":"light"):(THEME_BG[t]?t:"light");document.documentElement.dataset.theme=r;const m=$('meta[name="theme-color"]');if(m)m.content=THEME_BG[r]||"#f2f2f7";applyAppLogo(r)}
 try{mq.addEventListener("change",applyTheme)}catch(e){}
 (()=>{
   let lpTimer=null,drTimer=null,lpX=0,lpY=0,downRow=null,downId=null,dragReady=false,dragging=false,overEl=null;
@@ -5841,7 +5905,8 @@ const firebaseConfig = {
   firestoreDatabaseId: "kite-db"
 };
 
-const FS_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents`;
+const CLOUD_ORIGIN = "https://kite-274224203396.europe-west3.run.app";
+const SYNC_BASE = (location.hostname === "kite-274224203396.europe-west3.run.app" || location.hostname === "localhost" || location.hostname === "127.0.0.1") ? "" : CLOUD_ORIGIN;
 const BUCKETS = ["meta", "words", "sents", "clouds", "essays"];
 const DEV_KEY = "kite-device-id";
 const AUTH_HINT_KEY = "kite-auth-hint";
@@ -5862,10 +5927,10 @@ const auth = getAuth(app);
 const persistenceReady = setPersistence(auth, browserLocalPersistence)
   .catch(() => setPersistence(auth, indexedDBLocalPersistence).catch(() => {}));
 
-let pollTimer = null;
+let sse = null;
+let sseReconnectTimer = null;
 let pushTimer = null;
 let lastServerHash = {};
-let lastServerStamp = {};
 let isInitialSync = false;
 let initialDone = false;
 let syncInFlight = false;
@@ -5883,46 +5948,33 @@ function writeAuthHint(u) {
     else localStorage.removeItem(AUTH_HINT_KEY);
   } catch (e) {}
 }
-
 function notifyUI() {
   if (window._kiteBridge && window._kiteBridge.refreshUI) window._kiteBridge.refreshUI();
 }
-
 function todayKey() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/* ---------- Fast Stateless Firestore REST Client ---------- */
-async function fsFetch(pathAndQuery, options = {}, retryAuth = true) {
+/* ---------- Authenticated /api/sync HTTP Client ---------- */
+async function apiFetch(path, options = {}, retryAuth = true) {
   const user = auth.currentUser;
   if (!user) throw new Error("not-signed-in");
   const token = await user.getIdToken(!retryAuth);
   const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-  const tid = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+  const tid = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
   try {
-    const res = await fetch(`${FS_BASE}/${pathAndQuery}`, {
+    const headers = { "Authorization": `Bearer ${token}` };
+    if (options.body) headers["Content-Type"] = "application/json";
+    const res = await fetch(`${SYNC_BASE}${path}`, {
       method: options.method || "GET",
-      headers: Object.assign({
-        "Authorization": `Bearer ${token}`,
-        "Content-Type": "application/json"
-      }, options.headers || {}),
+      headers,
       body: options.body || undefined,
       signal: ctrl ? ctrl.signal : undefined,
       keepalive: !!options.keepalive
     });
-    if (res.status === 401 && retryAuth) {
-      return fsFetch(pathAndQuery, options, false);
-    }
-    if (res.status === 404) return null;
-    if (!res.ok) {
-      let errMsg = `HTTP ${res.status}`;
-      try {
-        const j = await res.json();
-        if (j && j.error && j.error.message) errMsg = `${res.status}: ${j.error.message}`;
-      } catch (_) {}
-      throw new Error(errMsg);
-    }
+    if (res.status === 401 && retryAuth) return apiFetch(path, options, false);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
     if (err && err.name === "AbortError") throw new Error("sync-timeout");
@@ -5930,94 +5982,6 @@ async function fsFetch(pathAndQuery, options = {}, retryAuth = true) {
   } finally {
     if (tid) clearTimeout(tid);
   }
-}
-
-function fsVal(f) {
-  if (!f || typeof f !== "object") return undefined;
-  if ("stringValue" in f) return f.stringValue;
-  if ("integerValue" in f) return Number(f.integerValue);
-  if ("doubleValue" in f) return Number(f.doubleValue);
-  if ("booleanValue" in f) return !!f.booleanValue;
-  return undefined;
-}
-
-function parseFsBucketDoc(doc) {
-  if (!doc || !doc.name || !doc.fields) return null;
-  const id = doc.name.split("/").pop();
-  if (!BUCKETS.includes(id)) return null;
-  return {
-    id,
-    payload: fsVal(doc.fields.payload),
-    itemCount: fsVal(doc.fields.itemCount) || 0,
-    deviceId: fsVal(doc.fields.deviceId) || "",
-    updatedAt: fsVal(doc.fields.updatedAt) || 0
-  };
-}
-
-async function listServerBuckets(uid, metaOnly = false) {
-  const qs = metaOnly
-    ? "pageSize=20&mask.fieldPaths=updatedAt&mask.fieldPaths=deviceId&mask.fieldPaths=itemCount"
-    : "pageSize=20";
-  const res = await fsFetch(`users/${uid}/buckets?${qs}`);
-  const docs = res && Array.isArray(res.documents) ? res.documents : [];
-  return docs.map(parseFsBucketDoc).filter(Boolean);
-}
-
-async function getServerBucket(uid, id) {
-  const doc = await fsFetch(`users/${uid}/buckets/${id}`);
-  return parseFsBucketDoc(doc);
-}
-
-async function writeServerBucket(uid, b, now, keepalive = false) {
-  const body = JSON.stringify({
-    fields: {
-      ownerId: { stringValue: uid },
-      bucketId: { stringValue: b.id },
-      payload: { stringValue: b.payload },
-      itemCount: { integerValue: String(Math.floor(b.count)) },
-      deviceId: { stringValue: DEVICE_ID },
-      updatedAt: { integerValue: String(Math.floor(now)) }
-    }
-  });
-  const canKeepalive = keepalive && utf8Len(body) < 60000;
-  await fsFetch(`users/${uid}/buckets/${b.id}`, {
-    method: "PATCH",
-    body,
-    keepalive: canKeepalive
-  });
-}
-
-async function upsertUserProfile(user) {
-  const now = Date.now();
-  let createdAt = now;
-  try {
-    const existing = await fsFetch(`users/${user.uid}?mask.fieldPaths=createdAt`);
-    if (existing && existing.fields && existing.fields.createdAt) {
-      const c = fsVal(existing.fields.createdAt);
-      if (typeof c === "number" && c >= 0) createdAt = c;
-    }
-  } catch (_) {
-    return;
-  }
-  const email = String(user.email || "").trim().slice(0, 320);
-  if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$/.test(email)) return;
-  const photo = String(user.photoURL || "").trim().slice(0, 2048);
-  const safePhoto = /^https?:\/\//.test(photo) ? photo : "";
-  try {
-    await fsFetch(`users/${user.uid}`, {
-      method: "PATCH",
-      body: JSON.stringify({
-        fields: {
-          uid: { stringValue: user.uid },
-          displayName: { stringValue: String(user.displayName || "Kite Kullanıcısı").trim().slice(0, 120) },
-          email: { stringValue: email },
-          photoURL: { stringValue: safePhoto },
-          createdAt: { integerValue: String(Math.floor(createdAt)) },
-          updatedAt: { integerValue: String(Math.floor(now)) }
-        }
-      })
-    });
-  } catch (_) {}
 }
 
 function handleSyncError(error) {
@@ -6028,13 +5992,10 @@ function handleSyncError(error) {
     KC.errorMsg = "Çevrimdışı — internet gelince otomatik eşitlenecek.";
   } else if (msg === "sync-timeout") {
     KC.status = "error";
-    KC.errorMsg = "Sunucu yanıt vermedi. Tekrar dene.";
-  } else if (msg.includes("800KB")) {
-    KC.status = "error";
-    KC.errorMsg = "Veri boyutu bulut limitini aşıyor.";
+    KC.errorMsg = "Bağlantı zaman aşımına uğradı. Tekrar dene.";
   } else {
     KC.status = "error";
-    KC.errorMsg = "Eşitleme hatası: " + msg.slice(0, 90);
+    KC.errorMsg = "Eşitleme hatası: " + msg.slice(0, 80);
   }
   notifyUI();
 }
@@ -6071,7 +6032,7 @@ function serializeBucket(id, data) {
     });
     payload = JSON.stringify(noImg);
     if (utf8Len(payload) > 740000) {
-      const compact = noImg.map(w => {
+      payload = JSON.stringify(noImg.map(w => {
         if (!w) return w;
         const c = { id: w.id, en: w.en, trs: w.trs, folderId: w.folderId };
         if (w.pos) c.pos = w.pos;
@@ -6093,8 +6054,7 @@ function serializeBucket(id, data) {
         if (w.created) c.created = w.created;
         if (w.updatedAt) c.updatedAt = w.updatedAt;
         return c;
-      });
-      payload = JSON.stringify(compact);
+      }));
     }
   } else if (utf8Len(payload) > 740000 && id === "meta" && data && Array.isArray(data.folders)) {
     const cleanFolders = data.folders.map(f => {
@@ -6104,9 +6064,6 @@ function serializeBucket(id, data) {
       return cf;
     });
     payload = JSON.stringify(Object.assign({}, data, { folders: cleanFolders }));
-  }
-  if (utf8Len(payload) > 795000) {
-    throw new Error("Bucket payload exceeds 800KB UTF-8 limit: " + id);
   }
   return payload;
 }
@@ -6226,22 +6183,46 @@ function smartMergeState(cloudDocs, localS) {
   return next;
 }
 
-function applyBucketsAndMerge(bucketList) {
+function applyRemoteBuckets(bucketsObjOrArr, exactReplace = false) {
   const localS = window._kiteBridge.getState();
+  const list = Array.isArray(bucketsObjOrArr) ? bucketsObjOrArr : Object.values(bucketsObjOrArr || {});
   const cloudDocs = {};
-  for (const b of bucketList) {
-    if (!b || typeof b.payload !== "string") continue;
+  for (const b of list) {
+    if (!b || !BUCKETS.includes(b.id) || typeof b.payload !== "string") continue;
     lastServerHash[b.id] = b.payload;
-    lastServerStamp[b.id] = `${b.updatedAt}:${b.deviceId}`;
     try { cloudDocs[b.id] = JSON.parse(b.payload); } catch (_) {}
   }
   if (Array.isArray(cloudDocs.words)) KC.cloudWords = cloudDocs.words.length;
   if (Object.keys(cloudDocs).length === 0) return { empty: true, changed: false };
+
+  let next;
+  if (exactReplace) {
+    next = Object.assign({}, localS);
+    if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
+      const m = cloudDocs.meta;
+      if (Array.isArray(m.folders) && m.folders.length) next.folders = m.folders;
+      if (Array.isArray(m.gtopics)) next.gtopics = m.gtopics;
+      if (Array.isArray(m.tenses) && m.tenses.length) next.tenses = m.tenses;
+      if (m.act && typeof m.act === "object") next.act = m.act;
+      if (m.settings && typeof m.settings === "object") next.settings = Object.assign({}, next.settings || {}, m.settings);
+      if (m.stats && typeof m.stats === "object") next.stats = m.stats;
+      if (m._del && typeof m._del === "object") next._del = m._del;
+      if (typeof m._metaAt === "number") next._metaAt = m._metaAt;
+    }
+    if (Array.isArray(cloudDocs.words)) next.words = cloudDocs.words;
+    if (Array.isArray(cloudDocs.sents)) next.sents = cloudDocs.sents;
+    if (Array.isArray(cloudDocs.clouds)) next.clouds = cloudDocs.clouds;
+    if (Array.isArray(cloudDocs.essays)) next.essays = cloudDocs.essays;
+    delete next.seeded;
+    window._kiteBridge.applyCloudState(next);
+    return { empty: false, changed: true };
+  }
+
   const beforeSig = JSON.stringify([localS.folders, localS.words, localS.sents, localS.clouds, localS.essays, localS.act, localS.stats]);
-  const merged = smartMergeState(cloudDocs, localS);
-  const afterSig = JSON.stringify([merged.folders, merged.words, merged.sents, merged.clouds, merged.essays, merged.act, merged.stats]);
+  next = smartMergeState(cloudDocs, localS);
+  const afterSig = JSON.stringify([next.folders, next.words, next.sents, next.clouds, next.essays, next.act, next.stats]);
   if (beforeSig !== afterSig) {
-    window._kiteBridge.applyCloudState(merged);
+    window._kiteBridge.applyCloudState(next);
     return { empty: false, changed: true };
   }
   return { empty: false, changed: false };
@@ -6274,13 +6255,11 @@ async function pushBuckets(forceAll = false, silent = false, keepalive = false) 
     KC.errorMsg = "";
     notifyUI();
   }
-  const now = Date.now();
   try {
-    await Promise.all(toWrite.map(async (b) => {
-      await writeServerBucket(user.uid, b, now, keepalive);
-      lastServerHash[b.id] = b.payload;
-      lastServerStamp[b.id] = `${now}:${DEVICE_ID}`;
-    }));
+    const body = JSON.stringify({ deviceId: DEVICE_ID, force: !!forceAll, buckets: toWrite });
+    const canKeepalive = keepalive && utf8Len(body) < 60000;
+    await apiFetch("/api/sync/push", { method: "POST", body, keepalive: canKeepalive });
+    for (const b of toWrite) lastServerHash[b.id] = b.payload;
     KC.cloudWords = (S.words || []).length;
     KC.status = "synced";
     KC.lastSync = Date.now();
@@ -6294,50 +6273,48 @@ async function pushBuckets(forceAll = false, silent = false, keepalive = false) 
     pushInFlight = false;
     if (pendingPushAgain) {
       pendingPushAgain = false;
-      setTimeout(() => { pushBuckets(false, true).catch(() => {}); }, 250);
+      setTimeout(() => { pushBuckets(false, true).catch(() => {}); }, 500);
     }
   }
 }
 
-async function pollRemoteChanges() {
+/* ---------- Real-Time SSE Stream (Instant Cross-Device Updates) ---------- */
+function closeStream() {
+  clearTimeout(sseReconnectTimer);
+  if (sse) { try { sse.close(); } catch (_) {} sse = null; }
+}
+
+async function openStream() {
+  closeStream();
   const user = auth.currentUser;
-  if (!user || !initialDone || syncInFlight || pushInFlight || !navigator.onLine) return;
-  if (document.visibilityState !== "visible") return;
+  if (!user || !navigator.onLine) return;
   try {
-    const headers = await listServerBuckets(user.uid, true);
-    const changedIds = [];
-    for (const h of headers) {
-      const stamp = `${h.updatedAt}:${h.deviceId}`;
-      if (h.deviceId !== DEVICE_ID && lastServerStamp[h.id] !== stamp) {
-        changedIds.push(h.id);
+    const token = await user.getIdToken();
+    const url = `${SYNC_BASE}/api/sync/stream?token=${encodeURIComponent(token)}&deviceId=${encodeURIComponent(DEVICE_ID)}`;
+    const es = new EventSource(url);
+    sse = es;
+    es.addEventListener("update", (ev) => {
+      try {
+        const msg = JSON.parse(ev.data);
+        if (!msg || msg.deviceId === DEVICE_ID || !Array.isArray(msg.buckets)) return;
+        applyRemoteBuckets(msg.buckets, false);
+        KC.status = "synced";
+        KC.lastSync = Date.now();
+        KC.errorMsg = "";
+        notifyUI();
+      } catch (_) {}
+    });
+    es.onerror = () => {
+      closeStream();
+      if (auth.currentUser && navigator.onLine && document.visibilityState === "visible") {
+        sseReconnectTimer = setTimeout(() => { openStream(); }, 4000);
       }
-    }
-    if (!changedIds.length) return;
-    const fetched = await Promise.all(changedIds.map(id => getServerBucket(user.uid, id)));
-    const valid = fetched.filter(Boolean);
-    if (!valid.length) return;
-    const res = applyBucketsAndMerge(valid);
-    KC.status = "synced";
-    KC.lastSync = Date.now();
-    KC.errorMsg = "";
-    notifyUI();
-    if (res.changed) {
-      pushBuckets(false, true).catch(() => {});
-    }
+    };
   } catch (_) {}
 }
 
-function stopPolling() {
-  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-}
-
-function startPolling() {
-  stopPolling();
-  pollTimer = setInterval(() => { pollRemoteChanges(); }, 5000);
-}
-
 async function startCloudSync(user) {
-  stopPolling();
+  closeStream();
   isInitialSync = true;
   initialDone = false;
   KC.status = navigator.onLine ? "syncing" : "offline";
@@ -6345,30 +6322,22 @@ async function startCloudSync(user) {
   KC.needsBrowserOpen = false;
   notifyUI();
 
-  upsertUserProfile(user).catch(() => {});
-
   try {
-    const list = await listServerBuckets(user.uid, false);
-    const res = applyBucketsAndMerge(list);
+    const data = await apiFetch("/api/sync/state");
+    const res = applyRemoteBuckets(data && data.buckets ? data.buckets : {}, false);
     isInitialSync = false;
     initialDone = true;
-    if (res.empty) {
-      await pushBuckets(true, true);
-      if (window._kiteBridge) window._kiteBridge.toast("Verilerin buluta yüklendi ☁️");
-    } else {
-      await pushBuckets(false, true);
-    }
+    await pushBuckets(res.empty, true);
     KC.cloudWords = (window._kiteBridge.getState().words || []).length;
     KC.status = "synced";
     KC.lastSync = Date.now();
     KC.errorMsg = "";
     notifyUI();
-    startPolling();
+    openStream();
   } catch (err) {
     isInitialSync = false;
     initialDone = true;
     handleSyncError(err);
-    startPolling();
   }
 }
 
@@ -6411,10 +6380,9 @@ const KC = {
     }
   },
   async signOut() {
-    stopPolling();
+    closeStream();
     clearTimeout(pushTimer);
     lastServerHash = {};
-    lastServerStamp = {};
     isInitialSync = false;
     initialDone = false;
     writeAuthHint(null);
@@ -6430,7 +6398,7 @@ const KC = {
   schedulePush() {
     if (!auth.currentUser || isInitialSync) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => { pushBuckets(false, true).catch(() => {}); }, 350);
+    pushTimer = setTimeout(() => { pushBuckets(false, true).catch(() => {}); }, 800);
   },
   flush() {
     if (!auth.currentUser || isInitialSync) return;
@@ -6439,17 +6407,8 @@ const KC = {
   },
   async backupNow() {
     const user = auth.currentUser;
-    if (!user) {
-      if (window._kiteBridge) window._kiteBridge.toast("Önce Google hesabınla giriş yap");
-      return;
-    }
-    if (!navigator.onLine) {
-      KC.status = "offline";
-      KC.errorMsg = "İnternet bağlantısı yok.";
-      notifyUI();
-      if (window._kiteBridge) window._kiteBridge.toast("İnternet bağlantısı yok");
-      return;
-    }
+    if (!user) { if (window._kiteBridge) window._kiteBridge.toast("Önce Google hesabınla giriş yap"); return; }
+    if (!navigator.onLine) { KC.status = "offline"; notifyUI(); if (window._kiteBridge) window._kiteBridge.toast("İnternet bağlantısı yok"); return; }
     if (syncInFlight) return;
     syncInFlight = true;
     clearTimeout(pushTimer);
@@ -6478,17 +6437,8 @@ const KC = {
   },
   async pullNow() {
     const user = auth.currentUser;
-    if (!user) {
-      if (window._kiteBridge) window._kiteBridge.toast("Önce Google hesabınla giriş yap");
-      return;
-    }
-    if (!navigator.onLine) {
-      KC.status = "offline";
-      KC.errorMsg = "İnternet bağlantısı yok.";
-      notifyUI();
-      if (window._kiteBridge) window._kiteBridge.toast("İnternet bağlantısı yok");
-      return;
-    }
+    if (!user) { if (window._kiteBridge) window._kiteBridge.toast("Önce Google hesabınla giriş yap"); return; }
+    if (!navigator.onLine) { KC.status = "offline"; notifyUI(); if (window._kiteBridge) window._kiteBridge.toast("İnternet bağlantısı yok"); return; }
     if (syncInFlight) return;
     syncInFlight = true;
     clearTimeout(pushTimer);
@@ -6498,38 +6448,15 @@ const KC = {
     KC.errorMsg = "";
     notifyUI();
     try {
-      const list = await listServerBuckets(user.uid, false);
-      const cloudDocs = {};
-      for (const b of list) {
-        if (!b || typeof b.payload !== "string") continue;
-        lastServerHash[b.id] = b.payload;
-        lastServerStamp[b.id] = `${b.updatedAt}:${b.deviceId}`;
-        try { cloudDocs[b.id] = JSON.parse(b.payload); } catch (_) {}
-      }
-      if (Object.keys(cloudDocs).length === 0) {
+      const data = await apiFetch("/api/sync/state");
+      const res = applyRemoteBuckets(data && data.buckets ? data.buckets : {}, true);
+      if (res.empty) {
         await pushBuckets(true, true);
         if (window._kiteBridge) window._kiteBridge.toast("Bulutta yedek yoktu, bu cihazın verileri yüklendi ☁️");
       } else {
-        const cur = Object.assign({}, window._kiteBridge.getState());
-        if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
-          const m = cloudDocs.meta;
-          if (Array.isArray(m.folders) && m.folders.length) cur.folders = m.folders;
-          if (Array.isArray(m.gtopics)) cur.gtopics = m.gtopics;
-          if (Array.isArray(m.tenses) && m.tenses.length) cur.tenses = m.tenses;
-          if (m.act && typeof m.act === "object") cur.act = m.act;
-          if (m.settings && typeof m.settings === "object") cur.settings = Object.assign({}, cur.settings || {}, m.settings);
-          if (m.stats && typeof m.stats === "object") cur.stats = m.stats;
-          if (m._del && typeof m._del === "object") cur._del = m._del;
-          if (typeof m._metaAt === "number") cur._metaAt = m._metaAt;
-        }
-        if (Array.isArray(cloudDocs.words)) cur.words = cloudDocs.words;
-        if (Array.isArray(cloudDocs.sents)) cur.sents = cloudDocs.sents;
-        if (Array.isArray(cloudDocs.clouds)) cur.clouds = cloudDocs.clouds;
-        if (Array.isArray(cloudDocs.essays)) cur.essays = cloudDocs.essays;
-        delete cur.seeded;
-        window._kiteBridge.applyCloudState(cur);
-        const totalW = (cur.words || []).length;
-        const td = Number(cur.act && cur.act[todayKey()]) || 0;
+        const st = window._kiteBridge.getState();
+        const totalW = (st.words || []).length;
+        const td = Number(st.act && st.act[todayKey()]) || 0;
         KC.cloudWords = totalW;
         if (window._kiteBridge) window._kiteBridge.toast(`Buluttan eşitlendi · ${totalW} kelime, bugün ${td} tekrar ☁️`);
       }
@@ -6537,6 +6464,7 @@ const KC = {
       KC.lastSync = Date.now();
       KC.errorMsg = "";
       notifyUI();
+      if (!sse) openStream();
     } catch (err) {
       handleSyncError(err);
       if (window._kiteBridge) window._kiteBridge.toast(KC.errorMsg || "Buluttan veri çekilemedi");
@@ -6550,8 +6478,8 @@ const KC = {
     if (!user || !navigator.onLine || syncInFlight) return;
     syncInFlight = true;
     try {
-      const list = await listServerBuckets(user.uid, false);
-      const res = applyBucketsAndMerge(list);
+      const data = await apiFetch("/api/sync/state");
+      const res = applyRemoteBuckets(data && data.buckets ? data.buckets : {}, false);
       await pushBuckets(res.empty, true);
       KC.cloudWords = (window._kiteBridge.getState().words || []).length;
       KC.status = "synced";
@@ -6569,28 +6497,34 @@ window.KiteCloud = KC;
 if (hintUser) notifyUI();
 
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") KC.flush();
-  else if (document.visibilityState === "visible" && auth.currentUser && navigator.onLine && initialDone) {
-    pollRemoteChanges();
+  if (document.visibilityState === "hidden") {
+    KC.flush();
+    closeStream();
+  } else if (document.visibilityState === "visible" && auth.currentUser && navigator.onLine && initialDone) {
+    KC.syncNow(true).catch(() => {});
+    openStream();
   }
 });
 window.addEventListener("focus", () => {
-  if (auth.currentUser && navigator.onLine && initialDone) pollRemoteChanges();
+  if (auth.currentUser && navigator.onLine && initialDone) {
+    KC.syncNow(true).catch(() => {});
+    if (!sse) openStream();
+  }
 });
 window.addEventListener("pagehide", () => KC.flush());
 window.addEventListener("online", () => {
-  if (auth.currentUser) { KC.syncNow(true).catch(() => {}); }
+  if (auth.currentUser) { KC.syncNow(true).catch(() => {}); openStream(); }
 });
 window.addEventListener("offline", () => {
+  closeStream();
   if (auth.currentUser) { KC.status = "offline"; notifyUI(); }
 });
 
 persistenceReady.finally(() => {
   onAuthStateChanged(auth, (user) => {
-    stopPolling();
+    closeStream();
     clearTimeout(pushTimer);
     lastServerHash = {};
-    lastServerStamp = {};
     const uObj = user ? { uid: user.uid, displayName: user.displayName || "", email: user.email || "", photoURL: user.photoURL || "" } : null;
     KC.user = uObj;
     writeAuthHint(uObj);
