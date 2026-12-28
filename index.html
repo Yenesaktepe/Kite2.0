@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kite – İngilizce Kelime Öğren</title>
 <meta name="description" content="Kite: kartlar, quiz, yazma, dinleme, eşleştirme, cümle modu ve düşünce bulutu ile İngilizce kelime öğren.">
-<meta name="theme-color" content="#f5f4f0">
+<meta name="theme-color" content="#f2f2f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kite">
 <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRhgFAABXRUJQVlA4IAwFAACwHACdASpgAGAAPkkgjkSioiEUfM0UKASEsQBgTxWuLzk/Hfkr7MdffzXELn77H54nmAfqZ+m+8K/Yf1gPRF6AH/V6jb0AOlV/dT0aWjyZhcSek4mn+S19cXzo/kHyFh2agR/TUtKO8SZaf1n5E6cyfegKJ5GyGP+1bwWbf3Xs4HhzPXUg4UIltEFZc6eOjaRenPbhi9E1CwC3N6Vfzx8JdUsgyx6HiGqpVKd6VppTuxadBcJsQNYOIHOGXSE+j6gyNqJw2UrgGqvf5+2vqxiG6A3zpI8RbEPt8oMpINU9NDjbrqXVruKt+sipUsUAAP7rRfCv+Ih/CVPhKn8RD/73f+7v/bn/ti0bcil2JS+svd6sN0htVqA7G/rrOYeo2b4Z5+5SEDyXzOcS5UTc043yjLX1+oKf69dC/xOziXHnkKvQy2bcXQz08dQtmXotx22xCuar5YmOPQvBD4PRGsYaDl3UwCcEFUC0ppBevL/HviKuARMrPpm4ZqONQai/cYQLCHPYYDzIu8mmctUdHd7h54ocm3rXqG/s2XT4W9aik/nakszx69cRyhLJMnEwdn3sUsg1GDQm9IfSr0kK9mnL7bIBXig66hX/CR896RJze/hw6MxaDX8X+MpRXiF/k3PQBkn8iR+27zgw/ZAppIhgGKjT2yshXxemBH/N3S6gKVLWsPEMYxFI4vjJ2QXpqUZ4CMcM8LoHFjS5sL5sylDsBqidLLG3qbiB9s3Zgp0rZizyhkJe/GWS4jGpXzHxkB1d1kyPdsFffdaApWAhi/4rU+dTzHk4EtPu57En87dOiJpz3DDrM9kn9iipr8ioW8NxCdfzZZWbatsY3RBDsodglSNo1BL9miAw708LPYnLEroivmP+Um7D5mz234ZEX1u26ymEaZNsl5S7fx0w/OUh2C5AWS/7qowvEiqdPCiGKtgGXIGr5QkCsmhntkJmepIQk9eAbAR0XxCs2hPwTV+LB0qF6VjUEBRRoZ5ieHur3Ukqf7M41RHrYAfDce4wPrby6vRyFF2RfxUdU729aF4Kgm6leDtMGhZ8dXZUHhWduSQEDQNinI3lTXq7M3Krzy3Q8EzXPDSid3qFOOSmG0NBKt8DOuguaXI2Z/NsKISrqXg/lPE18AD4qmij4b4d/xl6XPNBnZwBZfdCvRFr51MqfaixTtEpW5EDwnwtZAsQ1lgLpmNKHwu9XQuQR33Hg+NuPLU0Srn2qjyPqi5K5+cfgWTbiIZ+EICOjnsa0kKWicSPbLGIrVL3N9amtT9Jqs0fybpBQKHMhDMfRbZXJ8viAsr0dHgGqo1qKJNq2ZD3KD0SDXqyzD2LQDbQGLx8Sh6sZv4/wVLpccRln6Slx9fMUkbI2dPo788cnBaA3rqD2EqlF738dsY3+yX7I8byBpFNP5CleHpiW4/X45SV80gbTD//wpFVx3ZAHZQngMQBR3nZ9YEG59e4fkKmTw5ErwlMrcl1BCM+pHVINyh8jccWQaLsp8PsZGcZ+FbIDP5C/ivHA8UtC6Pyzzh8GWDFhrsOO+SnX/waz2zid1qrVTaKgflzsUpEqMFYvZeunWJtHWbp/NRXS82ambkFzIukuqOZGdrEXlvhr9XbD5Jy15668fbAoLybCWbQBE1350Ppo05nB7R7J4h3irURSIXygpiF9q8VrOS9XAWJugUVJ+qzAAtvSpBqE9zaBRMdUA0kAlmp+QARthR5JYAAAA==">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=2">
@@ -84,6 +84,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
   background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(900px 520px at 0% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%),radial-gradient(700px 500px at 100% 0%,color-mix(in srgb,var(--c-cl) 6%,transparent),transparent 60%)}
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 46px);z-index:22;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 96%,transparent) 0%,color-mix(in srgb,var(--bg) 76%,transparent) 38%,color-mix(in srgb,var(--bg) 28%,transparent) 72%,transparent 100%)}
 .wrow,.sncard{content-visibility:auto;contain-intrinsic-size:64px}
 body.locked{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -94,7 +96,7 @@ h1,h2,h3,h4,p{margin:0}
 .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ---------- Unified iOS 26 Liquid Glass Pill (Mobile) / macOS Sidebar (Desktop) ---------- */
-#bottom-bar{position:fixed;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:25;
+#bottom-bar{position:fixed;left:18px;right:18px;bottom:18px;z-index:25;
   display:flex;align-items:center;justify-content:space-between;gap:2px;height:64px;padding:5px;max-width:420px;margin:0 auto;border-radius:999px;
   background:color-mix(in srgb,var(--card) 72%,transparent);
   backdrop-filter:saturate(220%) blur(28px);-webkit-backdrop-filter:saturate(220%) blur(28px);
@@ -185,6 +187,7 @@ h1,h2,h3,h4,p{margin:0}
 #view.anim>*:nth-child(2){animation-delay:.03s}#view.anim>*:nth-child(3){animation-delay:.06s}#view.anim>*:nth-child(4){animation-delay:.09s}#view.anim>*:nth-child(5){animation-delay:.12s}#view.anim>*:nth-child(n+6){animation-delay:.15s}
 @media(min-width:960px){
   body{padding-left:248px}
+  body::after{display:none}
   #bottom-bar{display:contents;max-width:none}
   #tabbar{display:flex;position:fixed;top:0;left:0;right:auto;bottom:0;z-index:20;width:248px;height:auto;border-radius:0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;padding:24px 14px 86px;background:var(--glass);border:0;border-right:.5px solid var(--line2);box-shadow:none}
   .brand{display:flex;align-items:center;gap:10px;order:-2;padding:2px 8px 18px;font-weight:800;font-size:19px;letter-spacing:-.03em}
@@ -227,7 +230,7 @@ h1,h2,h3,h4,p{margin:0}
 }
 
 /* ---------- Minimized Word Mini-Player (Subtle Radial Gradient Card) ---------- */
-#word-mini{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px) scale(.96);z-index:24;
+#word-mini{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px) scale(.96);z-index:24;
   width:min(calc(100vw - 24px),308px);height:52px;border-radius:999px;padding:6px 8px 6px 10px;
   display:flex;align-items:center;gap:9px;color:var(--text);cursor:pointer;overflow:hidden;
   background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
