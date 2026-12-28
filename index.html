@@ -138,14 +138,16 @@ h1,h2,h3,h4,p{margin:0}
 @keyframes slideR{from{transform:translate(-14px,-2px);opacity:0}to{transform:translateY(-2px);opacity:1}}
 @keyframes slideL{from{transform:translate(14px,-2px);opacity:0}to{transform:translateY(-2px);opacity:1}}
 
-#path-fab{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--sub);flex:none;position:relative;
+#path-fab{width:58px;height:58px;padding:4px;border-radius:50%;display:grid;place-items:center;color:var(--sub);flex:none;position:relative;
   background:color-mix(in srgb,var(--card) 56%,transparent);
   backdrop-filter:saturate(220%) blur(28px);-webkit-backdrop-filter:saturate(220%) blur(28px);
   border:1px solid rgba(255,255,255,.46);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 14px 36px -10px rgba(0,0,0,.22);
-  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s}
+  transition:transform .2s cubic-bezier(.22,1,.36,1),color .2s,box-shadow .2s}
 #path-fab:active{transform:scale(.91)}
-#path-fab.on{background:linear-gradient(145deg,#22c55e,#17a35e);color:#fff;border-color:transparent;box-shadow:0 10px 24px -8px rgba(23,163,94,.65)}
+#path-fab .pf-in{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:inherit;background:transparent;
+  transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+#path-fab.on .pf-in{background:linear-gradient(145deg,#22c55e,#17a35e);color:#fff;box-shadow:0 8px 18px -6px rgba(23,163,94,.65)}
 #path-fab.on .i{stroke-width:2.25}
 
 .top-acts{display:inline-flex;align-items:center;gap:8px;flex:none}
@@ -189,9 +191,10 @@ h1,h2,h3,h4,p{margin:0}
   .md-btn:active{transform:scale(.91)}
   .md-btn.on{background:var(--mc,var(--acc));color:#fff;box-shadow:0 8px 18px -6px var(--mc,var(--acc))}
   .md-btn.on .i{stroke-width:2.25}
-  #path-fab{position:fixed;right:22px;bottom:20px;z-index:25;width:52px;height:52px;background:var(--card);box-shadow:var(--sh)}
+  #path-fab{position:fixed;right:22px;bottom:20px;z-index:25;width:52px;height:52px;padding:4px;background:var(--card);box-shadow:var(--sh)}
+  #path-fab .pf-in{width:44px;height:44px}
   #path-fab:hover{transform:translateY(-2px) scale(1.06);color:var(--text)}
-  #path-fab.on:hover{color:#fff}
+  #path-fab.on:hover .pf-in{color:#fff}
   #view{padding-top:34px;padding-bottom:60px}
   #toast{bottom:30px!important}
 }
@@ -299,57 +302,66 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 .top-seg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px -2px rgba(0,0,0,.14)}
 
 /* Duolingo-style Winding Adventure Learning Path (Yolculuk) */
-.path-wrap{display:flex;flex-direction:column;gap:14px;padding:6px 0 36px;max-width:600px;margin:0 auto;position:relative;overflow-x:clip}
+.path-top-bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:4px}
+.path-wrap{display:flex;flex-direction:column;gap:16px;padding:6px 0 40px;max-width:560px;margin:0 auto;position:relative;overflow-x:clip}
 .path-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .path-unit{width:100%;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:6px 0 12px;transition:transform .18s}
-.path-unit.drop-before::before,.psub-row.drop-before::before{content:"";position:absolute;top:-4px;left:12%;right:12%;height:4px;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
-.path-unit.drop-after::after,.psub-row.drop-after::after{content:"";position:absolute;bottom:-4px;left:12%;right:12%;height:4px;width:auto;transform:none;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
+.path-unit.drop-before::before,.psub-row.drop-before::before{content:"";position:absolute;top:-4px;left:18%;right:18%;height:4px;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
+.path-unit.drop-after::after,.psub-row.drop-after::after{content:"";position:absolute;bottom:-4px;left:18%;right:18%;height:4px;width:auto;transform:none;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
 .path-node-wrap{width:100%;display:flex;justify-content:center;position:relative;z-index:2;transform:translateX(var(--wx,0px));transition:transform .24s cubic-bezier(.22,1,.36,1)}
-.path-banner{width:min(86%,390px);display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:24px;background:var(--card);box-shadow:var(--sh);
-  border:1px solid color-mix(in srgb,var(--fc) 22%,var(--line));position:relative;overflow:hidden;cursor:pointer;
+.path-banner{display:flex;flex-direction:column;align-items:center;gap:8px;width:152px;padding:6px 4px;border-radius:24px;background:transparent;border:0;box-shadow:none;
+  position:relative;cursor:pointer;text-align:center;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;
-  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s}
-.path-banner:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 14px 28px -14px color-mix(in srgb,var(--fc) 45%,transparent),var(--sh)}
-.path-banner.open{border-color:color-mix(in srgb,var(--fc) 55%,var(--line));box-shadow:0 12px 26px -14px color-mix(in srgb,var(--fc) 45%,transparent),var(--sh)}
-.path-banner.is-holding,.psub-node.is-holding{transform:scale(1.03)!important;box-shadow:0 18px 34px -12px rgba(0,0,0,.22)!important;border-color:var(--acc)!important;z-index:30}
-.path-banner.is-dragging,.psub-node.is-dragging{opacity:.94;box-shadow:0 22px 44px -10px rgba(0,0,0,.28)!important;border-color:var(--acc)!important;z-index:40;transition:none!important;cursor:grabbing}
-.path-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 100px at 0% 50%,color-mix(in srgb,var(--fc) 18%,transparent),transparent 75%);pointer-events:none}
-.pn-ring{position:relative;width:78px;height:78px;flex:none;display:grid;place-items:center}
+  transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.path-banner:hover{transform:translateY(-3px) scale(1.04)}
+.path-banner:active{transform:scale(.95)}
+.path-banner.is-holding .pn-disc,.psub-node.is-holding .psub-disc{transform:scale(1.08);box-shadow:0 16px 32px -8px var(--fc,var(--acc)),0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent)}
+.path-banner.is-dragging,.psub-node.is-dragging{opacity:.94;z-index:40;transition:none!important;cursor:grabbing}
+.pn-ring{position:relative;width:92px;height:92px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--card);box-shadow:var(--sh)}
 .pn-ring>svg{position:absolute;inset:0;width:100%;height:100%}
-.pn-disc{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;position:relative;
+.pn-disc{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;position:relative;
   background:linear-gradient(145deg,color-mix(in srgb,var(--fc) 72%,#fff),var(--fc));
-  box-shadow:0 10px 20px -8px var(--fc),inset 0 2px 0 rgba(255,255,255,.35)}
+  box-shadow:0 12px 24px -8px var(--fc),inset 0 2px 0 rgba(255,255,255,.38),inset 0 -3px 0 rgba(0,0,0,.14);
+  transition:transform .2s,box-shadow .2s}
 .pn-disc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.pn-info{flex:1;min-width:0;position:relative}
-.pn-step{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--fc);margin-bottom:2px}
-.pn-info h3{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pn-info small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:3px}
-.path-actbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:440px;margin:10px 0 2px;padding:8px 10px;
-  border-radius:18px;background:var(--card);border:1px solid color-mix(in srgb,var(--fc) 26%,var(--line));box-shadow:var(--sh);
-  position:relative;z-index:3;animation:up .18s cubic-bezier(.22,1,.36,1)}
-.path-actbar .btn.primary{background:var(--fc);box-shadow:0 8px 18px -8px var(--fc)}
-.path-subs{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;padding:18px 0 6px;position:relative;z-index:2}
-.psub-row{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;transform:translateX(var(--wx,0px));transition:transform .24s cubic-bezier(.22,1,.36,1)}
-.psub-row.open{transform:translateX(0);z-index:5}
-.psub-node{display:flex;align-items:center;gap:12px;padding:7px 18px 7px 7px;border-radius:999px;background:var(--card);box-shadow:var(--sh);
-  border:1px solid color-mix(in srgb,var(--pc,var(--fc)) 22%,var(--line));cursor:pointer;
+.pn-cap{max-width:146px;padding:3px 10px;border-radius:12px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px)}
+.pn-cap h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pn-cap small{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-top:2px}
+.path-subs{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;padding:16px 0 4px;position:relative;z-index:2}
+.psub-row{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2;transform:translateX(var(--wx,0px));transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.psub-node{display:flex;flex-direction:column;align-items:center;gap:6px;width:124px;padding:4px;border-radius:20px;background:transparent;border:0;box-shadow:none;
+  cursor:pointer;text-align:center;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;
-  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,border-color .18s;max-width:min(80vw,310px)}
-.psub-node:hover{transform:scale(1.03);box-shadow:0 12px 24px -12px color-mix(in srgb,var(--pc,var(--fc)) 48%,transparent),var(--sh)}
-.psub-node.open{border-color:color-mix(in srgb,var(--pc,var(--fc)) 60%,var(--line))}
-.psub-node:active{transform:scale(.97)}
-.psub-ring{position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center}
+  transition:transform .18s cubic-bezier(.22,1,.36,1)}
+.psub-node:hover{transform:translateY(-2px) scale(1.05)}
+.psub-node:active{transform:scale(.95)}
+.psub-ring{position:relative;width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--card);box-shadow:var(--sh)}
 .psub-ring>svg{position:absolute;inset:0;width:100%;height:100%}
-.psub-disc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;
+.psub-disc{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;
   background:linear-gradient(145deg,color-mix(in srgb,var(--pc,var(--fc)) 72%,#fff),var(--pc,var(--fc)));
-  box-shadow:0 6px 14px -6px var(--pc,var(--fc))}
+  box-shadow:0 8px 18px -6px var(--pc,var(--fc)),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.14);
+  transition:transform .2s,box-shadow .2s}
 .psub-disc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.psub-txt{min-width:0;text-align:left}
-.psub-txt b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
-.psub-txt small{display:block;font-size:12px;font-weight:600;color:var(--sub)}
-.psub-add{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1.5px dashed color-mix(in srgb,var(--fc) 45%,var(--line2));
-  color:var(--sub);font-size:12.5px;font-weight:700;position:relative;z-index:1;transition:border-color .15s,color .15s,transform .15s}
-.psub-add:hover{border-color:var(--fc);color:var(--fc);transform:translateY(-1px)}
+.psub-txt{max-width:120px;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px)}
+.psub-txt b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.015em;line-height:1.2;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.psub-txt small{display:block;font-size:10.5px;font-weight:700;color:var(--sub);margin-top:1px}
+
+/* Home Top Grid: Goal + Continue Journey Side-by-Side */
+.home-top-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch}
+@media(min-width:600px){.home-top-grid{grid-template-columns:1.25fr 1fr;gap:14px}}
+.cont-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:20px;border-radius:26px;
+  background:linear-gradient(145deg,var(--card) 38%,color-mix(in srgb,var(--fc,#17a35e) 14%,var(--card)));
+  border:1px solid color-mix(in srgb,var(--fc,#17a35e) 22%,var(--line));box-shadow:var(--sh);position:relative;overflow:hidden}
+.cont-card::after{content:"";position:absolute;right:-36px;top:-36px;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--fc,#17a35e) 20%,transparent),transparent 70%);pointer-events:none}
+.cont-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.cont-top .pn-ring{width:58px;height:58px}
+.cont-top .pn-disc{width:46px;height:46px}
+.cont-info{flex:1;min-width:0}
+.cont-info span{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--fc,#17a35e)}
+.cont-info h3{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin-top:2px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cont-info small{display:block;font-size:12px;font-weight:600;color:var(--sub);margin-top:2px}
+.cont-card .btn{position:relative;z-index:1;width:100%;justify-content:center;background:var(--fc,#17a35e);box-shadow:0 8px 18px -8px var(--fc,#17a35e)}
 
 /* Home Circular Files Strip */
 .home-path{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -530,15 +542,11 @@ button.chip:hover{background:var(--line2)}
 .spot-card h3{position:relative;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.32;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .spot-card p{position:relative;font-size:13px;color:var(--sub);font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .spot-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;font-size:12px;font-weight:700;color:var(--sc)}
-/* Dosyalar Milestone (Dönüm Noktası) Checkpoints */
-.ms-head{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:10px}
-.ms-head::before,.ms-head::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fc) 36%,var(--line2)),transparent)}
-.ms-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fc);
+/* Yolculuk Milestone (Dönüm Noktası) Checkpoints */
+.ms-head{display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:10px}
+.ms-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fc);
   background:color-mix(in srgb,var(--fc) 13%,var(--card));border:1px solid color-mix(in srgb,var(--fc) 28%,var(--line));box-shadow:0 4px 12px -6px color-mix(in srgb,var(--fc) 45%,transparent)}
 .ms-pill.done{background:var(--fc);color:#fff;border-color:transparent}
-.path-banner.ms-card{border-left:4px solid var(--fc);padding:16px 18px}
-.pn-mbar{height:5px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:8px;max-width:220px}
-.pn-mbar i{display:block;height:100%;border-radius:99px;background:var(--fc);transition:width .5s ease}
 /* Compact Single-Row Theme Strip in Profile */
 .th-grid{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-overflow-scrolling:touch}
 .th-grid::-webkit-scrollbar{display:none}
@@ -1675,7 +1683,7 @@ function topProfBtnHtml(){
 function renderProfileFab(){
   const pfab=$("#path-fab");
   if(pfab){
-    pfab.innerHTML=ico("route",22);
+    pfab.innerHTML=`<span class="pf-in">${ico("route",22)}</span>`;
     pfab.classList.toggle("on",ROUTE==="path");
     pfab.setAttribute("aria-current",ROUTE==="path"?"page":"false");
     pfab.onclick=()=>{
@@ -1849,6 +1857,25 @@ function quickReview(){
 
 /* ================= Home ================= */
 function wordOfDay(){if(!S.words.length)return null;const k=today();let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;const ws=S.words.slice().sort((a,b)=>a.id<b.id?-1:1);return ws[h%ws.length]}
+const LAST_PATH_KEY="kite-last-path";
+function setLastPath(folderId,packName){
+  if(!folderId)return;
+  try{localStorage.setItem(LAST_PATH_KEY,JSON.stringify({folderId,packName:packName||""}))}catch(e){}
+}
+function getLastPath(){
+  try{
+    const raw=localStorage.getItem(LAST_PATH_KEY);
+    if(raw){
+      const d=JSON.parse(raw);
+      const f=d&&d.folderId&&folder(d.folderId);
+      if(f){
+        const pk=d.packName&&folderPacksOf(f).find(p=>p.name===d.packName)||null;
+        return {f,pk};
+      }
+    }
+  }catch(e){}
+  return S.folders.length?{f:S.folders[0],pk:null}:null;
+}
 function renderHome(v){
   const due=S.words.filter(isDue),t=S.act[today()]||0,g=S.settings.goal,st=streak(),wod=wordOfDay();
   const hr=new Date().getHours(),greet=hr<6?"İyi geceler":hr<12?"Günaydın":hr<18?"İyi günler":"İyi akşamlar";
@@ -1868,19 +1895,42 @@ function renderHome(v){
     const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
     return `<button class="hp-item" data-hfile="${f.id}" style="--fc:${col}"><div class="pn-ring">${ringSvg(avg/100,30,4)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,22)}</span></div><b>${esc(f.name)}</b><small>${ws.length} kelime</small></button>`;
   }).join("");
+  const lastP=getLastPath();
+  let contHtml="";
+  if(lastP){
+    const lf=lastP.f,lpk=lastP.pk;
+    const lwsAll=fGroups[lf.id]||[];
+    const lws=lpk?lwsAll.filter(w=>w.pack===lpk.name):lwsAll;
+    const lavg=lws.length?Math.round(lws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(lws.length*10)*100):0;
+    const lcol=(lpk&&lpk.color)||fcolor(lf);
+    const lic=(lpk&&lpk.icon&&ICONS[lpk.icon])?lpk.icon:(lf.icon&&ICONS[lf.icon]?lf.icon:"folder");
+    const limg=(lpk&&lpk.imgData)||lf.imgData||"";
+    const lname=lpk?lpk.name:lf.name;
+    const lsub=lpk?`${lf.name} · ${lws.length} kelime`:`${lws.length} kelime · %${lavg} ustalık`;
+    contHtml=`<section class="cont-card" style="--fc:${lcol}">
+      <div class="cont-top">
+        <div class="pn-ring">${ringSvg(lavg/100,25,3.8)}<span class="pn-disc">${limg?`<img src="${limg}" alt="">`:ico(lic,20)}</span></div>
+        <div class="cont-info"><span>Kaldığın yer</span><h3>${esc(lname)}</h3><small>${esc(lsub)}</small></div>
+      </div>
+      <button class="btn primary" id="h-cont">${ico("play",16)} Buradan devam et</button>
+    </section>`;
+  }
   const dayHash=(()=>{const k=today();let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return h})();
   const recSent=S.sents.length?S.sents[dayHash%S.sents.length]:null;
   const recEssay=S.essays.length?S.essays.slice().sort((a,b)=>(a.updated||a.created||0)-(b.updated||b.created||0))[0]:null;
   const recEssayVer=recEssay&&recEssay.versions&&recEssay.versions.length?recEssay.versions[recEssay.versions.length-1]:null;
   v.innerHTML=`
   <header class="top home-top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><div class="top-acts"><button class="streak ${st?"lit":""}" id="h-st" aria-label="Gün serisi">${ico("flame",24)}<b>${st}</b></button>${topProfBtnHtml()}</div></header>
-  <section class="card hero">
-    <div class="ring">${ringSvg(t/g,42,9)}<div><b>${t}</b><small>/ ${g}</small></div></div>
-    <div class="hero-t"><h2>${t>=g?"Hedef tamam 🎉":"Bugünkü hedefin"}</h2>
-    <p>${due.length?`<b>${due.length}</b> kelime tekrar bekliyor`:"Tekrar yok · Serbest çalış"}</p>
-    <div class="wdots" title="Son 7 gün">${wdots}</div>
-    <button class="btn primary lg" id="h-go">${ico("play",18)} ${due.length?"Tekrara başla":"Serbest çalış"}</button></div>
-  </section>
+  <div class="home-top-grid">
+    <section class="card hero">
+      <div class="ring">${ringSvg(t/g,42,9)}<div><b>${t}</b><small>/ ${g}</small></div></div>
+      <div class="hero-t"><h2>${t>=g?"Hedef tamam 🎉":"Bugünkü hedefin"}</h2>
+      <p>${due.length?`<b>${due.length}</b> kelime tekrar bekliyor`:"Tekrar yok · Serbest çalış"}</p>
+      <div class="wdots" title="Son 7 gün">${wdots}</div>
+      <button class="btn primary lg" id="h-go">${ico("play",18)} ${due.length?"Tekrara başla":"Serbest çalış"}</button></div>
+    </section>
+    ${contHtml}
+  </div>
   <div class="sec-h"><h2>Hızlı ekle</h2></div>
   <div class="qa-grid">
     <button class="qa-tile" id="qa-word" style="--qc:var(--c-fc)"><span class="qa-ic">${ico("plus",19)}</span><div><b>Kelime Ekle</b><small>Yeni kart</small></div></button>
@@ -1912,6 +1962,7 @@ function renderHome(v){
   <div class="sec-h sec-rec"><h2>Son eklenenler</h2><button class="linkbtn" data-tab-go="words">Tümü ${ico("chev",14)}</button></div>
   <div class="chips">${recent.map(w=>`<button class="chip" data-word="${w.id}" style="background:var(--card);box-shadow:var(--sh)">${esc(w.en)} <small>${esc(w.trs[0]||"")}</small></button>`).join("")}</div>`;
   $("#h-go").onclick=quickReview;
+  const hc=$("#h-cont",v);if(hc&&lastP)hc.onclick=()=>{ROUTE="path";openFolderPreview({kind:"folder",folderObj:lastP.f,initialPack:lastP.pk?lastP.pk.name:null})};
   $("#h-st").onclick=()=>triggerFlameFx();
   $("#qa-word").onclick=()=>openForm(null);
   $("#qa-cloud").onclick=()=>cloudDialog(null,c=>{if(c){CLOUD_ID=c.id;navigate("cloud")}});
@@ -2036,18 +2087,12 @@ function renderPath(v){
     renderFolderDetailInto(v,FOLDER_VIEW,true,null);
     return;
   }
-  const totalDue=S.words.filter(isDue).length;
-  v.innerHTML=`<header class="top" style="align-items:center;gap:10px;flex-wrap:wrap">
-    <div style="flex:1;min-width:140px"><p class="eyebrow">Eğitim Yolu · ${S.folders.length} bölüm · ${S.words.length} kelime${totalDue?` · ${totalDue} tekrar`:""}</p><h1>Yolculuk</h1></div>
-    <div class="top-acts">
-      <button class="btn primary sm" id="p-new" style="background:#17a35e;box-shadow:0 8px 18px -8px #17a35e">${ico("plus",16)} Yeni</button>
-      ${topProfBtnHtml()}
-    </div>
-  </header>
-  <div class="search">${ico("search",19)}<input id="p-q" type="search" placeholder="Bölüm, alt dosya veya kelime ara" value="${esc(PQ)}" aria-label="Yolculukta ara"></div>
+  v.innerHTML=`<div class="path-top-bar">
+    <button class="ib round" id="p-new" aria-label="Yeni bölüm" style="width:44px;height:44px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);color:#17a35e">${ico("plus",20)}</button>
+    ${topProfBtnHtml()}
+  </div>
   <div id="p-list"></div>`;
   $("#p-new").onclick=()=>folderDialog(null,()=>renderPath(v));
-  $("#p-q").oninput=debounce(e=>{PQ=e.target.value;drawPath()},80);
   drawPath();
 }
 function drawAdventureTrail(wrap){
@@ -2079,7 +2124,7 @@ function drawAdventureTrail(wrap){
       c2x=b.x-sway;
     }
     const d=`M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${c1x.toFixed(1)} ${midY.toFixed(1)}, ${c2x.toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
-    base+=`<path d="${d}" fill="none" stroke="${a.col}" stroke-opacity=".14" stroke-width="14" stroke-linecap="round"/>`;
+    base+=`<path d="${d}" fill="none" stroke="${a.col}" stroke-opacity=".15" stroke-width="14" stroke-linecap="round"/>`;
     dashes+=`<path d="${d}" fill="none" stroke="${a.col}" stroke-opacity=".55" stroke-width="3.5" stroke-dasharray="8 8" stroke-linecap="round"/>`;
     const mx=(a.x+3*c1x+3*c2x+b.x)/8;
     dots+=`<circle cx="${mx.toFixed(1)}" cy="${midY.toFixed(1)}" r="4" fill="${a.col}" fill-opacity=".42"/>`;
@@ -2088,16 +2133,15 @@ function drawAdventureTrail(wrap){
   svg.innerHTML=base+dashes+dots;
 }
 function drawPath(){
-  const q=PQ.trim().toLowerCase();
   const box=$("#p-list");
   if(!box)return;
-  const items=buildFolderItems(q);
-  if(!items.length){box.innerHTML=empty(q?"Sonuç bulunamadı.":"Henüz bölüm yok.","route");return}
+  const items=buildFolderItems("");
+  if(!items.length){box.innerHTML=empty("Henüz bölüm yok.","route");return}
   const mob=window.innerWidth<600;
-  const ampMain=mob?20:54;
-  const ampSub=mob?38:78;
+  const ampMain=mob?58:102;
+  const ampSub=mob?68:116;
   let waveIdx=0;
-  const nextWx=amp=>{const v=Math.round(Math.sin(waveIdx*1.25+0.4)*amp);waveIdx++;return v};
+  const nextWx=amp=>{const v=Math.round(Math.sin(waveIdx*1.22+0.45)*amp);waveIdx++;return v};
   box.innerHTML=`<div class="path-wrap"><svg class="path-trail" aria-hidden="true"></svg>${items.map(({f,idx,ws,due,master,avg,packs},stepNo)=>{
     const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
     const mainWx=nextWx(ampMain);
@@ -2108,8 +2152,8 @@ function drawPath(){
       const subWx=nextWx(ampSub);
       return `<div class="psub-row" data-psub-row="${pi}" data-pfid="${f.id}" style="--wx:${subWx}px">
         <div class="psub-node" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" data-tcol="${pcol}" style="--pc:${pcol};--fc:${col}" role="button" tabindex="0">
-          <div class="psub-ring">${ringSvg(pavg/100,23,3.5)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,18)}</span></div>
-          <div class="psub-txt"><b>${esc(p.name)}</b><small>${pws.length} kelime · %${pavg}</small></div>
+          <div class="psub-ring">${ringSvg(pavg/100,28,4)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,22)}</span></div>
+          <div class="psub-txt"><b>${esc(p.name)}</b><small>${pws.length} kelime</small></div>
         </div>
       </div>`;
     }).join("");
@@ -2118,13 +2162,11 @@ function drawPath(){
     return `<section class="path-unit" data-funit="${idx}" data-fid="${f.id}" style="--fc:${col}">
       <div class="ms-head"><span class="ms-pill ${isDone?"done":""}">${ico(isDone?"check":"crown",13)} Dönüm Noktası ${msNum}${isDone?" · Tamamlandı":""}</span></div>
       <div class="path-node-wrap" style="--wx:${mainWx}px">
-        <div class="path-banner ms-card" data-fid="${f.id}" data-fidx="${idx}" data-tcol="${col}" role="button" tabindex="0">
-          <div class="pn-ring">${ringSvg(avg/100,34,4.5)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,24)}</span></div>
-          <div class="pn-info">
-            <span class="pn-step">Bölüm ${stepNo+1}${due?` · ${due} tekrar`:""}</span>
+        <div class="path-banner" data-fid="${f.id}" data-fidx="${idx}" data-tcol="${col}" role="button" tabindex="0">
+          <div class="pn-ring">${ringSvg(avg/100,41,5)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,30)}</span></div>
+          <div class="pn-cap">
             <h3>${esc(f.name)}</h3>
-            <small>${ws.length} kelime · %${avg} ustalık${packs.length?` · ${packs.length} alt dosya`:""}</small>
-            <div class="pn-mbar"><i style="width:${Math.max(ws.length&&avg?6:0,avg)}%"></i></div>
+            <small>${ws.length} kelime · %${avg}</small>
           </div>
         </div>
       </div>
@@ -2137,6 +2179,7 @@ function drawPath(){
 }
 window.addEventListener("resize",debounce(()=>{const w=$(".path-wrap");if(w)drawAdventureTrail(w)},120));
 function openFolderPreview(opts){
+  if(opts&&opts.folderObj&&opts.folderObj.id)setLastPath(opts.folderObj.id,opts.initialPack||"");
   if(window.innerWidth>=760){
     FOLDER_VIEW=Object.assign({},opts);
     if(ROUTE!=="path"&&ROUTE!=="folders"){
@@ -2223,7 +2266,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     const assignBtn=$("#fp-assign",container);if(assignBtn&&f&&activePackObj)assignBtn.onclick=()=>openPackAssignDialog(f,activePackObj,draw);
     const addBtn=$("#fp-add",container);if(addBtn)addBtn.onclick=()=>{const tf=ensureF();if(!tf)return;WF="f:"+tf.id;openForm(null,draw,"",activePackObj?activePackObj.name:"")};
     const openBtn=$("#fp-open",container);if(openBtn)openBtn.onclick=()=>{if(!src)return;WF=src;if(sh)sh.close();go("words")};
-    $$("[data-fpk]",container).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=ppack==="all"?null:ppack;draw()});
+    $$("[data-fpk]",container).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=ppack==="all"?null:ppack;if(f)setLastPath(f.id,ppack==="all"?"":ppack);draw()});
     const pnew=$("#fp-pnew",container);if(pnew&&f)pnew.onclick=()=>packDialog(f,null,np=>{if(np){ppack=np.name;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=np.name}draw()});
     const qi=$("#fp-q",container);if(qi)qi.oninput=debounce(e=>{pq=e.target.value;drawList()},80);
     drawList();
