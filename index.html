@@ -1458,9 +1458,67 @@ function norm(s){
     if(!s.folders.some(f=>f.id===w.folderId))w.folderId=s.folders[0].id;
   });
   Object.keys(derivedAct).forEach(d=>{if(!s.act[d])s.act[d]=derivedAct[d]});
+  if(!s._del||typeof s._del!=="object")s._del={};
   return s;
 }
-function save(fromCloud){if(typeof invalidateWordIdx==="function")invalidateWordIdx();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}if(!fromCloud&&window.KiteCloud&&window.KiteCloud.schedulePush)window.KiteCloud.schedulePush()}
+const _SYNC_COLS=["folders","words","sents","clouds","essays"];
+const _prevSnaps={};
+function _itemSig(x){
+  if(!x||typeof x!=="object")return "";
+  const u=x.updatedAt;
+  x.updatedAt=0;
+  const s=JSON.stringify(x);
+  if(u!==undefined)x.updatedAt=u;else delete x.updatedAt;
+  return s;
+}
+function _snapSyncState(st,stampChanges){
+  const now=Date.now();
+  if(!st._del||typeof st._del!=="object")st._del={};
+  const cutoff=now-30*864e5;
+  Object.keys(st._del).forEach(k=>{if((st._del[k]||0)<cutoff)delete st._del[k]});
+  let metaChanged=false;
+  for(const col of _SYNC_COLS){
+    const arr=Array.isArray(st[col])?st[col]:[];
+    const prev=_prevSnaps[col];
+    const nextMap=new Map();
+    for(const item of arr){
+      if(!item||!item.id)continue;
+      const sig=_itemSig(item);
+      if(stampChanges&&prev){
+        const oldSig=prev.get(item.id);
+        if(oldSig===undefined||oldSig!==sig){
+          item.updatedAt=now;
+          if(col==="folders")metaChanged=true;
+        }
+      }
+      delete st._del[item.id];
+      nextMap.set(item.id,sig);
+    }
+    if(stampChanges&&prev){
+      for(const oldId of prev.keys()){
+        if(!nextMap.has(oldId)){
+          st._del[oldId]=now;
+          if(col==="folders")metaChanged=true;
+        }
+      }
+    }
+    _prevSnaps[col]=nextMap;
+  }
+  if(stampChanges){
+    const mSig=JSON.stringify([st.gtopics||[],st.tenses||[],st.settings||{},st.act||{},st.stats||{}]);
+    if(_prevSnaps._meta&&_prevSnaps._meta!==mSig)metaChanged=true;
+    _prevSnaps._meta=mSig;
+    if(metaChanged)st._metaAt=now;
+  }else{
+    _prevSnaps._meta=JSON.stringify([st.gtopics||[],st.tenses||[],st.settings||{},st.act||{},st.stats||{}]);
+  }
+}
+function save(fromCloud){
+  _snapSyncState(S,!fromCloud);
+  if(typeof invalidateWordIdx==="function")invalidateWordIdx();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}
+  if(!fromCloud&&window.KiteCloud&&window.KiteCloud.schedulePush)window.KiteCloud.schedulePush();
+}
 function seed(){
   const F=[["f1","Genel","#007aff","book"],["f2","Seyahat","#00b8d9","globe"],["f3","İş Hayatı","#ff9500","briefcase"],["f4","Duygular","#ff2d55","heart"]].map(([id,name,color,icon])=>({id,name,color,icon}));
   const V=b=>({v2:b+"ed",v3:b+"ed",ing:b+"ing"});
@@ -4842,7 +4900,7 @@ function renderSyncCard(){
     const init=esc((u.displayName||u.email||"K").trim()[0].toUpperCase());
     const pillCls=kc.status==="syncing"?"busy":(kc.status==="error"?"err":"ok");
     const pillTxt=kc.status==="syncing"?"Eşitleniyor…":(kc.status==="error"?"Hata":(kc.status==="offline"?"Çevrimdışı":"Eşitlendi"));
-    const last=kc.lastSync?`Son eşitleme: ${new Date(kc.lastSync).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}`:"Gerçek zamanlı bulut eşitlemesi açık";
+    const last=kc.lastSync?`Son eşitleme: ${new Date(kc.lastSync).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}${kc.cloudWords!=null?` · Bulutta ${kc.cloudWords} kelime`:""}`:"Gerçek zamanlı bulut eşitlemesi açık";
     return `<section class="sync-card on">
       <div class="sync-top">
         <div class="sync-av">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="${esc(u.displayName||"")}" referrerpolicy="no-referrer">`:init}</div>
@@ -5769,7 +5827,7 @@ applyTheme();initTabs();navigate(ROUTE);save(true);
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut as fbSignOut, onAuthStateChanged, setPersistence, browserLocalPersistence, indexedDBLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { initializeFirestore, getFirestore, persistentLocalCache, persistentSingleTabManager, doc, collection, getDoc, getDocs, getDocsFromServer, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { initializeFirestore, getFirestore, memoryLocalCache, doc, collection, getDoc, getDocs, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBgzbMCvDGLKeSZOs3F2qHoqYLpPCkUfHI",
@@ -5802,7 +5860,7 @@ let db;
 try {
   db = initializeFirestore(app, {
     experimentalAutoDetectLongPolling: true,
-    localCache: persistentLocalCache({ tabManager: persistentSingleTabManager({ forceOwnership: true }) })
+    localCache: memoryLocalCache()
   }, firebaseConfig.firestoreDatabaseId);
 } catch (e) {
   db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -5814,12 +5872,14 @@ const persistenceReady = setPersistence(auth, browserLocalPersistence)
 let unsubBuckets = null;
 let pushTimer = null;
 let initWatchdog = null;
-let lastHash = {};
+let lastServerHash = {};
 let isInitialSync = false;
 let initialDone = false;
 let syncInFlight = false;
+const utf8Enc = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+const utf8Len = (str) => utf8Enc ? utf8Enc.encode(str).length : str.length * 2;
 
-function withTimeout(promise, ms = 9000) {
+function withTimeout(promise, ms = 10000) {
   let tid;
   const timeout = new Promise((_, rej) => {
     tid = setTimeout(() => rej(new Error("sync-timeout")), ms);
@@ -5846,23 +5906,22 @@ function handleFirestoreError(error, operationType, path) {
     path,
     authInfo: {
       userId: u ? u.uid : null,
-      email: u ? u.email : null,
-      emailVerified: u ? u.emailVerified : null,
-      isAnonymous: u ? u.isAnonymous : null,
-      tenantId: u ? u.tenantId : null,
-      providerInfo: u && u.providerData ? u.providerData.map(p => ({ providerId: p.providerId, email: p.email })) : []
+      email: u ? u.email : null
     }
   };
-  console.error("Firestore Error: ", JSON.stringify(errInfo));
+  console.error("Firestore Error:", JSON.stringify(errInfo));
   if (!navigator.onLine || msg.includes("the client is offline")) {
     KC.status = "offline";
     KC.errorMsg = "Çevrimdışı — bağlantı gelince eşitlenecek.";
   } else if (msg === "sync-timeout") {
     KC.status = "error";
     KC.errorMsg = "Bağlantı zaman aşımına uğradı. Tekrar dene.";
+  } else if (msg.includes("800KB")) {
+    KC.status = "error";
+    KC.errorMsg = "Veri boyutu bulut limitini aşıyor (görseller küçültülüyor).";
   } else {
     KC.status = "error";
-    KC.errorMsg = "Bulut senkronizasyonu bağlantı hatası aldı.";
+    KC.errorMsg = "Bulut eşitleme hatası: " + msg.slice(0, 90);
   }
   notifyUI();
   throw new Error(JSON.stringify(errInfo));
@@ -5881,7 +5940,9 @@ function extractBucket(S, id) {
         tenses: S.tenses || [],
         act: S.act || {},
         settings: S.settings || {},
-        stats: S.stats || { c: 0, w: 0 }
+        stats: S.stats || { c: 0, w: 0 },
+        _del: S._del || {},
+        _metaAt: S._metaAt || 0
       },
       count: (S.folders || []).length
     };
@@ -5892,14 +5953,41 @@ function extractBucket(S, id) {
 
 function serializeBucket(id, data) {
   let payload = JSON.stringify(data);
-  if (payload.length > 760000 && id === "words" && Array.isArray(data)) {
-    payload = JSON.stringify(data.map(w => {
+  if (utf8Len(payload) > 740000 && id === "words" && Array.isArray(data)) {
+    const noImg = data.map(w => {
       if (!w || !w.imgData) return w;
       const copy = Object.assign({}, w);
       delete copy.imgData;
       return copy;
-    }));
-  } else if (payload.length > 760000 && id === "meta" && data && Array.isArray(data.folders)) {
+    });
+    payload = JSON.stringify(noImg);
+    if (utf8Len(payload) > 740000) {
+      const compact = noImg.map(w => {
+        if (!w) return w;
+        const c = { id: w.id, en: w.en, trs: w.trs, folderId: w.folderId };
+        if (w.pos) c.pos = w.pos;
+        if (w.pack) c.pack = w.pack;
+        if (w.parentId) c.parentId = w.parentId;
+        if (w.exs && w.exs.length) c.exs = w.exs;
+        if (w.syn && w.syn.length) c.syn = w.syn;
+        if (w.ant && w.ant.length) c.ant = w.ant;
+        if (w.pro) c.pro = w.pro;
+        if (w.defEn) c.defEn = w.defEn;
+        if (w.defTr) c.defTr = w.defTr;
+        if (w.vf && (w.vf.v2 || w.vf.v3 || w.vf.ing)) c.vf = w.vf;
+        if (w.star) c.star = true;
+        if (w.lv) c.lv = w.lv;
+        if (w.ok) c.ok = w.ok;
+        if (w.ko) c.ko = w.ko;
+        if (w.at) c.at = w.at;
+        if (w.due) c.due = w.due;
+        if (w.created) c.created = w.created;
+        if (w.updatedAt) c.updatedAt = w.updatedAt;
+        return c;
+      });
+      payload = JSON.stringify(compact);
+    }
+  } else if (utf8Len(payload) > 740000 && id === "meta" && data && Array.isArray(data.folders)) {
     const cleanFolders = data.folders.map(f => {
       const cf = Object.assign({}, f);
       delete cf.imgData;
@@ -5908,20 +5996,125 @@ function serializeBucket(id, data) {
     });
     payload = JSON.stringify(Object.assign({}, data, { folders: cleanFolders }));
   }
-  if (payload.length > 800000) {
-    throw new Error("Bucket payload exceeds 800KB limit: " + id);
+  if (utf8Len(payload) > 795000) {
+    throw new Error("Bucket payload exceeds 800KB UTF-8 limit: " + id);
   }
   return payload;
 }
 
-function mergeById(cloudArr, localArr) {
+function itemTime(x) {
+  if (!x || typeof x !== "object") return 0;
+  return Math.max(Number(x.updatedAt) || 0, Number(x.updated) || 0, Number(x.at) || 0, Number(x.created) || 0);
+}
+
+function mergePacks(cPacks, lPacks) {
   const map = new Map();
-  (Array.isArray(cloudArr) ? cloudArr : []).forEach(x => { if (x && x.id) map.set(x.id, x); });
-  (Array.isArray(localArr) ? localArr : []).forEach(x => {
-    if (!x || !x.id) return;
-    if (!map.has(x.id)) map.set(x.id, x);
+  (Array.isArray(cPacks) ? cPacks : []).forEach(p => { if (p && p.name) map.set(p.name, p); });
+  (Array.isArray(lPacks) ? lPacks : []).forEach(p => {
+    if (!p || !p.name) return;
+    const prev = map.get(p.name);
+    if (!prev) map.set(p.name, p);
+    else map.set(p.name, Object.assign({}, prev, p));
   });
   return Array.from(map.values());
+}
+
+function mergeTwoItems(c, l, kind) {
+  const ct = itemTime(c), lt = itemTime(l);
+  const localWins = lt > ct;
+  if (kind === "words") {
+    const base = Object.assign({}, localWins ? l : c);
+    const cRev = (Number(c.ok) || 0) + (Number(c.ko) || 0);
+    const lRev = (Number(l.ok) || 0) + (Number(l.ko) || 0);
+    base.ok = Math.max(Number(c.ok) || 0, Number(l.ok) || 0);
+    base.ko = Math.max(Number(c.ko) || 0, Number(l.ko) || 0);
+    const cAt = Number(c.at) || 0, lAt = Number(l.at) || 0;
+    base.at = Math.max(cAt, lAt);
+    if (lAt > cAt || (lAt === cAt && lRev >= cRev)) {
+      base.lv = Number(l.lv) || 0;
+      base.due = Number(l.due) || 0;
+    } else {
+      base.lv = Number(c.lv) || 0;
+      base.due = Number(c.due) || 0;
+    }
+    if (!base.imgData && (c.imgData || l.imgData)) base.imgData = localWins ? (l.imgData || c.imgData) : (c.imgData || l.imgData);
+    base.updatedAt = Math.max(Number(c.updatedAt) || 0, Number(l.updatedAt) || 0);
+    return base;
+  }
+  if (kind === "folders") {
+    const base = Object.assign({}, localWins ? l : c);
+    base.packs = mergePacks(localWins ? c.packs : l.packs, localWins ? l.packs : c.packs);
+    if (!base.imgData && (c.imgData || l.imgData)) base.imgData = localWins ? (l.imgData || c.imgData) : (c.imgData || l.imgData);
+    base.updatedAt = Math.max(Number(c.updatedAt) || 0, Number(l.updatedAt) || 0);
+    return base;
+  }
+  if (kind === "essays") {
+    const base = Object.assign({}, localWins ? l : c);
+    const vMap = new Map();
+    (Array.isArray(c.versions) ? c.versions : []).forEach(v => { if (v && v.id) vMap.set(v.id, v); });
+    (Array.isArray(l.versions) ? l.versions : []).forEach(v => { if (v && v.id) vMap.set(v.id, v); });
+    base.versions = Array.from(vMap.values()).sort((a, b) => (a.at || 0) - (b.at || 0));
+    base.updatedAt = Math.max(Number(c.updatedAt) || 0, Number(l.updatedAt) || 0);
+    return base;
+  }
+  return Object.assign({}, localWins ? l : c);
+}
+
+function smartMergeCollection(cloudArr, localArr, delMap, kind) {
+  const cMap = new Map();
+  const lMap = new Map();
+  (Array.isArray(cloudArr) ? cloudArr : []).forEach(x => { if (x && x.id) cMap.set(x.id, x); });
+  (Array.isArray(localArr) ? localArr : []).forEach(x => { if (x && x.id) lMap.set(x.id, x); });
+  const ids = new Set([...cMap.keys(), ...lMap.keys()]);
+  const out = [];
+  for (const id of ids) {
+    const c = cMap.get(id);
+    const l = lMap.get(id);
+    const delAt = Number(delMap && delMap[id]) || 0;
+    const maxT = Math.max(itemTime(c), itemTime(l));
+    if (delAt && delAt > maxT) continue;
+    if (c && l) out.push(mergeTwoItems(c, l, kind));
+    else out.push(c || l);
+  }
+  return out;
+}
+
+function smartMergeState(cloudDocs, localS) {
+  const next = Object.assign({}, localS);
+  const localSeeded = !!localS.seeded && (localS.words || []).length <= 30 && Object.keys(localS.act || {}).length === 0;
+  const delMap = Object.assign({}, localS._del || {});
+  if (cloudDocs.meta && cloudDocs.meta._del && typeof cloudDocs.meta._del === "object") {
+    Object.entries(cloudDocs.meta._del).forEach(([k, v]) => {
+      delMap[k] = Math.max(Number(delMap[k]) || 0, Number(v) || 0);
+    });
+  }
+  next._del = delMap;
+
+  if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
+    const m = cloudDocs.meta;
+    next.folders = localSeeded ? (m.folders || next.folders) : smartMergeCollection(m.folders, localS.folders, delMap, "folders");
+    if (!next.folders || !next.folders.length) next.folders = m.folders && m.folders.length ? m.folders : localS.folders;
+    next.gtopics = localSeeded ? (m.gtopics || next.gtopics) : smartMergeCollection(m.gtopics, localS.gtopics, delMap, "gtopics");
+    next.tenses = Array.isArray(m.tenses) && m.tenses.length ? m.tenses : next.tenses;
+    const act = Object.assign({}, localS.act || {});
+    Object.entries(m.act || {}).forEach(([k, v]) => { act[k] = Math.max(Number(act[k]) || 0, Number(v) || 0); });
+    next.act = act;
+    const cloudMetaNewer = (Number(m._metaAt) || 0) >= (Number(localS._metaAt) || 0);
+    next.settings = cloudMetaNewer
+      ? Object.assign({}, localS.settings || {}, m.settings || {})
+      : Object.assign({}, m.settings || {}, localS.settings || {});
+    next._metaAt = Math.max(Number(m._metaAt) || 0, Number(localS._metaAt) || 0);
+    next.stats = {
+      c: Math.max(Number(localS.stats && localS.stats.c) || 0, Number(m.stats && m.stats.c) || 0),
+      w: Math.max(Number(localS.stats && localS.stats.w) || 0, Number(m.stats && m.stats.w) || 0)
+    };
+  }
+  if (cloudDocs.words) next.words = localSeeded ? cloudDocs.words : smartMergeCollection(cloudDocs.words, localS.words, delMap, "words");
+  if (cloudDocs.sents) next.sents = localSeeded ? cloudDocs.sents : smartMergeCollection(cloudDocs.sents, localS.sents, delMap, "sents");
+  if (cloudDocs.clouds) next.clouds = localSeeded ? cloudDocs.clouds : smartMergeCollection(cloudDocs.clouds, localS.clouds, delMap, "clouds");
+  if (cloudDocs.essays) next.essays = localSeeded ? cloudDocs.essays : smartMergeCollection(cloudDocs.essays, localS.essays, delMap, "essays");
+  delete next.seeded;
+  return next;
 }
 
 async function upsertUserProfile(user) {
@@ -5930,75 +6123,49 @@ async function upsertUserProfile(user) {
   const now = Date.now();
   let createdAt = now;
   try {
-    const snap = await getDoc(ref);
+    const snap = await withTimeout(getDoc(ref), 6000);
     if (snap.exists() && typeof snap.data().createdAt === "number") {
       createdAt = snap.data().createdAt;
     }
   } catch (err) {
-    if (String(err && err.message || "").includes("the client is offline")) {
-      KC.status = "offline";
-      notifyUI();
-      return;
-    }
-    handleFirestoreError(err, OperationType.GET, path);
+    return;
   }
   const email = String(user.email || "").trim().slice(0, 320);
   if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$/.test(email)) return;
   const photo = String(user.photoURL || "").trim().slice(0, 2048);
   const safePhoto = /^https?:\/\//.test(photo) ? photo : "";
-  const profile = {
-    uid: user.uid,
-    displayName: String(user.displayName || "Kite Kullanıcısı").trim().slice(0, 120),
-    email,
-    photoURL: safePhoto,
-    createdAt,
-    updatedAt: now
-  };
   try {
-    await setDoc(ref, profile);
-  } catch (err) {
-    handleFirestoreError(err, OperationType.WRITE, path);
-  }
+    await withTimeout(setDoc(ref, {
+      uid: user.uid,
+      displayName: String(user.displayName || "Kite Kullanıcısı").trim().slice(0, 120),
+      email,
+      photoURL: safePhoto,
+      createdAt,
+      updatedAt: now
+    }), 6000);
+  } catch (err) {}
 }
 
-function mergeSnapshotDocs(snapshot, forceApplyRemote = false) {
+function applySnapshotAndMerge(snapshot) {
   const localS = window._kiteBridge.getState();
   const cloudDocs = {};
-  let remoteChanged = false;
   snapshot.forEach(d => {
     const data = d.data();
     if (data && typeof data.payload === "string" && BUCKETS.includes(d.id)) {
-      if (forceApplyRemote || lastHash[d.id] !== data.payload) {
-        if (data.deviceId !== DEVICE_ID || !initialDone) remoteChanged = true;
-      }
-      try { cloudDocs[d.id] = JSON.parse(data.payload); lastHash[d.id] = data.payload; } catch (e) {}
+      lastServerHash[d.id] = data.payload;
+      try { cloudDocs[d.id] = JSON.parse(data.payload); } catch (e) {}
     }
   });
-  if (Object.keys(cloudDocs).length === 0) return { empty: true, applied: false };
-  if (!remoteChanged && initialDone) return { empty: false, applied: false };
-  const next = Object.assign({}, localS);
-  const localSeeded = !!localS.seeded && (localS.words || []).length <= 30 && Object.keys(localS.act || {}).length === 0;
-  if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
-    const m = cloudDocs.meta;
-    next.folders = localSeeded ? (m.folders || next.folders) : mergeById(m.folders, localS.folders);
-    next.gtopics = localSeeded ? (m.gtopics || next.gtopics) : mergeById(m.gtopics, localS.gtopics);
-    next.tenses = Array.isArray(m.tenses) && m.tenses.length ? m.tenses : next.tenses;
-    const act = Object.assign({}, localS.act || {});
-    Object.entries(m.act || {}).forEach(([k, v]) => { act[k] = Math.max(Number(act[k]) || 0, Number(v) || 0); });
-    next.act = act;
-    next.settings = Object.assign({}, localS.settings || {}, m.settings || {});
-    next.stats = {
-      c: Math.max(Number(localS.stats && localS.stats.c) || 0, Number(m.stats && m.stats.c) || 0),
-      w: Math.max(Number(localS.stats && localS.stats.w) || 0, Number(m.stats && m.stats.w) || 0)
-    };
+  if (Array.isArray(cloudDocs.words)) KC.cloudWords = cloudDocs.words.length;
+  if (Object.keys(cloudDocs).length === 0) return { empty: true, changed: false };
+  const beforeSig = JSON.stringify([localS.folders, localS.words, localS.sents, localS.clouds, localS.essays, localS.act, localS.stats]);
+  const merged = smartMergeState(cloudDocs, localS);
+  const afterSig = JSON.stringify([merged.folders, merged.words, merged.sents, merged.clouds, merged.essays, merged.act, merged.stats]);
+  if (beforeSig !== afterSig) {
+    window._kiteBridge.applyCloudState(merged);
+    return { empty: false, changed: true };
   }
-  if (cloudDocs.words) next.words = localSeeded ? cloudDocs.words : mergeById(cloudDocs.words, localS.words);
-  if (cloudDocs.sents) next.sents = localSeeded ? cloudDocs.sents : mergeById(cloudDocs.sents, localS.sents);
-  if (cloudDocs.clouds) next.clouds = localSeeded ? cloudDocs.clouds : mergeById(cloudDocs.clouds, localS.clouds);
-  if (cloudDocs.essays) next.essays = localSeeded ? cloudDocs.essays : mergeById(cloudDocs.essays, localS.essays);
-  delete next.seeded;
-  window._kiteBridge.applyCloudState(next);
-  return { empty: false, applied: true };
+  return { empty: false, changed: false };
 }
 
 async function pushBuckets(forceAll = false, silent = false) {
@@ -6009,11 +6176,12 @@ async function pushBuckets(forceAll = false, silent = false) {
   for (const id of BUCKETS) {
     const { data, count } = extractBucket(S, id);
     const payload = serializeBucket(id, data);
-    if (forceAll || lastHash[id] !== payload) {
+    if (forceAll || lastServerHash[id] !== payload) {
       toWrite.push({ id, payload, count: Math.min(50000, Math.max(0, Number(count) || 0)) });
     }
   }
   if (!toWrite.length) {
+    KC.cloudWords = (S.words || []).length;
     KC.status = "synced";
     KC.lastSync = Date.now();
     KC.errorMsg = "";
@@ -6037,11 +6205,12 @@ async function pushBuckets(forceAll = false, silent = false) {
         deviceId: DEVICE_ID,
         updatedAt: now
       });
-      lastHash[b.id] = b.payload;
+      lastServerHash[b.id] = b.payload;
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, path);
     }
   })), 10000);
+  KC.cloudWords = (S.words || []).length;
   KC.status = "synced";
   KC.lastSync = Date.now();
   KC.errorMsg = "";
@@ -6068,7 +6237,7 @@ function startCloudSync(user) {
     initialDone = true;
     clearTimeout(initWatchdog);
     try {
-      const res = mergeSnapshotDocs(snapshot, true);
+      const res = applySnapshotAndMerge(snapshot);
       isInitialSync = false;
       if (res.empty) {
         await pushBuckets(true, true);
@@ -6089,12 +6258,13 @@ function startCloudSync(user) {
   initWatchdog = setTimeout(async () => {
     if (initialDone || !auth.currentUser) return;
     try {
-      const snap = await withTimeout(getDocs(colRef), 7000);
+      const snap = await withTimeout(getDocs(colRef), 8000);
       await finishInitial(snap);
     } catch (err) {
       isInitialSync = false;
       initialDone = true;
-      KC.status = navigator.onLine ? "synced" : "offline";
+      KC.status = navigator.onLine ? "error" : "offline";
+      KC.errorMsg = navigator.onLine ? "İlk eşitleme zaman aşımına uğradı. 'Şimdi Eşitle'ye dokun." : "Çevrimdışı";
       notifyUI();
     }
   }, 5000);
@@ -6107,37 +6277,24 @@ function startCloudSync(user) {
         await finishInitial(snapshot);
         return;
       }
-
-      let changed = false;
-      const cur = Object.assign({}, window._kiteBridge.getState());
+      let hasRemoteDiff = false;
       snapshot.docChanges().forEach((chg) => {
         if (chg.type !== "added" && chg.type !== "modified") return;
         const id = chg.doc.id;
         const d = chg.doc.data();
         if (!BUCKETS.includes(id) || !d || typeof d.payload !== "string") return;
-        if (d.deviceId === DEVICE_ID) return;
-        if (lastHash[id] === d.payload) return;
-        try {
-          const parsed = JSON.parse(d.payload);
-          if (id === "meta" && parsed && typeof parsed === "object") {
-            if (Array.isArray(parsed.folders) && parsed.folders.length) cur.folders = parsed.folders;
-            if (Array.isArray(parsed.gtopics)) cur.gtopics = parsed.gtopics;
-            if (Array.isArray(parsed.tenses) && parsed.tenses.length) cur.tenses = parsed.tenses;
-            if (parsed.act && typeof parsed.act === "object") cur.act = parsed.act;
-            if (parsed.settings && typeof parsed.settings === "object") cur.settings = Object.assign({}, cur.settings, parsed.settings);
-            if (parsed.stats && typeof parsed.stats === "object") cur.stats = parsed.stats;
-          } else if (Array.isArray(parsed)) {
-            cur[id] = parsed;
-          }
-          lastHash[id] = d.payload;
-          changed = true;
-        } catch (e) {}
+        if (d.deviceId === DEVICE_ID) { lastServerHash[id] = d.payload; return; }
+        if (lastServerHash[id] !== d.payload) hasRemoteDiff = true;
       });
-      if (changed) {
-        window._kiteBridge.applyCloudState(cur);
+      if (hasRemoteDiff) {
+        const res = applySnapshotAndMerge(snapshot);
         KC.status = "synced";
         KC.lastSync = Date.now();
+        KC.errorMsg = "";
         notifyUI();
+        if (res.changed) {
+          pushBuckets(false, true).catch(() => {});
+        }
       }
     },
     (err) => {
@@ -6153,8 +6310,10 @@ const KC = {
   user: hintUser,
   status: hintUser ? "syncing" : "idle",
   lastSync: 0,
+  cloudWords: null,
   errorMsg: "",
   needsBrowserOpen: false,
+  _testMerge: smartMergeState,
   async signIn() {
     KC.errorMsg = "";
     KC.needsBrowserOpen = false;
@@ -6188,7 +6347,7 @@ const KC = {
     if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
     clearTimeout(pushTimer);
     clearTimeout(initWatchdog);
-    lastHash = {};
+    lastServerHash = {};
     isInitialSync = false;
     initialDone = false;
     writeAuthHint(null);
@@ -6196,6 +6355,7 @@ const KC = {
     KC.user = null;
     KC.status = "idle";
     KC.lastSync = 0;
+    KC.cloudWords = null;
     KC.errorMsg = "";
     notifyUI();
     if (window._kiteBridge) window._kiteBridge.toast("Çıkış yapıldı. Yerel verilerin güvende.");
@@ -6235,14 +6395,16 @@ const KC = {
     }
     try {
       const colRef = collection(db, "users", user.uid, "buckets");
-      const snap = await withTimeout(getDocsFromServer(colRef).catch(() => getDocs(colRef)), 8000);
-      const res = mergeSnapshotDocs(snap, true);
+      const snap = await withTimeout(getDocs(colRef), 9000);
+      const res = applySnapshotAndMerge(snap);
       await pushBuckets(res.empty, true);
+      const totalW = (window._kiteBridge.getState().words || []).length;
+      KC.cloudWords = totalW;
       KC.status = "synced";
       KC.lastSync = Date.now();
       KC.errorMsg = "";
       notifyUI();
-      if (!quiet && window._kiteBridge) window._kiteBridge.toast("Bulutla eşitlendi ☁️");
+      if (!quiet && window._kiteBridge) window._kiteBridge.toast(`Bulutla eşitlendi · ${totalW} kelime ☁️`);
     } catch (err) {
       try { handleFirestoreError(err, OperationType.GET, `users/${user.uid}/buckets`); } catch (_) {}
       if (!quiet && window._kiteBridge) window._kiteBridge.toast(KC.errorMsg || "Eşitleme zaman aşımına uğradı");
@@ -6276,13 +6438,15 @@ persistenceReady.finally(() => {
   onAuthStateChanged(auth, (user) => {
     if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
     clearTimeout(pushTimer);
-    lastHash = {};
+    clearTimeout(initWatchdog);
+    lastServerHash = {};
     const uObj = user ? { uid: user.uid, displayName: user.displayName || "", email: user.email || "", photoURL: user.photoURL || "" } : null;
     KC.user = uObj;
     writeAuthHint(uObj);
     if (!user) {
       KC.status = "idle";
       KC.lastSync = 0;
+      KC.cloudWords = null;
       notifyUI();
       return;
     }
