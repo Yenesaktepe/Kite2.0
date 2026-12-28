@@ -190,11 +190,8 @@ h1,h2,h3,h4,p{margin:0}
 @media(min-width:960px){
   body{padding-left:248px}
   #bottom-bar{display:contents;max-width:none}
-  #tabbar{display:flex;position:fixed;top:0;left:0;right:auto;bottom:0;z-index:20;width:248px;height:auto;border-radius:0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;padding:24px 14px 86px;background:var(--glass);border:0;border-right:.5px solid var(--line2);box-shadow:none}
-  .brand{display:flex;align-items:center;gap:10px;order:-2;padding:2px 8px 18px;font-weight:800;font-size:19px;letter-spacing:-.03em}
-  .brand i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:0 6px 14px -5px rgba(10,132,255,.55);transition:transform .2s,box-shadow .25s}
-  .brand i img{width:100%;height:100%;object-fit:cover;display:block}
-  .brand small{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--mode-acc,var(--acc)) 14%,transparent);color:var(--mode-acc,var(--acc))}
+  #tabbar{display:flex;position:fixed;top:0;left:0;right:auto;bottom:0;z-index:20;width:248px;height:auto;border-radius:0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;padding:18px 14px 86px;background:var(--glass);border:0;border-right:.5px solid var(--line2);box-shadow:none}
+  .brand{display:none!important}
   .sb-nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
   .tb{width:auto;height:auto;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;flex:none;gap:11px;font-size:14.5px;font-weight:600;padding:10px 12px;color:var(--sub);border-radius:11px}
   .tb .i{width:21px;height:21px}
@@ -202,7 +199,8 @@ h1,h2,h3,h4,p{margin:0}
   .tb:hover{background:var(--chip);color:var(--text)}
   .tb.on{background:var(--card);color:var(--text);box-shadow:var(--sh);font-weight:700}
   .tb.on .i{color:var(--mode-acc,var(--acc))}
-  .tb-add{order:-1;width:auto;height:44px;margin:0 0 14px;border-radius:12px;gap:8px;display:flex;justify-content:center;align-items:center;background:linear-gradient(150deg,color-mix(in srgb,var(--mode-acc,var(--acc)) 78%,#fff),var(--mode-acc,var(--acc)));color:#fff;box-shadow:0 8px 18px -8px var(--mode-acc,var(--acc));font-weight:700;font-size:14.5px;transition:transform .18s,background .25s,box-shadow .25s}
+  .tb-add{order:-1;width:auto;height:36px;margin:0 0 10px;padding:0 12px;border-radius:10px;gap:6px;display:flex;justify-content:center;align-items:center;background:linear-gradient(150deg,color-mix(in srgb,var(--mode-acc,var(--acc)) 78%,#fff),var(--mode-acc,var(--acc)));color:#fff;box-shadow:0 6px 14px -6px var(--mode-acc,var(--acc));font-weight:700;font-size:13px;transition:transform .18s,background .25s,box-shadow .25s}
+  .tb-add .i{width:16px;height:16px}
   .tb-add:active{transform:scale(.96)}
   .tb-add span{display:inline}
   #mode-dock{position:fixed;left:14px;bottom:16px;z-index:25;width:220px;height:auto;border-radius:999px;justify-content:space-between;padding:6px 8px;gap:6px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
@@ -3598,104 +3596,121 @@ function runExam(el,sh,words){
   });
   let i=0,good=0;const wrong=[];
   const LABELS={qz_en:"Çoktan Seçmeli · EN → TR",qz_tr:"Çoktan Seçmeli · TR → EN",wr:"Yazma · TR → EN",ls:"Dinleme",tf:"Doğru / Yanlış",clz:"Boşluk Doldur"};
+  const mask=(en,h)=>en.split("").map((c,k)=>c===" "?`<i class="sp"></i>`:k<h?`<b>${esc(c)}</b>`:"<i></i>").join("");
   const normA=s=>String(s||"").trim().toLowerCase().replace(/\s+/g," ");
   const next=()=>{i++;draw()};
   const draw=()=>{
     if(i>=plan.length)return showResult(el,sh,{good,total:plan.length,wrong,again:ws=>runExam(el,sh,ws||shuffle(words)),label:"karma soru"});
     const {w,type,ex}=plan[i];
     let locked=false;
-    const skipBtn=`<button type="button" class="linkbtn" id="ex-skip" style="margin:6px auto 0;display:flex">Soruyu atla ${ico("chev",14)}</button>`;
+    const skipRow=`<div class="q-skip-row" id="ex-skip-w"><button type="button" class="linkbtn" id="ex-skip">Soruyu atla ${ico("chev",14)}</button></div>`;
     const showFb=(ok,msg)=>{
+      const sw=$("#ex-skip-w",el);if(sw)sw.style.display="none";
+      if(!ok){const h2=$(".q-card h2",el);if(h2)h2.setAttribute("data-word",w.id)}
       const fb=$("#ex-fb",el);
       if(!fb)return;
-      fb.className="fb "+(ok?"ok":"bad");
-      fb.innerHTML=`<span>${msg}</span>${!ok?`<div style="display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap">${fbWordBtn(w)}${fbStarBtn(w)}</div>`:""}`;
-      const nb=$("#ex-nx",el);if(nb)nb.style.display="";
-      const sk=$("#ex-skip",el);if(sk)sk.style.display="none";
+      fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><div><b>${esc(msg)}</b>${fbWordBtn(w)}</div>${fbStarBtn(w)}<button type="button" class="btn mode" id="ex-nx">Devam ${ico("chev",16)}</button></div>`;
+      const nb=$("#ex-nx",el);if(nb)nb.onclick=next;
+      if(ok)setTimeout(()=>{if(!sh.closed&&i<plan.length&&plan[i].w===w&&el.contains($("#ex-nx",el)||document.body))next()},1100);
     };
     if(type==="qz_en"||type==="qz_tr"||type==="ls"||type==="clz"){
       const enToTr=type==="qz_en";
-      const opts=shuffle([w,...shuffle(S.words.filter(x=>x.id!==w.id)).slice(0,3)]);
+      const opts=shuffle([w,...distractors(w,3,enToTr?(x=>x.trs.join(", ").toLowerCase()):(x=>x.en.toLowerCase()))]);
       const blanked=type==="clz"&&ex?esc(ex.text).replace(new RegExp("\\b"+w.en.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","ig"),'<span style="display:inline-block;min-width:68px;border-bottom:2.5px solid var(--c-exam);margin:0 3px">&nbsp;</span>'):"";
       el.innerHTML=`<div class="sess">${prog(i,plan.length)}
-        <div style="text-align:center"><span class="exm-tp">${ico("trophy",13)} ${LABELS[type]}</span></div>
-        <div class="qcard">
-          ${type==="ls"?`<button type="button" class="ib round acc" id="ex-play" style="width:62px;height:62px;margin:0 auto">${ico("speaker",28)}</button><p class="sub" style="margin-top:8px">Dinle ve doğru kelimeyi seç</p>`
-            :type==="clz"?`<p style="font-size:17px;font-weight:700;line-height:1.5">${blanked}</p>${ex&&ex.tr?`<p class="sub" style="margin-top:8px;font-size:13px">${esc(ex.tr)}</p>`:""}`
-            :enToTr?`<h2>${esc(w.en)}</h2><button type="button" class="ib sm" data-say="${esc(w.en)}" aria-label="Dinle" style="margin:6px auto 0">${ico("speaker",18)}</button>`
-            :`<h2>${esc(w.trs.join(", "))}</h2>`}
+        <div class="q-card">
+          <span class="exm-tp">${ico("trophy",13)} ${LABELS[type]}</span>
+          ${type==="ls"?`<p class="eyebrow">Dinle ve doğru kelimeyi seç</p><button type="button" class="playbig" id="ex-play" aria-label="Tekrar dinle">${ico("speaker",42)}</button><p class="hint">Tekrar dinlemek için dokun</p>`
+            :type==="clz"?`<p class="eyebrow">Cümledeki boşluğa hangisi gelir?</p><p style="font-size:18px;font-weight:700;line-height:1.5">${blanked}</p>${ex&&ex.tr?`<p class="sub" style="margin-top:6px;font-size:13px">${esc(ex.tr)}</p>`:""}`
+            :enToTr?`<p class="eyebrow">Bu kelimenin anlamı ne?</p><h2>${esc(w.en)}</h2><button type="button" class="ib round acc" data-say="${esc(w.en)}" aria-label="Dinle">${ico("speaker",20)}</button>`
+            :`<p class="eyebrow">İngilizcesi hangisi?</p><h2 style="font-size:clamp(24px,6vw,32px)">${esc(w.trs.join(", "))}</h2>${w.pos?`<span class="tag plain">${esc(posName(w.pos))}</span>`:""}`}
         </div>
-        <div class="choices">${opts.map((o,idx)=>`<button type="button" class="ch" data-exch="${o.id}"><span class="k">${idx+1}</span><span>${esc(enToTr?o.trs.join(", "):o.en)}</span></button>`).join("")}</div>
+        <div class="q-opts">${opts.map((o,idx)=>`<button type="button" class="qopt" data-exch="${idx}"><span class="k">${idx+1}</span><span>${esc(enToTr?o.trs.join(", "):o.en)}</span></button>`).join("")}</div>
+        ${skipRow}
         <div id="ex-fb"></div>
-        <button type="button" class="btn mode lg block" id="ex-nx" style="display:none">Devam et ${ico("chev",16)}</button>
-        ${skipBtn}
       </div>`;
-      if(type==="ls"){setTimeout(()=>speak(w.en),120);$("#ex-play",el).onclick=()=>speak(w.en)}
-      $$("[data-exch]",el).forEach(b=>b.onclick=()=>{
-        if(locked)return;locked=true;
-        const ok=b.dataset.exch===w.id;
-        b.classList.add(ok?"ok":"bad");
-        if(!ok){const c=$(`[data-exch="${w.id}"]`,el);if(c)c.classList.add("ok");if(!wrong.includes(w))wrong.push(w)}
-        else good++;
+      if(type==="ls"){setTimeout(()=>speak(w.en),250);$("#ex-play",el).onclick=()=>speak(w.en)}
+      const pick=idx=>{
+        if(locked||idx<0||idx>=opts.length)return;
+        locked=true;
+        const ok=opts[idx]===w;
+        $$(".qopt",el).forEach((b,k)=>{b.disabled=true;if(opts[k]===w)b.classList.add("right");else if(k===idx)b.classList.add("wrong")});
+        if(!ok&&!wrong.includes(w))wrong.push(w);
+        if(ok)good++;
         grade(w,ok);
         if(type!=="ls")speak(w.en);
-        showFb(ok,ok?"Doğru!":"Yanlış cevap");
-      });
+        showFb(ok,ok?"Doğru!":"Doğrusu bu");
+      };
+      $$(".qopt",el).forEach(b=>b.onclick=()=>pick(+b.dataset.exch));
+      sh.onKey=e=>{if(/^[1-4]$/.test(e.key))pick(+e.key-1);else if(e.key==="Enter"&&locked)next();else if(e.key===" "&&type==="ls"){e.preventDefault();speak(w.en)}};
     }else if(type==="wr"){
       let hintN=0;
       el.innerHTML=`<div class="sess">${prog(i,plan.length)}
-        <div style="text-align:center"><span class="exm-tp">${ico("pen",13)} ${LABELS.wr}</span></div>
-        <div class="qcard"><h2>${esc(w.trs.join(", "))}</h2>${w.pos?`<p class="sub" style="margin-top:6px">${esc(posName(w.pos))}</p>`:""}</div>
-        <form id="ex-wf" autocomplete="off" style="display:grid;gap:10px">
-          <input id="ex-wi" class="inp lg" placeholder="İngilizce kelimeyi yaz..." autocapitalize="off" spellcheck="false">
-          <div style="display:flex;gap:8px">
-            <button type="button" class="btn ghost" id="ex-hint" style="flex:1">İpucu</button>
-            <button type="submit" class="btn mode" id="ex-chk" style="flex:2">Kontrol et</button>
-          </div>
+        <div class="q-card">
+          <span class="exm-tp">${ico("pen",13)} ${LABELS.wr}</span>
+          <p class="eyebrow">İngilizcesini yaz</p>
+          ${w.pos?`<span class="tag plain">${esc(posName(w.pos))}</span>`:""}
+          <h2 style="font-size:clamp(24px,6.5vw,34px)">${esc(w.trs.join(", "))}</h2>
+          <div class="mask" id="ex-mask">${mask(w.en,0)}</div>
+        </div>
+        <form class="wr-form" id="ex-wf" autocomplete="off">
+          <input id="ex-wi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kelimeyi yaz…" aria-label="Cevap">
+          <button type="submit" class="btn mode lg" id="ex-chk">Kontrol et</button>
         </form>
+        <div class="wr-sub" id="ex-skip-w">
+          <button type="button" class="linkbtn" id="ex-hint">${ico("bulb",16)} Harf ipucu</button>
+          <button type="button" class="linkbtn" id="ex-dont">Bilmiyorum</button>
+          <button type="button" class="linkbtn" id="ex-skip">Soruyu atla ${ico("chev",14)}</button>
+        </div>
         <div id="ex-fb"></div>
-        <button type="button" class="btn mode lg block" id="ex-nx" style="display:none">Devam et ${ico("chev",16)}</button>
-        ${skipBtn}
       </div>`;
       const inp=$("#ex-wi",el);
-      setTimeout(()=>inp.focus(),60);
-      $("#ex-hint",el).onclick=()=>{if(locked)return;hintN=Math.min(w.en.length,hintN+1);inp.value=w.en.slice(0,hintN);inp.focus()};
+      setTimeout(()=>inp.focus(),80);
+      const finish=ok=>{
+        locked=true;grade(w,ok);if(ok)good++;else if(!wrong.includes(w))wrong.push(w);speak(w.en);
+        inp.classList.add(ok?"ok":"bad");inp.readOnly=true;$("#ex-mask",el).innerHTML=mask(w.en,w.en.length);
+        $("#ex-chk",el).innerHTML=`Devam ${ico("chev",16)}`;
+        showFb(ok,ok?"Doğru!":"Doğru cevap");
+      };
+      $("#ex-hint",el).onclick=()=>{if(locked)return;hintN=Math.min(w.en.length,hintN+1);$("#ex-mask",el).innerHTML=mask(w.en,hintN);inp.focus()};
+      $("#ex-dont",el).onclick=()=>{if(!locked)finish(false)};
       $("#ex-wf",el).onsubmit=e=>{
         e.preventDefault();
         if(locked){next();return}
-        locked=true;
-        const ok=normA(inp.value)===normA(w.en);
-        if(ok)good++;else if(!wrong.includes(w))wrong.push(w);
-        grade(w,ok);speak(w.en);
-        inp.disabled=true;
-        showFb(ok,ok?"Doğru!":`Doğrusu: ${w.en}`);
+        const val=normA(inp.value);
+        if(!val){inp.focus();return}
+        finish(val===normA(w.en));
       };
+      sh.onKey=e=>{if(e.key==="Enter"&&locked)next()};
     }else{
       const isMatch=Math.random()<0.5||S.words.length<2;
       const fake=isMatch?w:shuffle(S.words.filter(x=>x.id!==w.id))[0]||w;
       const shownTr=fake.trs.join(", ");
       el.innerHTML=`<div class="sess">${prog(i,plan.length)}
-        <div style="text-align:center"><span class="exm-tp">${ico("check",13)} ${LABELS.tf}</span></div>
-        <div class="qcard"><h2>${esc(w.en)}</h2><p style="font-size:17px;font-weight:700;color:var(--sub);margin-top:10px">${esc(shownTr)}</p></div>
-        <div class="row2">
-          <button type="button" class="btn ghost lg" data-extf="0" style="border:1.5px solid var(--bad);color:var(--bad)">Yanlış</button>
-          <button type="button" class="btn ghost lg" data-extf="1" style="border:1.5px solid var(--ok);color:var(--ok)">Doğru</button>
+        <div class="q-card">
+          <span class="exm-tp">${ico("check",13)} ${LABELS.tf}</span>
+          <p class="eyebrow">Bu eşleşme doğru mu?</p>
+          <h2>${esc(w.en)}</h2>
+          <p style="font-size:18px;font-weight:700;color:var(--sub)">${esc(shownTr)}</p>
         </div>
+        <div class="q-opts" style="grid-template-columns:1fr 1fr">
+          <button type="button" class="qopt" data-extf="0" style="justify-content:center;font-weight:800;color:var(--bad)">${ico("close",18)} Yanlış</button>
+          <button type="button" class="qopt" data-extf="1" style="justify-content:center;font-weight:800;color:var(--ok)">${ico("check",18)} Doğru</button>
+        </div>
+        ${skipRow}
         <div id="ex-fb"></div>
-        <button type="button" class="btn mode lg block" id="ex-nx" style="display:none">Devam et ${ico("chev",16)}</button>
-        ${skipBtn}
       </div>`;
       $$("[data-extf]",el).forEach(b=>b.onclick=()=>{
         if(locked)return;locked=true;
         const ans=b.dataset.extf==="1",ok=ans===isMatch;
+        $$("[data-extf]",el).forEach(x=>{x.disabled=true;const isRight=(x.dataset.extf==="1")===isMatch;if(isRight)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
         if(ok)good++;else if(!wrong.includes(w))wrong.push(w);
         grade(w,ok);speak(w.en);
-        showFb(ok,ok?"Doğru!":`Doğru anlam: ${w.trs.join(", ")}`);
+        showFb(ok,ok?"Doğru!":"Doğru anlam");
       });
+      sh.onKey=e=>{if(e.key==="Enter"&&locked)next()};
     }
-    const nb=$("#ex-nx",el);if(nb)nb.onclick=next;
-    const sk=$("#ex-skip",el);if(sk)sk.onclick=()=>{if(!wrong.includes(w))wrong.push(w);next()};
-    sh.onKey=e=>{if(e.key==="Enter"&&locked)next()};
+    const sk=$("#ex-skip",el);if(sk)sk.onclick=()=>{if(locked)return;locked=true;if(!wrong.includes(w))wrong.push(w);toast(`Atlandı · ${w.en} — ${w.trs[0]||""}`);next()};
   };
   draw();
 }
@@ -5754,7 +5769,7 @@ applyTheme();initTabs();navigate(ROUTE);save(true);
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut as fbSignOut, onAuthStateChanged, setPersistence, browserLocalPersistence, indexedDBLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { initializeFirestore, getFirestore, persistentLocalCache, persistentSingleTabManager, doc, collection, getDoc, getDocs, getDocsFromServer, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBgzbMCvDGLKeSZOs3F2qHoqYLpPCkUfHI",
@@ -5786,7 +5801,8 @@ const app = initializeApp(firebaseConfig);
 let db;
 try {
   db = initializeFirestore(app, {
-    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+    experimentalAutoDetectLongPolling: true,
+    localCache: persistentLocalCache({ tabManager: persistentSingleTabManager({ forceOwnership: true }) })
   }, firebaseConfig.firestoreDatabaseId);
 } catch (e) {
   db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -5797,9 +5813,19 @@ const persistenceReady = setPersistence(auth, browserLocalPersistence)
 
 let unsubBuckets = null;
 let pushTimer = null;
+let initWatchdog = null;
 let lastHash = {};
 let isInitialSync = false;
 let initialDone = false;
+let syncInFlight = false;
+
+function withTimeout(promise, ms = 9000) {
+  let tid;
+  const timeout = new Promise((_, rej) => {
+    tid = setTimeout(() => rej(new Error("sync-timeout")), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(tid));
+}
 
 function readAuthHint() {
   try { return JSON.parse(localStorage.getItem(AUTH_HINT_KEY) || "null"); } catch (e) { return null; }
@@ -5813,8 +5839,9 @@ function writeAuthHint(u) {
 
 function handleFirestoreError(error, operationType, path) {
   const u = auth.currentUser;
+  const msg = error instanceof Error ? error.message : String(error);
   const errInfo = {
-    error: error instanceof Error ? error.message : String(error),
+    error: msg,
     operationType,
     path,
     authInfo: {
@@ -5827,8 +5854,16 @@ function handleFirestoreError(error, operationType, path) {
     }
   };
   console.error("Firestore Error: ", JSON.stringify(errInfo));
-  KC.status = "error";
-  KC.errorMsg = "Bulut senkronizasyonu izin veya bağlantı hatası aldı.";
+  if (!navigator.onLine || msg.includes("the client is offline")) {
+    KC.status = "offline";
+    KC.errorMsg = "Çevrimdışı — bağlantı gelince eşitlenecek.";
+  } else if (msg === "sync-timeout") {
+    KC.status = "error";
+    KC.errorMsg = "Bağlantı zaman aşımına uğradı. Tekrar dene.";
+  } else {
+    KC.status = "error";
+    KC.errorMsg = "Bulut senkronizasyonu bağlantı hatası aldı.";
+  }
   notifyUI();
   throw new Error(JSON.stringify(errInfo));
 }
@@ -5857,13 +5892,21 @@ function extractBucket(S, id) {
 
 function serializeBucket(id, data) {
   let payload = JSON.stringify(data);
-  if (payload.length > 790000 && id === "words" && Array.isArray(data)) {
+  if (payload.length > 760000 && id === "words" && Array.isArray(data)) {
     payload = JSON.stringify(data.map(w => {
       if (!w || !w.imgData) return w;
       const copy = Object.assign({}, w);
       delete copy.imgData;
       return copy;
     }));
+  } else if (payload.length > 760000 && id === "meta" && data && Array.isArray(data.folders)) {
+    const cleanFolders = data.folders.map(f => {
+      const cf = Object.assign({}, f);
+      delete cf.imgData;
+      if (Array.isArray(cf.packs)) cf.packs = cf.packs.map(p => { const cp = Object.assign({}, p); delete cp.imgData; return cp; });
+      return cf;
+    });
+    payload = JSON.stringify(Object.assign({}, data, { folders: cleanFolders }));
   }
   if (payload.length > 800000) {
     throw new Error("Bucket payload exceeds 800KB limit: " + id);
@@ -5918,9 +5961,49 @@ async function upsertUserProfile(user) {
   }
 }
 
-async function pushBuckets(forceAll = false) {
+function mergeSnapshotDocs(snapshot, forceApplyRemote = false) {
+  const localS = window._kiteBridge.getState();
+  const cloudDocs = {};
+  let remoteChanged = false;
+  snapshot.forEach(d => {
+    const data = d.data();
+    if (data && typeof data.payload === "string" && BUCKETS.includes(d.id)) {
+      if (forceApplyRemote || lastHash[d.id] !== data.payload) {
+        if (data.deviceId !== DEVICE_ID || !initialDone) remoteChanged = true;
+      }
+      try { cloudDocs[d.id] = JSON.parse(data.payload); lastHash[d.id] = data.payload; } catch (e) {}
+    }
+  });
+  if (Object.keys(cloudDocs).length === 0) return { empty: true, applied: false };
+  if (!remoteChanged && initialDone) return { empty: false, applied: false };
+  const next = Object.assign({}, localS);
+  const localSeeded = !!localS.seeded && (localS.words || []).length <= 30 && Object.keys(localS.act || {}).length === 0;
+  if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
+    const m = cloudDocs.meta;
+    next.folders = localSeeded ? (m.folders || next.folders) : mergeById(m.folders, localS.folders);
+    next.gtopics = localSeeded ? (m.gtopics || next.gtopics) : mergeById(m.gtopics, localS.gtopics);
+    next.tenses = Array.isArray(m.tenses) && m.tenses.length ? m.tenses : next.tenses;
+    const act = Object.assign({}, localS.act || {});
+    Object.entries(m.act || {}).forEach(([k, v]) => { act[k] = Math.max(Number(act[k]) || 0, Number(v) || 0); });
+    next.act = act;
+    next.settings = Object.assign({}, localS.settings || {}, m.settings || {});
+    next.stats = {
+      c: Math.max(Number(localS.stats && localS.stats.c) || 0, Number(m.stats && m.stats.c) || 0),
+      w: Math.max(Number(localS.stats && localS.stats.w) || 0, Number(m.stats && m.stats.w) || 0)
+    };
+  }
+  if (cloudDocs.words) next.words = localSeeded ? cloudDocs.words : mergeById(cloudDocs.words, localS.words);
+  if (cloudDocs.sents) next.sents = localSeeded ? cloudDocs.sents : mergeById(cloudDocs.sents, localS.sents);
+  if (cloudDocs.clouds) next.clouds = localSeeded ? cloudDocs.clouds : mergeById(cloudDocs.clouds, localS.clouds);
+  if (cloudDocs.essays) next.essays = localSeeded ? cloudDocs.essays : mergeById(cloudDocs.essays, localS.essays);
+  delete next.seeded;
+  window._kiteBridge.applyCloudState(next);
+  return { empty: false, applied: true };
+}
+
+async function pushBuckets(forceAll = false, silent = false) {
   const user = auth.currentUser;
-  if (!user || !window._kiteBridge || isInitialSync) return;
+  if (!user || !window._kiteBridge || isInitialSync) return false;
   const S = window._kiteBridge.getState();
   const toWrite = [];
   for (const id of BUCKETS) {
@@ -5930,12 +6013,20 @@ async function pushBuckets(forceAll = false) {
       toWrite.push({ id, payload, count: Math.min(50000, Math.max(0, Number(count) || 0)) });
     }
   }
-  if (!toWrite.length) return;
-  KC.status = "syncing";
-  KC.errorMsg = "";
-  notifyUI();
+  if (!toWrite.length) {
+    KC.status = "synced";
+    KC.lastSync = Date.now();
+    KC.errorMsg = "";
+    notifyUI();
+    return false;
+  }
+  if (!silent) {
+    KC.status = "syncing";
+    KC.errorMsg = "";
+    notifyUI();
+  }
   const now = Date.now();
-  await Promise.all(toWrite.map(async (b) => {
+  await withTimeout(Promise.all(toWrite.map(async (b) => {
     const path = `users/${user.uid}/buckets/${b.id}`;
     try {
       await setDoc(doc(db, "users", user.uid, "buckets", b.id), {
@@ -5950,16 +6041,19 @@ async function pushBuckets(forceAll = false) {
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, path);
     }
-  }));
+  })), 10000);
   KC.status = "synced";
   KC.lastSync = Date.now();
+  KC.errorMsg = "";
   notifyUI();
+  return true;
 }
 
 function startCloudSync(user) {
   isInitialSync = true;
   initialDone = false;
-  KC.status = "syncing";
+  clearTimeout(initWatchdog);
+  KC.status = navigator.onLine ? "syncing" : "offline";
   KC.errorMsg = "";
   KC.needsBrowserOpen = false;
   notifyUI();
@@ -5969,54 +6063,48 @@ function startCloudSync(user) {
   const bucketsPath = `users/${user.uid}/buckets`;
   const colRef = collection(db, "users", user.uid, "buckets");
 
+  const finishInitial = async (snapshot) => {
+    if (initialDone) return;
+    initialDone = true;
+    clearTimeout(initWatchdog);
+    try {
+      const res = mergeSnapshotDocs(snapshot, true);
+      isInitialSync = false;
+      if (res.empty) {
+        await pushBuckets(true, true);
+        if (window._kiteBridge) window._kiteBridge.toast("Verilerin buluta yüklendi ☁️");
+      } else {
+        await pushBuckets(false, true);
+      }
+      KC.status = "synced";
+      KC.lastSync = Date.now();
+      KC.errorMsg = "";
+      notifyUI();
+    } catch (err) {
+      isInitialSync = false;
+      try { handleFirestoreError(err, OperationType.WRITE, bucketsPath); } catch (_) {}
+    }
+  };
+
+  initWatchdog = setTimeout(async () => {
+    if (initialDone || !auth.currentUser) return;
+    try {
+      const snap = await withTimeout(getDocs(colRef), 7000);
+      await finishInitial(snap);
+    } catch (err) {
+      isInitialSync = false;
+      initialDone = true;
+      KC.status = navigator.onLine ? "synced" : "offline";
+      notifyUI();
+    }
+  }, 5000);
+
   if (unsubBuckets) unsubBuckets();
   unsubBuckets = onSnapshot(
     colRef,
     async (snapshot) => {
       if (!initialDone) {
-        initialDone = true;
-        const localS = window._kiteBridge.getState();
-        const cloudDocs = {};
-        snapshot.forEach(d => {
-          const data = d.data();
-          if (data && typeof data.payload === "string" && BUCKETS.includes(d.id)) {
-            try { cloudDocs[d.id] = JSON.parse(data.payload); lastHash[d.id] = data.payload; } catch (e) {}
-          }
-        });
-
-        if (Object.keys(cloudDocs).length === 0) {
-          isInitialSync = false;
-          await pushBuckets(true);
-          window._kiteBridge.toast("Verilerin buluta yüklendi ☁️");
-        } else {
-          const next = Object.assign({}, localS);
-          const localSeeded = !!localS.seeded && (localS.words || []).length <= 30 && Object.keys(localS.act || {}).length === 0;
-          if (cloudDocs.meta && typeof cloudDocs.meta === "object") {
-            const m = cloudDocs.meta;
-            next.folders = localSeeded ? (m.folders || next.folders) : mergeById(m.folders, localS.folders);
-            next.gtopics = localSeeded ? (m.gtopics || next.gtopics) : mergeById(m.gtopics, localS.gtopics);
-            next.tenses = Array.isArray(m.tenses) && m.tenses.length ? m.tenses : next.tenses;
-            const act = Object.assign({}, localS.act || {});
-            Object.entries(m.act || {}).forEach(([k, v]) => { act[k] = Math.max(Number(act[k]) || 0, Number(v) || 0); });
-            next.act = act;
-            next.settings = Object.assign({}, localS.settings || {}, m.settings || {});
-            next.stats = {
-              c: Math.max(Number(localS.stats && localS.stats.c) || 0, Number(m.stats && m.stats.c) || 0),
-              w: Math.max(Number(localS.stats && localS.stats.w) || 0, Number(m.stats && m.stats.w) || 0)
-            };
-          }
-          if (cloudDocs.words) next.words = localSeeded ? cloudDocs.words : mergeById(cloudDocs.words, localS.words);
-          if (cloudDocs.sents) next.sents = localSeeded ? cloudDocs.sents : mergeById(cloudDocs.sents, localS.sents);
-          if (cloudDocs.clouds) next.clouds = localSeeded ? cloudDocs.clouds : mergeById(cloudDocs.clouds, localS.clouds);
-          if (cloudDocs.essays) next.essays = localSeeded ? cloudDocs.essays : mergeById(cloudDocs.essays, localS.essays);
-          delete next.seeded;
-          window._kiteBridge.applyCloudState(next);
-          isInitialSync = false;
-          await pushBuckets(false);
-          KC.status = "synced";
-          KC.lastSync = Date.now();
-          notifyUI();
-        }
+        await finishInitial(snapshot);
         return;
       }
 
@@ -6053,8 +6141,9 @@ function startCloudSync(user) {
       }
     },
     (err) => {
+      clearTimeout(initWatchdog);
       isInitialSync = false;
-      handleFirestoreError(err, OperationType.LIST, bucketsPath);
+      try { handleFirestoreError(err, OperationType.LIST, bucketsPath); } catch (_) {}
     }
   );
 }
@@ -6098,7 +6187,10 @@ const KC = {
   async signOut() {
     if (unsubBuckets) { unsubBuckets(); unsubBuckets = null; }
     clearTimeout(pushTimer);
+    clearTimeout(initWatchdog);
     lastHash = {};
+    isInitialSync = false;
+    initialDone = false;
     writeAuthHint(null);
     await fbSignOut(auth);
     KC.user = null;
@@ -6116,14 +6208,51 @@ const KC = {
   flush() {
     if (!auth.currentUser || isInitialSync) return;
     clearTimeout(pushTimer);
-    pushBuckets(false).catch(() => {});
+    pushBuckets(false, true).catch(() => {});
   },
-  async syncNow() {
-    if (!auth.currentUser) return;
+  async syncNow(quiet = false) {
+    const user = auth.currentUser;
+    if (!user) {
+      if (!quiet && window._kiteBridge) window._kiteBridge.toast("Önce Google hesabınla giriş yap");
+      return;
+    }
+    if (!navigator.onLine) {
+      KC.status = "offline";
+      KC.errorMsg = "İnternet bağlantısı yok.";
+      notifyUI();
+      if (!quiet && window._kiteBridge) window._kiteBridge.toast("İnternet bağlantısı yok");
+      return;
+    }
+    if (syncInFlight) return;
+    syncInFlight = true;
+    clearTimeout(initWatchdog);
+    isInitialSync = false;
+    initialDone = true;
+    if (!quiet) {
+      KC.status = "syncing";
+      KC.errorMsg = "";
+      notifyUI();
+    }
     try {
-      await pushBuckets(true);
-      if (window._kiteBridge) window._kiteBridge.toast("Bulutla eşitlendi ☁️");
-    } catch (e) {}
+      const colRef = collection(db, "users", user.uid, "buckets");
+      const snap = await withTimeout(getDocsFromServer(colRef).catch(() => getDocs(colRef)), 8000);
+      const res = mergeSnapshotDocs(snap, true);
+      await pushBuckets(res.empty, true);
+      KC.status = "synced";
+      KC.lastSync = Date.now();
+      KC.errorMsg = "";
+      notifyUI();
+      if (!quiet && window._kiteBridge) window._kiteBridge.toast("Bulutla eşitlendi ☁️");
+    } catch (err) {
+      try { handleFirestoreError(err, OperationType.GET, `users/${user.uid}/buckets`); } catch (_) {}
+      if (!quiet && window._kiteBridge) window._kiteBridge.toast(KC.errorMsg || "Eşitleme zaman aşımına uğradı");
+    } finally {
+      syncInFlight = false;
+      if (KC.status === "syncing") {
+        KC.status = "synced";
+        notifyUI();
+      }
+    }
   }
 };
 window.KiteCloud = KC;
@@ -6131,10 +6260,13 @@ if (hintUser) notifyUI();
 
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") KC.flush();
+  else if (document.visibilityState === "visible" && auth.currentUser && navigator.onLine && initialDone) {
+    KC.syncNow(true).catch(() => {});
+  }
 });
 window.addEventListener("pagehide", () => KC.flush());
 window.addEventListener("online", () => {
-  if (auth.currentUser) { KC.status = "syncing"; notifyUI(); KC.flush(); }
+  if (auth.currentUser) { KC.syncNow(true).catch(() => {}); }
 });
 window.addEventListener("offline", () => {
   if (auth.currentUser) { KC.status = "offline"; notifyUI(); }
