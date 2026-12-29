@@ -1215,6 +1215,35 @@ button.gi:hover,label.gi:hover{background:color-mix(in srgb,var(--chip) 60%,tran
 .es-body-ta{width:100%;min-height:340px;border:0;outline:0;background:transparent;color:var(--text);resize:none;padding:6px 0;overflow:hidden}
 .es-body-ta::placeholder{color:var(--mut)}
 .es-foot-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:.5px solid var(--line)}
+/* Essay Highlighter, Live Preview, Topic Picker & Full-Screen Zen Mode */
+.es-hl{border-radius:5px;padding:1px 4px;color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.es-hl.hl-yellow{background:rgba(250,204,21,.42)}
+.es-hl.hl-green{background:rgba(74,222,128,.36)}
+.es-hl.hl-blue{background:rgba(96,165,250,.34)}
+.es-hl.hl-pink{background:rgba(244,114,182,.34)}
+.es-hl.hl-orange{background:rgba(251,146,60,.38)}
+.es-hl.hl-purple{background:rgba(192,132,252,.36)}
+:is([data-dark="1"],[data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .es-hl.hl-yellow{background:rgba(250,204,21,.28)}
+:is([data-dark="1"],[data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .es-hl.hl-green{background:rgba(74,222,128,.26)}
+:is([data-dark="1"],[data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .es-hl.hl-blue{background:rgba(96,165,250,.28)}
+:is([data-dark="1"],[data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .es-hl.hl-pink{background:rgba(244,114,182,.28)}
+:is([data-dark="1"],[data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .es-hl.hl-orange{background:rgba(251,146,60,.28)}
+:is([data-dark="1"],[data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .es-hl.hl-purple{background:rgba(192,132,252,.28)}
+.es-hl-bar{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.es-hl-sw{width:17px!important;min-width:17px!important;height:17px!important;padding:0!important;border-radius:50%!important;border:2px solid transparent!important;transition:transform .14s,border-color .14s}
+.es-hl-sw.on{transform:scale(1.18);border-color:var(--text)!important}
+.es-hl-go{height:28px!important;padding:0 9px!important;border-radius:999px!important;gap:4px;font-size:12px!important;font-weight:800!important;background:var(--hlc,rgba(250,204,21,.45))!important;color:var(--text)!important}
+.es-tp-strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.es-tp-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--sub);transition:background .14s,color .14s,border-color .14s}
+.es-tp-chip:hover{color:var(--text);border-color:var(--line2)}
+.es-tp-chip.on{background:color-mix(in srgb,var(--c-es) 14%,var(--card));border-color:color-mix(in srgb,var(--c-es) 42%,var(--line));color:var(--c-es)}
+.es-tp-chip.add{border-style:dashed;color:var(--c-es)}
+.es-live-prev{min-height:340px;padding:6px 0;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+body.es-zen{padding-left:0!important}
+body.es-zen #tabbar,body.es-zen #mode-dock,body.es-zen #path-fab,body.es-zen #bottom-bar,body.es-zen #word-mini{display:none!important}
+body.es-zen #view{max-width:none!important;width:100%!important;padding:calc(env(safe-area-inset-top,0px) + 16px) clamp(16px,4vw,56px) 48px!important}
+body.es-zen .es-studio{max-width:1080px}
+body.es-zen .es-paper{min-height:calc(100dvh - 178px)}
 
 /* ---------- Cloud Sync (Profile & FAB) ---------- */
 .sync-card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:18px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;border:1px solid var(--line)}
@@ -1782,6 +1811,7 @@ function norm(s){
   s.words=s.words||[];s.sents=s.sents||[];s.gtopics=s.gtopics||[];s.clouds=s.clouds||[];s.basket=s.basket||[];
   s.tenses=Array.isArray(s.tenses)&&s.tenses.length?s.tenses:DEFAULT_TENSES.map(x=>Object.assign({},x));
   s.essays=Array.isArray(s.essays)?s.essays:[];
+  s.etopics=Array.isArray(s.etopics)?[...new Set(s.etopics.map(x=>String(x||"").trim()).filter(Boolean))]:[];
   s.essays.forEach(e=>{
     e.id=e.id||uid();e.title=e.title||"Başlıksız metin";e.subtitle=e.subtitle||"";e.topic=e.topic||"";
     e.versions=Array.isArray(e.versions)&&e.versions.length?e.versions:[{id:uid(),text:e.text||"",note:"İlk sürüm",at:e.created||Date.now()}];
@@ -2359,7 +2389,7 @@ function navigate(r){
   exitBulkSelect();closeQuickPackPop();
   closeInlineStudy(true);
   if(r!=="folders"&&r!=="path")FOLDER_VIEW=null;
-  if(r!=="essay")ES_EDIT=null;
+  if(r!=="essay"){ES_EDIT=null;if(typeof setEssayFull==="function")setEssayFull(false)}
   ROUTE=r;
   if(APP_MODES.some(m=>m.id===r))LAST_MODE=r;
   try{localStorage.setItem(ROUTE_KEY,r)}catch(e){}
@@ -5810,9 +5840,46 @@ const ES_FONTS=[
   ["hand","El Yazısı","es-f-hand"]
 ];
 const ES_SIZES=[["sm","A-"],["md","A"],["lg","A+"]];
+const ES_HLS=[
+  ["yellow","Sarı","#fde047"],
+  ["green","Yeşil","#86efac"],
+  ["blue","Mavi","#93c5fd"],
+  ["pink","Pembe","#f9a8d4"],
+  ["orange","Turuncu","#fdba74"],
+  ["purple","Mor","#d8b4fe"]
+];
+let ES_HL_COL="yellow",ES_FULL=false;
+function setEssayFull(on){
+  ES_FULL=!!on;
+  document.body.classList.toggle("es-zen",ES_FULL);
+}
+window.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&ES_FULL){
+    setEssayFull(false);
+    if(ROUTE==="essay")refresh();
+  }
+});
+function allEssayTopics(){
+  const set=new Set(Array.isArray(S.etopics)?S.etopics:[]);
+  (S.essays||[]).forEach(e=>{const t=(e.topic||"").trim();if(t)set.add(t)});
+  return Array.from(set);
+}
+function openNewEssayTopicDialog(cb){
+  dialog({title:"Yeni konu oluştur",ok:"Oluştur",
+    body:`<label class="fld"><span>Konu adı</span><input id="etp-name" maxlength="50" placeholder="Örn. IELTS, Teknoloji, Günlük"></label>`,
+    onMount(el){setTimeout(()=>{const i=$("#etp-name",el);if(i)i.focus()},60)},
+    onOk(el){
+      const n=$("#etp-name",el).value.trim();
+      if(!n){toast("Konu adı yaz");return false}
+      S.etopics=Array.isArray(S.etopics)?S.etopics:[];
+      if(!S.etopics.some(x=>x.toLowerCase()===n.toLowerCase()))S.etopics.push(n);
+      save();toast(`“${n}” konusu eklendi`);cb&&cb(n);
+    }});
+}
 
 function formatEssayInline(s,useMarkup){
   let h=useMarkup?markup(s):esc(s);
+  h=h.replace(/==(?:\[(yellow|green|blue|pink|orange|purple)\])?([^=\n]+?)==/g,(_,c,txt)=>`<mark class="es-hl hl-${c||"yellow"}">${txt}</mark>`);
   h=h.replace(/\*\*([^*\n]+?)\*\*/g,"<strong>$1</strong>");
   h=h.replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g,"$1<em>$2</em>");
   return h;
@@ -5872,17 +5939,20 @@ function renderDiff(oldText,newText,useMarkup){
 
 let ES_Q="",ES_LEFT=0,ES_RIGHT=-1,ES_DIFF=true,ES_VOCAB=false;
 function essayMetaDialog(e,cb){
+  const topics=allEssayTopics();
   dialog({title:"Metin bilgilerini düzenle",ok:"Kaydet",
     body:`<label class="fld"><span>Başlık</span><input id="em-t" maxlength="100" value="${esc(e.title)}"></label>
       <label class="fld"><span>Alt başlık</span><input id="em-sub" maxlength="160" value="${esc(e.subtitle||"")}" placeholder="İsteğe bağlı alt başlık"></label>
       <label class="fld"><span>Tarih</span><input id="em-dt" type="date" value="${esc(e.date||dk(e.created))}"></label>
-      <label class="fld"><span>Konu / Kategori</span><input id="em-tp" maxlength="50" value="${esc(e.topic||"")}" placeholder="Örn. Akademik, Günlük, IELTS"></label>
+      <label class="fld"><span>Konu / Kategori</span><input id="em-tp" list="em-tp-dl" maxlength="50" value="${esc(e.topic||"")}" placeholder="Örn. Akademik, Günlük, IELTS"><datalist id="em-tp-dl">${topics.map(t=>`<option value="${esc(t)}">`).join("")}</datalist></label>
       <button type="button" class="linkbtn danger" id="em-del">${ico("trash",16)} Metni ve tüm sürümlerini sil</button>`,
     onMount(el){$("#em-del",el).onclick=()=>{el.remove();confirmBox("Metin silinsin mi?",`“${e.title}” ve ${e.versions.length} sürümü silinecek.`,"Sil",()=>{
-      S.essays=S.essays.filter(x=>x.id!==e.id);if(ESSAY_ID===e.id)ESSAY_ID=null;save();toast("Metin silindi");cb&&cb(null);refresh();
+      S.essays=S.essays.filter(x=>x.id!==e.id);if(ESSAY_ID===e.id){ESSAY_ID=null;setEssayFull(false)}save();toast("Metin silindi");cb&&cb(null);refresh();
     })}},
     onOk(el){const t=$("#em-t",el).value.trim();if(!t){toast("Başlık yaz");return false}
-      e.title=t;e.subtitle=$("#em-sub",el).value.trim();e.date=$("#em-dt",el).value||e.date||dk(e.created);e.topic=$("#em-tp",el).value.trim();e.updated=Date.now();save();toast("Güncellendi");cb&&cb(e);refresh()}});
+      const tp=$("#em-tp",el).value.trim();
+      if(tp&&!(S.etopics||[]).some(x=>x.toLowerCase()===tp.toLowerCase())){S.etopics=S.etopics||[];S.etopics.push(tp)}
+      e.title=t;e.subtitle=$("#em-sub",el).value.trim();e.date=$("#em-dt",el).value||e.date||dk(e.created);e.topic=tp;e.updated=Date.now();save();toast("Güncellendi");cb&&cb(e);refresh()}});
 }
 function openEssayEditor(essay,isNewVersion,editVer){
   const isCreate=!essay;
@@ -5903,7 +5973,8 @@ function openEssayEditor(essay,isNewVersion,editVer){
     note:initNote,
     text:initText,
     font:isCreate?"sans":(essay.font||"sans"),
-    fontSize:isCreate?"md":(essay.fontSize||"md")
+    fontSize:isCreate?"md":(essay.fontSize||"md"),
+    preview:false
   };
   if(ROUTE!=="essay"){
     ROUTE="essay";LAST_MODE="essay";
@@ -5918,8 +5989,9 @@ function renderEssayEditorPage(v){
   const essay=ed.essayId?essayOf(ed.essayId):null;
   const editVer=(essay&&ed.verId)?essay.versions.find(x=>x.id===ed.verId):null;
   const isCreate=ed.isCreate||!essay;
-  const topics=[...new Set(S.essays.map(e=>(e.topic||"").trim()).filter(Boolean))];
+  const topics=allEssayTopics();
   const modeLabel=isCreate?"Yeni Deneme":(ed.isNewVersion?`Yeni Sürüm · v${ed.vNum}`:`Düzenle · v${ed.vNum}`);
+  const activeHl=ES_HLS.find(x=>x[0]===ES_HL_COL)||ES_HLS[0];
 
   v.innerHTML=`
     <div class="es-studio">
@@ -5928,6 +6000,7 @@ function renderEssayEditorPage(v){
         <div class="es-st-ttl">
           <span class="tag" style="--tc:var(--c-es)">${esc(modeLabel)}</span>
         </div>
+        <button type="button" class="btn ghost sm" id="es-fs-btn" title="${ES_FULL?"Tam ekrandan çık":"Tam ekran"}" style="background:var(--card);border:1px solid var(--line)">${ES_FULL?"Küçült":"Tam Ekran"}</button>
         <button type="button" class="btn primary sm" id="es-save" style="background:var(--c-es);box-shadow:0 8px 18px -8px var(--c-es)">${ico("check",16)} Kaydet</button>
       </div>
 
@@ -5936,15 +6009,16 @@ function renderEssayEditorPage(v){
           ${ico("clock",15)}
           <input type="date" id="es-date" value="${esc(ed.date||dk(Date.now()))}" aria-label="Tarih">
         </label>
-        <label class="es-pill-in" title="Konu veya kategori">
-          ${ico("folder",15)}
-          <input class="es-tp-in" id="es-topic" list="es-topics-dl" maxlength="50" value="${esc(ed.topic)}" placeholder="Konu (IELTS, Günlük…)">
-          <datalist id="es-topics-dl">${topics.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
-        </label>
         ${!isCreate?`<label class="es-pill-in" title="Sürüm notu">
           ${ico("pen",14)}
           <input class="es-nt-in" id="es-note" maxlength="80" value="${esc(ed.note)}" placeholder="Sürüm notu…">
         </label>`:`<input type="hidden" id="es-note" value="${esc(ed.note)}">`}
+      </div>
+
+      <div class="es-tp-strip" id="es-tp-strip" aria-label="Deneme konusu">
+        <button type="button" class="es-tp-chip ${!ed.topic?"on":""}" data-estp="">Konusuz</button>
+        ${topics.map(tp=>`<button type="button" class="es-tp-chip ${ed.topic===tp?"on":""}" data-estp="${esc(tp)}">${esc(tp)}</button>`).join("")}
+        <button type="button" class="es-tp-chip add" id="es-new-tp">${ico("plus",13)} Yeni konu</button>
       </div>
 
       <div class="es-tbar" role="toolbar" aria-label="Yazı tipi ve biçimlendirme">
@@ -5959,13 +6033,20 @@ function renderEssayEditorPage(v){
           <button type="button" data-esfmt="italic" title="İtalik"><i>I</i></button>
           <button type="button" data-esfmt="quote" title="Alıntı">“</button>
           <button type="button" data-esfmt="list" title="Madde işareti">•</button>
+          <span class="es-fmt-sep" aria-hidden="true"></span>
+          <span class="es-hl-bar" role="group" aria-label="Vurgulama rengi">
+            ${ES_HLS.map(([k,lbl,hex])=>`<button type="button" class="es-hl-sw ${ES_HL_COL===k?"on":""}" data-hlc="${k}" style="background:${hex}" title="${lbl}" aria-label="${lbl}"></button>`).join("")}
+            <button type="button" class="es-hl-go" id="es-hl-btn" data-esfmt="hl" style="--hlc:${activeHl[2]}77" title="Seçili metni vurgula">Vurgula</button>
+          </span>
+          <button type="button" class="${ed.preview?"on":""}" id="es-prev-tog" title="Önizleme" style="padding:0 9px;font-size:12px">${ed.preview?"Düzenle":"Önizleme"}</button>
         </div>
       </div>
 
       <section class="es-paper" id="es-paper">
         <input class="es-title-in es-f-${ed.font}" id="es-title" maxlength="120" value="${esc(ed.title)}" placeholder="Başlık ekle…">
         <input class="es-sub-in es-f-${ed.font}" id="es-sub" maxlength="180" value="${esc(ed.subtitle)}" placeholder="Alt başlık / altyazı ekle (isteğe bağlı)…">
-        <textarea class="es-body-ta es-f-${ed.font} es-sz-${ed.fontSize}" id="es-text" placeholder="Düşüncelerini yazmaya başla…">${esc(ed.text)}</textarea>
+        <textarea class="es-body-ta es-f-${ed.font} es-sz-${ed.fontSize}" id="es-text" placeholder="Düşüncelerini yazmaya başla…" style="${ed.preview?"display:none":""}">${esc(ed.text)}</textarea>
+        <div class="es-live-prev es-f-${ed.font} es-sz-${ed.fontSize}" id="es-live-prev" style="${ed.preview?"":"display:none"}"></div>
         <div class="es-foot-bar">
           <div class="es-ed-stats" id="es-stats" style="margin-top:0"></div>
           <div class="sn-matched" id="es-mw" style="margin:0"></div>
@@ -5973,13 +6054,18 @@ function renderEssayEditorPage(v){
       </section>
     </div>`;
 
-  const titleEl=$("#es-title",v),subEl=$("#es-sub",v),ta=$("#es-text",v),st=$("#es-stats",v),mw=$("#es-mw",v);
-  const autoGrow=()=>{ta.style.height="auto";ta.style.height=Math.max(340,ta.scrollHeight+8)+"px"};
+  const titleEl=$("#es-title",v),subEl=$("#es-sub",v),ta=$("#es-text",v),prevEl=$("#es-live-prev",v),st=$("#es-stats",v),mw=$("#es-mw",v);
+  const autoGrow=()=>{if(ta.style.display==="none")return;ta.style.height="auto";ta.style.height=Math.max(340,ta.scrollHeight+8)+"px"};
+  const renderPreview=()=>{
+    if(!prevEl)return;
+    prevEl.innerHTML=ed.text.trim()?formatEssayBody(ed.text,false):`<span style="color:var(--mut)">Henüz metin yok…</span>`;
+  };
   const applyTypo=()=>{
     const fCls="es-f-"+ed.font,szCls="es-sz-"+ed.fontSize;
     titleEl.className="es-title-in "+fCls;
     subEl.className="es-sub-in "+fCls;
     ta.className="es-body-ta "+fCls+" "+szCls;
+    if(prevEl)prevEl.className="es-live-prev "+fCls+" "+szCls;
     $$("[data-esfont]",v).forEach(b=>b.classList.toggle("on",b.dataset.esfont===ed.font));
     $$("[data-essz]",v).forEach(b=>b.classList.toggle("on",b.dataset.essz===ed.fontSize));
     autoGrow();
@@ -5989,43 +6075,88 @@ function renderEssayEditorPage(v){
     const wc=wordCount(ed.text),ws=matchedWords(ed.text),mins=Math.max(1,Math.round(wc/200));
     st.innerHTML=`<span>${wc} kelime</span><span>·</span><span>${ed.text.length} karakter</span><span>·</span><span>~${mins} dk</span>${ws.length?`<span>·</span><span style="color:var(--c-es)">${ws.length} Kite kelimesi</span>`:""}`;
     mw.innerHTML=ws.slice(0,10).map(w=>`<span class="chip">${esc(w.en)}</span>`).join("")+(ws.length>10?`<span class="chip">+${ws.length-10}</span>`:"");
+    if(ed.preview)renderPreview();
     autoGrow();
   };
   titleEl.oninput=()=>{ed.title=titleEl.value};
   subEl.oninput=()=>{ed.subtitle=subEl.value};
   $("#es-date",v).onchange=e=>{ed.date=e.target.value};
-  $("#es-topic",v).oninput=e=>{ed.topic=e.target.value};
   const noteEl=$("#es-note",v);if(noteEl)noteEl.oninput=e=>{ed.note=e.target.value};
   ta.oninput=upd;upd();
+
+  $$("[data-estp]",v).forEach(b=>b.onclick=()=>{
+    ed.topic=b.dataset.estp||"";
+    $$("[data-estp]",v).forEach(x=>x.classList.toggle("on",(x.dataset.estp||"")===ed.topic));
+  });
+  $("#es-new-tp",v).onclick=()=>openNewEssayTopicDialog(newTp=>{
+    ed.topic=newTp;
+    renderEssayEditorPage(v);
+    if(typeof applyUiLang==="function")applyUiLang();
+  });
+  $("#es-fs-btn",v).onclick=()=>{
+    setEssayFull(!ES_FULL);
+    renderEssayEditorPage(v);
+    if(typeof applyUiLang==="function")applyUiLang();
+  };
+  $("#es-prev-tog",v).onclick=()=>{
+    ed.preview=!ed.preview;
+    ta.style.display=ed.preview?"none":"";
+    prevEl.style.display=ed.preview?"":"none";
+    const pb=$("#es-prev-tog",v);
+    pb.classList.toggle("on",ed.preview);
+    pb.textContent=ed.preview?"Düzenle":"Önizleme";
+    if(ed.preview)renderPreview();else{autoGrow();ta.focus()}
+    if(typeof applyUiLang==="function")applyUiLang();
+  };
+  $$("[data-hlc]",v).forEach(b=>b.onclick=()=>{
+    ES_HL_COL=b.dataset.hlc;
+    const found=ES_HLS.find(x=>x[0]===ES_HL_COL)||ES_HLS[0];
+    $$("[data-hlc]",v).forEach(x=>x.classList.toggle("on",x.dataset.hlc===ES_HL_COL));
+    const hb=$("#es-hl-btn",v);if(hb)hb.style.setProperty("--hlc",found[2]+"77");
+  });
 
   $$("[data-esfont]",v).forEach(b=>b.onclick=()=>{ed.font=b.dataset.esfont;applyTypo()});
   $$("[data-essz]",v).forEach(b=>b.onclick=()=>{ed.fontSize=b.dataset.essz;applyTypo()});
   $$("[data-esfmt]",v).forEach(b=>b.onclick=()=>{
+    if(ed.preview){
+      ed.preview=false;ta.style.display="";prevEl.style.display="none";
+      const pb=$("#es-prev-tog",v);if(pb){pb.classList.remove("on");pb.textContent="Önizleme"}
+    }
     const kind=b.dataset.esfmt;
     const s=ta.selectionStart,e=ta.selectionEnd,val=ta.value,sel=val.slice(s,e);
-    let rep="",caret=0;
-    if(kind==="bold"){const inner=sel||"kalın metin";rep=`**${inner}**`;caret=s+2+(sel?sel.length+2:inner.length)}
-    else if(kind==="italic"){const inner=sel||"italik metin";rep=`*${inner}*`;caret=s+1+(sel?sel.length+1:inner.length)}
-    else{
+    let rep="",caret=0,selStart=0,selEnd=0;
+    if(kind==="hl"){
+      const inner=sel||"vurgulu metin";
+      const tag=ES_HL_COL==="yellow"?"":`[${ES_HL_COL}]`;
+      rep=`==${tag}${inner}==`;
+      selStart=s+2+tag.length;
+      selEnd=selStart+inner.length;
+      caret=s+rep.length;
+    }else if(kind==="bold"){
+      const inner=sel||"kalın metin";rep=`**${inner}**`;selStart=s+2;selEnd=selStart+inner.length;caret=s+rep.length;
+    }else if(kind==="italic"){
+      const inner=sel||"italik metin";rep=`*${inner}*`;selStart=s+1;selEnd=selStart+inner.length;caret=s+rep.length;
+    }else{
       const pfx=kind==="h2"?"## ":(kind==="quote"?"> ":"- ");
       const nl=(s>0&&val[s-1]!=="\n")?"\n":"";
       const inner=sel||(kind==="h2"?"Alt Başlık":(kind==="quote"?"Alıntı":"Madde"));
       rep=nl+pfx+inner;
-      caret=s+rep.length;
+      selStart=s+nl.length+pfx.length;selEnd=selStart+inner.length;caret=s+rep.length;
     }
     ta.value=val.slice(0,s)+rep+val.slice(e);
     ta.focus();
-    try{ta.setSelectionRange(sel?caret:s+rep.length-(kind==="bold"?2:kind==="italic"?1:0),sel?caret:s+rep.length-(kind==="bold"?2:kind==="italic"?1:0))}catch(_){}
+    try{ta.setSelectionRange(sel?caret:selStart,sel?caret:selEnd)}catch(_){}
     upd();
   });
 
-  $("#es-ed-back",v).onclick=()=>{ES_EDIT=null;refresh()};
+  $("#es-ed-back",v).onclick=()=>{ES_EDIT=null;setEssayFull(false);refresh()};
   $("#es-save",v).onclick=()=>{
     const txt=ta.value.trim();
     if(!txt){toast("Önce metnini yaz");ta.focus();return}
     const title=titleEl.value.trim()||txt.split(/\s+/).slice(0,5).join(" ");
     const subtitle=subEl.value.trim();
-    const topic=$("#es-topic",v).value.trim();
+    const topic=(ed.topic||"").trim();
+    if(topic&&!(S.etopics||[]).some(x=>x.toLowerCase()===topic.toLowerCase())){S.etopics=S.etopics||[];S.etopics.push(topic)}
     const dateVal=$("#es-date",v).value||dk(Date.now());
     const note=(noteEl?noteEl.value.trim():"")||(isCreate?"İlk taslak":`Sürüm ${ed.vNum}`);
     const now=Date.now();
@@ -6048,7 +6179,7 @@ function renderEssayEditorPage(v){
       save();refresh();toast("Sürüm güncellendi");
     }
   };
-  setTimeout(()=>{const f=isCreate&&!ed.title?titleEl:ta;if(f)f.focus()},60);
+  if(!ed.preview)setTimeout(()=>{const f=isCreate&&!ed.title?titleEl:ta;if(f)f.focus()},60);
 }
 
 let ES_F="all";
@@ -6056,7 +6187,8 @@ function renderEssayMode(v){
   if(ES_EDIT){renderEssayEditorPage(v);return}
   if(ESSAY_ID&&!essayOf(ESSAY_ID))ESSAY_ID=null;
   if(!ESSAY_ID){
-    const topics=[...new Set(S.essays.map(e=>(e.topic||"").trim()).filter(Boolean))];
+    if(ES_FULL)setEssayFull(false);
+    const topics=allEssayTopics();
     if(ES_F.startsWith("tp:")&&!topics.includes(ES_F.slice(3)))ES_F="all";
     const q=ES_Q.trim().toLowerCase();
     const list=S.essays.filter(e=>{
@@ -6079,6 +6211,7 @@ function renderEssayMode(v){
           <button class="fc ${ES_F==="multi"?"on":""}" data-esf="multi"><i class="dot" style="--dc:var(--ok)"></i>Çok sürümlü <span class="n">${nMulti}</span></button>
           <button class="fc ${ES_F==="single"?"on":""}" data-esf="single">Tek sürüm <span class="n">${nSingle}</span></button>
           ${topics.map(tp=>`<button class="fc ${ES_F==="tp:"+tp?"on":""}" data-esf="tp:${esc(tp)}"><i class="dot" style="--dc:var(--c-es)"></i>${esc(tp)} <span class="n">${S.essays.filter(e=>(e.topic||"").trim()===tp).length}</span></button>`).join("")}
+          <button class="fc" id="esm-new-tp" style="border-style:dashed;color:var(--c-es)">${ico("plus",13)} Yeni konu</button>
         </div>
       </div>
       ${list.length?`<div class="es-grid">${list.map(e=>{
@@ -6092,12 +6225,13 @@ function renderEssayMode(v){
           </div>
           <h3 class="${fCls}">${esc(e.title)}</h3>
           ${e.subtitle?`<div class="es-sub ${fCls}">${esc(e.subtitle)}</div>`:""}
-          <p class="es-prev">${esc(last.text.replace(/^##\s+|^>\s+|^[-•]\s+/gm,"").replace(/\*\*/g,""))}</p>
+          <p class="es-prev">${esc(last.text.replace(/^##\s+|^>\s+|^[-•]\s+/gm,"").replace(/==(?:\[(?:yellow|green|blue|pink|orange|purple)\])?|==/g,"").replace(/\*\*/g,""))}</p>
           <div class="es-meta"><span>${wc} kelime</span><span>·</span><span>${fmtEssayDate(e.date,e.updated)}</span></div>
         </button>`;
       }).join("")}</div>`:empty(q?"Aramana uygun deneme yok.":"Bu filtrede henüz deneme yok.","doc")}`;
     $("#esm-new",v).onclick=()=>openEssayEditor(null,false);
-    $$("[data-esf]",v).forEach(b=>b.onclick=()=>{ES_F=b.dataset.esf;renderEssayMode(v)});
+    $("#esm-new-tp",v).onclick=()=>openNewEssayTopicDialog(tp=>{ES_F="tp:"+tp;renderEssayMode(v);if(typeof applyUiLang==="function")applyUiLang()});
+    $$("[data-esf]",v).forEach(b=>b.onclick=()=>{ES_F=b.dataset.esf;renderEssayMode(v);if(typeof applyUiLang==="function")applyUiLang()});
     bindSrchPill("esm-q",val=>{const inp=$("#esm-q",v),p=inp?inp.selectionStart:val.length;ES_Q=val;renderEssayMode(v);const n=$("#esm-q",v);if(n&&val){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}},v);
     $$("[data-es]",v).forEach(b=>b.onclick=()=>{
       ESSAY_ID=b.dataset.es;
@@ -6131,7 +6265,8 @@ function renderEssayMode(v){
         <h1 class="${fCls}">${esc(e.title)}</h1>
         ${e.subtitle?`<p class="es-head-sub ${fCls}">${esc(e.subtitle)}</p>`:""}
       </div>
-      <div style="display:flex;gap:8px;align-items:center;margin-left:auto">
+      <div style="display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap">
+        <button class="btn ghost sm" id="esp-fs-btn" style="background:var(--card);border:1px solid var(--line)">${ES_FULL?"Küçült":"Tam Ekran"}</button>
         <button class="btn primary sm" id="esp-addv" style="background:var(--c-es);box-shadow:0 8px 18px -8px var(--c-es)">${ico("plus",16)} Yeni sürüm</button>
         <button class="ib round" id="esp-meta" aria-label="Düzenle" style="background:var(--card);box-shadow:var(--sh)">${ico("pen",17)}</button>
       </div>
@@ -6177,7 +6312,8 @@ function renderEssayMode(v){
       </div>`}
     </div>`;
 
-  $("#esp-back",v).onclick=()=>{ESSAY_ID=null;refresh()};
+  $("#esp-back",v).onclick=()=>{ESSAY_ID=null;setEssayFull(false);refresh()};
+  $("#esp-fs-btn",v).onclick=()=>{setEssayFull(!ES_FULL);refresh()};
   $("#esp-addv",v).onclick=()=>openEssayEditor(e,true);
   const add2=$("#esp-addv2",v);if(add2)add2.onclick=()=>openEssayEditor(e,true);
   $("#esp-meta",v).onclick=()=>essayMetaDialog(e);
@@ -7141,6 +7277,7 @@ const TR_EN={
   "Defterin boş":"Your notebook is empty","İlk kelimeni ekle veya örneklerle başla.":"Add your first word or start with sample words.","Örnekleri yükle":"Load samples",
   "Değişiklikler kaydedildi":"Changes saved","Görsel eklendi":"Image added","Görsel yapıştırıldı":"Image pasted","Sıra güncellendi":"Order updated",
   "Klasöre taşı":"Move to folder","Alt klasöre taşı":"Move to sub-folder","Seçimi iptal et":"Cancel selection",
+  "Tam Ekran":"Full Screen","Küçült":"Exit Full Screen","Vurgula":"Highlight","Önizleme":"Preview","Konusuz":"No topic","Yeni konu":"New topic","Yeni konu oluştur":"Create new topic","Konu adı":"Topic name","Oluştur":"Create","Yeni Deneme":"New Essay","Yeni sürüm":"New version","Çok sürümlü":"Multi-version","Tek sürüm":"Single version",
   "İngilizcesini görmek için dokun":"Tap to reveal English","Anlamını görmek için dokun":"Tap to reveal meaning","Tekrara başla":"Start review","Serbest çalış":"Free study"
 };
 const TR_EN_PAT=[
@@ -7500,6 +7637,7 @@ function extractBucket(S, id) {
       data: {
         folders: S.folders || [],
         gtopics: S.gtopics || [],
+        etopics: S.etopics || [],
         tenses: S.tenses || [],
         act: S.act || {},
         settings: S.settings || {},
@@ -7768,6 +7906,7 @@ function smartMergeState(cloudDocs, localS) {
     next.folders = localSeeded ? (m.folders || next.folders) : smartMergeCollection(m.folders, localS.folders, delMap, "folders");
     if (!next.folders || !next.folders.length) next.folders = m.folders && m.folders.length ? m.folders : localS.folders;
     next.gtopics = localSeeded ? (m.gtopics || next.gtopics) : smartMergeCollection(m.gtopics, localS.gtopics, delMap, "gtopics");
+    if (Array.isArray(m.etopics)) next.etopics = Array.from(new Set([...(localSeeded ? [] : (localS.etopics || [])), ...m.etopics]));
     next.tenses = Array.isArray(m.tenses) && m.tenses.length ? m.tenses : next.tenses;
     const act = Object.assign({}, localS.act || {});
     Object.entries(m.act || {}).forEach(([k, v]) => { act[k] = Math.max(Number(act[k]) || 0, Number(v) || 0); });
@@ -7832,6 +7971,7 @@ function applyRemoteBuckets(bucketsObjOrArr, exactReplace = false) {
       const m = cloudDocs.meta;
       if (Array.isArray(m.folders) && m.folders.length) next.folders = m.folders;
       if (Array.isArray(m.gtopics)) next.gtopics = m.gtopics;
+      if (Array.isArray(m.etopics)) next.etopics = m.etopics;
       if (Array.isArray(m.tenses) && m.tenses.length) next.tenses = m.tenses;
       if (m.act && typeof m.act === "object") next.act = m.act;
       if (m.settings && typeof m.settings === "object") next.settings = Object.assign({}, next.settings || {}, m.settings);
