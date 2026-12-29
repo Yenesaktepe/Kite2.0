@@ -83,7 +83,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
   background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(900px 520px at 0% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%),radial-gradient(700px 500px at 100% 0%,color-mix(in srgb,var(--c-cl) 6%,transparent),transparent 60%)}
-@media(pointer:coarse),(display-mode:standalone){#view{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}}
+#top-blur{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 26px);z-index:18;pointer-events:none;background:transparent}
+#top-blur span{position:absolute;inset:0;background:transparent}
+#top-blur span:first-child{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);mask-image:linear-gradient(to bottom,#000 0%,#000 32%,transparent 82%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 32%,transparent 82%)}
+#top-blur span:last-child{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.65) 48%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.65) 48%,transparent 100%)}
+@media(pointer:coarse),(display-mode:standalone){#top-blur{min-height:46px}#view{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}}
 .top,.top-acts{position:relative;z-index:22}
 .wrow,.sncard{content-visibility:auto;contain-intrinsic-size:64px}
 body.locked{overflow:hidden}
@@ -1335,6 +1339,29 @@ body.bulk-on .wrow-chk{display:grid}
 .wd-more .wd-act{background:var(--bg);box-shadow:none;border:1px solid var(--line)}
 .wd-more .wd-box{background:var(--bg);box-shadow:none;border:1px solid var(--line)}
 .wd-more .exr{background:var(--bg);box-shadow:none;border:1px solid var(--line)}
+/* CEFR Difficulty Levels & Compact Folder Sheet Controls */
+.cefr-b{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.03em;color:var(--cc,var(--acc));background:color-mix(in srgb,var(--cc,var(--acc)) 13%,transparent);flex:none;vertical-align:middle}
+.cefr-pick{display:flex;flex-wrap:wrap;gap:6px}
+.cefr-opt{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;background:var(--chip);color:var(--sub);border:1.5px solid transparent;transition:background .14s,color .14s,border-color .14s,transform .12s}
+.cefr-opt:active{transform:scale(.94)}
+.cefr-opt.on{background:color-mix(in srgb,var(--cc,var(--acc)) 16%,transparent);color:var(--cc,var(--acc));border-color:color-mix(in srgb,var(--cc,var(--acc)) 48%,transparent)}
+.cefr-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.cefr-strip::-webkit-scrollbar{display:none}
+.cefr-pill{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);font-size:13px;font-weight:800;color:var(--text);transition:transform .16s,border-color .16s}
+.cefr-pill:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--cc,var(--acc)) 45%,var(--line))}
+.cefr-pill:active{transform:scale(.96)}
+.cefr-pill i{width:8px;height:8px;border-radius:50%;background:var(--cc,var(--acc));display:block}
+.cefr-pill small{font-size:11.5px;font-weight:700;color:var(--sub)}
+.fp-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;position:relative}
+.fp-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip);color:var(--text);transition:transform .14s,background .15s;white-space:nowrap}
+.fp-btn:active{transform:scale(.95)}
+.fp-btn.pri{background:var(--fc,var(--acc));color:#fff;box-shadow:0 6px 14px -6px var(--fc,var(--acc))}
+.fp-btn:disabled{opacity:.42;pointer-events:none}
+.sheet.folder-sh .wd-stage{min-height:auto;padding-bottom:6px}
+.sheet.folder-sh .wd-stage-cnt{padding:56px 20px 10px}
+.sheet.folder-sh .wd-stage.has-img .wd-stage-cnt{padding-top:116px}
+.sheet.folder-sh .wd-more{padding:6px 18px calc(34px + env(safe-area-inset-bottom))}
+.sheet.folder-sh:not(.expanded) .wd-more{max-height:200px;overflow:hidden}
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.35);opacity:0}}
@@ -1342,6 +1369,7 @@ body.bulk-on .wrow-chk{display:grid}
 </style>
 </head>
 <body data-route="home">
+<div id="top-blur" aria-hidden="true"><span></span><span></span></div>
 <div id="word-mini" role="button" tabindex="0" aria-label="Küçültülen kelime"></div>
 <div id="bottom-bar">
   <div id="mode-dock" role="navigation" aria-label="Uygulama modları"></div>
@@ -1875,6 +1903,30 @@ const cloudOf=id=>S.clouds.find(c=>c.id===id);
 function cloudAll(c){const a=c.words.slice();Object.keys(c.kids||{}).forEach(p=>(c.kids[p]||[]).forEach(id=>{if(!a.includes(id))a.push(id)}));return a.filter(id=>find(id))}
 function detach(c,id){c.words=c.words.filter(x=>x!==id);Object.keys(c.kids).forEach(p=>{c.kids[p]=c.kids[p].filter(x=>x!==id)})}
 function removeFromCloud(c,id){detach(c,id);const k=c.kids[id]||[];delete c.kids[id];k.forEach(x=>{if(!c.words.includes(x))c.words.push(x)})}
+const CEFR_LEVELS=["A1","A1+","A2","A2+","B1","B1+","B2","B2+","C1","C2"];
+const CEFR_COLORS={A1:"#10b981","A1+":"#059669",A2:"#14b8a6","A2+":"#0d9488",B1:"#007aff","B1+":"#2563eb",B2:"#6366f1","B2+":"#4f46e5",C1:"#f59e0b",C2:"#ef4444"};
+const cefrColor=c=>CEFR_COLORS[c]||"var(--acc)";
+const cefrBadge=c=>c?`<span class="cefr-b" style="--cc:${cefrColor(c)}">${esc(c)}</span>`:"";
+function attachExpandableSheet(sh){
+  let expanded=false,sy=null,st0=0;
+  const setExp=v=>{expanded=!!v;sh.el.classList.toggle("expanded",expanded);if(!expanded)sh.body.scrollTop=0};
+  sh.body.addEventListener("touchstart",e=>{if(e.touches[0]){sy=e.touches[0].clientY;st0=sh.body.scrollTop}},{passive:true});
+  sh.body.addEventListener("touchmove",e=>{
+    if(sy==null||!e.touches[0])return;
+    const dy=e.touches[0].clientY-sy;
+    if(!expanded&&dy<-24){setExp(true);sy=null}
+    else if(expanded&&st0<=2&&dy>56){setExp(false);sy=null}
+    else if(!expanded&&dy>68){sy=null;sh.close()}
+  },{passive:true});
+  sh.body.addEventListener("touchend",()=>{sy=null},{passive:true});
+  sh.body.addEventListener("wheel",e=>{
+    if(!expanded&&e.deltaY>14){setExp(true)}
+    else if(expanded&&sh.body.scrollTop<=0&&e.deltaY<-42){setExp(false)}
+  },{passive:true});
+  sh.isExpanded=()=>expanded;
+  sh.setExpanded=setExp;
+  return sh;
+}
 function poolOf(src){
   switch(src){
     case"all":return S.words.slice();
@@ -1883,6 +1935,7 @@ function poolOf(src){
     case"weak":return S.words.filter(w=>(w.lv||0)<=2);
   }
   if(src&&src.startsWith("f:"))return S.words.filter(w=>w.folderId===src.slice(2));
+  if(src&&src.startsWith("cefr:")){const lv=src.slice(5);return S.words.filter(w=>(w.cefr||"").toUpperCase()===lv.toUpperCase())}
   if(src&&src.startsWith("p:")){const p=src.slice(2);if(p==="none")return S.words.filter(w=>!w.pos);if(p==="phrase")return S.words.filter(w=>w.pos==="phrase"||w.pos==="phr");return S.words.filter(w=>w.pos===p)}
   if(src&&src.startsWith("c:")){const c=cloudOf(src.slice(2));return c?cloudAll(c).map(find):[]}
   return S.words.slice();
@@ -2632,7 +2685,7 @@ function openFolderPreview(opts){
     window.scrollTo({top:0});
     return;
   }
-  const sh=openSheet({title:""});
+  const sh=attachExpandableSheet(openSheet({title:"",cls:"word-sh folder-sh"}));
   renderFolderDetailInto(sh.body,opts,false,sh);
 }
 function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isPage,sh){
@@ -2667,13 +2720,8 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     const hTitle=activePackObj?activePackObj.name:title;
     const hTheme=activePackObj?`${title} · Alt dosya`:theme;
     const targetObj=activePackObj||f;
-    const toggleEdit=()=>{if(!f)return;editing=!editing;editTab="";draw()};
-    if(sh){
-      sh.setTitle(hTitle);
-      if(f)sh.setAction(editing?"Bitti":"Düzenle",toggleEdit);
-      else sh.setAction("",null);
-    }
-    const logoRing=`<div class="pn-ring" style="--fc:${hCol};width:66px;height:66px">${ringSvg(avg/100,29,4)}<span class="pn-disc" style="width:52px;height:52px">${hImg?`<img src="${hImg}" alt="">`:ico(hIc,22)}</span></div>`;
+    const toggleEdit=()=>{if(!f)return;editing=!editing;editTab="";if(sh&&editing)sh.setExpanded(true);draw()};
+    const logoRing=`<div class="pn-ring" style="--fc:${hCol};width:56px;height:56px">${ringSvg(avg/100,24,3.6)}<span class="pn-disc" style="width:44px;height:44px">${hImg?`<img src="${hImg}" alt="">`:ico(hIc,20)}</span></div>`;
     const drawerHtml=editing&&f&&editTab==="icon"?`<div class="fe-drawer" id="fe-drawer">
       <div class="fe-drawer-h"><span>Logo & Kapak (${F_ICONS.length} simge)</span><button type="button" class="linkbtn" id="fe-dx">Kapat</button></div>
       <div class="cov-pick"><input type="file" id="fe-img" accept="image/*" hidden><label class="btn ghost sm" for="fe-img">${ico("image",15)} Görsel seç</label>${hImg?`<button type="button" class="btn ghost sm" id="fe-img-x">Görseli kaldır</button>`:""}</div>
@@ -2682,54 +2730,92 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       <div class="fe-drawer-h"><span>Renk seç</span><button type="button" class="linkbtn" id="fe-dx">Kapat</button></div>
       ${colorRow(hCol)}
     </div>`:"";
-    container.innerHTML=`
-      ${isPage?`<div class="fv-top">
-        <button type="button" class="fv-back" id="fv-back">${ico("back",17)} ${ROUTE==="path"?"Yolculuk":"Klasörler"}</button>
-        ${f?`<button type="button" class="btn ${editing?"primary":"ghost"} sm" id="fv-edit">${ico(editing?"check":"pen",15)} ${editing?"Bitti":"Düzenle"}</button>`:""}
-      </div>`:""}
-      <div class="wd-hero${editing&&f?" editing":""}" style="--fc:${hCol}">
-        <div class="wd-top">
-          <span class="tag" style="--tc:${hCol};gap:5px">${ico(hIc,13)} ${esc(hTheme)}</span>
-          ${editing&&f?`<button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button>`:""}
-          ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${viewWs.length?"Güncel":"Boş"}</span>`}
-          ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
-          ${stars?`<span class="tag plain">${stars} ★</span>`:""}
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;margin-top:14px;position:relative">
-          ${editing&&f?`<button type="button" class="fe-logo-btn" id="fe-logo-btn" aria-label="Logoyu değiştir">${logoRing}<span class="fe-badge">${ico("pen",12)}</span></button>`:logoRing}
-          <div style="flex:1;min-width:0">
-            ${editing&&f&&editTab==="title"
-              ?`<input id="fe-title-inp" class="fe-title-inp" maxlength="60" value="${esc(hTitle)}" aria-label="Başlığı düzenle">`
-              :editing&&f
-                ?`<button type="button" class="fe-title-btn" id="fe-title-btn" aria-label="Başlığı düzenle"><h2 style="font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(hTitle)}</h2>${ico("pen",14)}</button>`
-                :`<h2 style="font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(hTitle)}</h2>`}
-            <p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime · %${avg} ustalık`}</p>
+    const titleBlock=editing&&f&&editTab==="title"
+      ?`<input id="fe-title-inp" class="fe-title-inp" maxlength="60" value="${esc(hTitle)}" aria-label="Başlığı düzenle">`
+      :editing&&f
+        ?`<button type="button" class="fe-title-btn" id="fe-title-btn" aria-label="Başlığı düzenle"><h2 style="font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(hTitle)}</h2>${ico("pen",14)}</button>`
+        :`<h2 style="font-size:clamp(21px,5vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.15;word-break:break-word">${esc(hTitle)}</h2>`;
+    const actionsHtml=editing&&f?`<div class="fe-foot">
+      <button type="button" class="linkbtn" id="fe-sub">${ico("plus",15)} Yeni alt klasör</button>
+      ${activePackObj&&packs.length>1?`<button type="button" class="linkbtn" id="fe-merge">${ico("layers",15)} Birleştir</button>`:(!activePackObj&&S.folders.length>1?`<button type="button" class="linkbtn" id="fe-merge">${ico("layers",15)} Birleştir</button>`:"")}
+      ${activePackObj?`<button type="button" class="linkbtn danger" id="fe-del">${ico("trash",15)} Alt dosyayı sil</button>`:S.folders.length>1?`<button type="button" class="linkbtn danger" id="fe-del">${ico("trash",15)} Klasörü sil</button>`:""}
+    </div>`:`<div class="fp-acts" style="--fc:${hCol}">
+      <button type="button" class="fp-btn pri" id="fp-study" ${viewWs.length?"":"disabled"}>${ico("quiz",13)} Quiz'e Başla</button>
+      ${activePackObj&&f?`<button type="button" class="fp-btn" id="fp-assign">${ico("layers",13)} Klasörden Seç</button>`:""}
+      ${kind!=="pos"?`<button type="button" class="fp-btn" id="fp-add">${ico("plus",13)} Kelime Ekle</button>`:""}
+      ${!isPage?`<button type="button" class="fp-btn" id="fp-open" ${src?"":"disabled"}>${ico("book",13)} Tümünü Gör</button>`:""}
+    </div>`;
+    const filterBarHtml=`<div class="filter-bar" style="margin-bottom:10px">
+      ${srchPillHtml("fp-q","Bu listede ara",pq)}
+      ${f?`<div class="fchips" id="fp-packs"><button class="fc ${ppack==="all"?"on":""}" data-fpk="all">Tümü <span class="n">${ws.length}</span></button>${packs.map(p=>`<button class="fc ${ppack===p.name?"on":""}" data-fpk="${esc(p.name)}"><i class="dot" style="--dc:${p.color||col}"></i>${esc(p.name)} <span class="n">${ws.filter(w=>w.pack===p.name).length}</span></button>`).join("")}<button class="fc fc-add-ic" id="fp-pnew" title="Yeni alt dosya" aria-label="Yeni alt dosya">${ico("plus",15)}</button></div>`:""}
+    </div>`;
+
+    if(!isPage&&sh){
+      const hasImg=!!hImg;
+      container.innerHTML=`
+        <div class="wd-stage${hasImg?" has-img":""}" style="--fc:${hCol}">
+          ${hasImg?`<img class="wd-bg-img" src="${esc(hImg)}" alt="${esc(hTitle)}"><div class="wd-fade"></div>`:""}
+          <div class="wd-bar">
+            <button type="button" class="wd-fbtn" id="fp-close" aria-label="Küçült">${ico("down",20)}</button>
+            <div class="wd-grab-hit" id="fp-grab" role="button" tabindex="0" aria-label="Genişlet veya küçült"><span class="wd-grab"></span></div>
+            ${f?`<button type="button" class="wd-fbtn wd-fbtn-txt" id="fp-edit">${editing?"Bitti":"Düzenle"}</button>`:`<span></span>`}
+          </div>
+          <div class="wd-stage-cnt">
+            <div style="display:flex;align-items:center;gap:12px">
+              ${editing&&f?`<button type="button" class="fe-logo-btn" id="fe-logo-btn" aria-label="Logoyu değiştir">${logoRing}<span class="fe-badge">${ico("pen",12)}</span></button>`:logoRing}
+              <div style="flex:1;min-width:0">
+                ${titleBlock}
+                <p class="sub" style="font-size:13px;font-weight:600;margin-top:2px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime · %${avg} ustalık`}</p>
+              </div>
+              ${editing&&f?`<button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button>`:""}
+            </div>
+            ${drawerHtml}
+            ${actionsHtml}
+            <button type="button" class="wd-cue" id="fp-cue">Kelimeler için yukarı kaydır</button>
           </div>
         </div>
-        ${drawerHtml}
-        ${editing&&f?`<div class="fe-foot">
-          <button type="button" class="linkbtn" id="fe-sub">${ico("plus",15)} Yeni alt klasör</button>
-          ${activePackObj&&packs.length>1?`<button type="button" class="linkbtn" id="fe-merge">${ico("layers",15)} Birleştir</button>`:(!activePackObj&&S.folders.length>1?`<button type="button" class="linkbtn" id="fe-merge">${ico("layers",15)} Birleştir</button>`:"")}
-          ${activePackObj?`<button type="button" class="linkbtn danger" id="fe-del">${ico("trash",15)} Alt dosyayı sil</button>`:S.folders.length>1?`<button type="button" class="linkbtn danger" id="fe-del">${ico("trash",15)} Klasörü sil</button>`:""}
-        </div>`:`
-        <div class="lvbar"><div class="lvb"><i style="width:${Math.max(viewWs.length?4:0,avg)}%;background:${hCol}"></i></div><span>%${avg}</span></div>
-        <div style="display:flex;gap:8px;margin-top:14px;position:relative;flex-wrap:wrap">
-          <button class="btn primary sm" id="fp-study" style="flex:1;background:${hCol};box-shadow:0 8px 18px -8px ${hCol}" ${viewWs.length?"":"disabled"}>${ico("quiz",15)} Quiz'e Başla</button>
-          ${activePackObj&&f?`<button class="btn ghost sm" id="fp-assign" style="flex:1">${ico("layers",15)} Klasörden Seç</button>`:""}
-          ${kind!=="pos"?`<button class="btn ghost sm" id="fp-add" style="flex:1">${ico("plus",15)} Kelime Ekle</button>`:""}
-          ${!isPage?`<button class="btn ghost sm" id="fp-open" style="flex:1" ${src?"":"disabled"}>${ico("book",15)} Tümünü Gör</button>`:""}
-        </div>`}
-      </div>
-      ${f?`<div class="fchips" id="fp-packs" style="margin-bottom:10px"><button class="fc ${ppack==="all"?"on":""}" data-fpk="all">Tümü <span class="n">${ws.length}</span></button>${packs.map(p=>`<button class="fc ${ppack===p.name?"on":""}" data-fpk="${esc(p.name)}"><i class="dot" style="--dc:${p.color||col}"></i>${esc(p.name)} <span class="n">${ws.filter(w=>w.pack===p.name).length}</span></button>`).join("")}<button class="fc fc-add-ic" id="fp-pnew" title="Yeni alt dosya" aria-label="Yeni alt dosya">${ico("plus",15)}</button></div>`:""}
-      ${viewWs.length>5?`<div class="search" style="margin-bottom:12px">${ico("search",18)}<input id="fp-q" type="search" placeholder="Bu listede ara" value="${esc(pq)}" aria-label="Bu listede ara"></div>`:""}
-      <div id="fp-list"></div>`;
+        <div class="wd-more">
+          ${filterBarHtml}
+          <div id="fp-list"></div>
+        </div>`;
+    }else{
+      container.innerHTML=`
+        <div class="fv-top">
+          <button type="button" class="fv-back" id="fv-back">${ico("back",17)} ${ROUTE==="path"?"Yolculuk":"Klasörler"}</button>
+          ${f?`<button type="button" class="btn ${editing?"primary":"ghost"} sm" id="fv-edit">${ico(editing?"check":"pen",15)} ${editing?"Bitti":"Düzenle"}</button>`:""}
+        </div>
+        <div class="wd-hero${editing&&f?" editing":""}" style="--fc:${hCol}">
+          <div class="wd-top">
+            <span class="tag" style="--tc:${hCol};gap:5px">${ico(hIc,13)} ${esc(hTheme)}</span>
+            ${editing&&f?`<button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button>`:""}
+            ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${viewWs.length?"Güncel":"Boş"}</span>`}
+            ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
+            ${stars?`<span class="tag plain">${stars} ★</span>`:""}
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:12px;position:relative">
+            ${editing&&f?`<button type="button" class="fe-logo-btn" id="fe-logo-btn" aria-label="Logoyu değiştir">${logoRing}<span class="fe-badge">${ico("pen",12)}</span></button>`:logoRing}
+            <div style="flex:1;min-width:0">
+              ${titleBlock}
+              <p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime · %${avg} ustalık`}</p>
+            </div>
+          </div>
+          ${drawerHtml}
+          ${actionsHtml}
+        </div>
+        ${filterBarHtml}
+        <div id="fp-list"></div>`;
+    }
     const drawList=()=>{
       const q=pq.trim().toLowerCase();
       let list=viewWs.slice().reverse();
-      if(q)list=list.filter(w=>(w.en+" "+w.trs.join(" ")+" "+w.syn.join(" ")).toLowerCase().includes(q));
+      if(q)list=list.filter(w=>(w.en+" "+w.trs.join(" ")+" "+w.syn.join(" ")+" "+(w.cefr||"")).toLowerCase().includes(q));
       mountChunkedList($("#fp-list",container),orderWithLinks(list),wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",hIc),`${list.length} kelime`);
     };
     const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon,packs:[]};S.folders.push(nf);save();return nf}return null};
+    const fpClose=$("#fp-close",container);if(fpClose&&sh)fpClose.onclick=()=>sh.close();
+    const fpEdit=$("#fp-edit",container);if(fpEdit)fpEdit.onclick=toggleEdit;
+    const fpGrab=$("#fp-grab",container);if(fpGrab&&sh)fpGrab.onclick=()=>sh.setExpanded(!sh.isExpanded());
+    const fpCue=$("#fp-cue",container);if(fpCue&&sh)fpCue.onclick=()=>sh.setExpanded(true);
     const backBtn=$("#fv-back",container);if(backBtn)backBtn.onclick=()=>{exitBulkSelect();closeQuickPackPop();FOLDER_VIEW=null;refresh()};
     const editBtn=$("#fv-edit",container);if(editBtn)editBtn.onclick=toggleEdit;
     const logoBtn=$("#fe-logo-btn",container);if(logoBtn)logoBtn.onclick=()=>{editTab=editTab==="icon"?"":"icon";draw()};
@@ -2813,7 +2899,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     const openBtn=$("#fp-open",container);if(openBtn)openBtn.onclick=()=>{if(!src)return;WF=src;if(sh)sh.close();go("words")};
     $$("[data-fpk]",container).forEach(b=>b.onclick=()=>{ppack=b.dataset.fpk;editTab="";if(FOLDER_VIEW)FOLDER_VIEW.initialPack=ppack==="all"?null:ppack;if(f)setLastPath(f.id,ppack==="all"?"":ppack);draw()});
     const pnew=$("#fp-pnew",container);if(pnew&&f)pnew.onclick=()=>packDialog(f,null,np=>{if(np){ppack=np.name;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=np.name}draw()});
-    const qi=$("#fp-q",container);if(qi)qi.oninput=debounce(e=>{pq=e.target.value;drawList()},80);
+    bindSrchPill("fp-q",val=>{pq=val;if(sh&&val)sh.setExpanded(true);drawList()},container);
     drawList();
   };
   container._redraw=draw;
@@ -2872,8 +2958,11 @@ function panelCard(k){
 }
 function renderStudy(v){
   const due=S.words.filter(isDue).length;
+  const cefrCounts=CEFR_LEVELS.map(lv=>({lv,ws:S.words.filter(w=>(w.cefr||"").toUpperCase()===lv)})).filter(x=>x.ws.length>0);
   v.innerHTML=`<header class="top"><div><h1>Çalış</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
   <button class="card quick" id="s-q"><span class="q-ic">${ico("flame",24)}</span><div><b>Hızlı tekrar</b><small>${due?`${due} kelime bekliyor`:"Serbest çalışma"}</small></div>${ico("chev",20)}</button>
+  ${cefrCounts.length?`<div class="sec-h"><h2>Seviyeye göre çalış</h2></div>
+  <div class="cefr-strip">${cefrCounts.map(({lv,ws})=>`<button type="button" class="cefr-pill" data-cefr-go="${lv}" style="--cc:${cefrColor(lv)}"><i></i><span>${lv} çalış</span><small>${ws.length}</small></button>`).join("")}</div>`:""}
   <div class="sec-h"><h2>Kelime çalışmaları</h2></div>
   <div class="grid2">${["exam","fc","qz","imgq","imgm","wr","ls","mt","tf"].map(k=>modeTile(k)).join("")}</div>
   <div class="sec-h"><h2>Cümle çalışmaları</h2></div>
@@ -2881,6 +2970,11 @@ function renderStudy(v){
   <div class="sec-h"><h2>Hız, Kulak & İleri</h2></div>
   <div class="grid2">${["sp","dk","sy","sw"].map(k=>modeTile(k)).join("")}</div>`;
   $("#s-q").onclick=quickReview;
+  $$("[data-cefr-go]",v).forEach(b=>b.onclick=()=>{
+    const lv=b.dataset.cefrGo;
+    const ws=poolOf("cefr:"+lv);
+    if(ws.length)startDirectQuiz(ws,`${lv} Seviyesi`,cefrColor(lv));
+  });
 }
 
 /* ================= Words tab ================= */
@@ -2960,7 +3054,7 @@ function wrow(item){
     :(!isMeta||!item.isChild)&&w.parentId&&find(w.parentId)
       ?`<span class="wr-lnk" title="Bağlı kök kelime">${ico("link",10)} ${esc(find(w.parentId).en)}</span>`
       :"";
-  return `<div class="${cls}" data-word="${w.id}" role="button" tabindex="0"><span class="wrow-chk" aria-hidden="true">${ico("check",13)}</span>${lvMini(w.lv)}<div class="wr-t"><b>${esc(w.en)}</b>${lnkBadge}${w.pos?`<em>${esc(posName(w.pos))}</em>`:""}<small>${esc(w.trs.join(", "))}</small></div>${w.star?`<span class="st">${ico("star",16)}</span>`:""}<button type="button" class="wrow-more" data-qpack="${w.id}" aria-label="${esc(w.en)} seçenekler" title="Seçenekler">⋯</button><button class="ib sm" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",18)}</button></div>`;
+  return `<div class="${cls}" data-word="${w.id}" role="button" tabindex="0"><span class="wrow-chk" aria-hidden="true">${ico("check",13)}</span>${lvMini(w.lv)}<div class="wr-t"><b>${esc(w.en)}</b>${cefrBadge(w.cefr)}${lnkBadge}${w.pos?`<em>${esc(posName(w.pos))}</em>`:""}<small>${esc(w.trs.join(", "))}</small></div>${w.star?`<span class="st">${ico("star",16)}</span>`:""}<button type="button" class="wrow-more" data-qpack="${w.id}" aria-label="${esc(w.en)} seçenekler" title="Seçenekler">⋯</button><button class="ib sm" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",18)}</button></div>`;
 }
 function openLinkWordDialog(w,after){
   if(!w)return;
@@ -3650,26 +3744,9 @@ function relChip(t){const m=S.words.find(w=>w.en.toLowerCase()===String(t).toLow
 function openWord(id){
   const w=find(id);if(!w)return;
   MINI_WORD_ID=w.id;
-  const sh=openSheet({title:"",cls:"word-sh",onClose:()=>{if(!find(w.id))MINI_WORD_ID=null;renderWordMini()}});
+  const sh=attachExpandableSheet(openSheet({title:"",cls:"word-sh",onClose:()=>{if(!find(w.id))MINI_WORD_ID=null;renderWordMini()}}));
   sh.wordId=w.id;
   renderWordMini();
-  let expanded=false;
-  const setExp=v=>{expanded=!!v;sh.el.classList.toggle("expanded",expanded);if(!expanded)sh.body.scrollTop=0};
-  // Swipe & wheel gestures to expand half-sheet -> full-sheet and collapse/close
-  let sy=null,st0=0;
-  sh.body.addEventListener("touchstart",e=>{if(e.touches[0]){sy=e.touches[0].clientY;st0=sh.body.scrollTop}},{passive:true});
-  sh.body.addEventListener("touchmove",e=>{
-    if(sy==null||!e.touches[0])return;
-    const dy=e.touches[0].clientY-sy;
-    if(!expanded&&dy<-24){setExp(true);sy=null}
-    else if(expanded&&st0<=2&&dy>56){setExp(false);sy=null}
-    else if(!expanded&&dy>68){sy=null;sh.close()}
-  },{passive:true});
-  sh.body.addEventListener("touchend",()=>{sy=null},{passive:true});
-  sh.body.addEventListener("wheel",e=>{
-    if(!expanded&&e.deltaY>14){setExp(true)}
-    else if(expanded&&sh.body.scrollTop<=0&&e.deltaY<-42){setExp(false)}
-  },{passive:true});
 
   const draw=()=>{
     if(!find(w.id)){sh.close();return}
@@ -3688,7 +3765,7 @@ function openWord(id){
       </div>
       <div class="wd-stage-cnt">
         <div class="wd-title-row">
-          <h2>${esc(w.en)}</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0"><h2>${esc(w.en)}</h2>${cefrBadge(w.cefr)}</div>
           <button type="button" class="ib round acc" data-say="${esc(w.en)}" aria-label="Dinle">${ico("speaker",21)}</button>
         </div>
         ${w.pro?`<p class="pro" style="margin:0">/${esc(w.pro)}/</p>`:""}
@@ -3714,8 +3791,8 @@ function openWord(id){
     </div>`;
     $("#wd-close",sh.body).onclick=()=>sh.close();
     $("#wd-edit",sh.body).onclick=()=>openForm(w,draw);
-    $("#wd-grab",sh.body).onclick=()=>setExp(!expanded);
-    const cue=$("#wd-cue",sh.body);if(cue)cue.onclick=()=>setExp(true);
+    $("#wd-grab",sh.body).onclick=()=>sh.setExpanded(!sh.isExpanded());
+    const cue=$("#wd-cue",sh.body);if(cue)cue.onclick=()=>sh.setExpanded(true);
     $("#d-star",sh.body).onclick=()=>{w.star=!w.star;save();draw();$$(`[data-qstar="${w.id}"]`).forEach(b=>{b.classList.toggle("on",w.star);b.setAttribute("aria-pressed",w.star?"true":"false")});toast(w.star?"Yıldızlılara eklendi":"Yıldız kaldırıldı")};
     $("#d-cl",sh.body).onclick=()=>addToCloud(w);
     $("#d-fc",sh.body).onclick=()=>{const s=modeSheet("fc");runFlash(s.body,s,[w])};
@@ -3797,8 +3874,9 @@ function bindImageDropPaste(sh,getHighlightEl,onImg){
 }
 function openForm(w,after,prefill,prefillPack){
   const isNew=!w;
-  const d=w||{en:prefill||"",trs:[],pos:"",folderId:WF.startsWith("f:")&&folder(WF.slice(2))?WF.slice(2):S.folders[0].id,pack:prefillPack||"",syn:[],ant:[],exs:[],vf:{}};
+  const d=w||{en:prefill||"",trs:[],pos:"",cefr:"",folderId:WF.startsWith("f:")&&folder(WF.slice(2))?WF.slice(2):S.folders[0].id,pack:prefillPack||"",syn:[],ant:[],exs:[],vf:{}};
   let img=d.imgData||"";
+  let selCefr=d.cefr||"";
   const sh=openSheet({title:isNew?"Yeni kelime":"Kelimeyi düzenle"});
   const vf=d.vf||{};const extra=!!(d.pro||d.defEn||d.defTr||d.syn.length||d.ant.length||vf.v2||vf.v3||vf.ing);
   const fopts=sel=>S.folders.map(f=>`<option value="${f.id}" ${f.id===sel?"selected":""}>${esc(f.name)}</option>`).join("")+`<option value="__new">+ Yeni klasör…</option>`;
@@ -3811,6 +3889,7 @@ function openForm(w,after,prefill,prefillPack){
     <label class="imgpick" for="f-file" id="f-ip"></label>
     <label class="fld"><span>İngilizce *</span><input name="en" value="${esc(d.en)}" placeholder="ör. improve" autocapitalize="off" spellcheck="false"></label>
     <label class="fld"><span>Türkçe anlam(lar) *</span><input name="trs" value="${esc(d.trs.join(", "))}" placeholder="Virgülle ayır: geliştirmek, iyileştirmek"></label>
+    <div class="fld"><span>Zorluk seviyesi (CEFR)</span><div class="cefr-pick" id="f-cefr"><button type="button" class="cefr-opt ${!selCefr?"on":""}" data-cefr="">Yok</button>${CEFR_LEVELS.map(lv=>`<button type="button" class="cefr-opt ${selCefr===lv?"on":""}" data-cefr="${lv}" style="--cc:${cefrColor(lv)}">${lv}</button>`).join("")}</div></div>
     <div class="row2"><label class="fld"><span>Tür</span><select name="pos"><option value="">Belirtilmemiş</option>${POS.map(p=>`<option value="${p[0]}" ${p[0]===d.pos?"selected":""}>${p[1]}</option>`).join("")}${d.pos&&!POS.some(p=>p[0]===d.pos)?`<option value="${esc(d.pos)}" selected>${esc(d.pos)}</option>`:""}</select></label>
     <label class="fld"><span>Klasör</span><select name="folderId" id="f-fold">${fopts(d.folderId)}</select></label></div>
     <label class="fld" id="f-pack-w"><span>Alt dosya</span><select name="pack" id="f-pack">${popts(d.folderId,d.pack||"")}</select></label>
@@ -3826,6 +3905,7 @@ function openForm(w,after,prefill,prefillPack){
     <button class="btn primary lg block" type="submit">${ico("check",18)} ${isNew?"Kelimeyi ekle":"Kaydet"}</button>
   </form>`;
   const fm=$("#f-form",sh.body);
+  $$("[data-cefr]",sh.body).forEach(b=>b.onclick=()=>{selCefr=b.dataset.cefr;$$("[data-cefr]",sh.body).forEach(x=>x.classList.toggle("on",x===b))});
   const ipaint=()=>{
     const ip=$("#f-ip",sh.body);
     ip.innerHTML=img
@@ -3863,7 +3943,7 @@ function openForm(w,after,prefill,prefillPack){
     const pwTxt=g("parentWord").toLowerCase();
     const rootMatch=pwTxt?S.words.find(x=>x!==w&&x.en.toLowerCase()===pwTxt):null;
     const parentId=rootMatch?rootMatch.id:null;
-    const data={en,trs,tr:trs.join(", "),pos:g("pos"),folderId:fid,pack:g("pack"),parentId,ex:"",exs:g("exs").split(/\n+/).map(s=>s.trim()).filter(Boolean),syn:list("syn"),ant:list("ant"),pro:g("pro"),defEn:g("defEn"),defTr:g("defTr"),vf:{v2:g("v2"),v3:g("v3"),ing:g("ing")},imgData:img};
+    const data={en,trs,tr:trs.join(", "),pos:g("pos"),cefr:selCefr,folderId:fid,pack:g("pack"),parentId,ex:"",exs:g("exs").split(/\n+/).map(s=>s.trim()).filter(Boolean),syn:list("syn"),ant:list("ant"),pro:g("pro"),defEn:g("defEn"),defTr:g("defTr"),vf:{v2:g("v2"),v3:g("v3"),ing:g("ing")},imgData:img};
     if(w)Object.assign(w,data);
     else{w={id:uid(),...data,lv:0,ok:0,ko:0,at:0,due:0,star:false,created:Date.now()};S.words.push(w)}
     save();sh.close();toast(isNew?`“${en}” defterine eklendi`:"Değişiklikler kaydedildi");after&&after(w);
@@ -3875,10 +3955,12 @@ function openForm(w,after,prefill,prefillPack){
 
 /* ================= Word-mode setup ================= */
 function sources(){
+  const cefrs=CEFR_LEVELS.map(lv=>({k:"cefr:"+lv,name:lv+" Seviyesi",c:cefrColor(lv),n:poolOf("cefr:"+lv).length})).filter(x=>x.n>0);
   return [{k:"due",name:"Tekrar zamanı"},{k:"all",name:"Tüm kelimeler"},{k:"weak",name:"Zayıf kelimeler"},{k:"star",name:"Yıldızlılar"}]
+    .concat(cefrs)
     .concat(S.folders.map(f=>({k:"f:"+f.id,name:f.name,c:fcolor(f)})))
     .concat(S.clouds.map(c=>({k:"c:"+c.id,name:"☁ "+c.name,c:c.color})))
-    .map(s=>Object.assign(s,{n:poolOf(s.k).length}));
+    .map(s=>Object.assign(s,{n:s.n!=null?s.n:poolOf(s.k).length}));
 }
 function openModeSetup(k){
   const M=MODES[k];const sh=modeSheet(k);
