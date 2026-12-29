@@ -9,6 +9,9 @@ const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "firebase-applet-config.j
 const API_KEY = cfg.apiKey;
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${cfg.firestoreDatabaseId}/documents`;
 const BUCKETS = ["meta", "words", "sents", "clouds", "essays"];
+function isValidBucketId(id) {
+  return typeof id === "string" && (BUCKETS.includes(id) || /^media_([0-9]|[1-3][0-9])$/.test(id));
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -122,7 +125,7 @@ async function hydrateFromFirestore(uid, token) {
   st.lastToken = token;
   if (st.hydrated) return st;
   try {
-    const r = await fetch(`${FS_BASE}/users/${uid}/buckets?pageSize=20`, {
+    const r = await fetch(`${FS_BASE}/users/${uid}/buckets?pageSize=100`, {
       headers: { "Authorization": `Bearer ${token}` }
     });
     if (r.ok) {
@@ -131,7 +134,7 @@ async function hydrateFromFirestore(uid, token) {
       for (const doc of docs) {
         if (!doc || !doc.name || !doc.fields) continue;
         const id = doc.name.split("/").pop();
-        if (!BUCKETS.includes(id)) continue;
+        if (!isValidBucketId(id)) continue;
         const payload = fsVal(doc.fields.payload);
         const updatedAt = fsVal(doc.fields.updatedAt) || 0;
         const itemCount = fsVal(doc.fields.itemCount) || 0;
@@ -215,7 +218,7 @@ function broadcastUpdate(uid, senderDeviceId, updatedBuckets) {
   }
 }
 
-function readBody(req, maxBytes = 2 * 1024 * 1024) {
+function readBody(req, maxBytes = 12 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let total = 0;
@@ -260,7 +263,7 @@ async function handleApi(req, res, urlObj) {
     const now = Date.now();
     const changed = [];
     for (const b of list) {
-      if (!b || !BUCKETS.includes(b.id) || typeof b.payload !== "string") continue;
+      if (!b || !isValidBucketId(b.id) || typeof b.payload !== "string") continue;
       const prev = st.buckets[b.id];
       if (prev && prev.payload === b.payload && !body.force) continue;
       const entry = {
