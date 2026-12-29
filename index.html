@@ -488,12 +488,12 @@ button.chip:hover{background:var(--line2)}
 .top.home-top{margin:4px 0 22px;align-items:center}
 .top.home-top h1{font-size:40px;font-weight:800;letter-spacing:-.042em;line-height:1.03}
 @media(min-width:960px){.top.home-top h1{font-size:44px}}
-.sec-h.sec-plans h2{font-size:23px;font-weight:800;letter-spacing:-.03em}
-.sec-h.sec-wod{margin-top:26px}
-.sec-h.sec-wod h2{font-size:17px;font-weight:800;letter-spacing:-.015em;display:inline-flex;align-items:center;gap:8px}
-.sec-h.sec-wod h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--wc,var(--acc));box-shadow:0 0 0 4px color-mix(in srgb,var(--wc,var(--acc)) 18%,transparent)}
-.sec-h.sec-rec{margin-top:26px}
-.sec-h.sec-rec h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--sub)}
+html.snap-home{scroll-snap-type:y proximity;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+body[data-route="home"] .home-top,body[data-route="home"] .sec-h{scroll-snap-align:start;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 28px)}
+body[data-route="home"] .sec-h{margin:30px 0 13px}
+body[data-route="home"] .sec-h h2{font-size:clamp(23px,5.4vw,27px);font-weight:800;letter-spacing:-.032em;color:var(--text);text-transform:none}
+.sec-h.sec-plans h2,.sec-h.sec-wod h2,.sec-h.sec-rec h2{font-size:clamp(23px,5.4vw,27px);font-weight:800;letter-spacing:-.032em;color:var(--text);text-transform:none}
+.sec-h.sec-wod,.sec-h.sec-rec{margin-top:30px}
 .streak{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;
   background:linear-gradient(145deg,color-mix(in srgb,#ff9500 18%,var(--card)),color-mix(in srgb,#ff4d00 8%,var(--card)));
   border:1px solid color-mix(in srgb,#ff7a00 28%,transparent);
@@ -521,13 +521,23 @@ button.chip:hover{background:var(--line2)}
 @keyframes flamePulse{0%{opacity:0;transform:translateY(16vh) scale(.9)}18%{opacity:.95;transform:translateY(0) scale(1.04)}45%{opacity:.85;transform:translateY(-2vh) scale(1.08)}72%{opacity:.9;transform:translateY(0) scale(1.02)}100%{opacity:0;transform:translateY(12vh) scale(.94)}}
 @keyframes flameTongue{0%{opacity:0;transform:translateY(24vh) scaleY(.7)}16%{opacity:.78;transform:translateY(0) scaleY(1.06)}42%{opacity:.66;transform:translateY(-2vh) scaleY(.96) scaleX(1.02)}68%{opacity:.72;transform:translateY(-1vh) scaleY(1.05)}100%{opacity:0;transform:translateY(18vh) scaleY(.75)}}
 @keyframes emberRise{0%{transform:translateY(0) translateX(0) scale(.5);opacity:0}18%{opacity:.95}75%{opacity:.7}100%{transform:translateY(-94vh) translateX(var(--dx,0px)) scale(.18);opacity:0}}
-.hero{display:flex;gap:20px;align-items:center;padding:24px;border-radius:26px;background:linear-gradient(135deg,var(--card) 35%,color-mix(in srgb,var(--acc) 12%,var(--card)));position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%);pointer-events:none}
-.hero h2{font-size:21px;font-weight:800;letter-spacing:-.025em}
-.hero p{color:var(--sub);font-size:14.5px;margin:4px 0 14px;line-height:1.4}
-.hero-t{flex:1;min-width:0;position:relative;z-index:1}
-.wdots{display:flex;gap:5px;margin-bottom:14px}
-.wdots i{width:8px;height:8px;border-radius:50%;background:var(--chip);display:block}
+.hero{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.hero-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.hero-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hero h2{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.hero-cnt{font-size:13px;font-weight:800;color:var(--sub);white-space:nowrap}
+.hero-cnt b{color:var(--text)}
+.hero-bar{height:7px;border-radius:999px;background:var(--chip);overflow:hidden}
+.hero-bar i{display:block;height:100%;border-radius:999px;background:var(--acc);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.hero.done .hero-bar i{background:var(--ok)}
+.hero-sub{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero p{color:var(--sub);font-size:12.5px;margin:0;line-height:1.3;font-weight:600}
+.hero-play{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--acc);color:#fff;box-shadow:0 8px 18px -6px color-mix(in srgb,var(--acc) 55%,transparent);transition:transform .16s,filter .16s}
+.hero-play:hover{transform:scale(1.06)}
+.hero-play:active{transform:scale(.93)}
+.hero.done .hero-play{background:var(--ok);box-shadow:0 8px 18px -6px color-mix(in srgb,var(--ok) 55%,transparent)}
+.wdots{display:flex;gap:4px;margin:0}
+.wdots i{width:6px;height:6px;border-radius:50%;background:var(--chip);display:block}
 .wdots i.on{background:var(--acc)}
 .wdots i.now{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
 .ring{position:relative;display:grid;place-items:center;flex:none}
@@ -581,13 +591,12 @@ button.chip:hover{background:var(--line2)}
 .qa-tile small{position:relative;display:block;font-size:11px;font-weight:600;color:var(--sub);margin-top:1px}
 .spot-grid{display:grid;gap:12px;margin-top:2px}
 @media(min-width:640px){.spot-grid{grid-template-columns:1fr 1fr}}
-.spot-card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:22px;background:var(--card);border:1px solid color-mix(in srgb,var(--sc) 20%,var(--line));box-shadow:var(--sh);position:relative;overflow:hidden;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s}
-.spot-card::before{content:"";position:absolute;inset:0;background:radial-gradient(180px 90px at 100% 0%,color-mix(in srgb,var(--sc) 14%,transparent),transparent 75%);pointer-events:none}
-.spot-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--sc) 48%,var(--line))}
+.spot-card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);position:relative;overflow:hidden;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s}
+.spot-card:hover{transform:translateY(-2px);border-color:var(--line2)}
 .spot-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
 .spot-card h3{position:relative;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.32;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .spot-card p{position:relative;font-size:13px;color:var(--sub);font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.spot-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;font-size:12px;font-weight:700;color:var(--sc)}
+.spot-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;font-size:12px;font-weight:700;color:var(--sub)}
 /* Yolculuk Milestone (Dönüm Noktası) Checkpoints */
 .ms-head{display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:10px}
 .ms-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fc);
@@ -640,7 +649,7 @@ button.chip:hover{background:var(--line2)}
 .stat-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .stat-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:12px;background:var(--chip);font-size:12.5px;font-weight:700;color:var(--text)}
 .stat-pill small{color:var(--sub);font-weight:600}
-.wod{display:flex;align-items:center;gap:16px;cursor:pointer;position:relative;overflow:hidden;padding:22px;border-radius:26px;background:linear-gradient(135deg,var(--card) 45%,color-mix(in srgb,var(--wc,var(--acc)) 11%,var(--card)))}
+.wod{display:flex;align-items:center;gap:16px;cursor:pointer;position:relative;overflow:hidden;padding:22px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
 .wod-t{flex:1;min-width:0}
 .wod h3{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
 .wod p{color:var(--sub);margin-top:4px;font-size:15.5px;font-weight:600}
@@ -1259,17 +1268,20 @@ body.bulk-on .wrow-chk{display:grid}
 .logo-live .ll-t small{font-size:11.5px;color:var(--sub);line-height:1.35}
 .foot-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font-size:12.5px;font-weight:700;color:var(--sub)}
 .foot-brand img{width:22px;height:22px;border-radius:6px;object-fit:cover;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-/* Completed Folder/Sub-folder Minimal Gold Crown & Synchronized Circular Rays */
-.pn-ring.is-done,.psub-ring.is-done{background:var(--card);box-shadow:0 14px 30px -10px rgba(234,179,8,.52),0 0 0 1.5px rgba(234,179,8,.34)}
-.pn-ring.is-done .rt,.psub-ring.is-done .rt{stroke:rgba(234,179,8,.20)!important}
-.pn-ring.is-done .rf,.psub-ring.is-done .rf{stroke:#eab308!important}
-.pn-ring.is-done .pn-disc,.psub-ring.is-done .psub-disc{background:linear-gradient(145deg,#fef08a 0%,#eab308 56%,#ca8a04 100%)!important;box-shadow:0 10px 24px -6px rgba(202,138,4,.50),inset 0 2px 2px rgba(255,255,255,.68),inset 0 -3px 4px rgba(161,98,7,.28)!important;color:#fff}
-.pn-ring.is-done .pn-disc::after,.psub-ring.is-done .psub-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 44%,rgba(255,255,255,.16) 56%,rgba(255,255,255,0) 70%);pointer-events:none}
-.done-crown{position:absolute;top:-17px;left:50%;transform:translateX(-50%);z-index:6;width:28px;height:20px;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(202,138,4,.36))}
+/* Completed Folder/Sub-folder Modern Premium Gold Design */
+.pn-ring.is-done,.psub-ring.is-done{background:var(--card);box-shadow:0 16px 34px -12px rgba(212,155,26,.48),0 0 0 1px rgba(212,155,26,.32),inset 0 0 0 1px rgba(255,244,204,.22)}
+.pn-ring.is-done .rt,.psub-ring.is-done .rt{stroke:rgba(212,155,26,.16)!important}
+.pn-ring.is-done .rf,.psub-ring.is-done .rf{stroke:#d49b1a!important}
+.pn-ring.is-done .pn-disc,.psub-ring.is-done .psub-disc{
+  background:linear-gradient(148deg,#fff3c4 0%,#f0c14b 28%,#d49b1a 68%,#9a6b08 100%)!important;
+  box-shadow:0 12px 26px -8px rgba(180,126,12,.52),inset 0 1.5px 1px rgba(255,255,255,.78),inset 0 -3px 5px rgba(120,76,4,.30)!important;
+  color:#fff
+}
+.pn-ring.is-done .pn-disc::before,.psub-ring.is-done .psub-disc::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(255,255,255,.34);pointer-events:none;z-index:2}
+.pn-ring.is-done .pn-disc::after,.psub-ring.is-done .psub-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(132deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 40%,rgba(255,255,255,.14) 55%,rgba(255,255,255,0) 68%);pointer-events:none;z-index:2}
+.done-crown{position:absolute;top:-15px;left:50%;transform:translateX(-50%);z-index:6;width:26px;height:18px;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(154,107,8,.34))}
 .done-crown svg{width:100%;height:100%;display:block}
-.psub-ring .done-crown,.hp-item .done-crown{top:-13px;width:22px;height:16px}
-.done-rays{position:absolute;inset:-13px;width:calc(100% + 26px);height:calc(100% + 26px);pointer-events:none;z-index:4;overflow:visible}
-.psub-ring .done-rays,.hp-item .done-rays{inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px)}
+.psub-ring .done-crown,.hp-item .done-crown{top:-12px;width:20px;height:14px}
 /* Home Daily Visual Word Card */
 .viz-card{padding:0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s}
 .viz-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px -14px rgba(0,0,0,.18),var(--sh)}
@@ -2091,6 +2103,8 @@ function refresh(){
     return;
   }
   const v=$("#view");
+  document.body.dataset.route=ROUTE;
+  document.documentElement.classList.toggle("snap-home",ROUTE==="home");
   const isWide=(ROUTE==="cloud"&&CLOUD_ID)||(ROUTE==="essay"&&(ESSAY_ID||ES_EDIT));
   const isPathDeck=ROUTE==="path"&&!(FOLDER_VIEW&&window.innerWidth>=760);
   v.classList.toggle("wide",!!isWide);
@@ -2189,7 +2203,21 @@ function quickReview(){
 }
 
 /* ================= Home ================= */
-const DONE_CROWN_HTML=`<svg class="done-rays" viewBox="0 0 120 120" aria-hidden="true"><g stroke="#eab308" stroke-width="2.2" stroke-linecap="round">${[30,60,90,120,150,180,210,240,270,300,330].map((a,i)=>{const rad=(a-90)*Math.PI/180,r1=52,r2=i%2===0?58:56;return `<line x1="${(60+r1*Math.cos(rad)).toFixed(1)}" y1="${(60+r1*Math.sin(rad)).toFixed(1)}" x2="${(60+r2*Math.cos(rad)).toFixed(1)}" y2="${(60+r2*Math.sin(rad)).toFixed(1)}" opacity="${i%2===0?.9:.55}"/>`}).join("")}</g></svg><span class="done-crown" aria-hidden="true"><svg viewBox="0 0 28 20" fill="none"><path d="M3.2 14.8L2 5.4L8.6 9.8L14 2.6L19.4 9.8L26 5.4L24.8 14.8Z" fill="#eab308" stroke="#ca8a04" stroke-width="1.2" stroke-linejoin="round"/><rect x="3.5" y="16" width="21" height="2.4" rx="1.2" fill="#eab308"/><circle cx="14" cy="2.3" r="1.3" fill="#fef08a"/><circle cx="2" cy="5.1" r="1.1" fill="#fef08a"/><circle cx="26" cy="5.1" r="1.1" fill="#fef08a"/></svg></span>`;
+const DONE_CROWN_HTML=`<span class="done-crown" aria-hidden="true"><svg viewBox="0 0 28 20" fill="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3c4"/><stop offset="45%" stop-color="#f0c14b"/><stop offset="100%" stop-color="#b8810c"/></linearGradient></defs><path d="M3.2 14.6L2.2 5.4L8.8 9.8L14 2.8L19.2 9.8L25.8 5.4L24.8 14.6Z" fill="url(#cg)" stroke="#9a6b08" stroke-width="1.1" stroke-linejoin="round"/><rect x="3.4" y="16" width="21.2" height="2.4" rx="1.2" fill="url(#cg)"/></svg></span>`;
+const GOAL_DONE_MSGS=[
+  "Bugünün zirvesindesin",
+  "Harika bir tempo yakaladın",
+  "Günlük ritmin tamamlandı",
+  "Zihnin bugün çok keskin",
+  "Bir adım daha ustalaştın",
+  "İstikrarın meyvesini topluyorsun",
+  "Bugünkü sözünü tuttun",
+  "Kelime dağarcığın güçlendi",
+  "Şahane bir seri günü",
+  "Bugünü başarıyla kapattın",
+  "Öğrenme disiplinin harika",
+  "Günün hakkını verdin"
+];
 let VIZ_OFF=0;
 function wordOfDay(){if(!S.words.length)return null;const k=today();let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;const ws=S.words.slice().sort((a,b)=>a.id<b.id?-1:1);return ws[h%ws.length]}
 function visualWordOfDay(){
@@ -2238,7 +2266,7 @@ function renderHome(v){
     const ws=fGroups[f.id]||[],col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
     const avg=ws.length?Math.round(ws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(ws.length*10)*100):0;
     const done=ws.length>0&&avg>=80;
-    return `<button class="hp-item" data-hfile="${f.id}" style="--fc:${done?"#eab308":col}"><div class="pn-ring${done?" is-done":""}">${done?DONE_CROWN_HTML:""}${ringSvg(avg/100,30,4)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,22)}</span></div><b>${esc(f.name)}</b><small>${ws.length} kelime</small></button>`;
+    return `<button class="hp-item" data-hfile="${f.id}" style="--fc:${done?"#d49b1a":col}"><div class="pn-ring${done?" is-done":""}">${done?DONE_CROWN_HTML:""}${ringSvg(avg/100,30,4)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,22)}</span></div><b>${esc(f.name)}</b><small>${ws.length} kelime</small></button>`;
   }).join("");
   const lastP=getLastPath();
   let contHtml="";
@@ -2261,18 +2289,22 @@ function renderHome(v){
     </section>`;
   }
   const dayHash=(()=>{const k=today();let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return h})();
+  const goalDone=t>=g;
+  const goalTitle=goalDone?GOAL_DONE_MSGS[dayHash%GOAL_DONE_MSGS.length]:"Bugünkü hedefin";
+  const goalPct=Math.min(100,Math.round((t/Math.max(1,g))*100));
   const recSent=S.sents.length?S.sents[dayHash%S.sents.length]:null;
   const recEssay=S.essays.length?S.essays.slice().sort((a,b)=>(a.updated||a.created||0)-(b.updated||b.created||0))[0]:null;
   const recEssayVer=recEssay&&recEssay.versions&&recEssay.versions.length?recEssay.versions[recEssay.versions.length-1]:null;
   v.innerHTML=`
   <header class="top home-top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><div class="top-acts"><button class="streak ${st?"lit":""}" id="h-st" aria-label="Gün serisi">${ico("flame",24)}<b>${st}</b></button>${topProfBtnHtml()}</div></header>
   <div class="home-top-grid">
-    <section class="card hero">
-      <div class="ring">${ringSvg(t/g,42,9)}<div><b>${t}</b><small>/ ${g}</small></div></div>
-      <div class="hero-t"><h2>${t>=g?"Hedef tamam 🎉":"Bugünkü hedefin"}</h2>
-      <p>${due.length?`<b>${due.length}</b> kelime tekrar bekliyor`:"Tekrar yok · Serbest çalış"}</p>
-      <div class="wdots" title="Son 7 gün">${wdots}</div>
-      <button class="btn primary lg" id="h-go">${ico("play",18)} ${due.length?"Tekrara başla":"Serbest çalış"}</button></div>
+    <section class="card hero${goalDone?" done":""}">
+      <div class="hero-t">
+        <div class="hero-top"><h2>${esc(goalTitle)}</h2><span class="hero-cnt"><b>${t}</b> / ${g}</span></div>
+        <div class="hero-bar"><i style="width:${Math.max(t?4:0,goalPct)}%"></i></div>
+        <div class="hero-sub"><p>${due.length?`<b>${due.length}</b> kelime tekrar bekliyor`:"Tekrar yok · Serbest çalış"}</p><div class="wdots" title="Son 7 gün">${wdots}</div></div>
+      </div>
+      <button class="hero-play" id="h-go" aria-label="${due.length?"Tekrara başla":"Serbest çalış"}" title="${due.length?"Tekrara başla":"Serbest çalış"}">${ico("play",18)}</button>
     </section>
     ${contHtml}
   </div>
@@ -2298,7 +2330,7 @@ function renderHome(v){
         <h3>${esc(viz.w.en)}</h3>
         <p>${esc(viz.w.trs.join(", "))}</p>
       </div>
-      <span class="tag" style="--tc:${fcolor(folder(viz.w.folderId))}">${esc((folder(viz.w.folderId)||{}).name||"Görsel")}</span>
+      <span class="tag plain">${esc((folder(viz.w.folderId)||{}).name||"Görsel")}</span>
     </div>
   </section>`:""}
   ${(()=>{const favs=S.words.filter(w=>w.star).slice().reverse();return `<div class="sec-h"><h2>Favori kelimeler</h2>${favs.length?`<button class="linkbtn" id="h-fav-all">Tümü (${favs.length}) ${ico("chev",14)}</button>`:""}</div>
@@ -2307,21 +2339,21 @@ function renderHome(v){
   <div class="home-path">${homeFiles}</div>`:""}
   ${recSent||recEssay?`<div class="sec-h"><h2>Tekrar önerileri</h2></div>
   <div class="spot-grid">
-    ${recSent?`<div class="spot-card" id="h-rec-sent" style="--sc:var(--c-sn)" role="button" tabindex="0">
-      <div class="spot-top"><span class="tag" style="--tc:var(--c-sn);gap:5px">${ico("sentence",13)} Bu cümleyi tekrar et</span><button type="button" class="ib sm" data-say="${esc(recSent.text)}" aria-label="Cümleyi dinle">${ico("speaker",16)}</button></div>
+    ${recSent?`<div class="spot-card" id="h-rec-sent" role="button" tabindex="0">
+      <div class="spot-top"><span class="tag plain">${esc(recSent.tense?tenseName(recSent.tense):"Cümle")}</span><button type="button" class="ib sm" data-say="${esc(recSent.text)}" aria-label="Cümleyi dinle">${ico("speaker",16)}</button></div>
       <h3>“${esc(recSent.text)}”</h3>
       ${recSent.tr?`<p>${esc(recSent.tr)}</p>`:""}
-      <div class="spot-foot"><span>${recSent.tense?esc(tenseName(recSent.tense)):"Cümlelerim"}</span><span>Cümleye git ${ico("chev",13)}</span></div>
+      <div class="spot-foot"><span>Cümleler</span><span>Git ${ico("chev",13)}</span></div>
     </div>`:""}
-    ${recEssay?`<div class="spot-card" id="h-rec-essay" style="--sc:var(--c-es)" role="button" tabindex="0">
-      <div class="spot-top"><span class="tag" style="--tc:var(--c-es);gap:5px">${ico("doc",13)} Bu denemeyi gözden geçir</span><span class="tag plain">v${(recEssay.versions||[]).length||1}</span></div>
+    ${recEssay?`<div class="spot-card" id="h-rec-essay" role="button" tabindex="0">
+      <div class="spot-top"><span class="tag plain">v${(recEssay.versions||[]).length||1}</span></div>
       <h3>${esc(recEssay.title||"Adsız Deneme")}</h3>
       <p>${esc((recEssayVer&&(recEssayVer.text||recEssayVer.body)?(recEssayVer.text||recEssayVer.body):"").slice(0,110))}</p>
-      <div class="spot-foot"><span>${recEssay.updated?relDay(recEssay.updated):"Eski deneme"}</span><span>İncele / Güncelle ${ico("chev",13)}</span></div>
+      <div class="spot-foot"><span>${recEssay.updated?relDay(recEssay.updated):"Deneme"}</span><span>İncele ${ico("chev",13)}</span></div>
     </div>`:""}
   </div>`:""}
-  ${wod?`<div class="sec-h sec-wod" style="--wc:${wc}"><h2>Günün kelimesi</h2></div>
-  <section class="card wod" data-word="${wod.id}" style="--wc:${wc}"><div class="wod-t"><span class="tag" style="--tc:${wc}">${esc(posName(wod.pos)||(folder(wod.folderId)||{}).name||"")}</span><h3 style="margin-top:8px">${esc(wod.en)}</h3><p>${esc(wod.trs.join(", "))}</p>${ex?`<p class="ex">“${esc(ex.text)}”</p>`:""}</div><button class="ib round acc" data-say="${esc(wod.en)}" aria-label="Dinle" style="width:52px;height:52px">${ico("speaker",24)}</button></section>`:""}
+  ${wod?`<div class="sec-h sec-wod"><h2>Günün kelimesi</h2></div>
+  <section class="card wod" data-word="${wod.id}"><div class="wod-t"><span class="tag plain">${esc(posName(wod.pos)||(folder(wod.folderId)||{}).name||"")}</span><h3 style="margin-top:8px">${esc(wod.en)}</h3><p>${esc(wod.trs.join(", "))}</p>${ex?`<p class="ex">“${esc(ex.text)}”</p>`:""}</div><button class="ib round acc" data-say="${esc(wod.en)}" aria-label="Dinle" style="width:52px;height:52px">${ico("speaker",24)}</button></section>`:""}
   <div class="sec-h sec-rec"><h2>Son eklenenler</h2><button class="linkbtn" data-tab-go="words">Tümü ${ico("chev",14)}</button></div>
   <div class="chips">${recent.map(w=>`<button class="chip" data-word="${w.id}" style="background:var(--card);box-shadow:var(--sh)">${esc(w.en)} <small>${esc(w.trs[0]||"")}</small></button>`).join("")}</div>`;
   $("#h-go").onclick=quickReview;
@@ -2498,31 +2530,31 @@ function drawPath(){
       const pws=ws.filter(w=>w.pack===p.name);
       const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
       const pDone=pws.length>0&&pavg>=80;
-      const pcol=pDone?"#eab308":(p.color||col),pic=p.icon&&ICONS[p.icon]?p.icon:ic;
+      const pcol=pDone?"#d49b1a":(p.color||col),pic=p.icon&&ICONS[p.icon]?p.icon:ic;
       const subWx=Math.round(Math.sin((pi+1)*1.35)*ampSub);
       return `<div class="psub-row" data-psub-row="${pi}" data-pfid="${f.id}" style="--wx:${subWx}px">
-        <div class="psub-node${pDone?" is-done":""}" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" data-tcol="${pcol}" style="--pc:${pcol};--fc:${isDone?"#eab308":col}" role="button" tabindex="0">
+        <div class="psub-node${pDone?" is-done":""}" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" data-tcol="${pcol}" style="--pc:${pcol};--fc:${isDone?"#d49b1a":col}" role="button" tabindex="0">
           <div class="psub-ring${pDone?" is-done":""}">${pDone?DONE_CROWN_HTML:""}${ringSvg(pavg/100,34,4.2)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,26)}</span></div>
           <div class="psub-txt"><b>${esc(p.name)}</b></div>
         </div>
       </div>`;
     }).join("");
     const addWx=Math.round(Math.sin((packs.length+1)*1.35)*(ampSub*0.72));
-    return `<section class="path-stage path-unit" data-stage="${stepNo}" data-funit="${idx}" data-fid="${f.id}" style="--fc:${isDone?"#eab308":col}">
+    return `<section class="path-stage path-unit" data-stage="${stepNo}" data-funit="${idx}" data-fid="${f.id}" style="--fc:${isDone?"#d49b1a":col}">
       <div class="ps-head">
         <span class="ps-num ${isDone?"done":""}">${ico(isDone?"check":"crown",12)} ${msNum}</span>
         <h2>${esc(f.name)}</h2>
       </div>
-      <div class="ps-road" data-tcol="${isDone?"#eab308":col}">
+      <div class="ps-road" data-tcol="${isDone?"#d49b1a":col}">
         <svg class="path-trail" aria-hidden="true"></svg>
         <div class="path-node-wrap" style="--wx:0px">
-          <div class="path-banner${isDone?" is-done":""}" data-fid="${f.id}" data-fidx="${idx}" data-tcol="${isDone?"#eab308":col}" role="button" tabindex="0" aria-label="${esc(f.name)}">
+          <div class="path-banner${isDone?" is-done":""}" data-fid="${f.id}" data-fidx="${idx}" data-tcol="${isDone?"#d49b1a":col}" role="button" tabindex="0" aria-label="${esc(f.name)}">
             <div class="pn-ring${isDone?" is-done":""}">${isDone?DONE_CROWN_HTML:""}${ringSvg(avg/100,48,5.5)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,36)}</span></div>
           </div>
         </div>
         ${packs.length?`<div class="path-subs" data-psubs="${f.id}">${subHtml}</div>`:""}
         <div class="psub-row" style="--wx:${addWx}px">
-          <button type="button" class="psub-add-c" data-padd="${f.id}" data-tcol="${isDone?"#eab308":col}" aria-label="Alt dosya ekle" title="Alt dosya ekle">${ico("plus",22)}</button>
+          <button type="button" class="psub-add-c" data-padd="${f.id}" data-tcol="${isDone?"#d49b1a":col}" aria-label="Alt dosya ekle" title="Alt dosya ekle">${ico("plus",22)}</button>
         </div>
       </div>
       ${stepNo<items.length-1?`<button type="button" class="ps-next" data-pnext="${stepNo+1}" aria-label="Sonraki bölüm">${ico("down",18)}</button>`:""}
