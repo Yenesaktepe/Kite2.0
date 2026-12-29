@@ -303,35 +303,36 @@ h1,h2,h3,h4,p{margin:0}
   #path-fab:hover::after{opacity:1;transform:translateY(0)}
 }
 
-/* ---------- Minimized Word Mini-Player (Subtle Radial Gradient Card) ---------- */
-#word-mini{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px) scale(.96);z-index:24;
-  width:min(calc(100vw - 24px),308px);height:52px;border-radius:999px;padding:6px 8px 6px 10px;
-  display:flex;align-items:center;gap:9px;color:var(--text);cursor:pointer;overflow:hidden;
-  background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
-  border:1px solid color-mix(in srgb,var(--wc,var(--acc)) 24%,var(--line));
-  box-shadow:0 12px 28px -12px color-mix(in srgb,var(--wc,var(--acc)) 34%,rgba(0,0,0,.22)),var(--sh);
-  opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+/* ---------- Minimized Word Mini-Player (Docked Seamlessly Behind Bottom Pill) ---------- */
+#word-mini{position:fixed;left:18px;right:18px;bottom:50px;z-index:24;
+  max-width:420px;margin:0 auto;height:70px;border-radius:22px 22px 0 0;padding:0 12px 32px 18px;
+  display:flex;align-items:center;gap:6px;color:var(--text);cursor:pointer;overflow:hidden;
+  background:color-mix(in srgb,var(--card) 78%,transparent);
+  backdrop-filter:saturate(200%) blur(24px);-webkit-backdrop-filter:saturate(200%) blur(24px);
+  border:1px solid rgba(255,255,255,.5);border-bottom:0;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 -8px 24px -12px color-mix(in srgb,var(--wc,var(--acc)) 28%,rgba(0,0,0,.14));
+  transform:translateY(28px);opacity:0;pointer-events:none;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+:is([data-dark="1"],[data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) #word-mini{
+  background:color-mix(in srgb,var(--card) 72%,transparent);border-color:rgba(255,255,255,.15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 -8px 24px -12px rgba(0,0,0,.48)}
 #word-mini::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(155px 66px at 16% 50%,color-mix(in srgb,var(--wc,var(--acc)) 24%,transparent),transparent 76%)}
-#word-mini.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1)}
-#word-mini:active{transform:translateX(-50%) scale(.97)}
-#word-mini .wm-ic{position:relative;width:34px;height:34px;border-radius:50%;
-  background:color-mix(in srgb,var(--wc,var(--acc)) 16%,var(--card));color:var(--wc,var(--acc));
-  display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wc,var(--acc)) 22%,transparent)}
-#word-mini .wm-t{position:relative;flex:1;min-width:0;line-height:1.18}
-#word-mini .wm-t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#word-mini .wm-t small{display:block;font-size:11.5px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#word-mini .wm-b{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--sub);background:var(--chip);flex:none;transition:background .15s,color .15s,transform .15s}
-#word-mini .wm-b:hover{background:color-mix(in srgb,var(--wc,var(--acc)) 16%,var(--chip));color:var(--wc,var(--acc))}
-#word-mini .wm-b:active{transform:scale(.9)}
+  background:radial-gradient(200px 64px at 14% 28%,color-mix(in srgb,var(--wc,var(--acc)) 20%,transparent),transparent 76%)}
+#word-mini.on{opacity:1;pointer-events:auto;transform:translateY(0)}
+#word-mini:active{transform:translateY(1px)}
+#word-mini .wm-t{position:relative;flex:1;min-width:0;display:flex;align-items:baseline;gap:7px;overflow:hidden;line-height:1.2}
+#word-mini .wm-t b{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--text);white-space:nowrap;flex:0 1 auto;max-width:58%;overflow:hidden;text-overflow:ellipsis}
+#word-mini .wm-t small{font-size:12.5px;color:var(--sub);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#word-mini .wm-b{position:relative;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--sub);background:transparent;border:0;flex:none;transition:color .15s,transform .14s}
+#word-mini .wm-b:hover{color:var(--text)}
+#word-mini .wm-b:active{transform:scale(.86)}
 body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 @media(min-width:960px){
-  #tabbar{padding-bottom:146px}
-  #word-mini{left:14px;bottom:80px;width:220px;height:52px;transform:translateY(14px) scale(.96);padding:6px 7px 6px 9px;gap:7px}
-  #word-mini.on{transform:translateY(0) scale(1)}
-  #word-mini:active{transform:scale(.97)}
-  #word-mini .wm-ic{width:30px;height:30px}
-  #word-mini .wm-b{width:28px;height:28px}
+  #tabbar{padding-bottom:138px}
+  #word-mini{left:14px;right:auto;bottom:44px;width:220px;max-width:220px;margin:0;height:64px;border-radius:20px 20px 0 0;padding:0 9px 28px 13px;gap:4px}
+  #word-mini .wm-t b{font-size:13.5px}
+  #word-mini .wm-t small{font-size:11.5px}
+  #word-mini .wm-b{width:22px;height:22px}
   body.has-mini #view{padding-bottom:60px}
 }
 .fv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -2348,9 +2349,9 @@ function renderWordMini(){
     document.body.classList.remove("has-mini");
     return;
   }
-  const f=folder(w.folderId),fc=fcolor(f),fic=f&&f.icon&&ICONS[f.icon]?f.icon:"folder";
+  const f=folder(w.folderId),fc=fcolor(f);
   el.style.setProperty("--wc",fc);
-  el.innerHTML=`<span class="wm-ic">${ico(fic,15)}</span><div class="wm-t"><b>${esc(w.en)}</b><small>${esc(w.trs[0]||"")}</small></div><button class="wm-b" type="button" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",15)}</button><button class="wm-b" type="button" id="wm-x" aria-label="Paneli kapat">${ico("close",14)}</button>`;
+  el.innerHTML=`<div class="wm-t"><b>${esc(w.en)}</b><small>${esc(w.trs[0]||"")}</small></div><button class="wm-b" type="button" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",14)}</button><button class="wm-b" type="button" id="wm-x" aria-label="Paneli kapat">${ico("close",13)}</button>`;
   el.onclick=e=>{if(e.target.closest("#wm-x,[data-say]"))return;openWord(w.id)};
   el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest("#wm-x,[data-say]")){e.preventDefault();openWord(w.id)}};
   const x=$("#wm-x",el);if(x)x.onclick=e=>{e.stopPropagation();MINI_WORD_ID=null;renderWordMini()};
