@@ -1244,6 +1244,37 @@ body.es-zen #tabbar,body.es-zen #mode-dock,body.es-zen #path-fab,body.es-zen #bo
 body.es-zen #view{max-width:none!important;width:100%!important;padding:calc(env(safe-area-inset-top,0px) + 16px) clamp(16px,4vw,56px) 48px!important}
 body.es-zen .es-studio{max-width:1080px}
 body.es-zen .es-paper{min-height:calc(100dvh - 178px)}
+/* Interactive Thought Cloud: Drag, Proximity Link, Multi-Hub & Bridges */
+.cl-stage .bub,.cl-stage .cn{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.cl-stage .bub.dragging,.cl-stage .cn.dragging{cursor:grabbing;z-index:30!important;transform:translate(-50%,-50%) scale(1.09)!important;box-shadow:0 18px 34px -10px rgba(0,0,0,.32)!important;transition:none!important}
+.cl-stage .bub.drop-link,.cl-stage .cn.drop-link{box-shadow:0 0 0 4px var(--cc,var(--acc)),0 0 22px color-mix(in srgb,var(--cc,var(--acc)) 55%,transparent)!important;transform:translate(-50%,-50%) scale(1.08)!important}
+.cl-stage .cn.hub{background:linear-gradient(145deg,color-mix(in srgb,var(--hc,var(--cc)) 76%,#fff),var(--hc,var(--cc)));box-shadow:0 12px 26px -10px var(--hc,var(--cc))}
+.cl-stage svg .cl-link{stroke:var(--cc,var(--acc));stroke-width:2.4;stroke-opacity:.72;fill:none;stroke-linecap:round}
+.cl-stage svg .cl-bridge{stroke:var(--cc,var(--acc));stroke-width:3.4;stroke-opacity:.88;stroke-dasharray:7 6;fill:none;stroke-linecap:round}
+.cl-stage svg .cl-preview{stroke:var(--acc);stroke-width:2.6;stroke-dasharray:5 5;stroke-opacity:.9;fill:none;stroke-linecap:round}
+.cl-hint{position:sticky;top:10px;left:50%;z-index:25;width:max-content;max-width:92%;margin:0 auto -30px;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:var(--cc,var(--acc));box-shadow:0 8px 20px -6px rgba(0,0,0,.3);pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .16s,transform .16s}
+.cl-hint.on{opacity:1;transform:translateY(0)}
+.cl-link-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cl-lchip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg);border:1px solid var(--line);color:var(--text)}
+.cl-lchip button{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
+.cl-lchip button:hover{color:var(--bad)}
+/* CEFR Horizontal Dot Spectrum Bar in Statistics */
+.cs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cs-head small{font-size:12px;font-weight:700;color:var(--sub)}
+.cs-wrap{overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cs-wrap::-webkit-scrollbar{display:none}
+.cs-grid{display:grid;grid-template-columns:repeat(10,minmax(44px,1fr));gap:3px;min-width:460px}
+.cs-col{display:flex;flex-direction:column;align-items:center;gap:5px}
+.cs-band{position:relative;width:100%;height:76px;border-radius:12px;background:color-mix(in srgb,var(--cc) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--cc) 18%,var(--line));overflow:hidden}
+.cs-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--cc);opacity:.85}
+.cs-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cc);transform:translate(-50%,-50%);cursor:pointer;padding:0;border:0;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--card) 80%,transparent);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s}
+.cs-dot:hover,.cs-dot.on{transform:translate(-50%,-50%) scale(1.75);z-index:5;box-shadow:0 0 0 2.5px var(--card),0 0 10px var(--cc)}
+.cs-lbl{font-size:11px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.cs-cnt{font-size:10px;font-weight:700;color:var(--sub);margin-top:-3px}
+.cs-read{margin-top:12px;padding:11px 13px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;gap:10px;min-height:52px}
+.cs-read-t{flex:1;min-width:0}
+.cs-read-t b{display:block;font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-read-t small{display:block;font-size:12.5px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- Cloud Sync (Profile & FAB) ---------- */
 .sync-card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:18px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;border:1px solid var(--line)}
@@ -1821,7 +1852,7 @@ function norm(s){
     if(!["sans","serif","editorial","mono","hand"].includes(e.font))e.font="sans";
     if(!["sm","md","lg"].includes(e.fontSize))e.fontSize="md";
   });
-  s.clouds.forEach(c=>{c.kids=c.kids||{};c.words=c.words||[];c.notes=Array.isArray(c.notes)?c.notes:[];c.color=c.color||"#ec4899"});
+  s.clouds.forEach(c=>{c.kids=c.kids||{};c.words=c.words||[];c.notes=Array.isArray(c.notes)?c.notes:[];c.hubs=Array.isArray(c.hubs)?c.hubs:[];c.links=Array.isArray(c.links)?c.links:[];c.pos=c.pos&&typeof c.pos==="object"?c.pos:{};c.color=c.color||"#ec4899"});
   s.sents.forEach(x=>{if(!x.topics)x.topics=x.topicId?[x.topicId]:[];x.tense=mapTense(x.tense);if(!Array.isArray(x.wordIds))x.wordIds=[]});
   s.settings=s.settings||{};const st=s.settings;
   if(!["auto","light","dark","solar"].includes(st.theme))st.theme=st.theme&&/dark|night|gece|koyu|midnight|ocean/i.test(st.theme)?"dark":(st.theme&&/solar|saat/i.test(st.theme)?"solar":"auto");
@@ -5708,20 +5739,52 @@ function openClouds(){setAppMode("cloud")}
 function openCloud(id){CLOUD_ID=id;setAppMode("cloud")}
 
 let CL_RO=null,CL_Q="",CL_F="all";
+function cloudHubDialog(c,hub,cb){
+  let col=(hub&&hub.color)||PALETTE[(S.clouds.length+(c.hubs||[]).length+2)%PALETTE.length];
+  dialog({title:hub?"Ana fikri düzenle":"Yeni ana fikir",ok:"Kaydet",
+    body:`<label class="fld"><span>Ana fikir</span><input id="ch-t" maxlength="60" value="${hub?esc(hub.text):""}" placeholder="Örn. Sosyal Medya, Kariyer…"></label>
+      <div class="fld"><span>Renk</span>${colorRow(col)}</div>
+      ${hub?`<button type="button" class="linkbtn danger" id="ch-del">${ico("trash",16)} Ana fikri sil</button>`:""}`,
+    onMount(el){
+      bindColors(el,x=>{col=x});
+      const d=$("#ch-del",el);
+      if(d)d.onclick=()=>{
+        el.remove();
+        confirmBox("Ana fikir silinsin mi?",`“${hub.text}” ve bağlantıları kaldırılacak.`,"Sil",()=>{
+          c.hubs=(c.hubs||[]).filter(x=>x.id!==hub.id);
+          c.links=(c.links||[]).filter(l=>l.a!==hub.id&&l.b!==hub.id);
+          if(c.pos)delete c.pos[hub.id];
+          c.updatedAt=Date.now();
+          save();toast("Ana fikir silindi");cb&&cb(null);
+        });
+      };
+      setTimeout(()=>{const i=$("#ch-t",el);if(i)i.focus()},60);
+    },
+    onOk(el){
+      const t=$("#ch-t",el).value.trim();
+      if(!t){toast("Ana fikir yaz");return false}
+      c.hubs=Array.isArray(c.hubs)?c.hubs:[];
+      if(hub){hub.text=t;hub.color=col}
+      else{
+        hub={id:"hub_"+uid(),text:t,color:col};
+        c.hubs.push(hub);
+      }
+      c.updatedAt=Date.now();
+      save();toast(hub?"Ana fikir kaydedildi":"");cb&&cb(hub);
+    }});
+}
 function renderCloudMode(v){
   if(CL_RO){CL_RO.disconnect();CL_RO=null}
   if(CLOUD_ID&&!cloudOf(CLOUD_ID))CLOUD_ID=null;
   if(!CLOUD_ID){
-    const totalW=S.clouds.reduce((n,c)=>n+cloudAll(c).length,0);
-    const totalN=S.clouds.reduce((n,c)=>n+(c.notes||[]).length,0);
     const q=CL_Q.trim().toLowerCase();
     const list=S.clouds.filter(c=>{
       if(CL_F==="words"&&!cloudAll(c).length)return false;
-      if(CL_F==="notes"&&!(c.notes||[]).length)return false;
-      return !q||c.name.toLowerCase().includes(q)||cloudAll(c).some(id=>{const w=find(id);return w&&(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)})||(c.notes||[]).some(n=>n.text.toLowerCase().includes(q));
+      if(CL_F==="notes"&&!(c.notes||[]).length&&!(c.hubs||[]).length)return false;
+      return !q||c.name.toLowerCase().includes(q)||cloudAll(c).some(id=>{const w=find(id);return w&&(w.en+" "+w.trs.join(" ")).toLowerCase().includes(q)})||(c.notes||[]).some(n=>n.text.toLowerCase().includes(q))||(c.hubs||[]).some(h=>h.text.toLowerCase().includes(q));
     });
     const nW=S.clouds.filter(c=>cloudAll(c).length).length;
-    const nN=S.clouds.filter(c=>(c.notes||[]).length).length;
+    const nN=S.clouds.filter(c=>(c.notes||[]).length||(c.hubs||[]).length).length;
     v.innerHTML=`<header class="top"><div><h1>Düşünce Bulutu</h1></div><div class="top-acts"><button type="button" class="hdr-ic pri" id="clm-new" style="--hc:var(--c-cl)" aria-label="Yeni Bulut" title="Yeni Bulut">${ico("plus",17)}</button>${topProfBtnHtml()}</div></header>
       <div class="filter-bar">
         ${srchPillHtml("clm-q","Düşüncelerde ara",CL_Q)}
@@ -5741,7 +5804,31 @@ function renderCloudMode(v){
     return;
   }
   const c=cloudOf(CLOUD_ID);
-  let sel=null; // {type:"word"|"note", id}
+  c.hubs=Array.isArray(c.hubs)?c.hubs:[];
+  c.links=Array.isArray(c.links)?c.links:[];
+  c.pos=c.pos&&typeof c.pos==="object"?c.pos:{};
+  let sel=null,clDragging=false; // {type:"word"|"note"|"hub"|"root", id}
+  const isHubId=id=>id==="__root__"||c.hubs.some(h=>h.id===id);
+  const labelOf=id=>{
+    if(id==="__root__")return c.name;
+    const h=c.hubs.find(x=>x.id===id);if(h)return h.text;
+    const nt=(c.notes||[]).find(x=>x.id===id);if(nt)return nt.text;
+    const w=find(id);return w?w.en:"";
+  };
+  const hasLink=(a,b)=>c.links.some(l=>(l.a===a&&l.b===b)||(l.a===b&&l.b===a));
+  const addLink=(a,b)=>{
+    if(!a||!b||a===b||hasLink(a,b))return false;
+    const bridge=isHubId(a)&&isHubId(b);
+    c.links.push({a,b,bridge});
+    c.updatedAt=Date.now();
+    save();
+    return bridge?"bridge":"link";
+  };
+  const removeLink=(a,b)=>{
+    c.links=c.links.filter(l=>!((l.a===a&&l.b===b)||(l.a===b&&l.b===a)));
+    c.updatedAt=Date.now();
+    save();
+  };
   const study=k=>{const ws=cloudAll(c).map(find);if(!ws.length)return toast("Önce buluta kelime ekle");if(k!=="fc"&&S.words.length<4)return toast("Bu çalışma için en az 4 kelime gerekli");const s=modeSheet(k,`${MODES[k].name} · ${c.name}`);runMode(k,s,shuffle(ws))};
   const draw=()=>{
     const all=cloudAll(c),ns=c.notes||[];
@@ -5752,32 +5839,41 @@ function renderCloudMode(v){
         <button class="ib round" id="clm-ed" aria-label="Düzenle" style="background:var(--card);box-shadow:var(--sh)">${ico("pen",18)}</button>
       </div>
       <div class="cl-bar" style="padding:2px 0">
-        <button class="pill" id="cb-note" style="color:var(--cc)">${ico("bulb",18)} Fikir ekle</button>
+        <button class="pill" id="cb-hub" style="color:var(--cc)">${ico("spark",17)} Ana fikir</button>
+        <button class="pill" id="cb-note">${ico("bulb",18)} Fikir ekle</button>
         <button class="pill" id="cb-add">${ico("plus",18)} Kelime ekle</button>
         <button class="pill" id="cb-fc" ${all.length?"":"disabled"}>${ico("cards",18)} Kartlar</button>
         <button class="pill" id="cb-qz" ${all.length?"":"disabled"}>${ico("quiz",18)} Quiz</button>
       </div>
       <div class="cl-canvas">
-        <div class="cl-wrap" id="cb-w"><div class="cl-stage" id="cb-s"></div>${all.length||ns.length?"":`<p class="cl-empty">Ana fikrin etrafına benzer düşünceler veya Kelimeler modundaki kelimelerini yerleştir.</p>`}</div>
+        <div class="cl-wrap" id="cb-w">
+          <div class="cl-hint" id="cb-hint"></div>
+          <div class="cl-stage" id="cb-s"></div>
+          ${all.length||ns.length||c.hubs.length?"":`<p class="cl-empty">Ana fikrin etrafına kelimeler veya fikirler ekle; basılı tutup sürükleyerek yaklaştır ve bağla.</p>`}
+        </div>
         <div id="cb-p"></div>
       </div>
     </div>`;
     $("#clm-back",v).onclick=()=>{CLOUD_ID=null;refresh()};
     $("#clm-ed",v).onclick=()=>cloudDialog(c,r=>{if(!r||!cloudOf(c.id)){CLOUD_ID=null;refresh();return}draw()});
+    $("#cb-hub",v).onclick=()=>cloudHubDialog(c,null,h=>{if(h){sel={type:"hub",id:h.id};draw();setTimeout(pop,30)}});
     $("#cb-note",v).onclick=()=>cloudNoteDialog(c,null,null,()=>draw());
     $("#cb-add",v).onclick=()=>pickWords({title:`“${c.name}” bulutuna kelime ekle`,exclude:cloudAll(c)},ids=>{if(ids.length){cloudAdd(c,ids,null);draw()}});
     $("#cb-fc",v).onclick=()=>study("fc");$("#cb-qz",v).onclick=()=>study("qz");
     requestAnimationFrame(layout);
   };
   const layout=()=>{
-    const wrap=$("#cb-w",v),st=$("#cb-s",v);if(!wrap||!st)return;
+    const wrap=$("#cb-w",v),st=$("#cb-s",v),hintEl=$("#cb-hint",v);if(!wrap||!st)return;
     const ns=c.notes||[];
     const rootWords=c.words.filter(find).map(id=>({type:"word",id}));
     const rootNotes=ns.filter(n=>!n.parent).map(n=>({type:"note",id:n.id,note:n}));
     const roots=[...rootWords,...rootNotes];
     const n=roots.length,R2=112;
     const R1=n<=1?155:Math.max(160,Math.min(310,n*32));
-    const nodes=[{center:true,x:0,y:0}],lines=[];
+    const rootP=c.pos["__root__"]||{x:0,y:0};
+    const nodes=[{type:"root",id:"__root__",center:true,x:rootP.x,y:rootP.y}];
+    const edges=[]; // {a, b, kind:"tree"|"kid"|"link"|"bridge"}
+    const nodeById=new Map([[ "__root__", nodes[0] ]]);
     const place=(pid,px,py,a,depth)=>{
       if(depth>3)return;
       const kWords=(c.kids[pid]||[]).filter(find).map(id=>({type:"word",id}));
@@ -5787,63 +5883,217 @@ function renderCloudMode(v){
       const spread=Math.min(Math.PI*.95,.58*m+.22);
       ks.forEach((kid,j)=>{
         const ang=a+(m===1?0:-spread/2+j*spread/(m-1));
-        const x=px+Math.cos(ang)*R2,y=py+Math.sin(ang)*R2;
-        nodes.push(Object.assign({x,y,kid:true},kid));
-        lines.push([px,py,x,y,true]);
-        place(kid.id,x,y,ang,depth+1);
+        const defX=px+Math.cos(ang)*R2,defY=py+Math.sin(ang)*R2;
+        const cp=c.pos[kid.id];
+        const nd=Object.assign({x:cp?cp.x:defX,y:cp?cp.y:defY,kid:true},kid);
+        nodes.push(nd);nodeById.set(nd.id,nd);
+        edges.push({a:pid,b:nd.id,kind:"kid"});
+        place(kid.id,nd.x,nd.y,ang,depth+1);
       });
     };
     roots.forEach((r,k)=>{
       const a=-Math.PI/2+k*2*Math.PI/Math.max(1,n);
-      const x=Math.cos(a)*R1,y=Math.sin(a)*R1*.82;
-      nodes.push(Object.assign({x,y},r));
-      lines.push([0,0,x,y,false]);
-      place(r.id,x,y,a,1);
+      const defX=rootP.x+Math.cos(a)*R1,defY=rootP.y+Math.sin(a)*R1*.82;
+      const cp=c.pos[r.id];
+      const nd=Object.assign({x:cp?cp.x:defX,y:cp?cp.y:defY},r);
+      nodes.push(nd);nodeById.set(nd.id,nd);
+      edges.push({a:"__root__",b:nd.id,kind:"tree"});
+      place(r.id,nd.x,nd.y,a,1);
+    });
+    // Extra main idea hubs
+    c.hubs.forEach((h,hi)=>{
+      const a=-Math.PI/6+hi*(Math.PI/1.6);
+      const defX=rootP.x+Math.cos(a)*(R1+95),defY=rootP.y+Math.sin(a)*(R1+65);
+      const cp=c.pos[h.id];
+      const nd={type:"hub",id:h.id,hub:h,x:cp?cp.x:defX,y:cp?cp.y:defY};
+      nodes.push(nd);nodeById.set(nd.id,nd);
+      place(h.id,nd.x,nd.y,a,1);
+    });
+    // Custom links & bridges
+    c.links.forEach(l=>{
+      if(nodeById.has(l.a)&&nodeById.has(l.b)){
+        edges.push({a:l.a,b:l.b,kind:l.bridge||(isHubId(l.a)&&isHubId(l.b))?"bridge":"link"});
+      }
     });
     const xs=nodes.map(p=>p.x),ys=nodes.map(p=>p.y);
-    const minX=Math.min(...xs)-110,maxX=Math.max(...xs)+110,minY=Math.min(...ys)-70,maxY=Math.max(...ys)+70;
+    const minX=Math.min(...xs)-150,maxX=Math.max(...xs)+150,minY=Math.min(...ys)-110,maxY=Math.max(...ys)+110;
     const W=Math.max(wrap.clientWidth,maxX-minX),H=Math.max(wrap.clientHeight,maxY-minY);
     const ox=W/2-(minX+maxX)/2,oy=H/2-(minY+maxY)/2;
     st.style.width=W+"px";st.style.height=H+"px";
-    st.innerHTML=`<svg width="${W}" height="${H}">${lines.map(l=>`<line x1="${l[0]+ox}" y1="${l[1]+oy}" x2="${l[2]+ox}" y2="${l[3]+oy}" class="${l[4]?"k":""}"/>`).join("")}</svg>`+
-      nodes.map((p,i)=>{
-        if(p.center)return `<button class="cn" style="left:${p.x+ox}px;top:${p.y+oy}px">${esc(c.name)}</button>`;
-        if(p.type==="note"){
-          const on=sel&&sel.id===p.id;
-          return `<button class="bub note ${p.kid?"kid":""} ${on?"sel":""}" data-bn="${p.id}" style="left:${p.x+ox}px;top:${p.y+oy}px;animation-delay:${Math.min(i*35,550)}ms"><b>${ico("bulb",14)}<span>${esc(p.note.text)}</span></b></button>`;
+
+    const buildSvgHtml=(preview)=>{
+      let out="";
+      for(const ed of edges){
+        const na=nodeById.get(ed.a),nb=nodeById.get(ed.b);
+        if(!na||!nb)continue;
+        const x1=na.x+ox,y1=na.y+oy,x2=nb.x+ox,y2=nb.y+oy;
+        if(ed.kind==="bridge"||ed.kind==="link"){
+          const mx=(x1+x2)/2,my=(y1+y2)/2;
+          const dx=x2-x1,dy=y2-y1,dist=Math.hypot(dx,dy)||1;
+          const curve=ed.kind==="bridge"?Math.min(48,dist*0.22):Math.min(26,dist*0.14);
+          const cx=mx-(dy/dist)*curve,cy=my+(dx/dist)*curve;
+          out+=`<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" class="${ed.kind==="bridge"?"cl-bridge":"cl-link"}"/>`;
+        }else{
+          out+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${ed.kind==="kid"?"k":""}"/>`;
         }
-        const w=find(p.id),on=sel&&sel.id===p.id;
-        return `<button class="bub ${p.kid?"kid":""} ${on?"sel":""}" data-b="${p.id}" style="left:${p.x+ox}px;top:${p.y+oy}px;--lc:${lvColor(w.lv)};animation-delay:${Math.min(i*35,550)}ms"><b>${esc(w.en)}</b><small>${esc(w.trs[0]||"")}</small></button>`;
+      }
+      if(preview){
+        out+=`<line x1="${(preview.x1+ox).toFixed(1)}" y1="${(preview.y1+oy).toFixed(1)}" x2="${(preview.x2+ox).toFixed(1)}" y2="${(preview.y2+oy).toFixed(1)}" class="cl-preview"/>`;
+      }
+      return out;
+    };
+
+    st.innerHTML=`<svg width="${W}" height="${H}" id="cb-svg">${buildSvgHtml(null)}</svg>`+
+      nodes.map((p,i)=>{
+        const on=sel&&sel.id===p.id;
+        if(p.type==="root")return `<button class="cn ${on?"sel":""}" data-cid="__root__" style="left:${p.x+ox}px;top:${p.y+oy}px">${esc(c.name)}</button>`;
+        if(p.type==="hub")return `<button class="cn hub ${on?"sel":""}" data-cid="${p.id}" style="left:${p.x+ox}px;top:${p.y+oy}px;--hc:${p.hub.color||c.color}">${esc(p.hub.text)}</button>`;
+        if(p.type==="note"){
+          return `<button class="bub note ${p.kid?"kid":""} ${on?"sel":""}" data-cid="${p.id}" data-bn="${p.id}" style="left:${p.x+ox}px;top:${p.y+oy}px;animation-delay:${Math.min(i*25,400)}ms"><b>${ico("bulb",14)}<span>${esc(p.note.text)}</span></b></button>`;
+        }
+        const w=find(p.id);
+        return `<button class="bub ${p.kid?"kid":""} ${on?"sel":""}" data-cid="${p.id}" data-b="${p.id}" style="left:${p.x+ox}px;top:${p.y+oy}px;--lc:${lvColor(w.lv)};animation-delay:${Math.min(i*25,400)}ms"><b>${esc(w.en)}</b><small>${esc(w.trs[0]||"")}</small></button>`;
       }).join("");
-    wrap.scrollLeft=(W-wrap.clientWidth)/2;wrap.scrollTop=(H-wrap.clientHeight)/2;
-    $$("[data-b]",st).forEach(b=>b.onclick=()=>{sel={type:"word",id:b.dataset.b};$$(".bub",st).forEach(x=>x.classList.toggle("sel",x===b));pop()});
-    $$("[data-bn]",st).forEach(b=>b.onclick=()=>{sel={type:"note",id:b.dataset.bn};$$(".bub",st).forEach(x=>x.classList.toggle("sel",x===b));pop()});
-    const cn=$(".cn",st);if(cn)cn.onclick=()=>{sel=null;$$(".bub",st).forEach(x=>x.classList.remove("sel"));pop()};
+    if(!st.dataset.scrolled){
+      wrap.scrollLeft=(W-wrap.clientWidth)/2;wrap.scrollTop=(H-wrap.clientHeight)/2;
+      st.dataset.scrolled="1";
+    }
+    const svg=$("#cb-svg",st);
+    const selectNode=(nd,el)=>{
+      sel={type:nd.type,id:nd.id};
+      $$("[data-cid]",st).forEach(x=>x.classList.toggle("sel",x===el));
+      pop();
+    };
+    $$("[data-cid]",st).forEach(el=>{
+      const id=el.dataset.cid;
+      const nd=nodeById.get(id);
+      if(!nd)return;
+      let dragging=false,moved=false,sx=0,sy=0,nx0=0,ny0=0,nearTarget=null;
+      const clearDrop=()=>{$$(".drop-link",st).forEach(x=>x.classList.remove("drop-link"));if(hintEl)hintEl.classList.remove("on")};
+      const onMove=ev=>{
+        if(!dragging)return;
+        const dx=ev.clientX-sx,dy=ev.clientY-sy;
+        if(!moved&&Math.hypot(dx,dy)<6)return;
+        moved=true;
+        clDragging=true;
+        el.classList.add("dragging");
+        nd.x=nx0+dx;nd.y=ny0+dy;
+        el.style.left=(nd.x+ox)+"px";
+        el.style.top=(nd.y+oy)+"px";
+        let best=null,bestD=92;
+        for(const other of nodes){
+          if(other.id===nd.id)continue;
+          const d=Math.hypot(other.x-nd.x,other.y-nd.y);
+          if(d<bestD&&!hasLink(nd.id,other.id)){bestD=d;best=other}
+        }
+        nearTarget=best;
+        clearDrop();
+        if(best){
+          const bel=st.querySelector(`[data-cid="${CSS.escape(best.id)}"]`);
+          if(bel)bel.classList.add("drop-link");
+          if(hintEl){
+            const isBr=isHubId(nd.id)&&isHubId(best.id);
+            hintEl.textContent=isBr?`Bırak → “${labelOf(best.id)}” ile köprü kur`:`Bırak → “${labelOf(best.id)}” ile bağla`;
+            hintEl.classList.add("on");
+          }
+          svg.innerHTML=buildSvgHtml({x1:nd.x,y1:nd.y,x2:best.x,y2:best.y});
+        }else{
+          svg.innerHTML=buildSvgHtml(null);
+        }
+      };
+      const finish=(ev,cancel)=>{
+        if(!dragging)return;
+        dragging=false;clDragging=false;
+        window.removeEventListener("pointermove",onMove);
+        window.removeEventListener("pointerup",onUp);
+        window.removeEventListener("pointercancel",onCancel);
+        el.classList.remove("dragging");
+        clearDrop();
+        try{el.releasePointerCapture(ev.pointerId)}catch(_){}
+        if(!moved){
+          selectNode(nd,el);
+          return;
+        }
+        if(!cancel&&nearTarget){
+          const dx=nd.x-nearTarget.x,dy=nd.y-nearTarget.y,d=Math.hypot(dx,dy)||1;
+          if(d<62){nd.x=nearTarget.x+(dx/d)*76;nd.y=nearTarget.y+(dy/d)*76}
+          c.pos[nd.id]={x:Math.round(nd.x),y:Math.round(nd.y)};
+          const res=addLink(nd.id,nearTarget.id);
+          if(res==="bridge")toast(`“${labelOf(nd.id)}” ↔ “${labelOf(nearTarget.id)}” köprüsü kuruldu`);
+          else if(res==="link")toast(`“${labelOf(nd.id)}” ↔ “${labelOf(nearTarget.id)}” bağlandı`);
+          layout();
+          return;
+        }
+        c.pos[nd.id]={x:Math.round(nd.x),y:Math.round(nd.y)};
+        c.updatedAt=Date.now();
+        save();
+        svg.innerHTML=buildSvgHtml(null);
+      };
+      const onUp=ev=>finish(ev,false);
+      const onCancel=ev=>finish(ev,true);
+      el.addEventListener("pointerdown",ev=>{
+        if(ev.button&&ev.button!==0)return;
+        dragging=true;moved=false;nearTarget=null;
+        sx=ev.clientX;sy=ev.clientY;nx0=nd.x;ny0=nd.y;
+        try{el.setPointerCapture(ev.pointerId)}catch(_){}
+        window.addEventListener("pointermove",onMove);
+        window.addEventListener("pointerup",onUp);
+        window.addEventListener("pointercancel",onCancel);
+      });
+    });
   };
   const pop=()=>{
     const box=$("#cb-p",v);if(!box)return;
     if(!sel){box.innerHTML="";return}
+    const curLinks=c.links.filter(l=>l.a===sel.id||l.b===sel.id).map(l=>({other:l.a===sel.id?l.b:l.a,bridge:!!l.bridge}));
+    const linksHtml=curLinks.length?`<div class="cl-link-chips">${curLinks.map(lk=>`<span class="cl-lchip">${lk.bridge?"🌉 ":""}${esc(labelOf(lk.other))}<button type="button" data-unlk="${esc(lk.other)}" aria-label="Bağlantıyı kaldır">${ico("close",11)}</button></span>`).join("")}</div>`:"";
+    const bindUnlink=()=>{$$("[data-unlk]",box).forEach(b=>b.onclick=()=>{removeLink(sel.id,b.dataset.unlk);toast("Bağlantı kaldırıldı");layout();pop()})};
+
+    if(sel.type==="root"||sel.type==="hub"){
+      const hubObj=sel.type==="hub"?c.hubs.find(x=>x.id===sel.id):null;
+      if(sel.type==="hub"&&!hubObj){box.innerHTML="";return}
+      const otherHubs=[{id:"__root__",text:c.name},...c.hubs].filter(h=>h.id!==sel.id&&!hasLink(sel.id,h.id));
+      box.innerHTML=`<div class="cl-pop inline"><div class="cp-h"><div><b>${esc(hubObj?hubObj.text:c.name)}</b><p>Ana fikir · Sürükleyip diğer fikirlere yaklaştırarak köprü kur</p></div><button class="ib round" id="cp-x" aria-label="Kapat">${ico("close",18)}</button></div>
+        <div class="cp-acts">
+          <button class="btn mode sm" id="cp-kn">${ico("bulb",15)} Alt fikir</button>
+          <button class="btn ghost sm" id="cp-kw">${ico("plus",15)} Kelime bağla</button>
+          ${otherHubs.length?`<button class="btn ghost sm" id="cp-br">${ico("link",15)} Köprü kur</button>`:""}
+          ${hubObj?`<button class="btn ghost sm" id="cp-ed">${ico("pen",15)} Düzenle</button>`:`<button class="btn ghost sm" id="cp-ed">${ico("pen",15)} Bulutu düzenle</button>`}
+        </div>${linksHtml}</div>`;
+      $("#cp-x",box).onclick=()=>{sel=null;$$("[data-cid]",v).forEach(x=>x.classList.remove("sel"));pop()};
+      $("#cp-kn",box).onclick=()=>cloudNoteDialog(c,null,sel.type==="root"?null:sel.id,()=>draw());
+      $("#cp-kw",box).onclick=()=>pickWords({title:`“${hubObj?hubObj.text:c.name}” için kelime bağla`,exclude:cloudAll(c)},ids=>{if(ids.length){cloudAdd(c,ids,sel.type==="root"?null:sel.id);draw()}});
+      const br=$("#cp-br",box);
+      if(br)br.onclick=()=>dialog({title:"Ana fikirle köprü kur",ok:"Kapat",cancel:"",
+        body:`<div class="bm-list">${otherHubs.map(h=>`<button type="button" class="bm-item tap" data-brto="${esc(h.id)}"><span class="bm-ic">${ico("link",16)}</span><span class="bm-t"><b>${esc(h.text)}</b><small>Ana fikir</small></span>${ico("chev",15)}</button>`).join("")}</div>`,
+        onMount(el){$$("[data-brto]",el).forEach(b=>b.onclick=()=>{addLink(sel.id,b.dataset.brto);el.remove();toast("Köprü kuruldu");layout();pop()})}});
+      $("#cp-ed",box).onclick=()=>hubObj?cloudHubDialog(c,hubObj,r=>{if(!r)sel=null;draw()}):cloudDialog(c,r=>{if(!r||!cloudOf(c.id)){CLOUD_ID=null;refresh();return}draw()});
+      bindUnlink();
+      return;
+    }
     if(sel.type==="note"){
       const nt=(c.notes||[]).find(x=>x.id===sel.id);if(!nt){box.innerHTML="";return}
-      box.innerHTML=`<div class="cl-pop inline"><div class="cp-h"><div><b>${esc(nt.text)}</b><p>Fikir düğümü</p></div><button class="ib round" id="cp-x" aria-label="Kapat">${ico("close",18)}</button></div>
-        <div class="cp-acts"><button class="btn mode sm" id="cp-kn">${ico("bulb",15)} Alt fikir</button><button class="btn ghost sm" id="cp-kw">${ico("plus",15)} Kelime bağla</button><button class="btn ghost sm" id="cp-ed">${ico("pen",15)} Düzenle</button></div></div>`;
-      $("#cp-x",box).onclick=()=>{sel=null;$$(".bub",v).forEach(x=>x.classList.remove("sel"));pop()};
+      box.innerHTML=`<div class="cl-pop inline"><div class="cp-h"><div><b>${esc(nt.text)}</b><p>Fikir düğümü · Basılı tutup hareket ettirebilirsin</p></div><button class="ib round" id="cp-x" aria-label="Kapat">${ico("close",18)}</button></div>
+        <div class="cp-acts"><button class="btn mode sm" id="cp-kn">${ico("bulb",15)} Alt fikir</button><button class="btn ghost sm" id="cp-kw">${ico("plus",15)} Kelime bağla</button><button class="btn ghost sm" id="cp-ed">${ico("pen",15)} Düzenle</button></div>${linksHtml}</div>`;
+      $("#cp-x",box).onclick=()=>{sel=null;$$("[data-cid]",v).forEach(x=>x.classList.remove("sel"));pop()};
       $("#cp-kn",box).onclick=()=>cloudNoteDialog(c,null,nt.id,()=>draw());
       $("#cp-kw",box).onclick=()=>pickWords({title:`“${nt.text}” için kelime bağla`,exclude:cloudAll(c)},ids=>{if(ids.length){cloudAdd(c,ids,nt.id);draw()}});
       $("#cp-ed",box).onclick=()=>cloudNoteDialog(c,nt,nt.parent,r=>{if(!r)sel=null;draw()});
+      bindUnlink();
       return;
     }
     const w=find(sel.id);if(!w){box.innerHTML="";return}
     const nk=(c.kids[w.id]||[]).length+(c.notes||[]).filter(x=>x.parent===w.id).length;
     box.innerHTML=`<div class="cl-pop inline"><div class="cp-h"><div><b>${esc(w.en)}</b> ${w.pos?`<span class="tag plain">${esc(posName(w.pos))}</span>`:""}<p>${esc(w.trs.join(", "))}</p></div><button class="ib round acc" data-say="${esc(w.en)}" aria-label="Dinle">${ico("speaker",20)}</button><button class="ib round" id="cp-x" aria-label="Kapat">${ico("close",18)}</button></div>
-      <div class="cp-acts"><button class="btn mode sm" id="cp-kn">${ico("bulb",15)} Alt fikir</button><button class="btn ghost sm" id="cp-k">${ico("plus",15)} Alt kelime${nk?` (${nk})`:""}</button><button class="btn ghost sm" data-word="${w.id}">Profil</button><button class="btn ghost sm" id="cp-r" style="color:var(--bad)">Çıkar</button></div></div>`;
-    $("#cp-x",box).onclick=()=>{sel=null;$$(".bub",v).forEach(x=>x.classList.remove("sel"));pop()};
+      <div class="cp-acts"><button class="btn mode sm" id="cp-kn">${ico("bulb",15)} Alt fikir</button><button class="btn ghost sm" id="cp-k">${ico("plus",15)} Alt kelime${nk?` (${nk})`:""}</button><button class="btn ghost sm" data-word="${w.id}">Profil</button><button class="btn ghost sm" id="cp-r" style="color:var(--bad)">Çıkar</button></div>${linksHtml}</div>`;
+    $("#cp-x",box).onclick=()=>{sel=null;$$("[data-cid]",v).forEach(x=>x.classList.remove("sel"));pop()};
     $("#cp-kn",box).onclick=()=>cloudNoteDialog(c,null,w.id,()=>draw());
     $("#cp-k",box).onclick=()=>pickWords({title:`“${w.en}” için alt kelime`,exclude:[w.id,...(c.kids[w.id]||[])]},ids=>{if(ids.length){cloudAdd(c,ids,w.id);draw();setTimeout(pop,30)}});
-    $("#cp-r",box).onclick=()=>{removeFromCloud(c,w.id);save();sel=null;toast(`“${w.en}” buluttan çıkarıldı`);draw()};
+    $("#cp-r",box).onclick=()=>{removeFromCloud(c,w.id);c.links=c.links.filter(l=>l.a!==w.id&&l.b!==w.id);if(c.pos)delete c.pos[w.id];save();sel=null;toast(`“${w.en}” buluttan çıkarıldı`);draw()};
+    bindUnlink();
   };
   draw();
-  CL_RO=new ResizeObserver(()=>{layout()});
+  CL_RO=new ResizeObserver(()=>{if(!clDragging)layout()});
   setTimeout(()=>{const w=$("#cb-w",v);if(w&&CL_RO)CL_RO.observe(w)},200);
 }
 
@@ -6464,6 +6714,29 @@ function renderMe(v){
   };
 
   const bands=[["Yeni",0,1,"#e5484d"],["Öğreniyor",2,3,"#ff7a1a"],["İyi",4,5,"#e3a008"],["Çok iyi",6,7,"#17a35e"],["Uzman+",8,10,"#0ea5b7"]].map(b=>({n:b[0],c:b[3],k:S.words.filter(w=>w.lv>=b[1]&&w.lv<=b[2]).length}));
+  const cefrCols=CEFR_LEVELS.map(lv=>{
+    const ws=S.words.filter(w=>(w.cefr||"").toUpperCase()===lv);
+    return {lv,col:cefrColor(lv),ws};
+  });
+  const cefrTotal=cefrCols.reduce((a,c)=>a+c.ws.length,0);
+  const cefrHash=s=>{let h=2166136261;for(const ch of String(s||""))h=Math.imul(h^ch.charCodeAt(0),16777619);return (h>>>0)/4294967296};
+  const cefrSpecHtml=`<section class="card" id="cefr-spec">
+    <div class="cs-head">
+      <h3>CEFR seviye haritası</h3>
+      <small>${cefrTotal} / ${n} seviyeli kelime</small>
+    </div>
+    <div class="cs-wrap"><div class="cs-grid">${cefrCols.map(({lv,col,ws})=>{
+      const dots=ws.slice(0,90).map((w,i)=>{
+        const rx=16+((i*0.6180339887+cefrHash(w.id+"x"))%1)*68;
+        const ry=15+((i*0.3819660113+cefrHash(w.id+"y"))%1)*66;
+        return `<button type="button" class="cs-dot" data-csid="${w.id}" style="left:${rx.toFixed(1)}%;top:${ry.toFixed(1)}%" title="${esc(w.en)} (${lv})" aria-label="${esc(w.en)} ${lv}"></button>`;
+      }).join("");
+      return `<div class="cs-col" style="--cc:${col}"><div class="cs-band">${dots}</div><span class="cs-lbl">${lv}</span><small class="cs-cnt">${ws.length}</small></div>`;
+    }).join("")}</div></div>
+    <div class="cs-read" id="cs-read">
+      <div class="cs-read-t"><small>${cefrTotal?"Bir noktaya dokunarak kelimeyi oku":"Kelimelerine A1–C2 seviyesi ekleyerek bu haritada görebilirsin"}</small></div>
+    </div>
+  </section>`;
   const fGroups={};S.words.forEach(w=>{(fGroups[w.folderId]||(fGroups[w.folderId]=[])).push(w)});
   const fStats=S.folders.map(f=>{
     const ws=fGroups[f.id]||[];
@@ -6498,6 +6771,7 @@ function renderMe(v){
     <div id="st-act-body">${buildActivityBody()}</div>
   </section>
   <section class="card"><h3>Seviye dağılımı</h3><div class="dist">${n?bands.filter(b=>b.k).map(b=>`<i style="width:${b.k/n*100}%;background:${b.c}"></i>`).join(""):""}</div><div class="legend">${bands.map(b=>`<span><i class="dot" style="--dc:${b.c}"></i>${b.n} · ${b.k}</span>`).join("")}</div></section>
+  ${cefrSpecHtml}
   ${fStats.length?`<section class="card"><h3>Klasörlere göre ustalık</h3><div class="sb-list">${fStats.map(f=>`<div class="sb-row"><div class="sb-top"><span><i class="dot" style="--dc:${f.col}"></i>${esc(f.name)}</span><small>${f.cnt} kelime · %${f.avg}</small></div><div class="sb-bar"><i style="width:${Math.max(4,f.avg)}%;background:${f.col}"></i></div></div>`).join("")}</div></section>`:""}
   <section class="card">
     <h3>İçerik & Tür özeti</h3>
@@ -6546,6 +6820,20 @@ function renderMe(v){
   $$("[data-sr]",v).forEach(b=>b.onclick=()=>{STAT_RANGE=b.dataset.sr;renderMe(v)});
   const bindHm=()=>{$$("[data-hmk]",v).forEach(c=>{const show=()=>{const r=$("#hm-read",v);if(r)r.textContent=`${fmtKey(c.dataset.hmk)} · ${c.dataset.hmn} çalışma`};c.onclick=show;c.onmouseenter=show})};
   bindHm();
+  $$("[data-csid]",v).forEach(dot=>{
+    dot.onclick=()=>{
+      const w=find(dot.dataset.csid);if(!w)return;
+      $$("[data-csid]",v).forEach(x=>x.classList.toggle("on",x===dot));
+      const r=$("#cs-read",v);
+      if(r){
+        const ccol=cefrColor(w.cefr);
+        r.innerHTML=`<span class="tag" style="--tc:${ccol}">${esc(w.cefr)}</span>
+          <div class="cs-read-t"><b>${esc(w.en)}</b><small>${esc(w.trs.join(", "))}</small></div>
+          <button type="button" class="ib sm round" data-say="${esc(w.en)}" aria-label="${esc(w.en)} dinle">${ico("speaker",15)}</button>
+          <button type="button" class="btn ghost sm" data-word="${w.id}" style="padding:6px 10px">Profil</button>`;
+      }
+    };
+  });
   $$("[data-th]",v).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderMe(v);if(typeof applyUiLang==="function")applyUiLang()});
   $$("[data-lang]",v).forEach(b=>b.onclick=()=>{S.settings.lang=b.dataset.lang==="en"?"en":"tr";save();refresh();toast(S.settings.lang==="en"?"Language set to English":"Uygulama dili Türkçe yapıldı")});
   const setG=d=>{S.settings.goal=Math.max(5,Math.min(200,S.settings.goal+d));save();$("#p-g").textContent=S.settings.goal};
