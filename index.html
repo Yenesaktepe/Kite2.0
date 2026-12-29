@@ -1275,6 +1275,17 @@ body.es-zen .es-paper{min-height:calc(100dvh - 178px)}
 .cs-read-t{flex:1;min-width:0}
 .cs-read-t b{display:block;font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cs-read-t small{display:block;font-size:12.5px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Roadside Per-Chapter Favorites Node in Yolculuk (Off-Road) */
+.ps-fav-node{position:absolute;top:24px;right:4px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:transparent;border:0;padding:2px;transition:transform .18s cubic-bezier(.22,1,.36,1),opacity .18s}
+@media(min-width:600px){.ps-fav-node{right:18px;top:26px}}
+.ps-fav-node.empty{opacity:.66}
+.ps-fav-node:hover{transform:translateY(-2px) scale(1.07);opacity:1}
+.ps-fav-node:active{transform:scale(.93)}
+.ps-fav-ring{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1.5px solid rgba(245,158,11,.38);box-shadow:0 10px 22px -10px rgba(245,158,11,.45),var(--sh)}
+.ps-fav-disc{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#fde047,#f59e0b 65%,#d97706);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.14)}
+.ps-fav-node.empty .ps-fav-disc{background:linear-gradient(145deg,color-mix(in srgb,#f59e0b 45%,var(--chip)),color-mix(in srgb,#d97706 38%,var(--chip)));color:var(--gold);box-shadow:none}
+.ps-fav-cnt{position:absolute;top:-3px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--text);color:var(--card);font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--card);line-height:1}
+.ps-fav-node b{font-size:11px;font-weight:800;color:var(--sub);letter-spacing:-.01em}
 
 /* ---------- Cloud Sync (Profile & FAB) ---------- */
 .sync-card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:18px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;border:1px solid var(--line)}
@@ -3234,6 +3245,7 @@ function drawPath(){
       </div>`;
     }).join("");
     const addWx=Math.round(Math.sin((packs.length+0.85)*1.15)*(ampSub*0.72));
+    const favCnt=ws.filter(w=>w.star).length;
     return `<section class="path-stage path-unit" data-stage="${stepNo}" data-funit="${idx}" data-fid="${f.id}" style="--fc:${isDone?"#d49b1a":col}">
       <div class="ps-head">
         <span class="ps-num ${isDone?"done":""}">${ico(isDone?"check":"crown",12)} ${msNum}</span>
@@ -3241,6 +3253,13 @@ function drawPath(){
       </div>
       <div class="ps-road" data-tcol="${isDone?"#d49b1a":col}">
         <svg class="path-trail" aria-hidden="true"></svg>
+        <button type="button" class="ps-fav-node${favCnt?"":" empty"}" data-pfav="${f.id}" aria-label="${esc(f.name)} favoriler (${favCnt})" title="${esc(f.name)} · Favoriler">
+          <span class="ps-fav-ring">
+            <span class="ps-fav-disc">${ico("star",21)}</span>
+            ${favCnt?`<span class="ps-fav-cnt">${favCnt}</span>`:""}
+          </span>
+          <b>Favoriler</b>
+        </button>
         <div class="path-node-wrap" style="--wx:0px">
           <div class="path-banner${isDone?" is-done":""}" data-fid="${f.id}" data-fidx="${idx}" data-tcol="${isDone?"#d49b1a":col}" role="button" tabindex="0" aria-label="${esc(f.name)}">
             <div class="pn-ring${isDone?" is-done":""}">${isDone?DONE_CROWN_HTML:""}${ringSvg(avg/100,48,5.5)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,36)}</span></div>
@@ -3257,6 +3276,7 @@ function drawPath(){
   ${items.length>1?`<nav class="path-dots" aria-label="Bölümler">${items.map(({f},i)=>`<button type="button" class="path-dot ${i===initIdx?"on":""}" data-pdot="${i}" style="--dc:${fcolor(f)}" aria-label="${esc(f.name)}" title="${esc(f.name)}"></button>`).join("")}</nav>`:""}`;
   attachPathGestures(box);
   $$("[data-padd]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.padd);if(f)packDialog(f,null,()=>drawPath())});
+  $$("[data-pfav]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.pfav);if(f)openFolderPreview({kind:"folder_fav",folderObj:f})});
   const deck=$("#path-deck",box);
   const stages=$$(".path-stage",deck);
   const dots=$$(".path-dot",box);
@@ -3280,7 +3300,7 @@ function drawPath(){
 }
 window.addEventListener("resize",debounce(()=>{$$(".ps-road").forEach(r=>drawAdventureTrail(r))},120));
 function openFolderPreview(opts){
-  if(opts&&opts.folderObj&&opts.folderObj.id)setLastPath(opts.folderObj.id,opts.initialPack||"");
+  if(opts&&opts.folderObj&&opts.folderObj.id&&opts.kind!=="folder_fav")setLastPath(opts.folderObj.id,opts.initialPack||"");
   if(isDesktopLayout()){
     FOLDER_VIEW=Object.assign({},opts);
     if(ROUTE!=="path"&&ROUTE!=="folders"){
@@ -3297,6 +3317,11 @@ function openFolderPreview(opts){
 function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isPage,sh){
   let pq="",ppack=initialPack||"all",editing=false,editTab="";
   const resolve=()=>{
+    if(kind==="folder_fav"){
+      const rf=folder(folderObj.id);
+      const ws=rf?S.words.filter(w=>w.folderId===rf.id&&w.star):[];
+      return {title:`${rf?rf.name:"Klasör"} · Favoriler`,theme:"Favoriler",col:"#f59e0b",ic:"star",img:"",ws,src:null,f:null,packs:[],emptyMsg:"Bu klasörde yıldızladığın kelimeler otomatik olarak burada toplanır."};
+    }
     if(kind==="pos"){
       const ws=poolOf("p:"+pc.id);
       return {title:pc.name,theme:"Sözcük Türü · "+pc.sub,col:pc.color,ic:pc.icon,img:"",ws,src:"p:"+pc.id,f:null,packs:[]};
@@ -3312,7 +3337,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     return {title,theme,col,ic,img,ws,src:f?"f:"+f.id:null,f,packs};
   };
   const draw=()=>{
-    const {title,theme,col,ic,img,ws,src,f,packs}=resolve();
+    const {title,theme,col,ic,img,ws,src,f,packs,emptyMsg}=resolve();
     container._folderId=f?f.id:null;
     container._editing=!!(editing&&f);
     const activePackObj=ppack!=="all"?packs.find(p=>p.name===ppack):null;
@@ -3348,8 +3373,8 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     </div>`:`<div class="fp-acts" style="--fc:${hCol}">
       <button type="button" class="fp-ic-btn pri" id="fp-study" aria-label="Quiz'e Başla" title="Quiz'e Başla" ${viewWs.length?"":"disabled"}>${ico("quiz",16)}</button>
       ${activePackObj&&f?`<button type="button" class="fp-ic-btn" id="fp-assign" aria-label="Klasörden Seç" title="Klasörden Seç">${ico("layers",15)}</button>`:""}
-      ${kind!=="pos"?`<button type="button" class="fp-ic-btn" id="fp-add" aria-label="Kelime Ekle" title="Kelime Ekle">${ico("plus",16)}</button>`:""}
-      ${!isPage?`<button type="button" class="fp-ic-btn" id="fp-open" aria-label="Tümünü Gör" title="Tümünü Gör" ${src?"":"disabled"}>${ico("book",15)}</button>`:""}
+      ${kind!=="pos"&&kind!=="folder_fav"?`<button type="button" class="fp-ic-btn" id="fp-add" aria-label="Kelime Ekle" title="Kelime Ekle">${ico("plus",16)}</button>`:""}
+      ${!isPage&&src?`<button type="button" class="fp-ic-btn" id="fp-open" aria-label="Tümünü Gör" title="Tümünü Gör">${ico("book",15)}</button>`:""}
     </div>`;
     const filterBarHtml=`<div class="filter-bar" style="margin-bottom:10px">
       ${srchPillHtml("fp-q","Bu listede ara",pq)}
@@ -3409,7 +3434,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       const q=pq.trim().toLowerCase();
       let list=viewWs.slice().reverse();
       if(q)list=list.filter(w=>(w.en+" "+w.trs.join(" ")+" "+w.syn.join(" ")+" "+(w.cefr||"")).toLowerCase().includes(q));
-      mountChunkedList($("#fp-list",container),orderWithLinks(list),wrow,empty(q?"Sonuç bulunamadı.":"Bu klasörde henüz kelime yok.",hIc),`${list.length} kelime`);
+      mountChunkedList($("#fp-list",container),orderWithLinks(list),wrow,empty(q?"Sonuç bulunamadı.":(emptyMsg||"Bu klasörde henüz kelime yok."),hIc),`${list.length} kelime`);
     };
     const ensureF=()=>{if(f)return f;if(tc){const nf={id:uid(),name:tc.name,color:tc.color,icon:tc.icon,packs:[]};S.folders.push(nf);save();return nf}return null};
     const fpClose=$("#fp-close",container);if(fpClose&&sh)fpClose.onclick=()=>sh.close();
@@ -7592,7 +7617,8 @@ const TR_EN={
   "Değişiklikler kaydedildi":"Changes saved","Görsel eklendi":"Image added","Görsel yapıştırıldı":"Image pasted","Sıra güncellendi":"Order updated",
   "Klasöre taşı":"Move to folder","Alt klasöre taşı":"Move to sub-folder","Seçimi iptal et":"Cancel selection",
   "Tam Ekran":"Full Screen","Küçült":"Exit Full Screen","Vurgula":"Highlight","Önizleme":"Preview","Konusuz":"No topic","Yeni konu":"New topic","Yeni konu oluştur":"Create new topic","Konu adı":"Topic name","Oluştur":"Create","Yeni Deneme":"New Essay","Yeni sürüm":"New version","Çok sürümlü":"Multi-version","Tek sürüm":"Single version",
-  "İngilizcesini görmek için dokun":"Tap to reveal English","Anlamını görmek için dokun":"Tap to reveal meaning","Tekrara başla":"Start review","Serbest çalış":"Free study"
+  "İngilizcesini görmek için dokun":"Tap to reveal English","Anlamını görmek için dokun":"Tap to reveal meaning","Tekrara başla":"Start review","Serbest çalış":"Free study",
+  "Favoriler":"Favorites","Bu klasörde yıldızladığın kelimeler otomatik olarak burada toplanır.":"Words you star in this folder automatically appear here."
 };
 const TR_EN_PAT=[
   [/^(\d+)\s+kelime$/i,"$1 words"],
@@ -7608,6 +7634,7 @@ const TR_EN_PAT=[
   [/^Saat:\s*(.+)$/,"Time: $1"],
   [/^(\d+)\s+kelime\s*·\s*%(\d+)\s+ustalık$/,"$1 words · $2% mastery"],
   [/^(.+?)\s*·\s*(\d+)\s+kelime$/,"$1 · $2 words"],
+  [/^(.+?)\s*·\s*Favoriler$/,"$1 · Favorites"],
   [/^\+(\d+)\s+daha$/,"+$1 more"],
   [/^Bugüne özel (\d+) zorlu kelime · .*$/,"$1 challenging words for today · Mixed speed & recall round"],
   [/^(\d+)\/(\d+) doğru · (\d+) puan · Tekrar kapış$/,"$1/$2 correct · $3 pts · Play again"],
