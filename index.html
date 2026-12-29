@@ -1415,6 +1415,29 @@ body.bulk-on .wrow-chk{display:grid}
 .duel-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px;font-size:12.5px;font-weight:800}
 .duel-tbar{height:4px;border-radius:999px;background:var(--chip);overflow:hidden;margin-bottom:10px}
 .duel-tbar i{display:block;height:100%;background:linear-gradient(90deg,#fb923c,#ec4899);transition:width .25s linear}
+/* Full-Screen Time-of-Day Home Atmospheric Cover */
+.home-cover{position:relative;min-height:calc(100dvh - 102px);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;margin:-6px 0 22px;scroll-snap-align:start;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px);box-shadow:var(--sh);border:1px solid rgba(255,255,255,.14)}
+@media(min-width:960px){.home-cover{min-height:calc(100vh - 56px);margin-top:0}}
+.hc-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hc-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.08) 58%,rgba(0,0,0,.56) 100%);pointer-events:none}
+.hc-top{position:relative;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:16px 16px 0}
+.hc-top .streak{background:rgba(20,20,28,.34);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.hc-top .streak.lit{background:linear-gradient(145deg,rgba(255,149,0,.78),rgba(255,77,0,.72));border-color:rgba(255,255,255,.32);color:#fff}
+.hc-top .top-prof{background:rgba(20,20,28,.34);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.hc-bot{position:relative;z-index:3;padding:24px 22px 20px;display:flex;flex-direction:column;gap:8px;color:#fff}
+.hc-greet-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hc-bot h1{font-size:clamp(32px,8vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.04;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.28)}
+.hc-date{font-size:14px;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.86);white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.24)}
+.hc-sub{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.22)}
+.hc-down{align-self:center;margin-top:8px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);color:#fff;transition:transform .16s,background .16s}
+.hc-down .i{animation:psBob 2.2s ease-in-out infinite}
+.hc-down:active{transform:scale(.92)}
+.home-below{scroll-snap-align:start;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 22px)}
+/* Icon-Only Compact Circular Folder Action Buttons */
+.fp-ic-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--text);transition:transform .14s,background .15s;flex:none}
+.fp-ic-btn:active{transform:scale(.92)}
+.fp-ic-btn.pri{background:var(--fc,var(--acc));color:#fff;box-shadow:0 6px 14px -5px var(--fc,var(--acc))}
+.fp-ic-btn:disabled{opacity:.42;pointer-events:none}
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.35);opacity:0}}
@@ -2558,11 +2581,72 @@ function getLastPath(){
   }catch(e){}
   return S.folders.length?{f:S.folders[0],pk:null}:null;
 }
+function timeOfDayScene(d){
+  const now=d||new Date(),h=now.getHours(),m=now.getMinutes(),hm=h+m/60;
+  const enDate=now.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+  let phase="day",greet="Good Day",sub="Keep your words moving forward.";
+  let sky=["#1d4ed8","#60a5fa","#e0f2fe"],sun={cx:300,cy:150,r:56,c:"#fff7ed",glow:"#fef08a",moon:false},stars=false,hills=["#1e3a8a","#1e293b","#0f172a"];
+  if(hm<5){
+    phase="midnight";greet="Late Night";sub="Quiet hours, sharp mind.";
+    sky=["#050714","#0f172a","#1e1b4b"];sun={cx:305,cy:155,r:34,c:"#f8fafc",glow:"#818cf8",moon:true};stars=true;hills=["#131735","#0b0f24","#050712"];
+  }else if(hm<7){
+    phase="dawn";greet="Early Dawn";sub="A calm start before the day wakes.";
+    sky=["#1e1b4b","#be185d","#fdba74"];sun={cx:200,cy:385,r:62,c:"#fff7ed",glow:"#fb923c",moon:false};stars=true;hills=["#4c1d4b","#2e1038","#170921"];
+  }else if(hm<10){
+    phase="morning";greet="Good Morning";sub="Fresh light for new words.";
+    sky=["#0284c7","#38bdf8","#fef3c7"];sun={cx:290,cy:230,r:54,c:"#fffbeb",glow:"#fde047",moon:false};stars=false;hills=["#0369a1","#0c4a6e","#082f49"];
+  }else if(hm<12){
+    phase="latemorning";greet="Bright Morning";sub="Clear skies and steady focus.";
+    sky=["#0369a1","#38bdf8","#bae6fd"];sun={cx:255,cy:155,r:50,c:"#ffffff",glow:"#fef08a",moon:false};stars=false;hills=["#0284c7","#075985","#0c4a6e"];
+  }else if(hm<15){
+    phase="midday";greet="Good Midday";sub="High sun, strong momentum.";
+    sky=["#0ea5e9","#38bdf8","#e0f2fe"];sun={cx:200,cy:120,r:48,c:"#ffffff",glow:"#fde68a",moon:false};stars=false;hills=["#0369a1","#0e7490","#164e63"];
+  }else if(hm<17.5){
+    phase="afternoon";greet="Golden Afternoon";sub="Warm light to lock in what you learned.";
+    sky=["#0c4a6e","#d97706","#fde68a"];sun={cx:115,cy:260,r:62,c:"#fffbeb",glow:"#fbbf24",moon:false};stars=false;hills=["#78350f","#451a03","#271002"];
+  }else if(hm<20){
+    phase="sunset";greet="Evening Glow";sub="Dusk settles — a peaceful moment to review.";
+    sky=["#1e1b4b","#be123c","#fb923c"];sun={cx:135,cy:360,r:66,c:"#ffedd5",glow:"#fb7185",moon:false};stars=true;hills=["#3b0764","#23083b","#120420"];
+  }else{
+    phase="night";greet="Good Evening";sub="Unwind with a few quiet words.";
+    sky=["#090d1f","#172554","#312e81"];sun={cx:290,cy:160,r:36,c:"#f8fafc",glow:"#93c5fd",moon:true};stars=true;hills=["#1e293b","#0f172a","#070b16"];
+  }
+  const starPts=[[48,76,1.6],[112,52,1.2],[175,88,1.9],[240,46,1.3],[338,82,1.5],[82,140,1.1],[154,152,1.4],[224,118,1.7],[355,148,1.2],[62,210,1.3],[192,195,1.1],[312,220,1.4]];
+  const art=`<svg class="hc-art" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hc-sky-${phase}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${sky[0]}"/>
+        <stop offset="56%" stop-color="${sky[1]}"/>
+        <stop offset="100%" stop-color="${sky[2]}"/>
+      </linearGradient>
+      <radialGradient id="hc-glow-${phase}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="${sun.glow}" stop-opacity=".75"/>
+        <stop offset="55%" stop-color="${sun.glow}" stop-opacity=".18"/>
+        <stop offset="100%" stop-color="${sun.glow}" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="720" fill="url(#hc-sky-${phase})"/>
+    ${stars?`<g fill="#fff">${starPts.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" opacity="${i%2?.85:.5}"/>`).join("")}</g>`:""}
+    <circle cx="${sun.cx}" cy="${sun.cy}" r="${sun.r*2.8}" fill="url(#hc-glow-${phase})"/>
+    ${sun.moon
+      ?`<circle cx="${sun.cx}" cy="${sun.cy}" r="${sun.r}" fill="${sun.c}"/><circle cx="${sun.cx+13}" cy="${sun.cy-8}" r="${sun.r*.88}" fill="${sky[1]}" opacity=".86"/>`
+      :`<circle cx="${sun.cx}" cy="${sun.cy}" r="${sun.r}" fill="${sun.c}" opacity=".95"/>`}
+    <g fill="#fff" opacity="${stars?.08:.24}">
+      <ellipse cx="95" cy="215" rx="76" ry="18"/>
+      <ellipse cx="290" cy="285" rx="92" ry="20"/>
+      <ellipse cx="170" cy="340" rx="64" ry="14"/>
+    </g>
+    <path d="M-10 470 Q 95 405 205 452 T 415 432 L415 730 L-10 730 Z" fill="${hills[0]}" opacity=".72"/>
+    <path d="M-10 535 Q 130 470 250 520 T 415 500 L415 730 L-10 730 Z" fill="${hills[1]}" opacity=".86"/>
+    <path d="M-10 605 Q 110 562 235 596 T 415 578 L415 730 L-10 730 Z" fill="${hills[2]}"/>
+  </svg>`;
+  return {phase,greet,sub,enDate,art};
+}
 function renderHome(v){
   const due=S.words.filter(isDue),t=S.act[today()]||0,g=S.settings.goal,st=streak(),wod=wordOfDay(),viz=visualWordOfDay();
-  const hr=new Date().getHours(),greet=hr<6?"İyi geceler":hr<12?"Günaydın":hr<18?"İyi günler":"İyi akşamlar";
+  const scene=timeOfDayScene();
   if(!S.words.length){
-    v.innerHTML=`<header class="top home-top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
+    v.innerHTML=`<header class="top home-top"><div><p class="eyebrow cap">${scene.enDate}</p><h1>${scene.greet}</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
     <section class="card onb">${ico("book",44)}<h2>Defterin boş</h2><p>İlk kelimeni ekle veya örneklerle başla.</p><div class="acts"><button class="btn primary lg" id="o-add">${ico("plus",18)} Kelime ekle</button><button class="btn ghost lg" id="o-seed">Örnekleri yükle</button></div></section>`;
     $("#o-add").onclick=()=>openForm(null);$("#o-seed").onclick=()=>{S=norm(seed());save();refresh();toast("Örnek kelimeler yüklendi")};
     return;
@@ -2606,7 +2690,23 @@ function renderHome(v){
   const recEssay=S.essays.length?S.essays.slice().sort((a,b)=>(a.updated||a.created||0)-(b.updated||b.created||0))[0]:null;
   const recEssayVer=recEssay&&recEssay.versions&&recEssay.versions.length?recEssay.versions[recEssay.versions.length-1]:null;
   v.innerHTML=`
-  <header class="top home-top"><div><p class="eyebrow cap">${dateStr()}</p><h1>${greet}</h1></div><div class="top-acts"><button class="streak ${st?"lit":""}" id="h-st" aria-label="Gün serisi">${ico("flame",24)}<b>${st}</b></button>${topProfBtnHtml()}</div></header>
+  <section class="home-cover" data-phase="${scene.phase}">
+    ${scene.art}
+    <div class="hc-scrim" aria-hidden="true"></div>
+    <div class="hc-top">
+      <button class="streak ${st?"lit":""}" id="h-st" aria-label="Gün serisi">${ico("flame",22)}<b>${st}</b></button>
+      ${topProfBtnHtml()}
+    </div>
+    <div class="hc-bot">
+      <div class="hc-greet-row">
+        <h1>${scene.greet}</h1>
+        <span class="hc-date">${scene.enDate}</span>
+      </div>
+      <p class="hc-sub">${scene.sub}</p>
+      <button type="button" class="hc-down" id="h-scroll-down" aria-label="Aşağı kaydır">${ico("down",18)}</button>
+    </div>
+  </section>
+  <div class="home-below" id="home-below">
   <div class="home-top-grid">
     <section class="card hero${goalDone?" done":""}">
       <div class="hero-t">
@@ -2665,7 +2765,9 @@ function renderHome(v){
   ${wod?`<div class="sec-h sec-wod"><h2>Günün kelimesi</h2></div>
   <section class="card wod" data-word="${wod.id}"><div class="wod-t"><span class="tag plain">${esc(posName(wod.pos)||(folder(wod.folderId)||{}).name||"")}</span><h3 style="margin-top:8px">${esc(wod.en)}</h3><p>${esc(wod.trs.join(", "))}</p>${ex?`<p class="ex">“${esc(ex.text)}”</p>`:""}</div><button class="ib round acc" data-say="${esc(wod.en)}" aria-label="Dinle" style="width:52px;height:52px">${ico("speaker",24)}</button></section>`:""}
   <div class="sec-h sec-rec"><h2>Son eklenenler</h2><button class="linkbtn" data-tab-go="words">Tümü ${ico("chev",14)}</button></div>
-  <div class="chips">${recent.map(w=>`<button class="chip" data-word="${w.id}" style="background:var(--card);box-shadow:var(--sh)">${esc(w.en)} <small>${esc(w.trs[0]||"")}</small></button>`).join("")}</div>`;
+  <div class="chips">${recent.map(w=>`<button class="chip" data-word="${w.id}" style="background:var(--card);box-shadow:var(--sh)">${esc(w.en)} <small>${esc(w.trs[0]||"")}</small></button>`).join("")}</div>
+  </div>`;
+  const hsd=$("#h-scroll-down",v);if(hsd)hsd.onclick=()=>{const b=$("#home-below",v);if(b)b.scrollIntoView({behavior:"smooth",block:"start"})};
   $("#h-go").onclick=quickReview;
   const hc=$("#h-cont",v);if(hc&&lastP)hc.onclick=()=>{ROUTE="path";openFolderPreview({kind:"folder",folderObj:lastP.f,initialPack:lastP.pk?lastP.pk.name:null})};
   $("#h-st").onclick=()=>triggerFlameFx();
@@ -2962,10 +3064,10 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       ${activePackObj&&packs.length>1?`<button type="button" class="linkbtn" id="fe-merge">${ico("layers",15)} Birleştir</button>`:(!activePackObj&&S.folders.length>1?`<button type="button" class="linkbtn" id="fe-merge">${ico("layers",15)} Birleştir</button>`:"")}
       ${activePackObj?`<button type="button" class="linkbtn danger" id="fe-del">${ico("trash",15)} Alt dosyayı sil</button>`:S.folders.length>1?`<button type="button" class="linkbtn danger" id="fe-del">${ico("trash",15)} Klasörü sil</button>`:""}
     </div>`:`<div class="fp-acts" style="--fc:${hCol}">
-      <button type="button" class="fp-btn pri" id="fp-study" ${viewWs.length?"":"disabled"}>${ico("quiz",13)} Quiz'e Başla</button>
-      ${activePackObj&&f?`<button type="button" class="fp-btn" id="fp-assign">${ico("layers",13)} Klasörden Seç</button>`:""}
-      ${kind!=="pos"?`<button type="button" class="fp-btn" id="fp-add">${ico("plus",13)} Kelime Ekle</button>`:""}
-      ${!isPage?`<button type="button" class="fp-btn" id="fp-open" ${src?"":"disabled"}>${ico("book",13)} Tümünü Gör</button>`:""}
+      <button type="button" class="fp-ic-btn pri" id="fp-study" aria-label="Quiz'e Başla" title="Quiz'e Başla" ${viewWs.length?"":"disabled"}>${ico("quiz",16)}</button>
+      ${activePackObj&&f?`<button type="button" class="fp-ic-btn" id="fp-assign" aria-label="Klasörden Seç" title="Klasörden Seç">${ico("layers",15)}</button>`:""}
+      ${kind!=="pos"?`<button type="button" class="fp-ic-btn" id="fp-add" aria-label="Kelime Ekle" title="Kelime Ekle">${ico("plus",16)}</button>`:""}
+      ${!isPage?`<button type="button" class="fp-ic-btn" id="fp-open" aria-label="Tümünü Gör" title="Tümünü Gör" ${src?"":"disabled"}>${ico("book",15)}</button>`:""}
     </div>`;
     const filterBarHtml=`<div class="filter-bar" style="margin-bottom:10px">
       ${srchPillHtml("fp-q","Bu listede ara",pq)}
