@@ -80,15 +80,16 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);
-  background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.01em;min-height:100vh;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:radial-gradient(900px 520px at 0% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%),radial-gradient(700px 500px at 100% 0%,color-mix(in srgb,var(--c-cl) 6%,transparent),transparent 60%)}
-#top-blur{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 54px);z-index:16;pointer-events:none;
-  background:linear-gradient(to bottom,#ffffff 0%,rgba(255,255,255,.72) 38%,rgba(255,255,255,.22) 72%,transparent 100%)}
+#top-blur{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 64px);z-index:0;pointer-events:none;
+  background:linear-gradient(to bottom,#ffffff 0%,rgba(255,255,255,.78) 42%,rgba(255,255,255,.24) 76%,transparent 100%)}
 :is([data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) #top-blur{
-  background:linear-gradient(to bottom,#000000 0%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.22) 72%,transparent 100%)}
+  background:linear-gradient(to bottom,#000000 0%,rgba(0,0,0,.78) 42%,rgba(0,0,0,.24) 76%,transparent 100%)}
 #top-blur span{display:none}
-@media(pointer:coarse),(display-mode:standalone){#top-blur{min-height:76px}#view{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}}
+@media(pointer:coarse),(display-mode:standalone){#top-blur{min-height:84px}#view{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}}
+body[data-route="home"] #view.home-full{padding-top:0!important}
 .top,.top-acts{position:relative;z-index:22}
 .wrow,.sncard{content-visibility:auto;contain-intrinsic-size:64px}
 body.locked{overflow:hidden}
@@ -340,7 +341,7 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
   background:color-mix(in srgb,var(--fc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--fc) 26%,var(--line))}
 .ps-num.done{background:var(--fc);color:#fff;border-color:transparent}
 .ps-head h2{font-size:clamp(28px,7.5vw,42px);font-weight:900;letter-spacing:-.038em;line-height:1.08;color:var(--text);word-break:break-word}
-.ps-road{flex:1;width:100%;max-width:500px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:18px 0 26px}
+.ps-road{flex:1;width:100%;max-width:500px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:18px 0 28px}
 .path-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .path-node-wrap{width:100%;display:flex;justify-content:center;position:relative;z-index:2;transform:translateX(var(--wx,0px));transition:transform .24s cubic-bezier(.22,1,.36,1)}
 .path-banner{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;border-radius:50%;background:transparent;border:0;box-shadow:none;
@@ -358,7 +359,7 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
   box-shadow:0 14px 28px -8px var(--fc),inset 0 2px 0 rgba(255,255,255,.42),inset 0 -4px 0 rgba(0,0,0,.16);
   transition:transform .2s,box-shadow .2s}
 .pn-disc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.path-subs{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%;position:relative;z-index:2}
+.path-subs{display:flex;flex-direction:column;align-items:center;gap:32px;width:100%;position:relative;z-index:2}
 .psub-row{position:relative;display:flex;flex-direction:column;align-items:center;z-index:2;transform:translateX(var(--wx,0px));transition:transform .24s cubic-bezier(.22,1,.36,1)}
 .psub-row.drop-before::before{content:"";position:absolute;top:-6px;left:-24px;right:-24px;height:4px;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
 .psub-row.drop-after::after{content:"";position:absolute;bottom:-6px;left:-24px;right:-24px;height:4px;border-radius:4px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:20}
@@ -1415,24 +1416,34 @@ body.bulk-on .wrow-chk{display:grid}
 .duel-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px;font-size:12.5px;font-weight:800}
 .duel-tbar{height:4px;border-radius:999px;background:var(--chip);overflow:hidden;margin-bottom:10px}
 .duel-tbar i{display:block;height:100%;background:linear-gradient(90deg,#fb923c,#ec4899);transition:width .25s linear}
-/* Full-Screen Time-of-Day Home Atmospheric Cover */
-.home-cover{position:relative;min-height:calc(100dvh - 102px);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;margin:-6px 0 22px;scroll-snap-align:start;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px);box-shadow:var(--sh);border:1px solid rgba(255,255,255,.14)}
-@media(min-width:960px){.home-cover{min-height:calc(100vh - 56px);margin-top:0}}
+/* Full-Screen Time-of-Day Home Atmospheric Cover (shrinks smoothly on scroll) */
+.home-cover-stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100dvh;margin-bottom:20px;display:flex;align-items:flex-end;justify-content:center;scroll-snap-align:start;overflow:visible}
+@media(min-width:960px){.home-cover-stage{width:calc(100vw - 248px);margin-left:calc(50% - (100vw - 248px) / 2);height:100vh}}
+.home-cover{position:relative;width:100%;height:100%;border-radius:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;margin:0;box-shadow:none;border:0;will-change:width,height,border-radius}
+.home-cover.shrunk{box-shadow:var(--sh);border:1px solid rgba(255,255,255,.16)}
 .hc-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.hc-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.08) 58%,rgba(0,0,0,.56) 100%);pointer-events:none}
-.hc-top{position:relative;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:16px 16px 0}
+.hc-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.06) 56%,rgba(0,0,0,.58) 100%);pointer-events:none}
+.hc-top{position:relative;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 0}
 .hc-top .streak{background:rgba(20,20,28,.34);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.16)}
 .hc-top .streak.lit{background:linear-gradient(145deg,rgba(255,149,0,.78),rgba(255,77,0,.72));border-color:rgba(255,255,255,.32);color:#fff}
 .hc-top .top-prof{background:rgba(20,20,28,.34);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.16)}
-.hc-bot{position:relative;z-index:3;padding:24px 22px 20px;display:flex;flex-direction:column;gap:8px;color:#fff}
+.hc-bot{position:relative;z-index:3;padding:24px 22px calc(102px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;color:#fff}
+@media(min-width:960px){.hc-bot{padding:28px 34px 30px}}
+.hc-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.94);background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.24)}
 .hc-greet-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.hc-bot h1{font-size:clamp(32px,8vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.04;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.28)}
-.hc-date{font-size:14px;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.86);white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.24)}
-.hc-sub{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.22)}
-.hc-down{align-self:center;margin-top:8px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);color:#fff;transition:transform .16s,background .16s}
+.hc-bot h1{font-size:clamp(34px,8.5vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.04;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.3)}
+.hc-date{font-size:14.5px;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.9);white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.24)}
+.hc-sub{font-size:14px;font-weight:600;color:rgba(255,255,255,.8);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.22)}
+.hc-down{align-self:center;margin-top:8px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.26);color:#fff;transition:transform .16s,background .16s}
 .hc-down .i{animation:psBob 2.2s ease-in-out infinite}
 .hc-down:active{transform:scale(.92)}
 .home-below{scroll-snap-align:start;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 22px)}
+/* Realistic Winding Adventure Road in Yolculuk */
+.path-trail .road-shadow{stroke:rgba(15,23,42,.14)}
+:is([data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .path-trail .road-shadow{stroke:rgba(0,0,0,.46)}
+.path-trail .road-curb{stroke:rgba(15,23,42,.14)}
+:is([data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .path-trail .road-curb{stroke:rgba(255,255,255,.14)}
+.path-trail .road-dash{stroke:rgba(255,255,255,.88)}
 /* Icon-Only Compact Circular Folder Action Buttons */
 .fp-ic-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--text);transition:transform .14s,background .15s;flex:none}
 .fp-ic-btn:active{transform:scale(.92)}
@@ -2273,6 +2284,7 @@ function refresh(){
   const isPathDeck=ROUTE==="path"&&!(FOLDER_VIEW&&window.innerWidth>=760);
   v.classList.toggle("wide",!!isWide);
   v.classList.toggle("path-mode",!!isPathDeck);
+  v.classList.toggle("home-full",ROUTE==="home"&&S.words.length>0);
   const map={home:renderHome,words:renderWords,folders:renderFolders,path:renderPath,study:renderStudy,me:renderMe,cloud:renderCloudMode,sent:renderSentenceMode,essay:renderEssayMode};
   (map[ROUTE]||renderHome)(v);
   renderDock();renderProfileFab();renderSidebar();renderWordMini();
@@ -2584,31 +2596,34 @@ function getLastPath(){
 function timeOfDayScene(d){
   const now=d||new Date(),h=now.getHours(),m=now.getMinutes(),hm=h+m/60;
   const enDate=now.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
-  let phase="day",greet="Good Day",sub="Keep your words moving forward.";
-  let sky=["#1d4ed8","#60a5fa","#e0f2fe"],sun={cx:300,cy:150,r:56,c:"#fff7ed",glow:"#fef08a",moon:false},stars=false,hills=["#1e3a8a","#1e293b","#0f172a"];
-  if(hm<5){
-    phase="midnight";greet="Late Night";sub="Quiet hours, sharp mind.";
-    sky=["#050714","#0f172a","#1e1b4b"];sun={cx:305,cy:155,r:34,c:"#f8fafc",glow:"#818cf8",moon:true};stars=true;hills=["#131735","#0b0f24","#050712"];
+  let phase="morning",label="Morning",greet="Good Morning",sub="Fresh light for new words.";
+  let sky=["#0284c7","#38bdf8","#fef3c7"],sun={cx:290,cy:230,r:54,c:"#fffbeb",glow:"#fde047",moon:false},stars=false,hills=["#0369a1","#0c4a6e","#082f49"];
+  if(hm<2){
+    phase="midnight";label="Midnight";greet="Midnight";sub="Still night, calm focus.";
+    sky=["#030612","#0b1126","#1e1b4b"];sun={cx:200,cy:135,r:34,c:"#f8fafc",glow:"#818cf8",moon:true};stars=true;hills=["#111633","#090d20","#040610"];
+  }else if(hm<5){
+    phase="latenight";label="Late Night";greet="Good Night";sub="Quiet hours, sharp mind.";
+    sky=["#050816","#0f172a","#1e293b"];sun={cx:305,cy:155,r:32,c:"#f8fafc",glow:"#6366f1",moon:true};stars=true;hills=["#141b38","#0b1024","#050814"];
   }else if(hm<7){
-    phase="dawn";greet="Early Dawn";sub="A calm start before the day wakes.";
+    phase="dawn";label="Early Morning";greet="Early Morning";sub="A calm start before the day wakes.";
     sky=["#1e1b4b","#be185d","#fdba74"];sun={cx:200,cy:385,r:62,c:"#fff7ed",glow:"#fb923c",moon:false};stars=true;hills=["#4c1d4b","#2e1038","#170921"];
-  }else if(hm<10){
-    phase="morning";greet="Good Morning";sub="Fresh light for new words.";
-    sky=["#0284c7","#38bdf8","#fef3c7"];sun={cx:290,cy:230,r:54,c:"#fffbeb",glow:"#fde047",moon:false};stars=false;hills=["#0369a1","#0c4a6e","#082f49"];
   }else if(hm<12){
-    phase="latemorning";greet="Bright Morning";sub="Clear skies and steady focus.";
-    sky=["#0369a1","#38bdf8","#bae6fd"];sun={cx:255,cy:155,r:50,c:"#ffffff",glow:"#fef08a",moon:false};stars=false;hills=["#0284c7","#075985","#0c4a6e"];
-  }else if(hm<15){
-    phase="midday";greet="Good Midday";sub="High sun, strong momentum.";
-    sky=["#0ea5e9","#38bdf8","#e0f2fe"];sun={cx:200,cy:120,r:48,c:"#ffffff",glow:"#fde68a",moon:false};stars=false;hills=["#0369a1","#0e7490","#164e63"];
-  }else if(hm<17.5){
-    phase="afternoon";greet="Golden Afternoon";sub="Warm light to lock in what you learned.";
-    sky=["#0c4a6e","#d97706","#fde68a"];sun={cx:115,cy:260,r:62,c:"#fffbeb",glow:"#fbbf24",moon:false};stars=false;hills=["#78350f","#451a03","#271002"];
-  }else if(hm<20){
-    phase="sunset";greet="Evening Glow";sub="Dusk settles — a peaceful moment to review.";
+    phase="morning";label="Morning";greet="Good Morning";sub="Fresh light for new words.";
+    sky=["#0284c7","#38bdf8","#fef3c7"];sun={cx:290,cy:220,r:54,c:"#fffbeb",glow:"#fde047",moon:false};stars=false;hills=["#0369a1","#0c4a6e","#082f49"];
+  }else if(hm<14){
+    phase="noon";label="Noon";greet="Good Midday";sub="High sun, strong momentum.";
+    sky=["#0ea5e9","#38bdf8","#e0f2fe"];sun={cx:200,cy:118,r:48,c:"#ffffff",glow:"#fde68a",moon:false};stars=false;hills=["#0369a1","#0e7490","#164e63"];
+  }else if(hm<17){
+    phase="afternoon";label="Afternoon";greet="Good Afternoon";sub="Steady energy for today's review.";
+    sky=["#0369a1","#38bdf8","#fde68a"];sun={cx:135,cy:185,r:54,c:"#fffbeb",glow:"#fde047",moon:false};stars=false;hills=["#0e7490","#155e75","#0c4a6e"];
+  }else if(hm<19){
+    phase="lateafternoon";label="Late Afternoon";greet="Late Afternoon";sub="Golden light to lock in what you learned.";
+    sky=["#0c4a6e","#d97706","#fde68a"];sun={cx:115,cy:270,r:62,c:"#fffbeb",glow:"#fbbf24",moon:false};stars=false;hills=["#78350f","#451a03","#271002"];
+  }else if(hm<22){
+    phase="evening";label="Evening";greet="Good Evening";sub="Dusk settles — a peaceful moment to review.";
     sky=["#1e1b4b","#be123c","#fb923c"];sun={cx:135,cy:360,r:66,c:"#ffedd5",glow:"#fb7185",moon:false};stars=true;hills=["#3b0764","#23083b","#120420"];
   }else{
-    phase="night";greet="Good Evening";sub="Unwind with a few quiet words.";
+    phase="night";label="Night";greet="Good Night";sub="Unwind with a few quiet words.";
     sky=["#090d1f","#172554","#312e81"];sun={cx:290,cy:160,r:36,c:"#f8fafc",glow:"#93c5fd",moon:true};stars=true;hills=["#1e293b","#0f172a","#070b16"];
   }
   const starPts=[[48,76,1.6],[112,52,1.2],[175,88,1.9],[240,46,1.3],[338,82,1.5],[82,140,1.1],[154,152,1.4],[224,118,1.7],[355,148,1.2],[62,210,1.3],[192,195,1.1],[312,220,1.4]];
@@ -2640,8 +2655,40 @@ function timeOfDayScene(d){
     <path d="M-10 535 Q 130 470 250 520 T 415 500 L415 730 L-10 730 Z" fill="${hills[1]}" opacity=".86"/>
     <path d="M-10 605 Q 110 562 235 596 T 415 578 L415 730 L-10 730 Z" fill="${hills[2]}"/>
   </svg>`;
-  return {phase,greet,sub,enDate,art};
+  return {phase,label,greet,sub,enDate,art};
 }
+let HC_RAF=0;
+function updateHomeCoverScroll(){
+  if(ROUTE!=="home")return;
+  const stage=$("#home-cover-stage"),cover=$("#home-cover");
+  if(!stage||!cover)return;
+  const y=Math.max(0,window.scrollY||window.pageYOffset||0);
+  const stageH=stage.offsetHeight||window.innerHeight;
+  const stageW=stage.offsetWidth||window.innerWidth;
+  const range=Math.max(180,Math.min(360,stageH*0.45));
+  const p=Math.max(0,Math.min(1,y/range));
+  const isDesk=window.innerWidth>=960;
+  const targetW=Math.min(stageW-36,804);
+  const targetH=Math.round(Math.min(stageH*(isDesk?0.56:0.52),440));
+  const curW=stageW-(stageW-targetW)*p;
+  const curH=stageH-(stageH-targetH)*p;
+  const rad=Math.round(30*p);
+  cover.style.width=p<0.005?"100%":curW.toFixed(1)+"px";
+  cover.style.height=p<0.005?"100%":curH.toFixed(1)+"px";
+  cover.style.borderRadius=rad+"px";
+  cover.classList.toggle("shrunk",p>0.04);
+  const bot=$(".hc-bot",cover),down=$("#h-scroll-down",cover);
+  if(bot){
+    if(isDesk)bot.style.paddingBottom="";
+    else bot.style.paddingBottom=p<0.005?"":Math.round(102-80*p)+"px";
+  }
+  if(down){
+    down.style.opacity=String(Math.max(0,1-p*2.2));
+    down.style.pointerEvents=p>0.4?"none":"";
+  }
+}
+window.addEventListener("scroll",()=>{if(ROUTE!=="home"||HC_RAF)return;HC_RAF=requestAnimationFrame(()=>{HC_RAF=0;updateHomeCoverScroll()})},{passive:true});
+window.addEventListener("resize",debounce(()=>{if(ROUTE==="home")updateHomeCoverScroll()},90));
 function renderHome(v){
   const due=S.words.filter(isDue),t=S.act[today()]||0,g=S.settings.goal,st=streak(),wod=wordOfDay(),viz=visualWordOfDay();
   const scene=timeOfDayScene();
@@ -2690,22 +2737,25 @@ function renderHome(v){
   const recEssay=S.essays.length?S.essays.slice().sort((a,b)=>(a.updated||a.created||0)-(b.updated||b.created||0))[0]:null;
   const recEssayVer=recEssay&&recEssay.versions&&recEssay.versions.length?recEssay.versions[recEssay.versions.length-1]:null;
   v.innerHTML=`
-  <section class="home-cover" data-phase="${scene.phase}">
-    ${scene.art}
-    <div class="hc-scrim" aria-hidden="true"></div>
-    <div class="hc-top">
-      <button class="streak ${st?"lit":""}" id="h-st" aria-label="Gün serisi">${ico("flame",22)}<b>${st}</b></button>
-      ${topProfBtnHtml()}
-    </div>
-    <div class="hc-bot">
-      <div class="hc-greet-row">
-        <h1>${scene.greet}</h1>
-        <span class="hc-date">${scene.enDate}</span>
+  <div class="home-cover-stage" id="home-cover-stage">
+    <section class="home-cover" id="home-cover" data-phase="${scene.phase}">
+      ${scene.art}
+      <div class="hc-scrim" aria-hidden="true"></div>
+      <div class="hc-top">
+        <button class="streak ${st?"lit":""}" id="h-st" aria-label="Gün serisi">${ico("flame",22)}<b>${st}</b></button>
+        ${topProfBtnHtml()}
       </div>
-      <p class="hc-sub">${scene.sub}</p>
-      <button type="button" class="hc-down" id="h-scroll-down" aria-label="Aşağı kaydır">${ico("down",18)}</button>
-    </div>
-  </section>
+      <div class="hc-bot">
+        <span class="hc-pill">${scene.label}</span>
+        <div class="hc-greet-row">
+          <h1>${scene.greet}</h1>
+          <span class="hc-date">${scene.enDate}</span>
+        </div>
+        <p class="hc-sub">${scene.sub}</p>
+        <button type="button" class="hc-down" id="h-scroll-down" aria-label="Aşağı kaydır">${ico("down",18)}</button>
+      </div>
+    </section>
+  </div>
   <div class="home-below" id="home-below">
   <div class="home-top-grid">
     <section class="card hero${goalDone?" done":""}">
@@ -2767,6 +2817,7 @@ function renderHome(v){
   <div class="sec-h sec-rec"><h2>Son eklenenler</h2><button class="linkbtn" data-tab-go="words">Tümü ${ico("chev",14)}</button></div>
   <div class="chips">${recent.map(w=>`<button class="chip" data-word="${w.id}" style="background:var(--card);box-shadow:var(--sh)">${esc(w.en)} <small>${esc(w.trs[0]||"")}</small></button>`).join("")}</div>
   </div>`;
+  requestAnimationFrame(updateHomeCoverScroll);
   const hsd=$("#h-scroll-down",v);if(hsd)hsd.onclick=()=>{const b=$("#home-below",v);if(b)b.scrollIntoView({behavior:"smooth",block:"start"})};
   $("#h-go").onclick=quickReview;
   const hc=$("#h-cont",v);if(hc&&lastP)hc.onclick=()=>{ROUTE="path";openFolderPreview({kind:"folder",folderObj:lastP.f,initialPack:lastP.pk?lastP.pk.name:null})};
@@ -2905,25 +2956,44 @@ function drawAdventureTrail(road){
       col:(host&&host.dataset.tcol)||"var(--acc)"
     };
   });
-  let base="",dashes="",dots="";
+  /* Build organic meandering waypoints so straight vertical drops still curve like a real scenic road */
+  const wpts=[pts[0]];
   for(let i=0;i<pts.length-1;i++){
     const a=pts[i],b=pts[i+1];
-    const dy=b.y-a.y;
-    const midY=a.y+dy*0.5;
-    let c1x=a.x,c2x=b.x;
-    if(Math.abs(b.x-a.x)<22){
-      const sway=(i%2===0?1:-1)*Math.min(58,Math.max(28,wr.width*0.14));
-      c1x=a.x+sway;
-      c2x=b.x-sway;
+    const dx=b.x-a.x,dy=b.y-a.y;
+    if(Math.abs(dx)<44&&dy>55){
+      const sway=(i%2===0?1:-1)*Math.min(74,Math.max(40,wr.width*0.18));
+      wpts.push({x:(a.x+b.x)/2+sway,y:a.y+dy*0.5,col:a.col});
     }
-    const d=`M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${c1x.toFixed(1)} ${midY.toFixed(1)}, ${c2x.toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
-    base+=`<path d="${d}" fill="none" stroke="${a.col}" stroke-opacity=".16" stroke-width="14" stroke-linecap="round"/>`;
-    dashes+=`<path d="${d}" fill="none" stroke="${a.col}" stroke-opacity=".58" stroke-width="3.5" stroke-dasharray="8 8" stroke-linecap="round"/>`;
-    const mx=(a.x+3*c1x+3*c2x+b.x)/8;
-    dots+=`<circle cx="${mx.toFixed(1)}" cy="${midY.toFixed(1)}" r="4" fill="${a.col}" fill-opacity=".45"/>`;
+    wpts.push(b);
+  }
+  /* C1-continuous Catmull-Rom to cubic Bezier spline */
+  const tension=0.22;
+  let fullD=`M ${wpts[0].x.toFixed(1)} ${wpts[0].y.toFixed(1)}`;
+  let surfaces="";
+  for(let k=0;k<wpts.length-1;k++){
+    const p0=wpts[Math.max(0,k-1)];
+    const p1=wpts[k];
+    const p2=wpts[k+1];
+    const p3=wpts[Math.min(wpts.length-1,k+2)];
+    const cp1x=p1.x+(p2.x-p0.x)*tension;
+    const cp1y=p1.y+(p2.y-p0.y)*tension;
+    const cp2x=p2.x-(p3.x-p1.x)*tension;
+    const cp2y=p2.y-(p3.y-p1.y)*tension;
+    const segC=`C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    fullD+=" "+segC;
+    const segD=`M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} ${segC}`;
+    const isGold=p1.col==="#d49b1a";
+    surfaces+=`<path d="${segD}" fill="none" stroke="${p1.col}" stroke-opacity="${isGold?".92":".34"}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   svg.setAttribute("viewBox",`0 0 ${Math.ceil(wr.width)} ${Math.ceil(wr.height)}`);
-  svg.innerHTML=base+dashes+dots;
+  svg.innerHTML=
+    `<path d="${fullD}" transform="translate(0,4)" fill="none" class="road-shadow" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path d="${fullD}" fill="none" class="road-curb" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path d="${fullD}" fill="none" stroke="var(--card)" stroke-opacity=".82" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`+
+    surfaces+
+    `<path d="${fullD}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path d="${fullD}" fill="none" class="road-dash" stroke-width="2.6" stroke-dasharray="9 11" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 function drawPath(){
   const box=$("#p-list");
@@ -2931,7 +3001,7 @@ function drawPath(){
   const items=buildFolderItems("");
   if(!items.length){box.innerHTML=`<div style="padding:80px 20px">${empty("Henüz bölüm yok.","route")}</div>`;return}
   const mob=window.innerWidth<600;
-  const ampSub=mob?66:112;
+  const ampSub=mob?76:128;
   const lastP=getLastPath();
   const initIdx=lastP?Math.max(0,items.findIndex(x=>x.f.id===lastP.f.id)):0;
   box.innerHTML=`<div class="path-deck" id="path-deck">${items.map(({f,idx,ws,avg,packs},stepNo)=>{
@@ -2943,7 +3013,7 @@ function drawPath(){
       const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
       const pDone=pws.length>0&&pavg>=80;
       const pcol=pDone?"#d49b1a":(p.color||col),pic=p.icon&&ICONS[p.icon]?p.icon:ic;
-      const subWx=Math.round(Math.sin((pi+1)*1.35)*ampSub);
+      const subWx=Math.round(Math.sin((pi+0.85)*1.15)*ampSub);
       return `<div class="psub-row" data-psub-row="${pi}" data-pfid="${f.id}" style="--wx:${subWx}px">
         <div class="psub-node${pDone?" is-done":""}" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" data-tcol="${pcol}" style="--pc:${pcol};--fc:${isDone?"#d49b1a":col}" role="button" tabindex="0">
           <div class="psub-ring${pDone?" is-done":""}">${pDone?DONE_CROWN_HTML:""}${ringSvg(pavg/100,34,4.2)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,26)}</span></div>
@@ -2951,7 +3021,7 @@ function drawPath(){
         </div>
       </div>`;
     }).join("");
-    const addWx=Math.round(Math.sin((packs.length+1)*1.35)*(ampSub*0.72));
+    const addWx=Math.round(Math.sin((packs.length+0.85)*1.15)*(ampSub*0.72));
     return `<section class="path-stage path-unit" data-stage="${stepNo}" data-funit="${idx}" data-fid="${f.id}" style="--fc:${isDone?"#d49b1a":col}">
       <div class="ps-head">
         <span class="ps-num ${isDone?"done":""}">${ico(isDone?"check":"crown",12)} ${msNum}</span>
