@@ -475,11 +475,26 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 .ps-next .i{animation:psBob 2.2s ease-in-out infinite}
 .ps-next:hover{color:var(--fc);transform:scale(1.1)}
 @keyframes psBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-.path-dots{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:16;display:flex;flex-direction:column;gap:6px;padding:6px 4px;border-radius:999px;
-  background:color-mix(in srgb,var(--card) 55%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line)}
-.path-dot{width:7px;height:7px;border-radius:999px;background:var(--line2);transition:height .2s,background .2s,transform .2s;cursor:pointer}
+.path-dots{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:22;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;border-radius:999px;
+  background:color-mix(in srgb,var(--card) 58%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);
+  touch-action:none;user-select:none;-webkit-user-select:none;transition:background .18s,box-shadow .18s,transform .18s}
+.path-dots.scrubbing{background:color-mix(in srgb,var(--card) 86%,transparent);box-shadow:0 8px 24px rgba(0,0,0,.14);transform:translateY(-50%) scale(1.06)}
+.path-dot{width:7px;height:7px;border-radius:999px;background:var(--line2);transition:height .2s,width .18s,background .2s,transform .18s;cursor:pointer;pointer-events:auto}
 .path-dot.on{height:20px;background:var(--dc,var(--acc))}
-@media(min-width:960px) and (orientation:landscape){.path-dots{right:18px}}
+.path-dot.scrub-on{width:10px;height:22px;background:var(--dc,var(--acc));box-shadow:0 0 0 3px color-mix(in srgb,var(--dc,var(--acc)) 28%,transparent)}
+.path-scrub-pop{position:fixed;right:38px;top:0;z-index:26;pointer-events:none;
+  display:flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:999px;max-width:min(220px,62vw);
+  background:color-mix(in srgb,var(--card) 92%,var(--dc,var(--acc)));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1.5px solid color-mix(in srgb,var(--dc,var(--acc)) 46%,var(--line));
+  box-shadow:0 10px 28px rgba(0,0,0,.16),0 2px 8px color-mix(in srgb,var(--dc,var(--acc)) 22%,transparent);
+  opacity:0;transform:translate3d(10px,calc(var(--py,50vh) - 50%),0) scale(.86);
+  transition:opacity .15s ease,transform .16s cubic-bezier(.22,.85,.35,1)}
+.path-scrub-pop.on{opacity:1;transform:translate3d(0,calc(var(--py,50vh) - 50%),0) scale(1)}
+.psp-ic{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;
+  background:var(--dc,var(--acc));color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--dc,var(--acc)) 40%,transparent)}
+.psp-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.psp-name{font-size:13.5px;font-weight:800;letter-spacing:-.015em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:960px) and (orientation:landscape){.path-dots{right:18px}.path-scrub-pop{right:50px}}
 
 /* Home Top Grid: Goal + Continue Journey Side-by-Side */
 .home-top-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch}
@@ -798,7 +813,10 @@ body[data-route="home"] .sec-h h2{font-size:clamp(23px,5.4vw,27px);font-weight:8
 .st{color:var(--gold);display:grid}
 .st .i{fill:currentColor}
 .lvm{flex:none;display:grid;place-items:center;position:relative;width:30px;height:30px}
-.lvm span{position:absolute;font-size:10px;font-weight:800;color:var(--sub)}
+.lvm span{position:absolute;font-size:10px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.lvm.gold svg{filter:drop-shadow(0 1px 4px rgba(212,155,26,.38))}
+.lvm.gold span{color:#b57d06;font-weight:900;font-size:9.5px}
+:root[data-dark="1"] .lvm.gold span{color:#f5c84c}
 .wrow.pick input{display:none}
 .cbx{width:24px;height:24px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--line2);display:grid;place-items:center;color:transparent;flex:none;transition:.15s}
 .wrow.pick input:checked+.cbx{background:var(--acc);box-shadow:none;color:#fff}
@@ -2036,7 +2054,7 @@ const folder=id=>S.folders.find(f=>f.id===id);
 const fcolor=f=>f?(f.color||PALETTE[Math.max(0,S.folders.indexOf(f))%PALETTE.length]):"#8e8e93";
 const posName=k=>{const p=POS.find(x=>x[0]===k);return p?p[1]:(k||"")};
 const isDue=w=>!w.due||w.due<=Date.now();
-const lvColor=l=>{l=Math.min(l||0,10);return `hsl(${Math.round(l<=5?l/5*120:120+(l-5)*18)},68%,46%)`};
+const lvColor=l=>{l=l||0;if(l>10)return "#d49b1a";return `hsl(${Math.round(l<=5?l/5*120:120+(l-5)*18)},68%,46%)`};
 const lvName=l=>l<=1?"Yeni":l<=3?"Öğreniyor":l<=5?"İyi":l<=7?"Çok iyi":l<=9?"Uzman":"Usta";
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function forms(w){
@@ -2146,7 +2164,7 @@ function triggerFlameFx(){
 function grade(w,good){
   const hadToday=!!S.act[today()];
   w.lv=w.lv||0;S.stats=S.stats||{c:0,w:0};
-  if(good){w.ok=(w.ok||0)+1;S.stats.c=(S.stats.c||0)+1;w.lv=Math.min(LV_MAX,w.lv+1);w.due=Date.now()+IV[w.lv]*DAY-36e5}
+  if(good){w.ok=(w.ok||0)+1;S.stats.c=(S.stats.c||0)+1;w.lv=(w.lv||0)+1;w.due=Date.now()+IV[Math.min(LV_MAX,w.lv)]*DAY-36e5}
   else{w.ko=(w.ko||0)+1;S.stats.w=(S.stats.w||0)+1;w.lv=Math.max(0,w.lv-1);w.due=Date.now()}
   w.at=Date.now();S.act[today()]=(S.act[today()]||0)+1;save();
   if(!hadToday)triggerFlameFx(streak());
@@ -2201,7 +2219,7 @@ function poolOf(src){
   return S.words.slice();
 }
 const ringSvg=(p,r=34,sw=8)=>{const C=2*Math.PI*r,s=(r+sw)*2;return `<svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" class="rt" stroke-width="${sw}"/><circle cx="${s/2}" cy="${s/2}" r="${r}" class="rf" stroke-width="${sw}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-Math.max(0,Math.min(1,p)))).toFixed(2)}" transform="rotate(-90 ${s/2} ${s/2})"/></svg>`};
-const lvMini=l=>{const r=11,C=2*Math.PI*r;return `<span class="lvm" title="Seviye ${l}/10"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${r}" fill="none" stroke="var(--chip)" stroke-width="3.5"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${lvColor(l)}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.max(.04,l/10))}" transform="rotate(-90 15 15)"/></svg><span>${l}</span></span>`};
+const lvMini=l=>{const n=Math.max(0,l||0),gold=n>10,r=11,C=2*Math.PI*r,pct=Math.min(1,Math.max(.04,n/10));return `<span class="lvm${gold?" gold":""}" title="Seviye ${n}"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${r}" fill="none" stroke="${gold?"rgba(212,155,26,.22)":"var(--chip)"}" stroke-width="3.5"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${lvColor(n)}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" transform="rotate(-90 15 15)"/></svg><span${n>=100?' style="font-size:8px"':""}>${n}</span></span>`};
 const prog=(i,n)=>`<div class="prog"><div class="pbar"><i style="width:${n?Math.min(100,i/n*100):0}%"></i></div><span>${Math.min(i,n)}/${n}</span></div>`;
 const empty=(msg,icon="book")=>`<div class="empty">${ico(icon,42)}<p>${msg}</p></div>`;
 const nz=s=>String(s||"").toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z0-9' -]/g,"").replace(/\s+/g," ").trim();
@@ -3273,15 +3291,71 @@ function drawPath(){
       ${stepNo<items.length-1?`<button type="button" class="ps-next" data-pnext="${stepNo+1}" aria-label="Sonraki bölüm">${ico("down",18)}</button>`:""}
     </section>`;
   }).join("")}</div>
-  ${items.length>1?`<nav class="path-dots" aria-label="Bölümler">${items.map(({f},i)=>`<button type="button" class="path-dot ${i===initIdx?"on":""}" data-pdot="${i}" style="--dc:${fcolor(f)}" aria-label="${esc(f.name)}" title="${esc(f.name)}"></button>`).join("")}</nav>`:""}`;
+  ${items.length>1?`<nav class="path-dots" aria-label="Bölümler">${items.map(({f},i)=>`<button type="button" class="path-dot ${i===initIdx?"on":""}" data-pdot="${i}" style="--dc:${fcolor(f)}" aria-label="${esc(f.name)}" title="${esc(f.name)}"></button>`).join("")}</nav><div class="path-scrub-pop" id="path-scrub-pop" aria-hidden="true"></div>`:""}`;
   attachPathGestures(box);
   $$("[data-padd]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.padd);if(f)packDialog(f,null,()=>drawPath())});
   $$("[data-pfav]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.pfav);if(f)openFolderPreview({kind:"folder_fav",folderObj:f})});
   const deck=$("#path-deck",box);
   const stages=$$(".path-stage",deck);
   const dots=$$(".path-dot",box);
+  const dotsNav=$(".path-dots",box);
+  const scrubPop=$("#path-scrub-pop",box);
   $$("[data-pnext]",box).forEach(b=>b.onclick=()=>{const st=stages[+b.dataset.pnext];if(st)st.scrollIntoView({behavior:"smooth",block:"start"})});
-  dots.forEach(d=>d.onclick=()=>{const st=stages[+d.dataset.pdot];if(st)st.scrollIntoView({behavior:"smooth",block:"start"})});
+  if(dotsNav&&scrubPop&&dots.length){
+    let scrubbing=false,scrubIdx=-1,scrubMoved=false;
+    const dotIdxAtY=y=>{
+      const nr=dotsNav.getBoundingClientRect();
+      const pad=8,h=Math.max(1,nr.height-pad*2);
+      const t=Math.max(0,Math.min(1,(y-(nr.top+pad))/h));
+      return Math.min(dots.length-1,Math.max(0,Math.round(t*(dots.length-1))));
+    };
+    const showScrubAt=(idx,scrollInstantly)=>{
+      const it=items[idx];if(!it)return;
+      const f=it.f,col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
+      const dr=dots[idx].getBoundingClientRect();
+      const py=Math.max(76,Math.min(window.innerHeight-112,dr.top+dr.height/2));
+      scrubPop.style.setProperty("--dc",col);
+      scrubPop.style.setProperty("--py",py+"px");
+      if(scrubIdx!==idx){
+        scrubIdx=idx;
+        scrubPop.innerHTML=`<span class="psp-ic">${f.imgData?`<img src="${esc(f.imgData)}" alt="">`:ico(ic,18)}</span><span class="psp-name">${esc(f.name)}</span>`;
+        dots.forEach((d,k)=>{d.classList.toggle("scrub-on",k===idx);d.classList.toggle("on",k===idx)});
+        if(scrollInstantly&&stages[idx])stages[idx].scrollIntoView({behavior:"instant",block:"start"});
+      }
+      scrubPop.classList.add("on");
+    };
+    const endScrub=commit=>{
+      if(!scrubbing)return;
+      scrubbing=false;
+      dotsNav.classList.remove("scrubbing");
+      scrubPop.classList.remove("on");
+      dots.forEach(d=>d.classList.remove("scrub-on"));
+      if(commit&&scrubIdx>=0&&stages[scrubIdx]){
+        stages[scrubIdx].scrollIntoView({behavior:scrubMoved?"instant":"smooth",block:"start"});
+        const fid=stages[scrubIdx].dataset.fid;if(fid)setLastPath(fid,"");
+      }
+      scrubIdx=-1;scrubMoved=false;
+    };
+    dotsNav.addEventListener("pointerdown",e=>{
+      if(e.button!==undefined&&e.button!==0)return;
+      e.preventDefault();
+      try{dotsNav.setPointerCapture(e.pointerId)}catch(_){}
+      scrubbing=true;scrubMoved=false;scrubIdx=-1;
+      dotsNav.classList.add("scrubbing");
+      showScrubAt(dotIdxAtY(e.clientY),false);
+    });
+    dotsNav.addEventListener("pointermove",e=>{
+      if(!scrubbing)return;
+      e.preventDefault();
+      const idx=dotIdxAtY(e.clientY);
+      if(idx!==scrubIdx){scrubMoved=true;showScrubAt(idx,true)}
+    });
+    dotsNav.addEventListener("pointerup",()=>endScrub(true));
+    dotsNav.addEventListener("pointercancel",()=>endScrub(false));
+    dotsNav.addEventListener("lostpointercapture",()=>endScrub(true));
+  }else{
+    dots.forEach(d=>d.onclick=()=>{const st=stages[+d.dataset.pdot];if(st)st.scrollIntoView({behavior:"smooth",block:"start"})});
+  }
   if(initIdx>0&&stages[initIdx])stages[initIdx].scrollIntoView({behavior:"instant",block:"start"});
   if("IntersectionObserver" in window&&stages.length){
     const io=new IntersectionObserver(entries=>{
@@ -6738,7 +6812,7 @@ function renderMe(v){
       ${logHtml}`;
   };
 
-  const bands=[["Yeni",0,1,"#e5484d"],["Öğreniyor",2,3,"#ff7a1a"],["İyi",4,5,"#e3a008"],["Çok iyi",6,7,"#17a35e"],["Uzman+",8,10,"#0ea5b7"]].map(b=>({n:b[0],c:b[3],k:S.words.filter(w=>w.lv>=b[1]&&w.lv<=b[2]).length}));
+  const bands=[["Yeni",0,1,"#e5484d"],["Öğreniyor",2,3,"#ff7a1a"],["İyi",4,5,"#e3a008"],["Çok iyi",6,7,"#17a35e"],["Uzman",8,10,"#0ea5b7"],["Altın 11+",11,Infinity,"#d49b1a"]].map(b=>({n:b[0],c:b[3],k:S.words.filter(w=>(w.lv||0)>=b[1]&&(w.lv||0)<=b[2]).length}));
   const cefrCols=CEFR_LEVELS.map(lv=>{
     const ws=S.words.filter(w=>(w.cefr||"").toUpperCase()===lv);
     return {lv,col:cefrColor(lv),ws};
@@ -6998,7 +7072,7 @@ function parseImportText(text,filename){
       const fName=getCol(cols,colIdx.folder);
       const pack=getCol(cols,colIdx.pack);
       const lvCol=getCol(cols,colIdx.lv);
-      const lv=/^\d+$/.test(lvCol)?Math.min(LV_MAX,Math.max(0,+lvCol)):0;
+      const lv=/^\d+$/.test(lvCol)?Math.max(0,+lvCol):0;
       const okCol=getCol(cols,colIdx.ok),koCol=getCol(cols,colIdx.ko);
       const ok=/^\d+$/.test(okCol)?Math.max(0,+okCol):0;
       const ko=/^\d+$/.test(koCol)?Math.max(0,+koCol):0;
