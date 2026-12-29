@@ -2984,16 +2984,16 @@ function drawAdventureTrail(road){
     fullD+=" "+segC;
     const segD=`M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} ${segC}`;
     const isGold=p1.col==="#d49b1a";
-    surfaces+=`<path d="${segD}" fill="none" stroke="${p1.col}" stroke-opacity="${isGold?".92":".34"}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`;
+    surfaces+=`<path d="${segD}" fill="none" stroke="${p1.col}" stroke-opacity="${isGold?".92":".34"}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   svg.setAttribute("viewBox",`0 0 ${Math.ceil(wr.width)} ${Math.ceil(wr.height)}`);
   svg.innerHTML=
-    `<path d="${fullD}" transform="translate(0,4)" fill="none" class="road-shadow" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>`+
-    `<path d="${fullD}" fill="none" class="road-curb" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>`+
-    `<path d="${fullD}" fill="none" stroke="var(--card)" stroke-opacity=".82" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path d="${fullD}" transform="translate(0,2.5)" fill="none" class="road-shadow" stroke-width="18.5" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path d="${fullD}" fill="none" class="road-curb" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path d="${fullD}" fill="none" stroke="var(--card)" stroke-opacity=".84" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>`+
     surfaces+
-    `<path d="${fullD}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`+
-    `<path d="${fullD}" fill="none" class="road-dash" stroke-width="2.6" stroke-dasharray="9 11" stroke-linecap="round" stroke-linejoin="round"/>`;
+    `<path d="${fullD}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path d="${fullD}" fill="none" class="road-dash" stroke-width="1.6" stroke-dasharray="6 8" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 function drawPath(){
   const box=$("#p-list");
@@ -6190,31 +6190,6 @@ function renderMe(v){
   </section>
   <h3 class="grp-t">Ayarlar</h3>
   <div class="group">
-    <div class="gi" style="flex-direction:column;align-items:stretch;gap:8px;padding:10px 14px">
-      <span class="l"><span class="gic" style="--gc:#64748b">${ico("moon",18)}</span>Tema</span>
-      <div class="th-grid" id="p-th">${[
-        ["auto","Oto","#f2f2f7","#1c1c1e"],
-        ["light","Açık","#f2f2f7","#007aff"],
-        ["dark","Koyu","#000000","#0a84ff"],
-        ["midnight","Gece","#070b16","#6366f1"],
-        ["ocean","Okyanus","#081621","#38bdf8"],
-        ["paper","Sepya","#f5efe2","#c96a1b"],
-        ["forest","Orman","#edf4ef","#198754"],
-        ["sunset","Gün Bat.","#faf1f0","#e85d75"]
-      ].map(([k,l,c1,c2])=>`<button type="button" class="th-opt ${th===k?"on":""}" data-th="${k}" title="${l}"><span class="th-dot" style="background:${c1}"><i style="background:${c2}"></i></span><b>${l}</b></button>`).join("")}</div>
-    </div>
-    <div class="gi" style="flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <span class="l"><span class="gic" style="--gc:var(--acc)">${ico("spark",18)}</span>Uygulama logosu</span>
-        <small class="sub" style="font-size:11.5px">${(S.settings.logo||"auto")==="auto"?"Gündüz mavi · Gece siyah":LOGO_LABELS[S.settings.logo]||"Özel"}</small>
-      </div>
-      ${(()=>{const al=getActiveLogoInfo();return `<div class="logo-live"><img data-app-logo src="${al.src}" alt="Aktif Kite logosu"><div class="ll-t"><b>Aktif logo: ${al.label}</b><small>Sekme ikonu ve uygulama içi logo anlık güncellenir.${al.isAuto?" Tema değiştikçe otomatik renk değiştirir.":""}</small></div></div>`})()}
-      <div class="logo-grid" id="p-logo">
-        ${[["auto","Temaya Göre"],["blue","Mavi"],["dark","Siyah"],["sunset","Gün Bat."],["emerald","Zümrüt"],["violet","Mor"]].map(([k,l])=>`<button type="button" class="logo-opt ${(S.settings.logo||"auto")===k?"on":""}" data-lg="${k}" title="${l}"><img src="${logoPreviewUrl(k)}" alt="${l}"><b>${l}</b></button>`).join("")}
-        <button type="button" class="logo-opt ${S.settings.logo==="custom"?"on":""}" id="p-logo-custom" title="Özel logo yükle">${S.settings.customLogo?`<img src="${S.settings.customLogo}" alt="Özel">`:`<span class="lo-ic">${ico("image",18)}</span>`}<b>Özel</b></button>
-        <input type="file" id="p-logo-file" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px">
-      </div>
-    </div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-qz)">${ico("target",18)}</span>Günlük hedef</span><div class="stepper"><button id="p-gm" aria-label="Azalt">−</button><b id="p-g">${S.settings.goal}</b><button id="p-gp" aria-label="Artır">+</button></div></div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-ls)">${ico("speaker",18)}</span>Okuma hızı</span><span style="display:flex;align-items:center;gap:8px"><input type="range" id="p-rate" min="0.5" max="1.3" step="0.1" value="${tts.rate||.9}" aria-label="Okuma hızı"><button class="ib sm" data-say="This is how I sound." aria-label="Sesi dene">${ico("play",16)}</button></span></div>
     <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-fc)">${ico("ear",18)}</span>Otomatik seslendir</span><input type="checkbox" class="tgl" id="p-auto" ${tts.auto?"checked":""} aria-label="Otomatik seslendir"></div>
@@ -6235,11 +6210,6 @@ function renderMe(v){
   $$("[data-sr]",v).forEach(b=>b.onclick=()=>{STAT_RANGE=b.dataset.sr;renderMe(v)});
   const bindHm=()=>{$$("[data-hmk]",v).forEach(c=>{const show=()=>{const r=$("#hm-read",v);if(r)r.textContent=`${fmtKey(c.dataset.hmk)} · ${c.dataset.hmn} çalışma`};c.onclick=show;c.onmouseenter=show})};
   bindHm();
-  $$("[data-th]",v).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderMe(v)});
-  $$("[data-lg]",v).forEach(b=>b.onclick=()=>{S.settings.logo=b.dataset.lg;save();applyAppLogo();renderMe(v);toast(b.dataset.lg==="auto"?"Logo temaya göre ayarlandı":"Uygulama logosu güncellendi")});
-  const lgFile=$("#p-logo-file",v),lgCustom=$("#p-logo-custom",v);
-  if(lgCustom&&lgFile)lgCustom.onclick=()=>lgFile.click();
-  if(lgFile)lgFile.onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;compressCoverImg(f,url=>{S.settings.customLogo=url;S.settings.logo="custom";save();applyAppLogo();renderMe(v);toast("Özel logo uygulandı")})};
   const setG=d=>{S.settings.goal=Math.max(5,Math.min(200,S.settings.goal+d));save();$("#p-g").textContent=S.settings.goal};
   $("#p-gm").onclick=()=>setG(-5);$("#p-gp").onclick=()=>setG(5);
   $("#p-rate").oninput=e=>{tts.rate=+e.target.value;save()};
