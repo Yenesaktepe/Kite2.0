@@ -263,7 +263,7 @@ h1,h2,h3,h4,p{margin:0}
 #view.anim>*{animation:up .38s cubic-bezier(.22,1,.36,1) backwards}
 #view.anim>*:nth-child(2){animation-delay:.03s}#view.anim>*:nth-child(3){animation-delay:.06s}#view.anim>*:nth-child(4){animation-delay:.09s}#view.anim>*:nth-child(5){animation-delay:.12s}#view.anim>*:nth-child(n+6){animation-delay:.15s}
 .sb-col-btn{display:none}
-@media(min-width:960px){
+@media(min-width:960px) and (orientation:landscape){
   body{padding-left:248px;transition:padding-left .24s cubic-bezier(.22,1,.36,1)}
   body.sb-col{padding-left:76px}
   #bottom-bar{display:contents;max-width:none}
@@ -303,7 +303,7 @@ h1,h2,h3,h4,p{margin:0}
   #view.path-mode{padding:0}
   #toast{bottom:30px!important}
 }
-@media(min-width:960px) and (hover:hover) and (pointer:fine){
+@media(min-width:960px) and (orientation:landscape) and (hover:hover) and (pointer:fine){
   .md-btn::after,#path-fab::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) translateY(4px);
     padding:5px 10px;border-radius:9px;background:var(--text);color:var(--bg);font-size:11.5px;font-weight:700;white-space:nowrap;
     opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;box-shadow:0 8px 20px -6px rgba(0,0,0,.25)}
@@ -338,7 +338,7 @@ h1,h2,h3,h4,p{margin:0}
 #word-mini .wm-b:hover{color:var(--text)}
 #word-mini .wm-b:active{transform:scale(.86)}
 body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
-@media(min-width:960px){
+@media(min-width:960px) and (orientation:landscape){
   #tabbar{padding-bottom:138px}
   body.sb-col #tabbar{padding-bottom:218px}
   #word-mini{left:14px;right:auto;bottom:44px;width:220px;max-width:220px;margin:0;height:64px;border-radius:20px 20px 0 0;padding:0 9px 28px 13px;gap:4px}
@@ -417,12 +417,12 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
   padding:calc(env(safe-area-inset-top) + 22px) 20px calc(104px + env(safe-area-inset-bottom));position:relative;overflow-x:clip}
 .path-stage::before{content:"";position:absolute;inset:0 0 auto;height:360px;pointer-events:none;
   background:radial-gradient(62% 55% at 50% 0%,color-mix(in srgb,var(--fc) 16%,transparent),transparent 76%)}
-@media(min-width:960px){
+@media(min-width:960px) and (orientation:landscape){
   .path-stage{padding:36px 32px 72px}
   .path-top-bar{top:20px;right:24px}
 }
 .ps-head{position:relative;z-index:2;text-align:center;max-width:520px;padding:34px 12px 8px;display:flex;flex-direction:column;align-items:center;gap:8px}
-@media(min-width:960px){.ps-head{padding-top:12px}}
+@media(min-width:960px) and (orientation:landscape){.ps-head{padding-top:12px}}
 .ps-num{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--fc);
   background:color-mix(in srgb,var(--fc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--fc) 26%,var(--line))}
 .ps-num.done{background:var(--fc);color:#fff;border-color:transparent}
@@ -479,7 +479,7 @@ body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
   background:color-mix(in srgb,var(--card) 55%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line)}
 .path-dot{width:7px;height:7px;border-radius:999px;background:var(--line2);transition:height .2s,background .2s,transform .2s;cursor:pointer}
 .path-dot.on{height:20px;background:var(--dc,var(--acc))}
-@media(min-width:960px){.path-dots{right:18px}}
+@media(min-width:960px) and (orientation:landscape){.path-dots{right:18px}}
 
 /* Home Top Grid: Goal + Continue Journey Side-by-Side */
 .home-top-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch}
@@ -576,7 +576,7 @@ button.chip:hover{background:var(--line2)}
 /* ---------- Home ---------- */
 .top.home-top{margin:4px 0 22px;align-items:center}
 .top.home-top h1{font-size:40px;font-weight:800;letter-spacing:-.042em;line-height:1.03}
-@media(min-width:960px){.top.home-top h1{font-size:44px}}
+@media(min-width:960px) and (orientation:landscape){.top.home-top h1{font-size:44px}}
 html.snap-home{scroll-snap-type:y proximity;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
 body[data-route="home"] .home-top,body[data-route="home"] .sec-h{scroll-snap-align:start;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 28px)}
 body[data-route="home"] .sec-h{margin:30px 0 13px}
@@ -1292,7 +1292,7 @@ body.bulk-on .wrow-chk{display:grid}
 #bulk-bar .bb-btn.pri{background:var(--acc);color:#fff}
 #bulk-bar .bb-x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--bg);opacity:.78;flex:none}
 #bulk-bar .bb-x:hover{opacity:1;background:color-mix(in srgb,var(--bg) 14%,transparent)}
-@media(min-width:960px){#bulk-bar{bottom:24px;left:calc(248px + 24px);right:24px}}
+@media(min-width:960px) and (orientation:landscape){#bulk-bar{bottom:24px;left:calc(248px + 24px);right:24px}}
 .bm-list{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:2px 0}
 .bm-item{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:var(--chip);border:1.5px solid transparent;transition:border-color .15s,background .15s}
 .bm-item.on{border-color:var(--fc,var(--acc));background:color-mix(in srgb,var(--fc,var(--acc)) 11%,var(--card))}
@@ -1546,7 +1546,7 @@ body.bulk-on .wrow-chk{display:grid}
 .duel-tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 60%,#ec4899));transition:width .25s linear}
 /* Full-Screen Time-of-Day Home Atmospheric Cover (shrinks smoothly on scroll) */
 .home-cover-stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100dvh;margin-bottom:20px;display:flex;align-items:flex-end;justify-content:center;scroll-snap-align:start;overflow:visible}
-@media(min-width:960px){.home-cover-stage{width:calc(100vw - 248px);margin-left:calc(50% - (100vw - 248px) / 2);height:100vh}body.sb-col .home-cover-stage{width:calc(100vw - 76px);margin-left:calc(50% - (100vw - 76px) / 2)}}
+@media(min-width:960px) and (orientation:landscape){.home-cover-stage{width:calc(100vw - 248px);margin-left:calc(50% - (100vw - 248px) / 2);height:100vh}body.sb-col .home-cover-stage{width:calc(100vw - 76px);margin-left:calc(50% - (100vw - 76px) / 2)}}
 .home-cover{position:relative;width:100%;height:100%;border-radius:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;margin:0;box-shadow:none;border:0;will-change:width,height,border-radius}
 .home-cover.shrunk{box-shadow:var(--sh);border:1px solid rgba(255,255,255,.16)}
 .hc-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -1556,7 +1556,7 @@ body.bulk-on .wrow-chk{display:grid}
 .hc-top .streak.lit{background:linear-gradient(145deg,rgba(255,149,0,.78),rgba(255,77,0,.72));border-color:rgba(255,255,255,.32);color:#fff}
 .hc-top .top-prof{background:rgba(20,20,28,.34);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.16)}
 .hc-bot{position:relative;z-index:3;padding:24px 22px calc(102px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;color:#fff}
-@media(min-width:960px){.hc-bot{padding:28px 34px 30px}}
+@media(min-width:960px) and (orientation:landscape){.hc-bot{padding:28px 34px 30px}}
 .hc-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.94);background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.24)}
 .hc-greet-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .hc-bot h1{font-size:clamp(34px,8.5vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.04;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.3)}
@@ -2416,6 +2416,9 @@ function renderWordMini(){
   el.classList.add("on");
   document.body.classList.add("has-mini");
 }
+function isDesktopLayout(){return window.matchMedia("(min-width:960px) and (orientation:landscape)").matches}
+function packDelKey(fid,name){return `pk:${fid}:${String(name||"").trim().toLowerCase()}`}
+function markDeleted(key,ts){if(!key)return;const now=ts||Date.now();S._del=S._del||{};S._del[key]=Math.max(Number(S._del[key])||0,now)}
 function refresh(){
   if(INLINE_STUDY&&!INLINE_STUDY.closed){
     renderDock();renderProfileFab();renderSidebar();renderWordMini();
@@ -2426,7 +2429,7 @@ function refresh(){
   document.body.dataset.route=ROUTE;
   document.documentElement.classList.toggle("snap-home",ROUTE==="home");
   const isWide=(ROUTE==="cloud"&&CLOUD_ID)||(ROUTE==="essay"&&(ESSAY_ID||ES_EDIT));
-  const isPathDeck=ROUTE==="path"&&!(FOLDER_VIEW&&window.innerWidth>=760);
+  const isPathDeck=ROUTE==="path"&&!(FOLDER_VIEW&&isDesktopLayout());
   v.classList.toggle("wide",!!isWide);
   v.classList.toggle("path-mode",!!isPathDeck);
   v.classList.toggle("home-full",ROUTE==="home"&&S.words.length>0);
@@ -2492,7 +2495,7 @@ function openMode(k){
 function modeSheet(k,title,opts){
   const t0=title||(MODES[k]?MODES[k].name:"Çalış");
   const isHalf=!!(opts&&opts.half);
-  if(window.innerWidth>=760){
+  if(isDesktopLayout()){
     closeInlineStudy(true);
     const v=$("#view");
     v.classList.remove("wide","path-mode");
@@ -2845,7 +2848,7 @@ function updateHomeCoverScroll(){
   const stageW=stage.offsetWidth||window.innerWidth;
   const range=Math.max(180,Math.min(360,stageH*0.45));
   const p=Math.max(0,Math.min(1,y/range));
-  const isDesk=window.innerWidth>=960;
+  const isDesk=isDesktopLayout();
   const targetW=Math.min(stageW-36,804);
   const targetH=Math.round(Math.min(stageH*(isDesk?0.56:0.52),440));
   const curW=stageW-(stageW-targetW)*p;
@@ -3068,7 +3071,7 @@ function buildFolderItems(q){
   return items;
 }
 function renderFolders(v){
-  if(FOLDER_VIEW&&window.innerWidth>=760){
+  if(FOLDER_VIEW&&isDesktopLayout()){
     renderFolderDetailInto(v,FOLDER_VIEW,true,null);
     return;
   }
@@ -3105,7 +3108,7 @@ function drawFolders(){
   });
 }
 function renderPath(v){
-  if(FOLDER_VIEW&&window.innerWidth>=760){
+  if(FOLDER_VIEW&&isDesktopLayout()){
     renderFolderDetailInto(v,FOLDER_VIEW,true,null);
     return;
   }
@@ -3247,7 +3250,7 @@ function drawPath(){
 window.addEventListener("resize",debounce(()=>{$$(".ps-road").forEach(r=>drawAdventureTrail(r))},120));
 function openFolderPreview(opts){
   if(opts&&opts.folderObj&&opts.folderObj.id)setLastPath(opts.folderObj.id,opts.initialPack||"");
-  if(window.innerWidth>=760){
+  if(isDesktopLayout()){
     FOLDER_VIEW=Object.assign({},opts);
     if(ROUTE!=="path"&&ROUTE!=="folders"){
       ROUTE="folders";
@@ -3337,7 +3340,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
               ${editing&&f?`<button type="button" class="fe-logo-btn" id="fe-logo-btn" aria-label="Logoyu değiştir">${logoRing}<span class="fe-badge">${ico("pen",12)}</span></button>`:logoRing}
               <div style="flex:1;min-width:0">
                 ${titleBlock}
-                <p class="sub" style="font-size:13px;font-weight:600;margin-top:2px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime · %${avg} ustalık`}</p>
+                <p class="sub" style="font-size:13px;font-weight:600;margin-top:2px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime`}</p>
               </div>
               ${editing&&f?`<button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button>`:""}
             </div>
@@ -3357,18 +3360,12 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
           ${f?`<button type="button" class="btn ${editing?"primary":"ghost"} sm" id="fv-edit">${ico(editing?"check":"pen",15)} ${editing?"Bitti":"Düzenle"}</button>`:""}
         </div>
         <div class="wd-hero${editing&&f?" editing":""}" style="--fc:${hCol}">
-          <div class="wd-top">
-            <span class="tag" style="--tc:${hCol};gap:5px">${ico(hIc,13)} ${esc(hTheme)}</span>
-            ${editing&&f?`<button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button>`:""}
-            ${due?`<span class="tag" style="--tc:var(--c-qz)">${due} tekrar</span>`:`<span class="tag plain">${viewWs.length?"Güncel":"Boş"}</span>`}
-            ${master?`<span class="tag" style="--tc:var(--ok)">${master} usta</span>`:""}
-            ${stars?`<span class="tag plain">${stars} ★</span>`:""}
-          </div>
-          <div style="display:flex;align-items:center;gap:14px;margin-top:12px;position:relative">
+          ${editing&&f?`<div class="wd-top"><button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button></div>`:""}
+          <div style="display:flex;align-items:center;gap:14px;${editing&&f?"margin-top:10px;":""}position:relative">
             ${editing&&f?`<button type="button" class="fe-logo-btn" id="fe-logo-btn" aria-label="Logoyu değiştir">${logoRing}<span class="fe-badge">${ico("pen",12)}</span></button>`:logoRing}
             <div style="flex:1;min-width:0">
               ${titleBlock}
-              <p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime · %${avg} ustalık`}</p>
+              <p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime`}</p>
             </div>
           </div>
           ${drawerHtml}
@@ -3399,15 +3396,17 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       const commitTitle=()=>{
         const nv=titleInp.value.trim();
         if(nv&&targetObj&&nv!==hTitle){
+          const now=Date.now();
           if(activePackObj&&f){
             const oldName=activePackObj.name;
-            activePackObj.name=nv;
-            S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName)w.pack=nv});
+            markDeleted(packDelKey(f.id,oldName),now);
+            activePackObj.name=nv;activePackObj.updatedAt=now;f.updatedAt=now;
+            S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName){w.pack=nv;w.updatedAt=now}});
             ppack=nv;
             if(FOLDER_VIEW)FOLDER_VIEW.initialPack=nv;
             setLastPath(f.id,nv);
           }else if(f){
-            f.name=nv;
+            f.name=nv;f.updatedAt=now;
           }
           save();
           toast("Başlık güncellendi");
@@ -3420,12 +3419,12 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     }
     const dx=$("#fe-dx",container);if(dx)dx.onclick=()=>{editTab="";draw()};
     if(editing&&f&&editTab==="icon"&&targetObj){
-      $$("[data-feic]",container).forEach(b=>b.onclick=()=>{targetObj.icon=b.dataset.feic;targetObj.imgData="";save();draw()});
-      const fi=$("#fe-img",container);if(fi)fi.onchange=e=>compressCoverImg(e.target.files[0],url=>{targetObj.imgData=url;save();draw()});
-      const fx=$("#fe-img-x",container);if(fx)fx.onclick=()=>{targetObj.imgData="";save();draw()};
+      $$("[data-feic]",container).forEach(b=>b.onclick=()=>{const now=Date.now();targetObj.icon=b.dataset.feic;targetObj.imgData="";targetObj.updatedAt=now;f.updatedAt=now;save();draw()});
+      const fi=$("#fe-img",container);if(fi)fi.onchange=e=>compressCoverImg(e.target.files[0],url=>{const now=Date.now();targetObj.imgData=url;targetObj.updatedAt=now;f.updatedAt=now;save();draw()});
+      const fx=$("#fe-img-x",container);if(fx)fx.onclick=()=>{const now=Date.now();targetObj.imgData="";targetObj.updatedAt=now;f.updatedAt=now;save();draw()};
     }
     if(editing&&f&&editTab==="color"&&targetObj){
-      bindColors($("#fe-drawer",container),c=>{targetObj.color=c;save();draw()});
+      bindColors($("#fe-drawer",container),c=>{const now=Date.now();targetObj.color=c;targetObj.updatedAt=now;f.updatedAt=now;save();draw()});
     }
     const feSub=$("#fe-sub",container);if(feSub&&f)feSub.onclick=()=>packDialog(f,null,np=>{if(np){ppack=np.name;if(FOLDER_VIEW)FOLDER_VIEW.initialPack=np.name}draw()});
     const feMerge=$("#fe-merge",container);
@@ -3449,17 +3448,22 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     if(feDel&&f)feDel.onclick=()=>{
       if(activePackObj){
         confirmBox("Alt dosya silinsin mi?","İçindeki kelimeler silinmez, ana klasörde kalır.","Sil",()=>{
+          const now=Date.now();
           const oldName=activePackObj.name;
+          markDeleted(packDelKey(f.id,oldName),now);
           f.packs=folderPacksOf(f).filter(x=>x!==activePackObj);
-          S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName)w.pack=""});
+          f.updatedAt=now;
+          S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName){w.pack="";w.updatedAt=now}});
           ppack="all";editing=false;editTab="";
           if(FOLDER_VIEW)FOLDER_VIEW.initialPack=null;
           save();draw();toast("Alt dosya silindi");
         });
       }else if(S.folders.length>1){
         confirmBox("Klasör silinsin mi?","İçindeki kelimeler başka bir klasöre taşınır.","Sil",()=>{
+          const now=Date.now();
           const to=S.folders.find(x=>x.id!==f.id);
-          S.words.forEach(w=>{if(w.folderId===f.id)w.folderId=to.id});
+          markDeleted(f.id,now);
+          S.words.forEach(w=>{if(w.folderId===f.id){w.folderId=to.id;w.updatedAt=now}});
           S.folders=S.folders.filter(x=>x!==f);
           WF="all";FOLDER_VIEW=null;save();if(sh)sh.close();refresh();toast("Klasör silindi");
         });
@@ -3945,14 +3949,24 @@ function compressCoverImg(file,cb){
 }
 function folderPacksOf(f){
   if(!f)return [];
-  const list=Array.isArray(f.packs)?f.packs.slice():[];
+  const del=S&&S._del?S._del:{};
+  const list=(Array.isArray(f.packs)?f.packs:[]).filter(p=>{
+    if(!p||!p.name)return false;
+    const dAt=Number(del[packDelKey(f.id,p.name)])||0;
+    const pAt=Math.max(Number(p.updatedAt)||0,Number(p.created)||0);
+    return !(dAt&&dAt>=pAt);
+  });
   const names=new Set(list.map(p=>String(p.name||"").toLowerCase().trim()));
   S.words.forEach(w=>{
     if(w.folderId!==f.id)return;
     const pn=String(w.pack||"").trim();
-    if(pn&&!names.has(pn.toLowerCase())){
+    if(!pn)return;
+    const dAt=Number(del[packDelKey(f.id,pn)])||0;
+    const wAt=Math.max(Number(w.updatedAt)||0,Number(w.created)||0);
+    if(dAt&&dAt>=wAt){w.pack="";return}
+    if(!names.has(pn.toLowerCase())){
       names.add(pn.toLowerCase());
-      list.push({id:"pk_"+uid(),name:pn,color:fcolor(f),icon:f.icon||"folder",imgData:""});
+      list.push({id:"pk_"+uid(),name:pn,color:fcolor(f),icon:f.icon||"folder",imgData:"",created:wAt||Date.now()});
     }
   });
   f.packs=list;
@@ -4190,9 +4204,10 @@ function folderDialog(f,cb){
       $("#d-img-x",el).onclick=()=>{img="";upd()};
       const sub=$("#d-sub",el);if(sub)sub.onclick=()=>{el.remove();packDialog(f,null,cb)};
       const mrg=$("#d-merge",el);if(mrg)mrg.onclick=()=>{el.remove();openMergeFolderDialog(f,tf=>{cb&&cb(tf?tf.id:null);refresh()})};
-      const d=$("#d-del",el);if(d)d.onclick=()=>{el.remove();confirmBox("Klasör silinsin mi?","İçindeki kelimeler başka bir klasöre taşınır.","Sil",()=>{const to=S.folders.find(x=>x.id!==f.id);S.words.forEach(w=>{if(w.folderId===f.id)w.folderId=to.id});S.folders=S.folders.filter(x=>x!==f);WF="all";save();refresh();toast("Klasör silindi")})}},
+      const d=$("#d-del",el);if(d)d.onclick=()=>{el.remove();confirmBox("Klasör silinsin mi?","İçindeki kelimeler başka bir klasöre taşınır.","Sil",()=>{const now=Date.now();const to=S.folders.find(x=>x.id!==f.id);markDeleted(f.id,now);S.words.forEach(w=>{if(w.folderId===f.id){w.folderId=to.id;w.updatedAt=now}});S.folders=S.folders.filter(x=>x!==f);WF="all";save();refresh();toast("Klasör silindi")})}},
     onOk(el){const n=$("#d-n",el).value.trim();if(!n){toast("Klasör adı yazın");return false}
-      if(f){f.name=n;f.color=col;f.icon=ic;f.imgData=img}else{f={id:uid(),name:n,color:col,icon:ic,imgData:img,packs:[]};S.folders.push(f)}save();cb&&cb(f.id);refresh()}});
+      const now=Date.now();
+      if(f){f.name=n;f.color=col;f.icon=ic;f.imgData=img;f.updatedAt=now}else{f={id:uid(),name:n,color:col,icon:ic,imgData:img,packs:[],created:now,updatedAt:now};S.folders.push(f)}save();cb&&cb(f.id);refresh()}});
 }
 function packDialog(f,p,cb){
   if(!f)return;
@@ -4220,21 +4235,27 @@ function packDialog(f,p,cb){
       const asg=$("#dp-assign",el);if(asg&&p)asg.onclick=()=>{el.remove();openPackAssignDialog(f,p,()=>cb&&cb(p))};
       const mrg=$("#dp-merge",el);if(mrg&&p)mrg.onclick=()=>{el.remove();openMergePackDialog(f,p,tp=>{cb&&cb(tp);refresh()})};
       const d=$("#dp-del",el);if(d)d.onclick=()=>{el.remove();confirmBox("Alt dosya silinsin mi?","İçindeki kelimeler silinmez, ana klasörde kalır.","Sil",()=>{
+        const now=Date.now();
         const oldName=p.name;
+        markDeleted(packDelKey(f.id,oldName),now);
         f.packs=list.filter(x=>x!==p);
-        S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName)w.pack=""});
+        f.updatedAt=now;
+        S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName){w.pack="";w.updatedAt=now}});
         save();cb&&cb(null);refresh();toast("Alt dosya silindi");
       })}},
     onOk(el){
       const n=$("#dp-n",el).value.trim();if(!n){toast("Alt dosya adı yazın");return false}
+      const now=Date.now();
       if(p){
         const oldName=p.name;
-        p.name=n;p.color=col;p.icon=ic;p.imgData=img;
-        if(oldName!==n)S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName)w.pack=n});
+        if(oldName!==n)markDeleted(packDelKey(f.id,oldName),now);
+        p.name=n;p.color=col;p.icon=ic;p.imgData=img;p.updatedAt=now;
+        if(oldName!==n)S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName){w.pack=n;w.updatedAt=now}});
       }else{
-        p={id:"pk_"+uid(),name:n,color:col,icon:ic,imgData:img};
+        p={id:"pk_"+uid(),name:n,color:col,icon:ic,imgData:img,created:now,updatedAt:now};
         list.push(p);f.packs=list;
       }
+      f.updatedAt=now;
       save();cb&&cb(p);refresh();toast(p?"Alt dosya kaydedildi":"");
     }});
 }
@@ -4260,10 +4281,13 @@ function openMergePackDialog(f,srcPack,cb){
         if(!target)return;
         el.remove();
         confirmBox("Alt klasörler birleştirilsin mi?",`“${srcPack.name}” içindeki ${srcCnt} kelime “${target.name}” içine aktarılacak ve “${srcPack.name}” tamamen silinecek.`,"Birleştir",()=>{
+          const now=Date.now();
           const oldName=srcPack.name;
-          S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName)w.pack=target.name});
+          markDeleted(packDelKey(f.id,oldName),now);
+          S.words.forEach(w=>{if(w.folderId===f.id&&w.pack===oldName){w.pack=target.name;w.updatedAt=now}});
           f.packs=folderPacksOf(f).filter(x=>x!==srcPack);
-          f.updated=Date.now();
+          target.updatedAt=now;
+          f.updated=now;f.updatedAt=now;
           save();
           cb&&cb(target);
           toast(`${srcCnt} kelime “${target.name}” içine aktarıldı`);
@@ -4293,14 +4317,16 @@ function openMergeFolderDialog(srcF,cb){
         if(!target)return;
         el.remove();
         confirmBox("Klasörler birleştirilsin mi?",`“${srcF.name}” içindeki ${srcCnt} kelime “${target.name}” klasörüne aktarılacak ve “${srcF.name}” tamamen silinecek.`,"Birleştir",()=>{
+          const now=Date.now();
+          markDeleted(srcF.id,now);
           const srcPacks=folderPacksOf(srcF);
           const dstPacks=folderPacksOf(target);
-          srcPacks.forEach(sp=>{if(!dstPacks.some(dp=>dp.name.toLowerCase()===sp.name.toLowerCase()))dstPacks.push(Object.assign({},sp))});
+          srcPacks.forEach(sp=>{if(!dstPacks.some(dp=>dp.name.toLowerCase()===sp.name.toLowerCase()))dstPacks.push(Object.assign({},sp,{updatedAt:now}))});
           target.packs=dstPacks;
-          S.words.forEach(w=>{if(w.folderId===srcF.id)w.folderId=target.id});
+          S.words.forEach(w=>{if(w.folderId===srcF.id){w.folderId=target.id;w.updatedAt=now}});
           S.folders=S.folders.filter(x=>x.id!==srcF.id);
           if(WF==="f:"+srcF.id)WF="f:"+target.id;
-          target.updated=Date.now();
+          target.updated=now;target.updatedAt=now;
           save();
           cb&&cb(target);
           toast(`${srcCnt} kelime “${target.name}” klasörüne aktarıldı`);
@@ -5947,7 +5973,7 @@ function essayMetaDialog(e,cb){
       <label class="fld"><span>Konu / Kategori</span><input id="em-tp" list="em-tp-dl" maxlength="50" value="${esc(e.topic||"")}" placeholder="Örn. Akademik, Günlük, IELTS"><datalist id="em-tp-dl">${topics.map(t=>`<option value="${esc(t)}">`).join("")}</datalist></label>
       <button type="button" class="linkbtn danger" id="em-del">${ico("trash",16)} Metni ve tüm sürümlerini sil</button>`,
     onMount(el){$("#em-del",el).onclick=()=>{el.remove();confirmBox("Metin silinsin mi?",`“${e.title}” ve ${e.versions.length} sürümü silinecek.`,"Sil",()=>{
-      S.essays=S.essays.filter(x=>x.id!==e.id);if(ESSAY_ID===e.id){ESSAY_ID=null;setEssayFull(false)}save();toast("Metin silindi");cb&&cb(null);refresh();
+      markDeleted(e.id);S.essays=S.essays.filter(x=>x.id!==e.id);if(ESSAY_ID===e.id){ESSAY_ID=null;setEssayFull(false)}save();toast("Metin silindi");cb&&cb(null);refresh();
     })}},
     onOk(el){const t=$("#em-t",el).value.trim();if(!t){toast("Başlık yaz");return false}
       const tp=$("#em-tp",el).value.trim();
@@ -7818,19 +7844,28 @@ function itemTime(x) {
   return Math.max(Number(x.updatedAt) || 0, Number(x.updated) || 0, Number(x.at) || 0, Number(x.created) || 0);
 }
 
-function mergePacks(cPacks, lPacks) {
+function kcPackDelKey(fid, name) {
+  return `pk:${fid}:${String(name || "").trim().toLowerCase()}`;
+}
+
+function mergePacks(cPacks, lPacks, folderId, delMap) {
   const map = new Map();
-  (Array.isArray(cPacks) ? cPacks : []).forEach(p => { if (p && p.name) map.set(p.name, p); });
-  (Array.isArray(lPacks) ? lPacks : []).forEach(p => {
+  const add = (p) => {
     if (!p || !p.name) return;
-    const prev = map.get(p.name);
-    if (!prev) map.set(p.name, p);
-    else map.set(p.name, Object.assign({}, prev, p));
-  });
+    const key = String(p.name).trim().toLowerCase();
+    const dAt = Number(delMap && folderId && delMap[kcPackDelKey(folderId, p.name)]) || 0;
+    const pAt = itemTime(p);
+    if (dAt && dAt >= pAt) return;
+    const prev = map.get(key);
+    if (!prev) map.set(key, p);
+    else map.set(key, itemTime(p) >= itemTime(prev) ? Object.assign({}, prev, p) : Object.assign({}, p, prev));
+  };
+  (Array.isArray(cPacks) ? cPacks : []).forEach(add);
+  (Array.isArray(lPacks) ? lPacks : []).forEach(add);
   return Array.from(map.values());
 }
 
-function mergeTwoItems(c, l, kind) {
+function mergeTwoItems(c, l, kind, delMap) {
   const ct = itemTime(c), lt = itemTime(l);
   const localWins = lt > ct;
   if (kind === "words") {
@@ -7854,7 +7889,7 @@ function mergeTwoItems(c, l, kind) {
   }
   if (kind === "folders") {
     const base = Object.assign({}, localWins ? l : c);
-    base.packs = mergePacks(localWins ? c.packs : l.packs, localWins ? l.packs : c.packs);
+    base.packs = mergePacks(localWins ? c.packs : l.packs, localWins ? l.packs : c.packs, base.id, delMap);
     if (!base.imgData && (c.imgData || l.imgData)) base.imgData = localWins ? (l.imgData || c.imgData) : (c.imgData || l.imgData);
     base.updatedAt = Math.max(Number(c.updatedAt) || 0, Number(l.updatedAt) || 0);
     return base;
@@ -7883,9 +7918,16 @@ function smartMergeCollection(cloudArr, localArr, delMap, kind) {
     const l = lMap.get(id);
     const delAt = Number(delMap && delMap[id]) || 0;
     const maxT = Math.max(itemTime(c), itemTime(l));
-    if (delAt && delAt > maxT) continue;
-    if (c && l) out.push(mergeTwoItems(c, l, kind));
-    else out.push(c || l);
+    if (delAt && delAt >= maxT) continue;
+    if (c && l) out.push(mergeTwoItems(c, l, kind, delMap));
+    else {
+      const single = c || l;
+      if (kind === "folders" && single && Array.isArray(single.packs)) {
+        out.push(Object.assign({}, single, { packs: mergePacks(single.packs, [], single.id, delMap) }));
+      } else {
+        out.push(single);
+      }
+    }
   }
   return out;
 }
@@ -7925,6 +7967,15 @@ function smartMergeState(cloudDocs, localS) {
   if (cloudDocs.sents) next.sents = localSeeded ? cloudDocs.sents : smartMergeCollection(cloudDocs.sents, localS.sents, delMap, "sents");
   if (cloudDocs.clouds) next.clouds = localSeeded ? cloudDocs.clouds : smartMergeCollection(cloudDocs.clouds, localS.clouds, delMap, "clouds");
   if (cloudDocs.essays) next.essays = localSeeded ? cloudDocs.essays : smartMergeCollection(cloudDocs.essays, localS.essays, delMap, "essays");
+  // Sweep words against pack tombstones so deleted sub-folders can never resurrect from stale word.pack values
+  if (Array.isArray(next.words) && delMap) {
+    next.words = next.words.map(w => {
+      if (!w || !w.pack) return w;
+      const dAt = Number(delMap[kcPackDelKey(w.folderId, w.pack)]) || 0;
+      if (dAt && dAt >= itemTime(w)) return Object.assign({}, w, { pack: "" });
+      return w;
+    });
+  }
   delete next.seeded;
   return next;
 }
@@ -8193,7 +8244,7 @@ const KC = {
   schedulePush() {
     if (!auth.currentUser || isInitialSync) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => { pushBuckets(false, true).catch(() => {}); }, 800);
+    pushTimer = setTimeout(() => { pushBuckets(false, true).catch(() => {}); }, 350);
   },
   flush() {
     if (!auth.currentUser || isInitialSync) return;
