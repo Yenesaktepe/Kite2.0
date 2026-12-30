@@ -1900,6 +1900,29 @@ body.bulk-on .wrow-chk{display:grid}
 .ch-font-opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 .ch-font-opt b{font-size:20px;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-font-opt small{font-size:11px;font-weight:700;color:var(--sub);font-family:var(--font-ui,inherit)}
+.ch-note{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;pointer-events:none}
+@media(max-width:959px),(orientation:portrait){.ps-next{display:none!important}}
+
+/* Chapter Freehand Drawing Studio */
+.ch-draw-ov{position:fixed;inset:0;z-index:96;background:#0a0d16;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.ch-draw-cv{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;cursor:crosshair}
+.ch-draw-top{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:14px;right:14px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.ch-draw-top>*{pointer-events:auto}
+.ch-draw-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;
+  background:rgba(16,18,28,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);color:#fff}
+.ch-draw-pill.pri{background:#fff;color:#111827;border-color:transparent;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.ch-draw-pill:active{transform:scale(.95)}
+.ch-draw-bar{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);z-index:5;
+  display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;max-width:calc(100vw - 24px);overflow-x:auto;
+  background:rgba(16,18,28,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.ch-draw-bar::-webkit-scrollbar{display:none}
+.cd-col{width:24px;height:24px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.28);cursor:pointer;transition:transform .14s,border-color .14s}
+.cd-col.on{transform:scale(1.18);border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.cd-sep{width:1px;height:20px;background:rgba(255,255,255,.18);flex:none}
+.cd-tool{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;background:transparent;color:rgba(255,255,255,.8);cursor:pointer;transition:background .14s,color .14s}
+.cd-tool.on{background:rgba(255,255,255,.22);color:#fff}
+.cd-sz i{display:block;border-radius:50%;background:currentColor}
 
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -3577,6 +3600,166 @@ function openChapterFontDialog(f){
     }
   });
 }
+function openChapterMenu(f){
+  if(!f)return;
+  dialog({
+    title:`${f.name} · Bölüm Ayarları`,
+    ok:"Kapat",
+    body:`<div class="opts one" style="gap:8px">
+      <button type="button" class="opt" id="chm-bg"><span>${ico("image",17)}&nbsp; Arka Planı Değiştir</span>${ico("chev",16)}</button>
+      <button type="button" class="opt" id="chm-font"><span><b style="font-family:'Playfair Display',Georgia,serif;font-size:15px">Aa</b>&nbsp;&nbsp; Başlık Fontunu Değiştir</span>${ico("chev",16)}</button>
+      <button type="button" class="opt" id="chm-note"><span>${ico("pen",17)}&nbsp; Bu Sayfaya Not Al / Çiz</span>${f.noteData?`<small style="color:var(--ok);font-weight:800">Not var</small>`:ico("chev",16)}</button>
+    </div>`,
+    onMount(el){
+      const go=(id,fn)=>{const b=$(id,el);if(b)b.onclick=()=>{el.remove();fn()}};
+      go("#chm-bg",()=>openChapterBgDialog(f));
+      go("#chm-font",()=>openChapterFontDialog(f));
+      go("#chm-note",()=>openChapterDraw(f));
+    }
+  });
+}
+function openChapterDraw(f){
+  if(!f)return;
+  const existing=$("#ch-draw-ov");if(existing)existing.remove();
+  const ws=S.words.filter(w=>w.folderId===f.id);
+  const firstWordImg=(ws.find(w=>w.imgData)||{}).imgData||"";
+  const bgSrc=f.bgData||firstWordImg;
+  const col=fcolor(f);
+  const ov=document.createElement("div");
+  ov.className="ch-draw-ov";ov.id="ch-draw-ov";
+  ov.style.setProperty("--fc",col);
+  ov.innerHTML=`
+    ${bgSrc?`<img class="ch-bg" src="${esc(bgSrc)}" alt="">`:`<div class="ch-bg-grad"></div>`}
+    <div class="ch-scrim"></div>
+    <canvas class="ch-draw-cv" id="ch-draw-cv"></canvas>
+    <div class="ch-draw-top">
+      <button type="button" class="ch-draw-pill" id="cd-cancel">${ico("x",15)} İptal</button>
+      <button type="button" class="ch-draw-pill pri" id="cd-save">${ico("check",15)} Kaydet</button>
+    </div>
+    <div class="ch-draw-bar" id="cd-bar">
+      ${["#ffffff","#fde047","#38bdf8","#fb7185","#34d399","#111827"].map((c,i)=>`<button type="button" class="cd-col ${i===0?"on":""}" data-cdc="${c}" style="background:${c}" aria-label="Renk ${c}"></button>`).join("")}
+      <span class="cd-sep"></span>
+      ${[[3,6],[6,10],[12,15]].map(([sz,dot],i)=>`<button type="button" class="cd-tool cd-sz ${i===1?"on":""}" data-cdsz="${sz}" aria-label="Kalem kalınlığı ${sz}"><i style="width:${dot}px;height:${dot}px"></i></button>`).join("")}
+      <span class="cd-sep"></span>
+      <button type="button" class="cd-tool" id="cd-erase" title="Silgi" aria-label="Silgi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 20"/><path d="M6 11l7 7"/></svg></button>
+      <button type="button" class="cd-tool" id="cd-undo" title="Geri al" aria-label="Geri al">${ico("back",16)}</button>
+      <button type="button" class="cd-tool" id="cd-clear" title="Temizle" aria-label="Temizle">${ico("trash",16)}</button>
+    </div>`;
+  document.body.appendChild(ov);
+
+  const cv=$("#ch-draw-cv",ov);
+  const ctx=cv.getContext("2d");
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const W=window.innerWidth,H=window.innerHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  ctx.scale(dpr,dpr);
+  ctx.lineCap="round";ctx.lineJoin="round";
+
+  let penColor="#ffffff",penSize=6,erasing=false,drawing=false,dirty=false,hasInk=!!f.noteData;
+  let lastPt=null,midPt=null;
+  const undoStack=[];
+  const pushUndo=()=>{
+    try{
+      if(undoStack.length>=18)undoStack.shift();
+      undoStack.push(ctx.getImageData(0,0,cv.width,cv.height));
+    }catch(_){}
+  };
+
+  if(f.noteData){
+    const im=new Image();
+    im.onload=()=>{
+      const scale=Math.min(W/im.width,H/im.height);
+      const dw=im.width*scale,dh=im.height*scale;
+      ctx.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
+    };
+    im.src=f.noteData;
+  }
+
+  const getPt=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+  cv.addEventListener("pointerdown",e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    e.preventDefault();
+    try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    pushUndo();
+    drawing=true;dirty=true;
+    const p=getPt(e);lastPt=p;midPt=p;
+    ctx.save();
+    ctx.globalCompositeOperation=erasing?"destination-out":"source-over";
+    ctx.strokeStyle=penColor;ctx.fillStyle=penColor;
+    ctx.lineWidth=erasing?penSize*2.6:penSize;
+    ctx.beginPath();ctx.arc(p.x,p.y,(erasing?penSize*2.6:penSize)/2,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  });
+  cv.addEventListener("pointermove",e=>{
+    if(!drawing)return;
+    e.preventDefault();
+    const p=getPt(e);
+    const nm={x:(lastPt.x+p.x)/2,y:(lastPt.y+p.y)/2};
+    ctx.save();
+    ctx.globalCompositeOperation=erasing?"destination-out":"source-over";
+    ctx.strokeStyle=penColor;
+    ctx.lineWidth=erasing?penSize*2.6:penSize;
+    ctx.beginPath();ctx.moveTo(midPt.x,midPt.y);ctx.quadraticCurveTo(lastPt.x,lastPt.y,nm.x,nm.y);ctx.stroke();
+    ctx.restore();
+    lastPt=p;midPt=nm;
+  });
+  const endStroke=()=>{drawing=false;lastPt=null;midPt=null};
+  cv.addEventListener("pointerup",endStroke);
+  cv.addEventListener("pointercancel",endStroke);
+
+  $$("[data-cdc]",ov).forEach(b=>b.onclick=()=>{
+    penColor=b.dataset.cdc;erasing=false;
+    $$("[data-cdc]",ov).forEach(x=>x.classList.toggle("on",x===b));
+    $("#cd-erase",ov).classList.remove("on");
+  });
+  $$("[data-cdsz]",ov).forEach(b=>b.onclick=()=>{
+    penSize=+b.dataset.cdsz;
+    $$("[data-cdsz]",ov).forEach(x=>x.classList.toggle("on",x===b));
+  });
+  $("#cd-erase",ov).onclick=e=>{
+    erasing=!erasing;
+    e.currentTarget.classList.toggle("on",erasing);
+  };
+  $("#cd-undo",ov).onclick=()=>{
+    if(!undoStack.length)return;
+    const snap=undoStack.pop();
+    ctx.putImageData(snap,0,0);dirty=true;
+  };
+  $("#cd-clear",ov).onclick=()=>{
+    pushUndo();
+    ctx.clearRect(0,0,W,H);
+    dirty=true;hasInk=false;
+  };
+  const closeOv=()=>{document.removeEventListener("keydown",onKey);ov.remove()};
+  const onKey=e=>{if(e.key==="Escape")closeOv()};
+  document.addEventListener("keydown",onKey);
+  $("#cd-cancel",ov).onclick=closeOv;
+  $("#cd-save",ov).onclick=()=>{
+    // Check if canvas is completely transparent/empty
+    let emptyCanvas=true;
+    try{
+      const data=ctx.getImageData(0,0,cv.width,cv.height).data;
+      for(let i=3;i<data.length;i+=16){if(data[i]>8){emptyCanvas=false;break}}
+    }catch(_){emptyCanvas=false}
+    if(emptyCanvas){
+      f.noteData="";
+    }else{
+      const maxDim=1400;
+      const k=Math.min(1,maxDim/Math.max(cv.width,cv.height));
+      const oc=document.createElement("canvas");
+      oc.width=Math.max(1,Math.round(cv.width*k));oc.height=Math.max(1,Math.round(cv.height*k));
+      const octx=oc.getContext("2d");
+      octx.imageSmoothingEnabled=true;octx.imageSmoothingQuality="high";
+      octx.drawImage(cv,0,0,oc.width,oc.height);
+      f.noteData=oc.toDataURL("image/png");
+    }
+    f.updatedAt=Date.now();
+    save();
+    closeOv();
+    drawPath();
+    toast(f.noteData?"Sayfa notu kaydedildi":"Sayfa notu temizlendi");
+  };
+}
 function drawPath(){
   const box=$("#p-list");
   if(!box)return;
@@ -3609,12 +3792,9 @@ function drawPath(){
       return `<section class="path-stage path-unit ch-mode" data-stage="${stepNo}" data-funit="${idx}" data-fid="${f.id}" style="--fc:${isDone?"#d49b1a":col}">
         ${bgSrc?`<img class="ch-bg" src="${esc(bgSrc)}" alt="" loading="lazy">`:`<div class="ch-bg-grad"></div>`}
         <div class="ch-scrim"></div>
+        ${f.noteData?`<img class="ch-note" src="${esc(f.noteData)}" alt="">`:""}
         <div class="ch-top">
           <span class="ps-num ${isDone?"done":""}">${ico(isDone?"check":"crown",12)} ${msNum}</span>
-          <div class="ch-ctrls">
-            <button type="button" class="ch-ic-btn aa" data-chfont="${f.id}" aria-label="Başlık fontunu değiştir" title="Başlık Fontu">Aa</button>
-            <button type="button" class="ch-ic-btn" data-chbg="${f.id}" aria-label="Arka plan ekle veya değiştir" title="Arka Plan">${ico("image",14)} Arka Plan</button>
-          </div>
         </div>
         <div class="ch-foot">
           <div class="ch-head">
@@ -3638,7 +3818,6 @@ function drawPath(){
               <button type="button" class="psub-add-c" data-padd="${f.id}" data-tcol="${isDone?"#d49b1a":col}" aria-label="Alt dosya ekle" title="Alt dosya ekle">${ico("plus",20)}</button>
             </div>
           </div>
-          ${stepNo<items.length-1?`<button type="button" class="ps-next ch-next" data-pnext="${stepNo+1}" aria-label="Sonraki bölüm">${ico("down",18)}</button>`:""}
         </div>
       </section>`;
     }
@@ -3687,8 +3866,28 @@ function drawPath(){
   attachPathGestures(box);
   $$("[data-padd]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.padd);if(f)packDialog(f,null,()=>drawPath())});
   $$("[data-pfav]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.pfav);if(f)openFolderPreview({kind:"folder_fav",folderObj:f})});
-  $$("[data-chbg]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.chbg);if(f)openChapterBgDialog(f)});
-  $$("[data-chfont]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.chfont);if(f)openChapterFontDialog(f)});
+  $$(".path-stage.ch-mode",box).forEach(st=>{
+    const f=folder(st.dataset.fid);if(!f)return;
+    let tmr=null,sx=0,sy=0;
+    const cancel=()=>{if(tmr){clearTimeout(tmr);tmr=null}};
+    st.addEventListener("pointerdown",e=>{
+      if(e.button!==undefined&&e.button!==0)return;
+      if(e.target.closest(".path-banner,.psub-node,.ch-fav-node,.psub-add-c,button,a"))return;
+      sx=e.clientX;sy=e.clientY;
+      cancel();
+      tmr=setTimeout(()=>{tmr=null;openChapterMenu(f)},460);
+    });
+    st.addEventListener("pointermove",e=>{
+      if(!tmr)return;
+      if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)cancel();
+    });
+    st.addEventListener("pointerup",cancel);
+    st.addEventListener("pointercancel",cancel);
+    st.addEventListener("contextmenu",e=>{
+      if(e.target.closest(".path-banner,.psub-node,.ch-fav-node,.psub-add-c,button,a"))return;
+      e.preventDefault();cancel();openChapterMenu(f);
+    });
+  });
   const deck=$("#path-deck",box);
   const stages=$$(".path-stage",deck);
   const dots=$$(".path-dot",box);
@@ -8915,6 +9114,7 @@ function countAllImages(S) {
   (S.folders || []).forEach(f => {
     if (f && f.imgData) n++;
     if (f && f.bgData) n++;
+    if (f && f.noteData) n++;
     if (f && Array.isArray(f.packs)) f.packs.forEach(p => { if (p && p.imgData) n++; if (p && p.bgData) n++; });
   });
   return n;
@@ -8928,6 +9128,7 @@ function buildMediaBuckets(S) {
   (S.folders || []).forEach(f => {
     if (f && f.id && f.imgData && typeof f.imgData === "string") entries.push(["f:" + f.id, f.imgData]);
     if (f && f.id && f.bgData && typeof f.bgData === "string") entries.push(["fb:" + f.id, f.bgData]);
+    if (f && f.id && f.noteData && typeof f.noteData === "string") entries.push(["fn:" + f.id, f.noteData]);
     if (f && f.id && Array.isArray(f.packs)) {
       f.packs.forEach(p => {
         if (p && p.name && p.imgData && typeof p.imgData === "string") entries.push(["p:" + f.id + ":" + p.name, p.imgData]);
@@ -8995,6 +9196,8 @@ function applyMediaMapToObj(words, folders, settings, mediaMap, overwrite = fals
       if (fm && (overwrite || !f.imgData || f.imgData !== fm)) { f.imgData = fm; changed = true; }
       const fbm = mediaMap["fb:" + f.id];
       if (fbm && (overwrite || !f.bgData || f.bgData !== fbm)) { f.bgData = fbm; changed = true; }
+      const fnm = mediaMap["fn:" + f.id];
+      if (fnm && (overwrite || !f.noteData || f.noteData !== fnm)) { f.noteData = fnm; changed = true; }
       if (Array.isArray(f.packs)) {
         f.packs.forEach(p => {
           if (!p || !p.name) return;
@@ -9055,7 +9258,7 @@ function serializeBucket(id, data) {
     if (Array.isArray(clean.folders)) {
       clean.folders = clean.folders.map(f => {
         const cf = Object.assign({}, f);
-        delete cf.imgData; delete cf.bgData;
+        delete cf.imgData; delete cf.bgData; delete cf.noteData;
         if (Array.isArray(cf.packs)) cf.packs = cf.packs.map(p => { const cp = Object.assign({}, p); delete cp.imgData; delete cp.bgData; return cp; });
         return cf;
       });
@@ -9122,6 +9325,7 @@ function mergeTwoItems(c, l, kind, delMap) {
     base.packs = mergePacks(localWins ? c.packs : l.packs, localWins ? l.packs : c.packs, base.id, delMap);
     if (!base.imgData && (c.imgData || l.imgData)) base.imgData = localWins ? (l.imgData || c.imgData) : (c.imgData || l.imgData);
     if (!base.bgData && (c.bgData || l.bgData)) base.bgData = localWins ? (l.bgData || c.bgData) : (c.bgData || l.bgData);
+    if (!base.noteData && (c.noteData || l.noteData)) base.noteData = localWins ? (l.noteData || c.noteData) : (c.noteData || l.noteData);
     base.updatedAt = Math.max(Number(c.updatedAt) || 0, Number(l.updatedAt) || 0);
     return base;
   }
