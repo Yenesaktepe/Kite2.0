@@ -14,7 +14,7 @@
 <link rel="manifest" id="app-manifest" href="manifest.webmanifest?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f2f2f7;--card:#ffffff;--text:#1c1c1e;--sub:#636366;--mut:#8e8e93;
@@ -1844,46 +1844,62 @@ body.bulk-on .wrow-chk{display:grid}
 
 /* ================= Yolculuk Chapter Backdrop Layout (Alternative Mode) ================= */
 .path-stage.ch-mode{padding:0;justify-content:flex-end;align-items:stretch;overflow:hidden;background:#0a0d16;color:#fff}
-.ch-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;transform:scale(1.02)}
+.ch-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;image-rendering:auto}
 .ch-bg-grad{position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(circle at 75% 22%,color-mix(in srgb,var(--fc) 68%,#fff) 0%,transparent 55%),
              radial-gradient(circle at 18% 42%,color-mix(in srgb,var(--fc) 44%,#0b1020) 0%,transparent 62%),
              linear-gradient(165deg,color-mix(in srgb,var(--fc) 42%,#101524) 0%,#0b0e18 100%)}
 .ch-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(to bottom,rgba(6,8,15,.10) 0%,rgba(6,8,15,.22) 34%,rgba(6,8,15,.78) 66%,rgba(6,8,15,.97) 100%)}
-.ch-top{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:18px;right:48px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ch-top{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:18px;right:46px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px}
 @media(min-width:960px) and (orientation:landscape){.ch-top{top:22px;left:28px;right:64px}}
-.ch-fav{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;cursor:pointer;
-  background:rgba(16,18,28,.52);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12.5px;font-weight:800;transition:transform .16s,background .16s}
-.ch-fav:hover{background:rgba(16,18,28,.72);transform:scale(1.04)}
-.ch-fav:active{transform:scale(.94)}
-.ch-fav-ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(145deg,#fde047,#f59e0b);color:#2b1600}
-.ch-fav.empty .ch-fav-ic{background:rgba(255,255,255,.16);color:rgba(255,255,255,.8)}
-.ch-foot{position:relative;z-index:3;width:100%;max-width:760px;margin:0 auto;
-  padding:24px 20px calc(env(safe-area-inset-bottom) + 108px);display:flex;flex-direction:column;gap:18px}
-@media(min-width:960px) and (orientation:landscape){.ch-foot{padding:28px 36px 42px;gap:20px}}
-.ch-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-right:36px}
+.ch-ctrls{display:flex;align-items:center;gap:7px}
+.ch-ic-btn{height:34px;padding:0 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  background:rgba(16,18,28,.54);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.24);color:#fff;font-size:12px;font-weight:800;transition:transform .15s,background .15s}
+.ch-ic-btn:hover{background:rgba(16,18,28,.76);transform:scale(1.04)}
+.ch-ic-btn:active{transform:scale(.94)}
+.ch-ic-btn.aa{width:34px;padding:0;justify-content:center;font-size:13.5px;font-family:"Playfair Display",Georgia,serif;font-weight:800}
+.ch-foot{position:relative;z-index:3;width:100%;max-width:none;margin:0;
+  padding:24px 18px calc(env(safe-area-inset-bottom) + 108px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+@media(min-width:960px) and (orientation:landscape){.ch-foot{padding:28px 28px 42px;gap:18px}}
+.ch-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-right:36px;max-width:100%}
 .ch-mode .ps-num{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.24);backdrop-filter:blur(10px)}
 .ch-mode .ps-num.done{background:linear-gradient(135deg,#fde047,#d97706);color:#2b1600;border-color:transparent}
-.ch-head h2{font-size:clamp(30px,8vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1.04;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45);word-break:break-word}
-.ch-dock{display:flex;align-items:flex-start;gap:16px;width:100%}
+.ch-head h2{font-size:clamp(32px,8.5vw,52px);font-weight:900;letter-spacing:-.035em;line-height:1.05;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.48);word-break:break-word;text-align:left}
+.ch-dock{display:flex;align-items:flex-start;justify-content:flex-start;gap:14px;width:100%}
 .ch-main-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
 .ch-mode .pn-ring{width:92px;height:92px;background:rgba(16,18,28,.75);box-shadow:0 16px 36px rgba(0,0,0,.45)}
 .ch-mode .pn-disc{width:76px;height:76px}
-.ch-subs{flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:8px 30px 6px 2px;
+.ch-subs{flex:1;min-width:0;display:flex;align-items:flex-start;justify-content:flex-start;gap:12px;overflow-x:auto;padding:8px 34px 6px 2px;
   scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .ch-subs::-webkit-scrollbar{display:none}
-.ch-subs .psub-node{width:76px;flex:none;scroll-snap-align:start;gap:5px}
-.ch-subs .psub-ring{width:62px;height:62px;background:rgba(16,18,28,.72);box-shadow:0 10px 24px rgba(0,0,0,.38)}
-.ch-subs .psub-disc{width:48px;height:48px}
-.ch-subs .psub-txt{max-width:78px;padding:0;background:transparent;backdrop-filter:none}
-.ch-subs .psub-txt b{font-size:11.5px;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.ch-subs .psub-node,.ch-fav-node{width:74px;flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:transparent;border:0;padding:2px;cursor:pointer;text-align:center;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+.ch-fav-node:hover{transform:translateY(-2px) scale(1.06)}
+.ch-fav-node:active{transform:scale(.93)}
+.ch-subs .psub-ring,.ch-fav-ring{position:relative;width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:50%;
+  background:rgba(16,18,28,.72);box-shadow:0 10px 24px rgba(0,0,0,.38);border:1.5px solid rgba(255,255,255,.14)}
+.ch-fav-ring{border-color:rgba(251,191,36,.52)}
+.ch-fav-node.empty .ch-fav-ring{border-color:rgba(255,255,255,.18);opacity:.82}
+.ch-subs .psub-disc,.ch-fav-disc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ch-fav-disc{background:linear-gradient(145deg,#fde047,#f59e0b);color:#2b1600;box-shadow:0 8px 18px -4px rgba(245,158,11,.55)}
+.ch-fav-node.empty .ch-fav-disc{background:rgba(255,255,255,.15);color:rgba(255,255,255,.82);box-shadow:none}
+.ch-fav-cnt{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;display:grid;place-items:center;
+  font-size:10.5px;font-weight:900;background:#fff;color:#111827;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ch-subs .psub-txt,.ch-fav-txt{max-width:76px;padding:0;background:transparent;backdrop-filter:none}
+.ch-subs .psub-txt b,.ch-fav-txt b{display:block;font-size:11.5px;font-weight:800;line-height:1.18;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.55)}
 .ch-subs .psub-add-c{width:54px;height:54px;margin-top:4px;flex:none;color:#fff;
   background:rgba(255,255,255,.12);border:1.5px dashed rgba(255,255,255,.38);backdrop-filter:blur(8px)}
 .ch-subs .psub-add-c:hover{background:var(--fc);border-color:transparent}
 .ch-next{align-self:center;margin-top:2px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
+.ch-font-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.ch-font-opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 13px;border-radius:16px;text-align:left;cursor:pointer;
+  background:var(--chip);border:1.5px solid transparent;color:var(--text);transition:border-color .15s,background .15s,transform .14s}
+.ch-font-opt:active{transform:scale(.97)}
+.ch-font-opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.ch-font-opt b{font-size:20px;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-font-opt small{font-size:11px;font-weight:700;color:var(--sub);font-family:var(--font-ui,inherit)}
 
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -3502,6 +3518,65 @@ function drawAdventureTrail(road){
     `<path d="${fullD}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`+
     `<path d="${fullD}" fill="none" class="road-dash" stroke-width="1.6" stroke-dasharray="6 8" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
+const CH_FONTS=[
+  {id:"modern",name:"Modern",css:"'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif"},
+  {id:"playfair",name:"Editorial Serif",css:"'Playfair Display',Georgia,serif"},
+  {id:"cinzel",name:"Sinematik",css:"'Cinzel',Georgia,serif"},
+  {id:"oswald",name:"Poster",css:"'Oswald',Impact,sans-serif"},
+  {id:"lora",name:"Klasik Kitap",css:"'Lora',Georgia,serif"},
+  {id:"caveat",name:"El Yazısı",css:"'Caveat',cursive"},
+  {id:"mono",name:"Daktilo",css:"'JetBrains Mono',ui-monospace,monospace"}
+];
+const chFontCss=id=>(CH_FONTS.find(x=>x.id===id)||CH_FONTS[0]).css;
+function openChapterBgDialog(f){
+  if(!f)return;
+  const applyBg=url=>{
+    const now=Date.now();
+    f.bgData=url;f.updatedAt=now;save();drawPath();toast("Bölüm arka planı güncellendi");
+  };
+  dialog({
+    title:`${f.name} · Arka Plan`,
+    ok:"Kapat",
+    body:`<div style="display:flex;flex-direction:column;gap:10px">
+      ${f.bgData?`<img src="${esc(f.bgData)}" alt="" style="width:100%;height:150px;object-fit:cover;border-radius:16px;border:1px solid var(--line)">`:`<div style="height:110px;border-radius:16px;display:grid;place-items:center;background:var(--chip);color:var(--sub);font-size:13px;font-weight:700">Yüksek kaliteli arka plan görseli seç</div>`}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="file" id="ch-bg-file" accept="image/*" hidden>
+        <label class="btn primary sm" for="ch-bg-file" style="flex:1;justify-content:center;cursor:pointer">${ico("image",15)} Görsel Seç (HD)</label>
+        ${f.bgData?`<button type="button" class="btn ghost sm" id="ch-bg-rm" style="color:var(--bad)">Kaldır</button>`:""}
+      </div>
+      <p class="sub" style="font-size:12px;margin:0">Görseli buraya sürükleyip bırakabilir veya yapıştırabilirsin (Ctrl/⌘V).</p>
+    </div>`,
+    onMount(el){
+      const inp=$("#ch-bg-file",el);
+      const done=u=>{el.remove();applyBg(u)};
+      if(inp)inp.onchange=e=>{const fl=e.target.files[0];if(fl)compressBgImg(fl,done)};
+      const rm=$("#ch-bg-rm",el);
+      if(rm)rm.onclick=()=>{f.bgData="";f.updatedAt=Date.now();save();el.remove();drawPath();toast("Arka plan kaldırıldı")};
+      el.ondragover=e=>{if(e.dataTransfer){e.preventDefault()}};
+      el.ondrop=e=>{e.preventDefault();const fl=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(fl&&fl.type.startsWith("image/"))compressBgImg(fl,done)};
+      const onP=e=>{const items=(e.clipboardData&&e.clipboardData.items)||[];for(const it of items){if(it.type&&it.type.startsWith("image/")){const fl=it.getAsFile();if(fl){e.preventDefault();window.removeEventListener("paste",onP);compressBgImg(fl,done);break}}}};
+      window.addEventListener("paste",onP);
+      const origRm=el.remove.bind(el);el.remove=()=>{window.removeEventListener("paste",onP);origRm()};
+    }
+  });
+}
+function openChapterFontDialog(f){
+  if(!f)return;
+  const cur=f.titleFont||"modern";
+  dialog({
+    title:`${f.name} · Başlık Fontu`,
+    ok:"Kapat",
+    body:`<div class="ch-font-grid">${CH_FONTS.map(ft=>`<button type="button" class="ch-font-opt ${cur===ft.id?"on":""}" data-pickfont="${ft.id}">
+      <b style="font-family:${ft.css}">${esc(f.name)}</b>
+      <small>${ft.name}</small>
+    </button>`).join("")}</div>`,
+    onMount(el){
+      $$("[data-pickfont]",el).forEach(b=>b.onclick=()=>{
+        f.titleFont=b.dataset.pickfont;f.updatedAt=Date.now();save();el.remove();drawPath();toast("Başlık fontu güncellendi");
+      });
+    }
+  });
+}
 function drawPath(){
   const box=$("#p-list");
   if(!box)return;
@@ -3519,7 +3594,8 @@ function drawPath(){
     const favCnt=ws.filter(w=>w.star).length;
     if(isChapter){
       const firstWordImg=(ws.find(w=>w.imgData)||{}).imgData||"";
-      const bgSrc=f.bgData||f.imgData||firstWordImg;
+      const bgSrc=f.bgData||firstWordImg;
+      const fFont=chFontCss(f.titleFont);
       const chSubsHtml=packs.map((p,pi)=>{
         const pws=ws.filter(w=>w.pack===p.name);
         const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
@@ -3535,14 +3611,14 @@ function drawPath(){
         <div class="ch-scrim"></div>
         <div class="ch-top">
           <span class="ps-num ${isDone?"done":""}">${ico(isDone?"check":"crown",12)} ${msNum}</span>
-          <button type="button" class="ch-fav${favCnt?"":" empty"}" data-pfav="${f.id}" aria-label="${esc(f.name)} favoriler (${favCnt})" title="${esc(f.name)} · Favoriler">
-            <span class="ch-fav-ic">${ico("star",14)}</span>
-            <span>Favoriler${favCnt?` · ${favCnt}`:""}</span>
-          </button>
+          <div class="ch-ctrls">
+            <button type="button" class="ch-ic-btn aa" data-chfont="${f.id}" aria-label="Başlık fontunu değiştir" title="Başlık Fontu">Aa</button>
+            <button type="button" class="ch-ic-btn" data-chbg="${f.id}" aria-label="Arka plan ekle veya değiştir" title="Arka Plan">${ico("image",14)} Arka Plan</button>
+          </div>
         </div>
         <div class="ch-foot">
           <div class="ch-head">
-            <h2>${esc(f.name)}</h2>
+            <h2 style="font-family:${fFont}">${esc(f.name)}</h2>
           </div>
           <div class="ch-dock">
             <div class="ch-main-col">
@@ -3551,6 +3627,13 @@ function drawPath(){
               </div>
             </div>
             <div class="ch-subs" data-psubs="${f.id}">
+              <button type="button" class="ch-fav-node${favCnt?"":" empty"}" data-pfav="${f.id}" aria-label="${esc(f.name)} favoriler (${favCnt})" title="${esc(f.name)} · Favoriler">
+                <span class="ch-fav-ring">
+                  <span class="ch-fav-disc">${ico("star",20)}</span>
+                  ${favCnt?`<span class="ch-fav-cnt">${favCnt}</span>`:""}
+                </span>
+                <span class="ch-fav-txt"><b>Favoriler</b></span>
+              </button>
               ${chSubsHtml}
               <button type="button" class="psub-add-c" data-padd="${f.id}" data-tcol="${isDone?"#d49b1a":col}" aria-label="Alt dosya ekle" title="Alt dosya ekle">${ico("plus",20)}</button>
             </div>
@@ -3604,6 +3687,8 @@ function drawPath(){
   attachPathGestures(box);
   $$("[data-padd]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.padd);if(f)packDialog(f,null,()=>drawPath())});
   $$("[data-pfav]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.pfav);if(f)openFolderPreview({kind:"folder_fav",folderObj:f})});
+  $$("[data-chbg]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.chbg);if(f)openChapterBgDialog(f)});
+  $$("[data-chfont]",box).forEach(b=>b.onclick=()=>{const f=folder(b.dataset.chfont);if(f)openChapterFontDialog(f)});
   const deck=$("#path-deck",box);
   const stages=$$(".path-stage",deck);
   const dots=$$(".path-dot",box);
@@ -4423,6 +4508,32 @@ function compressCoverImg(file,cb){
   };
   r.readAsDataURL(file);
 }
+function compressBgImg(file,cb){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const encode=(maxDim,q)=>{
+        const k=Math.min(1,maxDim/Math.max(img.width,img.height));
+        const w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k));
+        const c=document.createElement("canvas");c.width=w;c.height=h;
+        const ctx=c.getContext("2d");
+        ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+        ctx.drawImage(img,0,0,w,h);
+        const wp=c.toDataURL("image/webp",q);
+        return wp.startsWith("data:image/webp")?wp:c.toDataURL("image/jpeg",Math.min(0.92,q+0.04));
+      };
+      let out=encode(1600,0.88);
+      if(out.length>490000)out=encode(1360,0.82);
+      if(out.length>490000)out=encode(1120,0.78);
+      cb(out);
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+const compressImg=compressBgImg;
 function folderPacksOf(f){
   if(!f)return [];
   const del=S&&S._del?S._del:{};
