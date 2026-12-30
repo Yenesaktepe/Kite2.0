@@ -1751,6 +1751,57 @@ body.bulk-on .wrow-chk{display:grid}
 .w-in{animation:wSlideIn .44s cubic-bezier(.22,.85,.35,1) both}
 .w-in.d1{animation-delay:.06s}.w-in.d2{animation-delay:.13s}.w-in.d3{animation-delay:.2s}.w-in.d4{animation-delay:.27s}
 @keyframes wSlideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* ================= Folder Header Background & Visual Word Preview ================= */
+.wd-hero.has-bg{color:#fff;background:#11131c}
+.wd-hero.has-bg::before{display:none}
+.wd-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.wd-hero-fade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,rgba(10,12,20,.78) 0%,rgba(10,12,20,.56) 52%,rgba(10,12,20,.34) 100%),
+             linear-gradient(to top,rgba(10,12,20,.74) 0%,transparent 60%)}
+.wd-hero.has-bg>*:not(.wd-hero-bg):not(.wd-hero-fade){position:relative;z-index:2}
+.wd-hero.has-bg h2{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.wd-hero.has-bg .sub{color:rgba(255,255,255,.84)}
+.wd-hero.has-bg .fp-ic-btn:not(.pri){background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wd-hero.has-bg .fe-col-pill{background:rgba(16,18,28,.62);color:#fff;border-color:rgba(255,255,255,.32);backdrop-filter:blur(10px)}
+.wd-hero.has-bg .fe-drawer{color:var(--text)}
+.fe-edit-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.fp-prev-wrap{margin:0 0 12px}
+.fp-prev-hd{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--sub)}
+.fp-prev-h{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.fp-prev-h::-webkit-scrollbar{display:none}
+.fp-pc{position:relative;flex:none;width:112px;height:126px;border-radius:18px;overflow:hidden;scroll-snap-align:start;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:9px 10px;text-align:left;cursor:pointer;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--fc,var(--acc)) 22%,var(--card)),var(--card));
+  border:1px solid color-mix(in srgb,var(--fc,var(--acc)) 24%,var(--line));box-shadow:0 6px 16px -8px rgba(0,0,0,.16);
+  transition:transform .16s cubic-bezier(.22,.85,.35,1),box-shadow .16s}
+.fp-pc:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(0,0,0,.22)}
+.fp-pc:active{transform:scale(.96)}
+.fp-pc.has-im{border-color:rgba(255,255,255,.18);background:#12141e}
+.fp-pc-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.fp-pc-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(8,10,18,.86) 0%,rgba(8,10,18,.28) 54%,rgba(8,10,18,.04) 100%)}
+.fp-pc-lv{position:absolute;top:7px;right:7px;z-index:2;min-width:22px;height:20px;padding:0 6px;border-radius:99px;
+  display:grid;place-items:center;font-size:10px;font-weight:900;background:rgba(15,18,28,.56);color:#fff;backdrop-filter:blur(8px)}
+.fp-pc-lv.gold{background:linear-gradient(135deg,#fde047,#d97706);color:#2b1600}
+.fp-pc:not(.has-im) .fp-pc-lv:not(.gold){background:color-mix(in srgb,var(--fc,var(--acc)) 16%,var(--card));color:var(--fc,var(--acc))}
+.fp-pc-t{position:relative;z-index:2;min-width:0}
+.fp-pc-t b{display:block;font-size:13px;font-weight:850;letter-spacing:-.015em;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.fp-pc-t small{display:block;font-size:11px;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.fp-pc.has-im .fp-pc-t b{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.fp-pc.has-im .fp-pc-t small{color:rgba(255,255,255,.82)}
+
+/* Desktop / Web Vertical Preview Rail beside Word List */
+.fv-split{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:18px;align-items:start}
+.fv-main{min-width:0}
+.fv-side{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;
+  max-height:calc(100dvh - 110px);overflow-y:auto;box-shadow:var(--sh)}
+.fv-side::-webkit-scrollbar{width:5px}
+.fv-side::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
+.fp-prev-v{display:flex;flex-direction:column;gap:10px}
+.fp-prev-v .fp-pc{width:100%;height:132px}
+.fp-prev-v .fp-pc:not(.has-im){height:78px;justify-content:center}
+@media(max-width:1080px){.fv-split{grid-template-columns:minmax(0,1fr) 204px;gap:14px}}
+
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.35);opacity:0}}
@@ -3536,6 +3587,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     const hCol=activePackObj&&activePackObj.color?activePackObj.color:col;
     const hIc=activePackObj&&activePackObj.icon&&ICONS[activePackObj.icon]?activePackObj.icon:ic;
     const hImg=activePackObj&&activePackObj.imgData?activePackObj.imgData:img;
+    const hBg=(activePackObj&&activePackObj.bgData)?activePackObj.bgData:(f&&f.bgData?f.bgData:"");
     const hTitle=activePackObj?activePackObj.name:title;
     const hTheme=activePackObj?`${title} · Alt dosya`:theme;
     const targetObj=activePackObj||f;
@@ -3545,6 +3597,10 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       <div class="fe-drawer-h"><span>Logo & Kapak (${F_ICONS.length} simge)</span><button type="button" class="linkbtn" id="fe-dx">Kapat</button></div>
       <div class="cov-pick"><input type="file" id="fe-img" accept="image/*" hidden><label class="btn ghost sm" for="fe-img">${ico("image",15)} Görsel seç</label>${hImg?`<button type="button" class="btn ghost sm" id="fe-img-x">Görseli kaldır</button>`:""}</div>
       <div class="ficons">${F_ICONS.map(k=>`<button type="button" class="fic ${k===hIc&&!hImg?"on":""}" data-feic="${k}" aria-label="${k}">${ico(k,19)}</button>`).join("")}</div>
+    </div>`:editing&&f&&editTab==="bg"?`<div class="fe-drawer" id="fe-drawer">
+      <div class="fe-drawer-h"><span>Başlık Arka Planı</span><button type="button" class="linkbtn" id="fe-dx">Kapat</button></div>
+      <div class="cov-pick"><input type="file" id="fe-bg-inp" accept="image/*" hidden><label class="btn ghost sm" for="fe-bg-inp">${ico("image",15)} Arka plan görseli seç</label>${hBg?`<button type="button" class="btn ghost sm" id="fe-bg-x">Arka planı kaldır</button>`:""}</div>
+      <p class="sub" style="font-size:12px;margin-top:6px">Görseli sürükleyip bırakabilir veya yapıştırabilirsin (Ctrl+V).</p>
     </div>`:editing&&f&&editTab==="color"?`<div class="fe-drawer" id="fe-drawer">
       <div class="fe-drawer-h"><span>Renk seç</span><button type="button" class="linkbtn" id="fe-dx">Kapat</button></div>
       ${colorRow(hCol)}
@@ -3568,12 +3624,24 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       ${srchPillHtml("fp-q","Bu listede ara",pq)}
       ${f?`<div class="fchips" id="fp-packs"><button class="fc ${ppack==="all"?"on":""}" data-fpk="all">Tümü <span class="n">${ws.length}</span></button>${packs.map(p=>`<button class="fc ${ppack===p.name?"on":""}" data-fpk="${esc(p.name)}"><i class="dot" style="--dc:${p.color||col}"></i>${esc(p.name)} <span class="n">${ws.filter(w=>w.pack===p.name).length}</span></button>`).join("")}<button class="fc fc-add-ic" id="fp-pnew" title="Yeni alt dosya" aria-label="Yeni alt dosya">${ico("plus",15)}</button></div>`:""}
     </div>`;
+    const imgWs=viewWs.filter(w=>w.imgData);
+    const prevPool=(imgWs.length?imgWs.concat(viewWs.filter(w=>!w.imgData)):viewWs).slice(0,12);
+    const prevCardsHtml=prevPool.map(w=>{
+      const lv=w.lv||0;
+      return `<button type="button" class="fp-pc${w.imgData?" has-im":""}" data-word="${w.id}" style="--fc:${hCol}">
+        ${w.imgData?`<img class="fp-pc-im" src="${esc(w.imgData)}" alt="${esc(w.en)}" loading="lazy"><span class="fp-pc-scrim"></span>`:""}
+        <span class="fp-pc-lv${lv>10?" gold":""}">${lv}</span>
+        <span class="fp-pc-t"><b>${esc(w.en)}</b><small>${esc(w.trs[0]||"")}</small></span>
+      </button>`;
+    }).join("");
+    const editPillsHtml=editing&&f?`<div class="fe-edit-pills"><button type="button" class="fe-col-pill" id="fe-bg-btn" aria-label="Arka planı değiştir">${ico("image",13)} Arka Plan</button><button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button></div>`:"";
 
     if(!isPage&&sh){
-      const hasImg=!!hImg;
+      const stageBg=hBg||hImg;
+      const hasImg=!!stageBg;
       container.innerHTML=`
         <div class="wd-stage${hasImg?" has-img":""}" style="--fc:${hCol}">
-          ${hasImg?`<img class="wd-bg-img" src="${esc(hImg)}" alt="${esc(hTitle)}"><div class="wd-fade"></div>`:""}
+          ${hasImg?`<img class="wd-bg-img" src="${esc(stageBg)}" alt="${esc(hTitle)}"><div class="wd-fade"></div>`:""}
           <div class="wd-bar">
             <button type="button" class="wd-fbtn" id="fp-close" aria-label="Küçült">${ico("down",20)}</button>
             <div class="wd-grab-hit" id="fp-grab" role="button" tabindex="0" aria-label="Genişlet veya küçült"><span class="wd-grab"></span></div>
@@ -3584,9 +3652,9 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
               ${editing&&f?`<button type="button" class="fe-logo-btn" id="fe-logo-btn" aria-label="Logoyu değiştir">${logoRing}<span class="fe-badge">${ico("pen",12)}</span></button>`:logoRing}
               <div style="flex:1;min-width:0">
                 ${titleBlock}
-                <p class="sub" style="font-size:13px;font-weight:600;margin-top:2px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime`}</p>
+                <p class="sub" style="font-size:13px;font-weight:600;margin-top:2px">${editing&&f?"Başlığa, logoya, arka plana veya renge dokun":`${viewWs.length} kelime`}</p>
               </div>
-              ${editing&&f?`<button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button>`:""}
+              ${editPillsHtml}
             </div>
             ${drawerHtml}
             ${actionsHtml}
@@ -3594,6 +3662,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
           </div>
         </div>
         <div class="wd-more">
+          ${prevPool.length?`<div class="fp-prev-wrap"><div class="fp-prev-hd"><span>Ön Gösterim</span><span>${imgWs.length?`${imgWs.length} görselli`:`${prevPool.length} kelime`}</span></div><div class="fp-prev-h">${prevCardsHtml}</div></div>`:""}
           ${filterBarHtml}
           <div id="fp-list"></div>
         </div>`;
@@ -3603,20 +3672,26 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
           <button type="button" class="fv-back" id="fv-back">${ico("back",17)} ${ROUTE==="path"?"Yolculuk":"Klasörler"}</button>
           ${f?`<button type="button" class="btn ${editing?"primary":"ghost"} sm" id="fv-edit">${ico(editing?"check":"pen",15)} ${editing?"Bitti":"Düzenle"}</button>`:""}
         </div>
-        <div class="wd-hero${editing&&f?" editing":""}" style="--fc:${hCol}">
-          ${editing&&f?`<div class="wd-top"><button type="button" class="fe-col-pill" id="fe-col-btn" aria-label="Rengi değiştir"><span class="fe-col-dot"></span>Renk</button></div>`:""}
+        <div class="wd-hero${editing&&f?" editing":""}${hBg?" has-bg":""}" style="--fc:${hCol}">
+          ${hBg?`<img class="wd-hero-bg" src="${esc(hBg)}" alt="${esc(hTitle)}"><div class="wd-hero-fade"></div>`:""}
+          ${editing&&f?`<div class="wd-top">${editPillsHtml}</div>`:""}
           <div style="display:flex;align-items:center;gap:14px;${editing&&f?"margin-top:10px;":""}position:relative">
             ${editing&&f?`<button type="button" class="fe-logo-btn" id="fe-logo-btn" aria-label="Logoyu değiştir">${logoRing}<span class="fe-badge">${ico("pen",12)}</span></button>`:logoRing}
             <div style="flex:1;min-width:0">
               ${titleBlock}
-              <p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${editing&&f?"Başlığa, logoya veya renge dokunarak düzenle":`${viewWs.length} kelime`}</p>
+              <p class="sub" style="font-size:13.5px;font-weight:600;margin-top:3px">${editing&&f?"Başlığa, logoya, arka plana veya renge dokun":`${viewWs.length} kelime`}</p>
             </div>
           </div>
           ${drawerHtml}
           ${actionsHtml}
         </div>
-        ${filterBarHtml}
-        <div id="fp-list"></div>`;
+        ${prevPool.length?`<div class="fv-split">
+          <div class="fv-main">${filterBarHtml}<div id="fp-list"></div></div>
+          <aside class="fv-side" aria-label="Ön Gösterim">
+            <div class="fp-prev-hd"><span>Ön Gösterim</span><span>${imgWs.length?`${imgWs.length} görsel`:`${prevPool.length}`}</span></div>
+            <div class="fp-prev-v">${prevCardsHtml}</div>
+          </aside>
+        </div>`:`${filterBarHtml}<div id="fp-list"></div>`}`;
     }
     const drawList=()=>{
       const q=pq.trim().toLowerCase();
@@ -3632,6 +3707,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     const backBtn=$("#fv-back",container);if(backBtn)backBtn.onclick=()=>{exitBulkSelect();closeQuickPackPop();FOLDER_VIEW=null;refresh()};
     const editBtn=$("#fv-edit",container);if(editBtn)editBtn.onclick=toggleEdit;
     const logoBtn=$("#fe-logo-btn",container);if(logoBtn)logoBtn.onclick=()=>{editTab=editTab==="icon"?"":"icon";draw()};
+    const bgBtn=$("#fe-bg-btn",container);if(bgBtn)bgBtn.onclick=()=>{editTab=editTab==="bg"?"":"bg";draw()};
     const colBtn=$("#fe-col-btn",container);if(colBtn)colBtn.onclick=()=>{editTab=editTab==="color"?"":"color";draw()};
     const titleBtn=$("#fe-title-btn",container);if(titleBtn)titleBtn.onclick=()=>{editTab="title";draw()};
     const titleInp=$("#fe-title-inp",container);
@@ -3666,6 +3742,18 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       $$("[data-feic]",container).forEach(b=>b.onclick=()=>{const now=Date.now();targetObj.icon=b.dataset.feic;targetObj.imgData="";targetObj.updatedAt=now;f.updatedAt=now;save();draw()});
       const fi=$("#fe-img",container);if(fi)fi.onchange=e=>compressCoverImg(e.target.files[0],url=>{const now=Date.now();targetObj.imgData=url;targetObj.updatedAt=now;f.updatedAt=now;save();draw()});
       const fx=$("#fe-img-x",container);if(fx)fx.onclick=()=>{const now=Date.now();targetObj.imgData="";targetObj.updatedAt=now;f.updatedAt=now;save();draw()};
+    }
+    if(editing&&f&&editTab==="bg"&&targetObj){
+      const applyBg=url=>{const now=Date.now();targetObj.bgData=url;targetObj.updatedAt=now;f.updatedAt=now;save();draw();toast("Arka plan güncellendi")};
+      const bi=$("#fe-bg-inp",container);if(bi)bi.onchange=e=>compressImg(e.target.files[0],applyBg);
+      const bx=$("#fe-bg-x",container);if(bx)bx.onclick=()=>{const now=Date.now();targetObj.bgData="";targetObj.updatedAt=now;f.updatedAt=now;save();draw();toast("Arka plan kaldırıldı")};
+      const drw=$("#fe-drawer",container);
+      if(drw){
+        drw.ondragover=e=>{if(e.dataTransfer){e.preventDefault();drw.classList.add("dragover")}};
+        drw.ondragleave=()=>drw.classList.remove("dragover");
+        drw.ondrop=e=>{e.preventDefault();drw.classList.remove("dragover");const fl=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(fl&&fl.type.startsWith("image/"))compressImg(fl,applyBg)};
+        drw.onpaste=e=>{const items=(e.clipboardData&&e.clipboardData.items)||[];for(const it of items){if(it.type&&it.type.startsWith("image/")){const fl=it.getAsFile();if(fl){e.preventDefault();compressImg(fl,applyBg);break}}}};
+      }
     }
     if(editing&&f&&editTab==="color"&&targetObj){
       bindColors($("#fe-drawer",container),c=>{const now=Date.now();targetObj.color=c;targetObj.updatedAt=now;f.updatedAt=now;save();draw()});
@@ -8090,7 +8178,8 @@ const TR_EN={
   "İstatistik Analizi":"Stats Analysis","Kite Wrapped · Tüm yolculuğunu hikayelerle keşfet":"Kite Wrapped · Explore your journey in stories",
   "Çalışma Ritmin":"Your Study Rhythm","En İyi Olduğun Konular":"Your Top Topics","En Çok Bildiğin Kelimeler":"Most Known Words",
   "En Çok Zorlandığın Kelimeler":"Most Challenging Words","Ustalık & CEFR Profilin":"Mastery & CEFR Profile","Kite Özetin":"Your Kite Summary",
-  "Bu kelimelerle hemen çalış":"Practice these words now","Baştan İzle":"Replay","Rekor Gün":"Record Day","Haftanın günleri":"Days of the week"
+  "Bu kelimelerle hemen çalış":"Practice these words now","Baştan İzle":"Replay","Rekor Gün":"Record Day","Haftanın günleri":"Days of the week",
+  "Arka Plan":"Background","Başlık Arka Planı":"Header Background","Arka plan görseli seç":"Choose background image","Arka planı kaldır":"Remove background","Ön Gösterim":"Preview"
 };
 const TR_EN_PAT=[
   [/^(\d+)\s+kelime$/i,"$1 words"],
@@ -8478,7 +8567,8 @@ function countAllImages(S) {
   (S.words || []).forEach(w => { if (w && w.imgData) n++; });
   (S.folders || []).forEach(f => {
     if (f && f.imgData) n++;
-    if (f && Array.isArray(f.packs)) f.packs.forEach(p => { if (p && p.imgData) n++; });
+    if (f && f.bgData) n++;
+    if (f && Array.isArray(f.packs)) f.packs.forEach(p => { if (p && p.imgData) n++; if (p && p.bgData) n++; });
   });
   return n;
 }
@@ -8490,9 +8580,11 @@ function buildMediaBuckets(S) {
   });
   (S.folders || []).forEach(f => {
     if (f && f.id && f.imgData && typeof f.imgData === "string") entries.push(["f:" + f.id, f.imgData]);
+    if (f && f.id && f.bgData && typeof f.bgData === "string") entries.push(["fb:" + f.id, f.bgData]);
     if (f && f.id && Array.isArray(f.packs)) {
       f.packs.forEach(p => {
         if (p && p.name && p.imgData && typeof p.imgData === "string") entries.push(["p:" + f.id + ":" + p.name, p.imgData]);
+        if (p && p.name && p.bgData && typeof p.bgData === "string") entries.push(["pb:" + f.id + ":" + p.name, p.bgData]);
       });
     }
   });
@@ -8554,11 +8646,15 @@ function applyMediaMapToObj(words, folders, settings, mediaMap, overwrite = fals
       if (!f || !f.id) return;
       const fm = mediaMap["f:" + f.id];
       if (fm && (overwrite || !f.imgData || f.imgData !== fm)) { f.imgData = fm; changed = true; }
+      const fbm = mediaMap["fb:" + f.id];
+      if (fbm && (overwrite || !f.bgData || f.bgData !== fbm)) { f.bgData = fbm; changed = true; }
       if (Array.isArray(f.packs)) {
         f.packs.forEach(p => {
           if (!p || !p.name) return;
           const pm = mediaMap["p:" + f.id + ":" + p.name];
           if (pm && (overwrite || !p.imgData || p.imgData !== pm)) { p.imgData = pm; changed = true; }
+          const pbm = mediaMap["pb:" + f.id + ":" + p.name];
+          if (pbm && (overwrite || !p.bgData || p.bgData !== pbm)) { p.bgData = pbm; changed = true; }
         });
       }
     });
@@ -8612,8 +8708,8 @@ function serializeBucket(id, data) {
     if (Array.isArray(clean.folders)) {
       clean.folders = clean.folders.map(f => {
         const cf = Object.assign({}, f);
-        delete cf.imgData;
-        if (Array.isArray(cf.packs)) cf.packs = cf.packs.map(p => { const cp = Object.assign({}, p); delete cp.imgData; return cp; });
+        delete cf.imgData; delete cf.bgData;
+        if (Array.isArray(cf.packs)) cf.packs = cf.packs.map(p => { const cp = Object.assign({}, p); delete cp.imgData; delete cp.bgData; return cp; });
         return cf;
       });
     }
@@ -8678,6 +8774,7 @@ function mergeTwoItems(c, l, kind, delMap) {
     const base = Object.assign({}, localWins ? l : c);
     base.packs = mergePacks(localWins ? c.packs : l.packs, localWins ? l.packs : c.packs, base.id, delMap);
     if (!base.imgData && (c.imgData || l.imgData)) base.imgData = localWins ? (l.imgData || c.imgData) : (c.imgData || l.imgData);
+    if (!base.bgData && (c.bgData || l.bgData)) base.bgData = localWins ? (l.bgData || c.bgData) : (c.bgData || l.bgData);
     base.updatedAt = Math.max(Number(c.updatedAt) || 0, Number(l.updatedAt) || 0);
     return base;
   }
