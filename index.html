@@ -2128,12 +2128,23 @@ function _snapSyncState(st,stampChanges){
     _prevSnaps._meta=JSON.stringify([st.gtopics||[],st.tenses||[],st.settings||{},st.act||{},st.stats||{}]);
   }
 }
+const OFFLINE_DIRTY_KEY="kite_offline_dirty_v1";
 function save(fromCloud){
   _snapSyncState(S,!fromCloud);
   if(typeof invalidateWordIdx==="function")invalidateWordIdx();
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}
+  if(!fromCloud&&!navigator.onLine){try{localStorage.setItem(OFFLINE_DIRTY_KEY,"1")}catch(_){}}
   if(!fromCloud&&window.KiteCloud&&window.KiteCloud.schedulePush)window.KiteCloud.schedulePush();
 }
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})});
+}
+window.addEventListener("online",()=>{
+  if(!window.KiteCloud){
+    toast("İnternet bağlandı · Eşitleme başlatılıyor...");
+    setTimeout(()=>location.reload(),700);
+  }
+});
 function seed(){
   const F=[["f1","Genel","#007aff","book"],["f2","Seyahat","#00b8d9","globe"],["f3","İş Hayatı","#ff9500","briefcase"],["f4","Duygular","#ff2d55","heart"]].map(([id,name,color,icon])=>({id,name,color,icon}));
   const V=b=>({v2:b+"ed",v3:b+"ed",ing:b+"ing"});
@@ -6917,17 +6928,22 @@ function renderSyncCard(){
   const embedded=window.self!==window.top;
   const gIcon=`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>`;
   const openUrl=(()=>{try{const u0=new URL(location.href);if(u0.hostname==="127.0.0.1")u0.hostname="localhost";return u0.toString()}catch(e){return location.href}})();
+  const isOff=!navigator.onLine||kc.status==="offline";
+  const hasOffPending=(()=>{try{return localStorage.getItem("kite_offline_dirty_v1")==="1"}catch(_){return false}})();
   if(u){
     const init=esc((u.displayName||u.email||"K").trim()[0].toUpperCase());
-    const pillCls=kc.status==="syncing"?"busy":(kc.status==="error"?"err":"ok");
-    const pillTxt=kc.status==="syncing"?"Eşitleniyor…":(kc.status==="error"?"Hata":(kc.status==="offline"?"Çevrimdışı":"Eşitlendi"));
-    const last=kc.lastSync?`Son eşitleme: ${new Date(kc.lastSync).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}${kc.cloudWords!=null?` · Bulutta ${kc.cloudWords} kelime`:""}`:"Gerçek zamanlı bulut eşitlemesi açık";
+    const pillCls=kc.status==="syncing"?"busy":(kc.status==="error"?"err":(isOff?"busy":"ok"));
+    const pillTxt=kc.status==="syncing"?"Eşitleniyor…":(kc.status==="error"?"Hata":(isOff?"Çevrimdışı":"Eşitlendi"));
+    const last=isOff
+      ?"Çevrimdışı mod · Düzenlemelerin cihazına kaydediliyor, internet gelince otomatik eşitlenecek"
+      :(kc.lastSync?`Son eşitleme: ${new Date(kc.lastSync).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}${kc.cloudWords!=null?` · Bulutta ${kc.cloudWords} kelime`:""}`:"Gerçek zamanlı bulut eşitlemesi açık");
     return `<section class="sync-card on">
       <div class="sync-top">
         <div class="sync-av">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="${esc(u.displayName||"")}" referrerpolicy="no-referrer">`:init}</div>
         <div class="sync-meta"><h3>${esc(u.displayName||"Kite Kullanıcısı")}</h3><p>${esc(u.email||"")} · ${last}</p></div>
         <span class="sync-pill ${pillCls}"><i></i>${pillTxt}</span>
       </div>
+      ${isOff&&hasOffPending?`<div class="sync-alert" style="background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--text);border-color:color-mix(in srgb,var(--acc) 26%,var(--line))">Çevrimdışı değişikliklerin cihazına güvenle kaydedildi. İnternete bağlandığında tüm cihazlara otomatik eşitlenecek.</div>`:""}
       ${kc.errorMsg?`<div class="sync-alert" role="alert">${esc(kc.errorMsg)}</div>`:""}
       <div class="sync-acts">
         <button class="btn primary sm" id="sync-push">${ico("cloud",15)} Buluta Yedekle</button>
@@ -9218,6 +9234,7 @@ const KC = {
       KC.status = "synced";
       KC.lastSync = Date.now();
       KC.errorMsg = "";
+      try { localStorage.removeItem("kite_offline_dirty_v1"); } catch (_) {}
       notifyUI();
     } catch (err) {
       if (!quiet) handleSyncError(err);
@@ -9246,7 +9263,13 @@ window.addEventListener("focus", () => {
 });
 window.addEventListener("pagehide", () => KC.flush());
 window.addEventListener("online", () => {
-  if (auth.currentUser) { KC.syncNow(true).catch(() => {}); openStream(); }
+  if (auth.currentUser) {
+    const hadOffline = (() => { try { return localStorage.getItem("kite_offline_dirty_v1") === "1"; } catch (_) { return false; } })();
+    KC.syncNow(true).then(() => {
+      if (hadOffline && window._kiteBridge) window._kiteBridge.toast("İnternet bağlandı · Çevrimdışı değişiklikler eşitlendi");
+    }).catch(() => {});
+    openStream();
+  }
 });
 window.addEventListener("offline", () => {
   closeStream();

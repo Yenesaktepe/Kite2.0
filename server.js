@@ -344,9 +344,10 @@ const server = http.createServer((req, res) => {
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
+    const base = path.basename(filePath).toLowerCase();
     res.writeHead(200, {
       "Content-Type": MIME[ext] || "application/octet-stream",
-      "Cache-Control": (ext === ".html" || ext === ".webmanifest") ? "no-cache" : "public, max-age=3600"
+      "Cache-Control": (ext === ".html" || ext === ".webmanifest" || base === "sw.js") ? "no-cache" : "public, max-age=3600"
     });
     res.end(data);
   });
