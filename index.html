@@ -3744,14 +3744,19 @@ function openChapterDraw(f){
     if(emptyCanvas){
       f.noteData="";
     }else{
-      const maxDim=1400;
-      const k=Math.min(1,maxDim/Math.max(cv.width,cv.height));
-      const oc=document.createElement("canvas");
-      oc.width=Math.max(1,Math.round(cv.width*k));oc.height=Math.max(1,Math.round(cv.height*k));
-      const octx=oc.getContext("2d");
-      octx.imageSmoothingEnabled=true;octx.imageSmoothingQuality="high";
-      octx.drawImage(cv,0,0,oc.width,oc.height);
-      f.noteData=oc.toDataURL("image/png");
+      const makePng=maxDim=>{
+        const k=Math.min(1,maxDim/Math.max(cv.width,cv.height));
+        const oc=document.createElement("canvas");
+        oc.width=Math.max(1,Math.round(cv.width*k));oc.height=Math.max(1,Math.round(cv.height*k));
+        const octx=oc.getContext("2d");
+        octx.imageSmoothingEnabled=true;octx.imageSmoothingQuality="high";
+        octx.drawImage(cv,0,0,oc.width,oc.height);
+        return oc.toDataURL("image/png");
+      };
+      let out=makePng(1400);
+      if(out.length>490000)out=makePng(1080);
+      if(out.length>490000)out=makePng(820);
+      f.noteData=out;
     }
     f.updatedAt=Date.now();
     save();
@@ -9186,30 +9191,30 @@ function applyMediaMapToObj(words, folders, settings, mediaMap, overwrite = fals
     words.forEach(w => {
       if (!w || !w.id) return;
       const m = mediaMap["w:" + w.id];
-      if (m && (overwrite || !w.imgData || w.imgData !== m)) { w.imgData = m; changed = true; }
+      if (m && (overwrite ? w.imgData !== m : !w.imgData)) { w.imgData = m; changed = true; }
     });
   }
   if (Array.isArray(folders)) {
     folders.forEach(f => {
       if (!f || !f.id) return;
       const fm = mediaMap["f:" + f.id];
-      if (fm && (overwrite || !f.imgData || f.imgData !== fm)) { f.imgData = fm; changed = true; }
+      if (fm && (overwrite ? f.imgData !== fm : !f.imgData)) { f.imgData = fm; changed = true; }
       const fbm = mediaMap["fb:" + f.id];
-      if (fbm && (overwrite || !f.bgData || f.bgData !== fbm)) { f.bgData = fbm; changed = true; }
+      if (fbm && (overwrite ? f.bgData !== fbm : !f.bgData)) { f.bgData = fbm; changed = true; }
       const fnm = mediaMap["fn:" + f.id];
-      if (fnm && (overwrite || !f.noteData || f.noteData !== fnm)) { f.noteData = fnm; changed = true; }
+      if (fnm && (overwrite ? f.noteData !== fnm : !f.noteData)) { f.noteData = fnm; changed = true; }
       if (Array.isArray(f.packs)) {
         f.packs.forEach(p => {
           if (!p || !p.name) return;
           const pm = mediaMap["p:" + f.id + ":" + p.name];
-          if (pm && (overwrite || !p.imgData || p.imgData !== pm)) { p.imgData = pm; changed = true; }
+          if (pm && (overwrite ? p.imgData !== pm : !p.imgData)) { p.imgData = pm; changed = true; }
           const pbm = mediaMap["pb:" + f.id + ":" + p.name];
-          if (pbm && (overwrite || !p.bgData || p.bgData !== pbm)) { p.bgData = pbm; changed = true; }
+          if (pbm && (overwrite ? p.bgData !== pbm : !p.bgData)) { p.bgData = pbm; changed = true; }
         });
       }
     });
   }
-  if (settings && mediaMap["logo:custom"] && (overwrite || !settings.customLogo || settings.customLogo !== mediaMap["logo:custom"])) {
+  if (settings && mediaMap["logo:custom"] && (overwrite ? settings.customLogo !== mediaMap["logo:custom"] : !settings.customLogo)) {
     settings.customLogo = mediaMap["logo:custom"];
     changed = true;
   }
@@ -9323,9 +9328,9 @@ function mergeTwoItems(c, l, kind, delMap) {
   if (kind === "folders") {
     const base = Object.assign({}, localWins ? l : c);
     base.packs = mergePacks(localWins ? c.packs : l.packs, localWins ? l.packs : c.packs, base.id, delMap);
-    if (!base.imgData && (c.imgData || l.imgData)) base.imgData = localWins ? (l.imgData || c.imgData) : (c.imgData || l.imgData);
-    if (!base.bgData && (c.bgData || l.bgData)) base.bgData = localWins ? (l.bgData || c.bgData) : (c.bgData || l.bgData);
-    if (!base.noteData && (c.noteData || l.noteData)) base.noteData = localWins ? (l.noteData || c.noteData) : (c.noteData || l.noteData);
+    if (base.imgData === undefined && (c.imgData || l.imgData)) base.imgData = localWins ? (l.imgData || c.imgData) : (c.imgData || l.imgData);
+    if (base.bgData === undefined && (c.bgData || l.bgData)) base.bgData = localWins ? (l.bgData || c.bgData) : (c.bgData || l.bgData);
+    if (base.noteData === undefined && (c.noteData || l.noteData)) base.noteData = localWins ? (l.noteData || c.noteData) : (c.noteData || l.noteData);
     base.updatedAt = Math.max(Number(c.updatedAt) || 0, Number(l.updatedAt) || 0);
     return base;
   }
@@ -9477,7 +9482,9 @@ function applyRemoteBuckets(bucketsObjOrArr, exactReplace = false) {
 
   const beforeSig = JSON.stringify([localS.folders, localS.words, localS.sents, localS.clouds, localS.essays, localS.act, localS.stats]);
   next = Object.keys(cloudDocs).length ? smartMergeState(cloudDocs, localS) : JSON.parse(JSON.stringify(localS));
-  if (hasMedia) applyMediaMapToObj(next.words, next.folders, next.settings, cloudMedia, sawMedia && Object.keys(cloudDocs).length === 0);
+  if (hasMedia && sawMedia && Object.keys(cloudDocs).length === 0) {
+    applyMediaMapToObj(next.words, next.folders, next.settings, cloudMedia, true);
+  }
   const afterSig = JSON.stringify([next.folders, next.words, next.sents, next.clouds, next.essays, next.act, next.stats]);
   if (beforeSig !== afterSig) {
     window._kiteBridge.applyCloudState(next);
@@ -9538,7 +9545,12 @@ async function pushBuckets(forceAll = false, silent = false, keepalive = false) 
       const body = JSON.stringify({ deviceId: DEVICE_ID, force: !!forceAll, buckets: batch });
       const canKeepalive = keepalive && batches.length === 1 && utf8Len(body) < 60000;
       await apiFetch("/api/sync/push", { method: "POST", body, keepalive: canKeepalive });
-      for (const b of batch) lastServerHash[b.id] = b.payload;
+      for (const b of batch) {
+        lastServerHash[b.id] = b.payload;
+        if (isMediaBucket(b.id)) {
+          try { remoteMediaShards[b.id] = JSON.parse(b.payload); } catch (_) {}
+        }
+      }
     }
     KC.cloudWords = (S.words || []).length;
     KC.status = "synced";
