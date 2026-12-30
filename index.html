@@ -1842,6 +1842,49 @@ body.bulk-on .wrow-chk{display:grid}
 .me-io-row .btn{justify-content:center;padding:9px 10px;font-size:13px;border-radius:12px}
 .me-wrap .foot-brand{margin:14px 0 6px}
 
+/* ================= Yolculuk Chapter Backdrop Layout (Alternative Mode) ================= */
+.path-stage.ch-mode{padding:0;justify-content:flex-end;align-items:stretch;overflow:hidden;background:#0a0d16;color:#fff}
+.ch-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;transform:scale(1.02)}
+.ch-bg-grad{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 75% 22%,color-mix(in srgb,var(--fc) 68%,#fff) 0%,transparent 55%),
+             radial-gradient(circle at 18% 42%,color-mix(in srgb,var(--fc) 44%,#0b1020) 0%,transparent 62%),
+             linear-gradient(165deg,color-mix(in srgb,var(--fc) 42%,#101524) 0%,#0b0e18 100%)}
+.ch-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(6,8,15,.10) 0%,rgba(6,8,15,.22) 34%,rgba(6,8,15,.78) 66%,rgba(6,8,15,.97) 100%)}
+.ch-top{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:18px;right:48px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(min-width:960px) and (orientation:landscape){.ch-top{top:22px;left:28px;right:64px}}
+.ch-fav{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;cursor:pointer;
+  background:rgba(16,18,28,.52);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12.5px;font-weight:800;transition:transform .16s,background .16s}
+.ch-fav:hover{background:rgba(16,18,28,.72);transform:scale(1.04)}
+.ch-fav:active{transform:scale(.94)}
+.ch-fav-ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#fde047,#f59e0b);color:#2b1600}
+.ch-fav.empty .ch-fav-ic{background:rgba(255,255,255,.16);color:rgba(255,255,255,.8)}
+.ch-foot{position:relative;z-index:3;width:100%;max-width:760px;margin:0 auto;
+  padding:24px 20px calc(env(safe-area-inset-bottom) + 108px);display:flex;flex-direction:column;gap:18px}
+@media(min-width:960px) and (orientation:landscape){.ch-foot{padding:28px 36px 42px;gap:20px}}
+.ch-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-right:36px}
+.ch-mode .ps-num{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.24);backdrop-filter:blur(10px)}
+.ch-mode .ps-num.done{background:linear-gradient(135deg,#fde047,#d97706);color:#2b1600;border-color:transparent}
+.ch-head h2{font-size:clamp(30px,8vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1.04;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45);word-break:break-word}
+.ch-dock{display:flex;align-items:flex-start;gap:16px;width:100%}
+.ch-main-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ch-mode .pn-ring{width:92px;height:92px;background:rgba(16,18,28,.75);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.ch-mode .pn-disc{width:76px;height:76px}
+.ch-subs{flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:8px 30px 6px 2px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.ch-subs::-webkit-scrollbar{display:none}
+.ch-subs .psub-node{width:76px;flex:none;scroll-snap-align:start;gap:5px}
+.ch-subs .psub-ring{width:62px;height:62px;background:rgba(16,18,28,.72);box-shadow:0 10px 24px rgba(0,0,0,.38)}
+.ch-subs .psub-disc{width:48px;height:48px}
+.ch-subs .psub-txt{max-width:78px;padding:0;background:transparent;backdrop-filter:none}
+.ch-subs .psub-txt b{font-size:11.5px;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.ch-subs .psub-add-c{width:54px;height:54px;margin-top:4px;flex:none;color:#fff;
+  background:rgba(255,255,255,.12);border:1.5px dashed rgba(255,255,255,.38);backdrop-filter:blur(8px)}
+.ch-subs .psub-add-c:hover{background:var(--fc);border-color:transparent}
+.ch-next{align-self:center;margin-top:2px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
+
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.35);opacity:0}}
@@ -3464,6 +3507,7 @@ function drawPath(){
   if(!box)return;
   const items=buildFolderItems("");
   if(!items.length){box.innerHTML=`<div style="padding:80px 20px">${empty("Henüz bölüm yok.","route")}</div>`;return}
+  const isChapter=(S.settings&&S.settings.pathStyle)==="chapter";
   const mob=window.innerWidth<600;
   const ampSub=mob?76:128;
   const lastP=getLastPath();
@@ -3472,6 +3516,49 @@ function drawPath(){
     const col=fcolor(f),ic=f.icon&&ICONS[f.icon]?f.icon:"folder";
     const isDone=ws.length>0&&avg>=80;
     const msNum=String(stepNo+1).padStart(2,"0");
+    const favCnt=ws.filter(w=>w.star).length;
+    if(isChapter){
+      const firstWordImg=(ws.find(w=>w.imgData)||{}).imgData||"";
+      const bgSrc=f.bgData||f.imgData||firstWordImg;
+      const chSubsHtml=packs.map((p,pi)=>{
+        const pws=ws.filter(w=>w.pack===p.name);
+        const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
+        const pDone=pws.length>0&&pavg>=80;
+        const pcol=pDone?"#d49b1a":(p.color||col),pic=p.icon&&ICONS[p.icon]?p.icon:ic;
+        return `<div class="psub-node${pDone?" is-done":""}" data-pfid="${f.id}" data-pname="${esc(p.name)}" data-pidx="${pi}" data-tcol="${pcol}" style="--pc:${pcol};--fc:${isDone?"#d49b1a":col}" role="button" tabindex="0">
+          <div class="psub-ring${pDone?" is-done":""}">${pDone?DONE_CROWN_HTML:""}${ringSvg(pavg/100,27,3.6)}<span class="psub-disc">${p.imgData?`<img src="${p.imgData}" alt="">`:ico(pic,21)}</span></div>
+          <div class="psub-txt"><b>${esc(p.name)}</b></div>
+        </div>`;
+      }).join("");
+      return `<section class="path-stage path-unit ch-mode" data-stage="${stepNo}" data-funit="${idx}" data-fid="${f.id}" style="--fc:${isDone?"#d49b1a":col}">
+        ${bgSrc?`<img class="ch-bg" src="${esc(bgSrc)}" alt="" loading="lazy">`:`<div class="ch-bg-grad"></div>`}
+        <div class="ch-scrim"></div>
+        <div class="ch-top">
+          <span class="ps-num ${isDone?"done":""}">${ico(isDone?"check":"crown",12)} ${msNum}</span>
+          <button type="button" class="ch-fav${favCnt?"":" empty"}" data-pfav="${f.id}" aria-label="${esc(f.name)} favoriler (${favCnt})" title="${esc(f.name)} · Favoriler">
+            <span class="ch-fav-ic">${ico("star",14)}</span>
+            <span>Favoriler${favCnt?` · ${favCnt}`:""}</span>
+          </button>
+        </div>
+        <div class="ch-foot">
+          <div class="ch-head">
+            <h2>${esc(f.name)}</h2>
+          </div>
+          <div class="ch-dock">
+            <div class="ch-main-col">
+              <div class="path-banner${isDone?" is-done":""}" data-fid="${f.id}" data-fidx="${idx}" data-tcol="${isDone?"#d49b1a":col}" role="button" tabindex="0" aria-label="${esc(f.name)}">
+                <div class="pn-ring${isDone?" is-done":""}">${isDone?DONE_CROWN_HTML:""}${ringSvg(avg/100,41,4.8)}<span class="pn-disc">${f.imgData?`<img src="${f.imgData}" alt="">`:ico(ic,32)}</span></div>
+              </div>
+            </div>
+            <div class="ch-subs" data-psubs="${f.id}">
+              ${chSubsHtml}
+              <button type="button" class="psub-add-c" data-padd="${f.id}" data-tcol="${isDone?"#d49b1a":col}" aria-label="Alt dosya ekle" title="Alt dosya ekle">${ico("plus",20)}</button>
+            </div>
+          </div>
+          ${stepNo<items.length-1?`<button type="button" class="ps-next ch-next" data-pnext="${stepNo+1}" aria-label="Sonraki bölüm">${ico("down",18)}</button>`:""}
+        </div>
+      </section>`;
+    }
     const subHtml=packs.map((p,pi)=>{
       const pws=ws.filter(w=>w.pack===p.name);
       const pavg=pws.length?Math.round(pws.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(pws.length*10)*100):0;
@@ -3486,7 +3573,6 @@ function drawPath(){
       </div>`;
     }).join("");
     const addWx=Math.round(Math.sin((packs.length+0.85)*1.15)*(ampSub*0.72));
-    const favCnt=ws.filter(w=>w.star).length;
     return `<section class="path-stage path-unit" data-stage="${stepNo}" data-funit="${idx}" data-fid="${f.id}" style="--fc:${isDone?"#d49b1a":col}">
       <div class="ps-head">
         <span class="ps-num ${isDone?"done":""}">${ico(isDone?"check":"crown",12)} ${msNum}</span>
@@ -7196,6 +7282,7 @@ function renderMe(v){
           ["solar","Günün Saati","linear-gradient(135deg,#fbf6e3 0%,#fbbf24 45%,#0b1126 100%)","#d48806"]
         ].map(([k,l,c1,c2])=>`<button type="button" class="th-opt ${th===k?"on":""}" data-th="${k}" title="${l}"><span class="th-dot" style="background:${c1}"><i style="background:${c2}"></i></span><b>${l}</b></button>`).join("")}</div>
       </div>
+      <div class="gi"><span class="l"><span class="gic" style="--gc:#10b981">${ico("route",15)}</span>Yolculuk görünümü</span><div class="seg" id="p-pstyle" style="width:auto"><button type="button" class="${(S.settings.pathStyle||"road")==="road"?"on":""}" data-pstyle="road" style="padding:5px 11px;font-size:12.5px">Yol</button><button type="button" class="${S.settings.pathStyle==="chapter"?"on":""}" data-pstyle="chapter" style="padding:5px 11px;font-size:12.5px">Bölüm</button></div></div>
       <div class="gi"><span class="l"><span class="gic" style="--gc:#0284c7">${ico("book",15)}</span>Uygulama dili</span><div class="seg" id="p-lang" style="width:auto"><button type="button" class="${(S.settings.lang||"tr")==="tr"?"on":""}" data-lang="tr" style="padding:5px 11px;font-size:12.5px">Türkçe</button><button type="button" class="${S.settings.lang==="en"?"on":""}" data-lang="en" style="padding:5px 11px;font-size:12.5px">English</button></div></div>
       <div class="gi"><span class="l"><span class="gic" style="--gc:var(--c-qz)">${ico("target",15)}</span>Günlük hedef</span><div class="stepper"><button id="p-gm" aria-label="Azalt">−</button><b id="p-g">${S.settings.goal}</b><button id="p-gp" aria-label="Artır">+</button></div></div>
     </div>
@@ -7286,6 +7373,7 @@ function renderMe(v){
       }
     };
   });
+  $$("[data-pstyle]",v).forEach(b=>b.onclick=()=>{S.settings.pathStyle=b.dataset.pstyle==="chapter"?"chapter":"road";save();renderMe(v);if(typeof applyUiLang==="function")applyUiLang(v);toast(S.settings.pathStyle==="chapter"?"Yolculuk: Bölüm görünümü":"Yolculuk: Yol görünümü")});
   $$("[data-th]",v).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderMe(v);if(typeof applyUiLang==="function")applyUiLang()});
   $$("[data-lang]",v).forEach(b=>b.onclick=()=>{S.settings.lang=b.dataset.lang==="en"?"en":"tr";save();refresh();toast(S.settings.lang==="en"?"Language set to English":"Uygulama dili Türkçe yapıldı")});
   const setG=d=>{S.settings.goal=Math.max(5,Math.min(200,S.settings.goal+d));save();const pg=$("#p-g",v);if(pg)pg.textContent=S.settings.goal};
@@ -8326,7 +8414,8 @@ const TR_EN={
   "En Çok Zorlandığın Kelimeler":"Most Challenging Words","Ustalık & CEFR Profilin":"Mastery & CEFR Profile","Kite Özetin":"Your Kite Summary",
   "Bu kelimelerle hemen çalış":"Practice these words now","Baştan İzle":"Replay","Rekor Gün":"Record Day","Haftanın günleri":"Days of the week",
   "Arka Plan":"Background","Başlık Arka Planı":"Header Background","Arka plan görseli seç":"Choose background image","Arka planı kaldır":"Remove background","Ön Gösterim":"Preview",
-  "Anlama göre detaylar":"Details by meaning","Anlamları ayır":"Split meanings","Anlam ekle":"Add meaning","Görünüm & Hedef":"Appearance & Goal","Ses & Telaffuz":"Voice & Audio","Veriler & Yedekleme":"Data & Backup","İçe aktar":"Import","Dışa aktar":"Export"
+  "Anlama göre detaylar":"Details by meaning","Anlamları ayır":"Split meanings","Anlam ekle":"Add meaning","Görünüm & Hedef":"Appearance & Goal","Ses & Telaffuz":"Voice & Audio","Veriler & Yedekleme":"Data & Backup","İçe aktar":"Import","Dışa aktar":"Export",
+  "Yolculuk görünümü":"Journey layout","Yol":"Path","Bölüm":"Chapter"
 };
 const TR_EN_PAT=[
   [/^(\d+)\s+kelime$/i,"$1 words"],
