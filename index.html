@@ -1974,6 +1974,16 @@ body.bulk-on .wrow-chk{display:grid}
 .th-menu-pop button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 12px;border:0;border-radius:11px;background:transparent;color:var(--text);font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;transition:background .14s}
 .th-menu-pop button:hover{background:var(--chip)}
 .th-menu-pop button.on{color:var(--acc);font-weight:800;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.gm-stage{background:linear-gradient(180deg,color-mix(in srgb,var(--gc,#f59e0b) 24%,var(--card)) 0%,color-mix(in srgb,var(--gc,#f59e0b) 8%,var(--card)) 56%,var(--card) 100%)}
+:is([data-dark="1"],[data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]) .gm-stage{background:linear-gradient(180deg,color-mix(in srgb,var(--gc,#f59e0b) 30%,var(--card)) 0%,color-mix(in srgb,var(--gc,#f59e0b) 10%,var(--card)) 56%,var(--card) 100%)}
+.gm-sub-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.02em;width:fit-content;background:color-mix(in srgb,var(--gc,#f59e0b) 16%,var(--card));color:var(--gc,#f59e0b);border:1px solid color-mix(in srgb,var(--gc,#f59e0b) 28%,transparent)}
+.gm-ed-sec{display:flex;flex-direction:column;gap:10px;padding:13px 14px;border-radius:18px;background:var(--chip);border:1px solid var(--line)}
+.gm-ed-sec-h{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);margin:0}
+.gm-f-inp{display:flex;align-items:center;gap:8px}
+.gm-f-inp b{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
+.gm-f-inp.pos b{background:#16a34a}.gm-f-inp.neg b{background:#e11d48}.gm-f-inp.q b{background:#2563eb}
+.gm-f-inp input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
+.gm-ed-sec .fld input,.gm-ed-sec .fld textarea,.gm-ed-sec .fld select{background:var(--card)}
 
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -7695,43 +7705,52 @@ function findGrammarGuide(keyOrName){
 }
 function openGrammarEditor(existing,onDone){
   const isNew=!existing;
-  const base=existing||{id:"",name:"",tr:"",cat:"custom",level:"Özel",color:"#f59e0b",summary:"",forms:{pos:"",neg:"",q:""},rules:[],signals:[],examples:[],tip:""};
+  const base=existing||{id:"",name:"",tr:"",cat:"custom",color:"#f59e0b",summary:"",forms:{pos:"",neg:"",q:""},rules:[],signals:[],examples:[],tip:""};
   const isBuiltin=!!(existing&&GRAMMAR_GUIDES.some(x=>x.id===existing.id));
   const isOverridden=isBuiltin&&(S.guides||[]).some(x=>x.id===existing.id);
   let pickCol=base.color||"#f59e0b";
-  const sh=openSheet({title:isNew?"Yeni Konu":"Konuyu Düzenle",cls:"gm-sh"});
+  let pickCat=base.cat||"custom";
+  const sh=openSheet({title:isNew?"Yeni Konu":"Konuyu Düzenle"});
   const exLines=(base.examples||[]).map(p=>Array.isArray(p)?`${p[0]||""} | ${p[1]||""}`:String(p||"")).join("\n");
   sh.body.innerHTML=`
-    <form class="form" id="gm-ef">
-      <div class="field"><label>Konu başlığı *</label><input id="gme-name" required placeholder="Örn: Present Perfect Continuous" value="${esc(base.name||"")}"></div>
-      <div class="field"><label>Türkçe alt başlık</label><input id="gme-tr" placeholder="Örn: Süregelen Geçmiş Zaman" value="${esc(base.tr||"")}"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div class="field"><label>Kategori</label>
-          <select id="gme-cat">
-            <option value="tense" ${base.cat==="tense"?"selected":""}>Zamanlar</option>
-            <option value="struct" ${base.cat==="struct"?"selected":""}>Yapılar</option>
-            <option value="custom" ${(!base.cat||base.cat==="custom")?"selected":""}>Senin Konuların</option>
-          </select>
+    <form class="form" id="gm-ef" autocomplete="off" novalidate>
+      <div class="gm-ed-sec">
+        <p class="gm-ed-sec-h">Temel Bilgiler</p>
+        <label class="fld"><span>Konu başlığı *</span><input id="gme-name" required placeholder="Örn: Present Perfect Continuous" value="${esc(base.name||"")}"></label>
+        <label class="fld"><span>Türkçe alt başlık</span><input id="gme-tr" placeholder="Örn: Süregelen Geçmiş Zaman" value="${esc(base.tr||"")}"></label>
+        <div class="fld"><span>Kategori</span>
+          <div class="seg" id="gme-cat-seg">
+            <button type="button" class="${pickCat==="tense"?"on":""}" data-gcat-pick="tense">Zamanlar</button>
+            <button type="button" class="${pickCat==="struct"?"on":""}" data-gcat-pick="struct">Yapılar</button>
+            <button type="button" class="${pickCat==="custom"?"on":""}" data-gcat-pick="custom">Özel</button>
+          </div>
         </div>
-        <div class="field"><label>Seviye</label><input id="gme-lvl" placeholder="A1–B1 / B2 / Özel" value="${esc(base.level||"Özel")}"></div>
+        <div class="fld"><span>Tema rengi</span>
+          <div class="gm-cols" id="gme-cols">${GM_COLS.map(c=>`<button type="button" class="gm-col ${c===pickCol?"on":""}" data-gc="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
+        </div>
+        <label class="fld"><span>Özet / Açıklama</span><textarea id="gme-sum" rows="2" placeholder="Bu konu ne zaman ve nasıl kullanılır?">${esc(base.summary||"")}</textarea></label>
       </div>
-      <div class="field"><label>Renk</label>
-        <div class="gm-cols" id="gme-cols">${GM_COLS.map(c=>`<button type="button" class="gm-col ${c===pickCol?"on":""}" data-gc="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
+      <div class="gm-ed-sec">
+        <p class="gm-ed-sec-h">Yapı / Formül</p>
+        <div class="gm-f-inp pos"><b>+</b><input id="gme-pos" placeholder="Subject + have/has been + V-ing" value="${esc(base.forms&&base.forms.pos||"")}"></div>
+        <div class="gm-f-inp neg"><b>−</b><input id="gme-neg" placeholder="Subject + haven't/hasn't been + V-ing" value="${esc(base.forms&&base.forms.neg||"")}"></div>
+        <div class="gm-f-inp q"><b>?</b><input id="gme-q" placeholder="Have/Has + Subject + been + V-ing?" value="${esc(base.forms&&base.forms.q||"")}"></div>
       </div>
-      <div class="field"><label>Özet / Açıklama</label><textarea id="gme-sum" rows="2" placeholder="Bu konu ne zaman ve nasıl kullanılır?">${esc(base.summary||"")}</textarea></div>
-      <div class="field"><label>Olumlu formül (+)</label><input id="gme-pos" placeholder="Subject + have/has been + V-ing" value="${esc(base.forms&&base.forms.pos||"")}"></div>
-      <div class="field"><label>Olumsuz formül (−)</label><input id="gme-neg" placeholder="Subject + haven't/hasn't been + V-ing" value="${esc(base.forms&&base.forms.neg||"")}"></div>
-      <div class="field"><label>Soru formülü (?)</label><input id="gme-q" placeholder="Have/Has + Subject + been + V-ing?" value="${esc(base.forms&&base.forms.q||"")}"></div>
-      <div class="field"><label>Ne zaman kullanılır? (her satır bir madde)</label><textarea id="gme-rules" rows="3" placeholder="Geçmişte başlayıp hala süren eylemler&#10;Yakın zamanda bitmiş ama etkisi süren durumlar">${esc((base.rules||[]).join("\n"))}</textarea></div>
-      <div class="field"><label>İpucu kelimeler (virgülle ayır)</label><input id="gme-sig" placeholder="for, since, all day, lately" value="${esc((base.signals||[]).join(", "))}"></div>
-      <div class="field"><label>Örnek cümleler (her satır: İngilizce | Türkçe)</label><textarea id="gme-ex" rows="3" placeholder="I have been studying for two hours. | İki saattir çalışıyorum.">${esc(exLines)}</textarea></div>
-      <div class="field"><label>Püf noktası</label><textarea id="gme-tip" rows="2" placeholder="Dikkat edilmesi gereken kısa not">${esc(base.tip||"")}</textarea></div>
-      <div style="display:flex;gap:8px;margin-top:6px">
-        <button type="submit" class="btn primary lg" style="flex:1">${ico("check",16)} Kaydet</button>
-        ${!isNew&&!isBuiltin?`<button type="button" class="btn danger lg" id="gme-del">${ico("trash",16)} Sil</button>`:""}
-        ${isOverridden?`<button type="button" class="btn ghost lg" id="gme-reset">Varsayılana sıfırla</button>`:""}
+      <div class="gm-ed-sec">
+        <p class="gm-ed-sec-h">Kurallar & Örnekler</p>
+        <label class="fld"><span>Ne zaman kullanılır? (her satır bir madde)</span><textarea id="gme-rules" rows="3" placeholder="Geçmişte başlayıp hala süren eylemler&#10;Yakın zamanda bitmiş ama etkisi süren durumlar">${esc((base.rules||[]).join("\n"))}</textarea></label>
+        <label class="fld"><span>İpucu kelimeler (virgülle ayır)</span><input id="gme-sig" placeholder="for, since, all day, lately" value="${esc((base.signals||[]).join(", "))}"></label>
+        <label class="fld"><span>Örnek cümleler (İngilizce | Türkçe)</span><textarea id="gme-ex" rows="3" placeholder="I have been studying for two hours. | İki saattir çalışıyorum.">${esc(exLines)}</textarea></label>
+        <label class="fld"><span>Püf noktası</span><textarea id="gme-tip" rows="2" placeholder="Dikkat edilmesi gereken kısa not">${esc(base.tip||"")}</textarea></label>
       </div>
+      <button type="submit" class="btn primary lg block">${ico("check",17)} ${isNew?"Konuyu ekle":"Kaydet"}</button>
+      ${!isNew&&!isBuiltin?`<button type="button" class="linkbtn danger center" id="gme-del">${ico("trash",15)} Konuyu sil</button>`:""}
+      ${isOverridden?`<button type="button" class="linkbtn center" id="gme-reset">Varsayılana sıfırla</button>`:""}
     </form>`;
+  $$("[data-gcat-pick]",sh.body).forEach(b=>b.onclick=()=>{
+    pickCat=b.dataset.gcatPick;
+    $$("[data-gcat-pick]",sh.body).forEach(x=>x.classList.toggle("on",x===b));
+  });
   $$("[data-gc]",sh.body).forEach(b=>b.onclick=()=>{
     pickCol=b.dataset.gc;
     $$("[data-gc]",sh.body).forEach(x=>x.classList.toggle("on",x===b));
@@ -7768,8 +7787,7 @@ function openGrammarEditor(existing,onDone){
     const item={
       id,name,
       tr:$("#gme-tr",sh.body).value.trim()||"Özel Konu",
-      cat:$("#gme-cat",sh.body).value||"custom",
-      level:$("#gme-lvl",sh.body).value.trim()||"Özel",
+      cat:pickCat||"custom",
       color:pickCol,
       summary:$("#gme-sum",sh.body).value.trim()||"Kendi oluşturduğun konu notları.",
       forms,rules,signals,examples,
@@ -7792,71 +7810,87 @@ function openGrammarEditor(existing,onDone){
   if(typeof applyUiLang==="function")applyUiLang(sh.body);
 }
 function openGrammarGuide(keyOrName){
-  const guide=findGrammarGuide(keyOrName);
-  const title=guide?guide.name:String(keyOrName||"Konu");
-  const col=guide?guide.color:"#f59e0b";
-  const matchedT=S.tenses.find(t=>t.id===keyOrName||t.name.toLowerCase()===title.toLowerCase());
-  const matchedG=S.gtopics.find(t=>t.id===keyOrName||t.name.toLowerCase()===title.toLowerCase());
-  const mySents=S.sents.filter(s=>{
-    const tn=s.tense?tenseName(s.tense).toLowerCase():"";
-    const tps=(s.topics||[]).map(id=>tname(id).toLowerCase());
-    const q=title.toLowerCase();
-    return (matchedT&&s.tense===matchedT.id)||(matchedG&&(s.topics||[]).includes(matchedG.id))||tn===q||tps.includes(q);
-  });
-  const sh=openSheet({title:title,cls:"gm-sh"});
-  sh.body.innerHTML=`
-    <div class="gm-hero" style="--gc:${col}">
-      <div class="gm-hero-top">
-        ${guide?`<span class="tag" style="--tc:#fff;background:rgba(255,255,255,.2);color:#fff">${esc(guide.level||"Özel")} · ${esc(guide.tr||"Konu")}</span>`:`<span class="tag" style="--tc:#fff;background:rgba(255,255,255,.2);color:#fff">Özel Konu</span>`}
-        <button type="button" class="gm-edit-btn" id="gm-edit">${ico("pen",13)} Düzenle</button>
-      </div>
-      <h2>${esc(title)}</h2>
-      <p>${esc(guide?guide.summary:"Bu konudaki kendi örnek cümlelerin ve pratik alanın.")}</p>
-    </div>
-    ${guide&&guide.forms&&(guide.forms.pos||guide.forms.neg||guide.forms.q)?`
-      <div class="gm-sec">
-        <h4>Yapı / Formül</h4>
-        <div class="gm-forms">
-          ${guide.forms.pos?`<div class="gm-f-row pos"><b>+</b><code>${esc(guide.forms.pos)}</code></div>`:""}
-          ${guide.forms.neg?`<div class="gm-f-row neg"><b>−</b><code>${esc(guide.forms.neg)}</code></div>`:""}
-          ${guide.forms.q?`<div class="gm-f-row q"><b>?</b><code>${esc(guide.forms.q)}</code></div>`:""}
+  const sh=attachExpandableSheet(openSheet({title:"",cls:"word-sh gm-view-sh"}));
+  let curKey=keyOrName;
+  const draw=()=>{
+    const guide=findGrammarGuide(curKey);
+    const title=guide?guide.name:String(curKey||"Konu");
+    const col=guide&&guide.color?guide.color:"#f59e0b";
+    const subTr=guide&&guide.tr?guide.tr:"Özel Konu";
+    const matchedT=S.tenses.find(t=>t.id===curKey||t.name.toLowerCase()===title.toLowerCase());
+    const matchedG=S.gtopics.find(t=>t.id===curKey||t.name.toLowerCase()===title.toLowerCase());
+    const mySents=S.sents.filter(s=>{
+      const tn=s.tense?tenseName(s.tense).toLowerCase():"";
+      const tps=(s.topics||[]).map(id=>tname(id).toLowerCase());
+      const q=title.toLowerCase();
+      return (matchedT&&s.tense===matchedT.id)||(matchedG&&(s.topics||[]).includes(matchedG.id))||tn===q||tps.includes(q);
+    });
+    sh.body.innerHTML=`
+      <div class="wd-stage gm-stage" style="--gc:${col}">
+        <div class="wd-bar">
+          <button type="button" class="wd-fbtn" id="wd-close" aria-label="Kapat">${ico("down",20)}</button>
+          <div class="wd-grab-hit" id="wd-grab" role="button" tabindex="0" aria-label="Genişlet veya küçült"><span class="wd-grab"></span></div>
+          <button type="button" class="wd-fbtn wd-fbtn-txt" id="wd-edit">Düzenle</button>
         </div>
-      </div>`:""}
-    ${guide&&guide.rules&&guide.rules.length?`
-      <div class="gm-sec">
-        <h4>Ne Zaman Kullanılır?</h4>
-        <ul class="gm-rules">${guide.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
-      </div>`:""}
-    ${guide&&guide.signals&&guide.signals.length?`
-      <div class="gm-sec">
-        <h4>İpucu Kelimeler</h4>
-        <div class="chips">${guide.signals.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
-      </div>`:""}
-    ${guide&&guide.examples&&guide.examples.length?`
-      <div class="gm-sec">
-        <h4>Örnek Cümleler</h4>
-        ${guide.examples.map(([en,tr])=>`<div class="exr"><button class="ib sm" data-say="${esc(en)}" aria-label="Dinle">${ico("speaker",17)}</button><div><p>${esc(en)}</p>${tr?`<small>${esc(tr)}</small>`:""}</div></div>`).join("")}
-      </div>`:""}
-    ${guide&&guide.tip?`
-      <div class="gm-sec">
-        <h4>Püf Noktası</h4>
-        <div class="gm-tip">${esc(guide.tip)}</div>
-      </div>`:""}
-    <div class="gm-sec">
-      <h4>Senin Cümlelerin (${mySents.length})</h4>
-      ${mySents.length?mySents.map(s=>`<div class="exr"><button class="ib sm" data-say="${esc(s.text)}" aria-label="Dinle">${ico("speaker",17)}</button><div><p>${markup(s.text)}</p>${s.tr?`<small>${esc(s.tr)}</small>`:""}</div></div>`).join(""):`<p class="sub" style="font-size:13px">Bu konuda henüz kendi cümlen yok. Aşağıdan hemen bir cümle yazabilirsin.</p>`}
-    </div>
-    <button type="button" class="btn primary lg block" id="gm-write">${ico("plus",17)} Bu konuda cümle yaz</button>`;
-  $("#gm-edit",sh.body).onclick=()=>{
-    sh.close();
-    openGrammarEditor(guide||{id:"gm_"+uid(),name:title,tr:"Özel Konu",cat:"custom",level:"Özel",color:col,summary:"",forms:null,rules:[],signals:[],examples:[],tip:""},id=>openGrammarGuide(id));
+        <div class="wd-stage-cnt">
+          <span class="gm-sub-tag" style="--gc:${col}">${esc(subTr)}</span>
+          <div class="wd-title-row">
+            <h2>${esc(title)}</h2>
+          </div>
+          <p class="wd-tr-main">${esc(guide?guide.summary:"Bu konudaki kendi örnek cümlelerin ve pratik alanın.")}</p>
+          <button type="button" class="wd-cue" id="wd-cue">Detaylar için yukarı kaydır</button>
+        </div>
+      </div>
+      <div class="wd-more">
+        ${guide&&guide.forms&&(guide.forms.pos||guide.forms.neg||guide.forms.q)?`
+          <div class="blk">
+            <h4>Yapı / Formül</h4>
+            <div class="gm-forms">
+              ${guide.forms.pos?`<div class="gm-f-row pos"><b>+</b><code>${esc(guide.forms.pos)}</code></div>`:""}
+              ${guide.forms.neg?`<div class="gm-f-row neg"><b>−</b><code>${esc(guide.forms.neg)}</code></div>`:""}
+              ${guide.forms.q?`<div class="gm-f-row q"><b>?</b><code>${esc(guide.forms.q)}</code></div>`:""}
+            </div>
+          </div>`:""}
+        ${guide&&guide.rules&&guide.rules.length?`
+          <div class="blk">
+            <h4>Ne Zaman Kullanılır?</h4>
+            <div class="wd-box"><ul class="gm-rules">${guide.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
+          </div>`:""}
+        ${guide&&guide.signals&&guide.signals.length?`
+          <div class="blk">
+            <h4>İpucu Kelimeler</h4>
+            <div class="chips">${guide.signals.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
+          </div>`:""}
+        ${guide&&guide.examples&&guide.examples.length?`
+          <div class="blk">
+            <h4>Örnek Cümleler</h4>
+            ${guide.examples.map(([en,tr])=>`<div class="exr"><button class="ib sm" data-say="${esc(en)}" aria-label="Dinle">${ico("speaker",17)}</button><div><p>${esc(en)}</p>${tr?`<small>${esc(tr)}</small>`:""}</div></div>`).join("")}
+          </div>`:""}
+        ${guide&&guide.tip?`
+          <div class="blk">
+            <h4>Püf Noktası</h4>
+            <div class="gm-tip">${esc(guide.tip)}</div>
+          </div>`:""}
+        <div class="blk">
+          <h4>Senin Cümlelerin (${mySents.length})</h4>
+          ${mySents.length?mySents.map(s=>`<div class="exr"><button class="ib sm" data-say="${esc(s.text)}" aria-label="Dinle">${ico("speaker",17)}</button><div><p>${markup(s.text)}</p>${s.tr?`<small>${esc(s.tr)}</small>`:""}</div></div>`).join(""):`<p class="sub" style="font-size:13px">Bu konuda henüz kendi cümlen yok. Aşağıdan hemen bir cümle yazabilirsin.</p>`}
+        </div>
+        <button type="button" class="btn primary lg block" id="gm-write">${ico("plus",17)} Bu konuda cümle yaz</button>
+      </div>`;
+    $("#wd-close",sh.body).onclick=()=>sh.close();
+    $("#wd-grab",sh.body).onclick=()=>sh.setExpanded(!sh.isExpanded());
+    const cue=$("#wd-cue",sh.body);if(cue)cue.onclick=()=>sh.setExpanded(true);
+    $("#wd-edit",sh.body).onclick=()=>{
+      openGrammarEditor(guide||{id:"gm_"+uid(),name:title,tr:"Özel Konu",cat:"custom",color:col,summary:"",forms:null,rules:[],signals:[],examples:[],tip:""},id=>{curKey=id;draw()});
+    };
+    $("#gm-write",sh.body).onclick=()=>{
+      sh.close();
+      navigate("sent");
+      if(typeof openSentence==="function")openSentence("write",[],null,matchedT?matchedT.id:null,matchedG?matchedG.id:null);
+    };
+    if(typeof applyUiLang==="function")applyUiLang(sh.body);
   };
-  $("#gm-write",sh.body).onclick=()=>{
-    sh.close();
-    navigate("sent");
-    if(typeof openSentence==="function")openSentence("write",[],null,matchedT?matchedT.id:null,matchedG?matchedG.id:null);
-  };
-  if(typeof applyUiLang==="function")applyUiLang(sh.body);
+  draw();
 }
 function renderGrammarMode(v){
   const all=allGrammarGuides();
@@ -7867,7 +7901,7 @@ function renderGrammarMode(v){
     const q=GM_Q.trim().toLowerCase();
     let list=all.filter(g=>GM_CAT==="all"||g.cat===GM_CAT);
     if(q)list=list.filter(g=>(g.name+" "+(g.tr||"")+" "+(g.summary||"")+" "+(g.signals||[]).join(" ")).toLowerCase().includes(q));
-    v.innerHTML=`<header class="top"><div><h1>Konular</h1></div><div class="top-acts"><button type="button" class="btn primary sm" id="gm-add">${ico("plus",15)} Konu</button>${topProfBtnHtml()}</div></header>
+    v.innerHTML=`<header class="top"><div><h1>Konular</h1></div><div class="top-acts"><button type="button" class="hdr-ic pri" id="gm-add" style="--hc:#f59e0b" aria-label="Yeni Konu" title="Yeni Konu">${ico("plus",17)}</button>${topProfBtnHtml()}</div></header>
       <div class="filter-bar">
         ${srchPillHtml("gm-q","Konularda ara",GM_Q)}
         <div class="fchips">
@@ -7880,7 +7914,7 @@ function renderGrammarMode(v){
       ${list.length?`<div class="gm-grid">${list.map(g=>{
         const cnt=S.sents.filter(s=>(s.tense&&(s.tense===g.id||tenseName(s.tense).toLowerCase()===g.name.toLowerCase()))||(s.topics||[]).some(tid=>tid===g.id||tname(tid).toLowerCase()===g.name.toLowerCase())).length;
         return `<button type="button" class="gm-card" data-gopen="${esc(g.id)}" style="--gc:${g.color||"#f59e0b"}">
-          <div class="gm-c-top"><span class="gm-badge">${esc(g.level||"Özel")} · ${esc(g.tr||"Konu")}</span>${cnt?`<small class="sub" style="font-size:11.5px;font-weight:750">${cnt} cümle</small>`:""}</div>
+          <div class="gm-c-top"><span class="gm-badge">${esc(g.tr||"Konu")}</span>${cnt?`<small class="sub" style="font-size:11.5px;font-weight:750">${cnt} cümle</small>`:""}</div>
           <h3>${esc(g.name)}</h3>
           <p>${esc(g.summary||"")}</p>
           ${g.forms&&g.forms.pos?`<div class="gm-formula-mini">${esc(g.forms.pos)}</div>`:""}
