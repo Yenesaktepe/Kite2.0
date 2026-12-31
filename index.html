@@ -1872,10 +1872,11 @@ body.bulk-on .wrow-chk{display:grid}
 .ch-mode .pn-ring{width:92px;height:92px;background:rgba(16,18,28,.75);box-shadow:0 16px 36px rgba(0,0,0,.45)}
 .ch-mode .pn-disc{width:76px;height:76px}
 .ch-subs{flex:1;min-width:0;display:flex;align-items:flex-start;justify-content:flex-start;gap:12px;overflow-x:auto;padding:8px 34px 6px 2px;
-  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .ch-subs::-webkit-scrollbar{display:none}
 .ch-subs .psub-node,.ch-fav-node{width:74px;flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:5px;
-  background:transparent;border:0;padding:2px;cursor:pointer;text-align:center;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+  background:transparent;border:0;padding:2px;cursor:pointer;text-align:center;touch-action:pan-x pan-y;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+.ch-subs .psub-add-c{touch-action:pan-x pan-y}
 .ch-fav-node:hover{transform:translateY(-2px) scale(1.06)}
 .ch-fav-node:active{transform:scale(.93)}
 .ch-subs .psub-ring,.ch-fav-ring{position:relative;width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:50%;
@@ -1923,6 +1924,45 @@ body.bulk-on .wrow-chk{display:grid}
 .cd-tool{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;background:transparent;color:rgba(255,255,255,.8);cursor:pointer;transition:background .14s,color .14s}
 .cd-tool.on{background:rgba(255,255,255,.22);color:#fff}
 .cd-sz i{display:block;border-radius:50%;background:currentColor}
+
+/* Warm Sunlit Daytime Home Cover Readability */
+.home-cover.light-sky{color:#1c1917}
+.home-cover.light-sky .hc-scrim{background:linear-gradient(to top,rgba(255,250,235,.78) 0%,rgba(255,250,235,.22) 48%,rgba(255,255,255,0) 100%)}
+.home-cover.light-sky h1{color:#1c1917;text-shadow:0 2px 14px rgba(255,255,255,.65)}
+.home-cover.light-sky .hc-date{color:#44403c;text-shadow:0 1px 8px rgba(255,255,255,.7)}
+.home-cover.light-sky .hc-sub{color:#57534e;text-shadow:0 1px 8px rgba(255,255,255,.7)}
+.home-cover.light-sky .hc-cue{color:#57534e;background:rgba(255,255,255,.55);border-color:rgba(28,25,23,.12)}
+
+/* ================= 5th Mode: Grammar & Topics (Konular) ================= */
+.gm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gm-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 17px;border-radius:22px;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;
+  transition:transform .16s cubic-bezier(.22,.85,.35,1),box-shadow .18s,border-color .18s}
+.gm-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--gc,#f59e0b)}
+.gm-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gc,#f59e0b) 45%,var(--line));box-shadow:0 14px 30px -14px rgba(0,0,0,.18)}
+.gm-card:active{transform:scale(.98)}
+.gm-c-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gm-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;
+  background:color-mix(in srgb,var(--gc,#f59e0b) 14%,transparent);color:var(--gc,#f59e0b)}
+.gm-card h3{font-size:17px;font-weight:850;letter-spacing:-.02em;color:var(--text);line-height:1.2}
+.gm-card p{font-size:13px;color:var(--sub);line-height:1.4;margin:0}
+.gm-formula-mini{font-size:12px;font-weight:750;font-family:"JetBrains Mono",ui-monospace,monospace;padding:6px 9px;border-radius:10px;
+  background:var(--chip);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-hero{padding:18px 20px;border-radius:22px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--gc,#f59e0b),color-mix(in srgb,var(--gc,#f59e0b) 62%,#0f172a))}
+.gm-hero h2{font-size:24px;font-weight:900;letter-spacing:-.03em;margin:4px 0 4px}
+.gm-hero p{font-size:13.5px;color:rgba(255,255,255,.88);margin:0;line-height:1.45}
+.gm-sec{margin-bottom:14px}
+.gm-sec h4{font-size:12px;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);margin:0 0 8px}
+.gm-forms{display:flex;flex-direction:column;gap:7px}
+.gm-f-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--chip)}
+.gm-f-row b{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
+.gm-f-row.pos b{background:#16a34a}.gm-f-row.neg b{background:#e11d48}.gm-f-row.q b{background:#2563eb}
+.gm-f-row code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;font-weight:700;color:var(--text)}
+.gm-rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45;color:var(--text)}
+.gm-tip{padding:12px 14px;border-radius:16px;background:color-mix(in srgb,#f59e0b 12%,var(--card));border:1px solid color-mix(in srgb,#f59e0b 32%,var(--line));font-size:13px;line-height:1.45;color:var(--text)}
+.tag[data-ginfo]{cursor:pointer;transition:transform .14s,filter .14s}
+.tag[data-ginfo]:hover{transform:translateY(-1px);filter:brightness(1.06)}
 
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -2174,7 +2214,7 @@ function norm(s){
   if(!["auto","light","dark","solar"].includes(st.theme))st.theme=st.theme&&/dark|night|gece|koyu|midnight|ocean/i.test(st.theme)?"dark":(st.theme&&/solar|saat/i.test(st.theme)?"solar":"auto");
   st.lang=st.lang==="en"?"en":"tr";
   st.sbCollapsed=!!st.sbCollapsed;
-  if(!["words","cloud","sent","essay"].includes(st.appMode))st.appMode="words";
+  if(!["words","cloud","sent","essay","grammar"].includes(st.appMode))st.appMode="words";
   st.goal=st.goal||10;st.tts=st.tts||{lang:"en-US",rate:.9,voice:"",auto:false};
   s.act=s.act||{};
   s.stats={c:Number(s.stats&&s.stats.c)||0,w:Number(s.stats&&s.stats.w)||0};
@@ -2257,13 +2297,97 @@ function _snapSyncState(st,stampChanges){
   }
 }
 const OFFLINE_DIRTY_KEY="kite_offline_dirty_v1";
+const IDB_NAME="kite_media_db_v1",IDB_STORE="media";
+let _idbP=null;
+function openMediaIdb(){
+  if(_idbP)return _idbP;
+  if(typeof indexedDB==="undefined")return Promise.resolve(null);
+  _idbP=new Promise(res=>{
+    try{
+      const req=indexedDB.open(IDB_NAME,1);
+      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(IDB_STORE))req.result.createObjectStore(IDB_STORE)};
+      req.onsuccess=()=>res(req.result);
+      req.onerror=()=>res(null);
+    }catch(_){res(null)}
+  });
+  return _idbP;
+}
+function collectLocalMediaMap(st){
+  const m={};
+  (st.words||[]).forEach(w=>{if(w&&w.id&&w.imgData)m["w:"+w.id]=w.imgData});
+  (st.folders||[]).forEach(f=>{
+    if(!f||!f.id)return;
+    if(f.imgData)m["f:"+f.id]=f.imgData;
+    if(f.bgData)m["fb:"+f.id]=f.bgData;
+    if(f.noteData)m["fn:"+f.id]=f.noteData;
+    if(Array.isArray(f.packs))f.packs.forEach(p=>{
+      if(!p||!p.name)return;
+      if(p.imgData)m["p:"+f.id+":"+p.name]=p.imgData;
+      if(p.bgData)m["pb:"+f.id+":"+p.name]=p.bgData;
+    });
+  });
+  return m;
+}
+let _idbTimer=null;
+function persistMediaToIdb(st){
+  clearTimeout(_idbTimer);
+  _idbTimer=setTimeout(async()=>{
+    const db=await openMediaIdb();if(!db)return;
+    try{
+      const tx=db.transaction(IDB_STORE,"readwrite");
+      tx.objectStore(IDB_STORE).put(collectLocalMediaMap(st),"all");
+    }catch(_){}
+  },120);
+}
+async function hydrateMediaFromIdb(){
+  const db=await openMediaIdb();if(!db)return;
+  try{
+    const map=await new Promise(res=>{
+      const tx=db.transaction(IDB_STORE,"readonly");
+      const r=tx.objectStore(IDB_STORE).get("all");
+      r.onsuccess=()=>res(r.result||null);
+      r.onerror=()=>res(null);
+    });
+    if(!map||typeof map!=="object")return;
+    let ch=false;
+    (S.words||[]).forEach(w=>{if(w&&w.id&&!w.imgData&&map["w:"+w.id]){w.imgData=map["w:"+w.id];ch=true}});
+    (S.folders||[]).forEach(f=>{
+      if(!f||!f.id)return;
+      if(!f.imgData&&map["f:"+f.id]){f.imgData=map["f:"+f.id];ch=true}
+      if(!f.bgData&&map["fb:"+f.id]){f.bgData=map["fb:"+f.id];ch=true}
+      if(!f.noteData&&map["fn:"+f.id]){f.noteData=map["fn:"+f.id];ch=true}
+      if(Array.isArray(f.packs))f.packs.forEach(p=>{
+        if(!p||!p.name)return;
+        if(!p.imgData&&map["p:"+f.id+":"+p.name]){p.imgData=map["p:"+f.id+":"+p.name];ch=true}
+        if(!p.bgData&&map["pb:"+f.id+":"+p.name]){p.bgData=map["pb:"+f.id+":"+p.name];ch=true}
+      });
+    });
+    if(ch&&typeof refresh==="function"&&!stack.length&&!$$(".dlg").length)refresh();
+  }catch(_){}
+}
+function stripMediaForLs(st){
+  return Object.assign({},st,{
+    words:(st.words||[]).map(w=>{if(!w||!w.imgData)return w;const c=Object.assign({},w);delete c.imgData;return c}),
+    folders:(st.folders||[]).map(f=>{
+      if(!f)return f;
+      const cf=Object.assign({},f);delete cf.imgData;delete cf.bgData;delete cf.noteData;
+      if(Array.isArray(cf.packs))cf.packs=cf.packs.map(p=>{const cp=Object.assign({},p);delete cp.imgData;delete cp.bgData;return cp});
+      return cf;
+    })
+  });
+}
 function save(fromCloud){
   _snapSyncState(S,!fromCloud);
   if(typeof invalidateWordIdx==="function")invalidateWordIdx();
-  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}
+  persistMediaToIdb(S);
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){
+    try{localStorage.setItem(KEY,JSON.stringify(stripMediaForLs(S)))}
+    catch(e2){toast("Kaydedilemedi: depolama alanı dolu olabilir.")}
+  }
   if(!fromCloud&&!navigator.onLine){try{localStorage.setItem(OFFLINE_DIRTY_KEY,"1")}catch(_){}}
   if(!fromCloud&&window.KiteCloud&&window.KiteCloud.schedulePush)window.KiteCloud.schedulePush();
 }
+setTimeout(hydrateMediaFromIdb,0);
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})});
 }
@@ -2585,7 +2709,8 @@ const APP_MODES=[
   {id:"words",name:"Kelimeler",icon:"book",color:"#007aff",cta:"Kelime"},
   {id:"cloud",name:"Düşünce Bulutu",icon:"cloud",color:"#ff2d55",cta:"Yeni Bulut"},
   {id:"sent",name:"Cümleler",icon:"sentence",color:"#00b8d9",cta:"Cümle"},
-  {id:"essay",name:"Denemeler",icon:"doc",color:"#5856d6",cta:"Deneme"}
+  {id:"essay",name:"Denemeler",icon:"doc",color:"#5856d6",cta:"Deneme"},
+  {id:"grammar",name:"Konular",icon:"grad",color:"#f59e0b",cta:"Konu"}
 ];
 const ROUTE_META={
   home:{name:"Bugün",color:"#007aff",cta:"Kelime"},
@@ -2596,7 +2721,8 @@ const ROUTE_META={
   words:{name:"Kelimeler",color:"#007aff",cta:"Kelime"},
   cloud:{name:"Düşünce Bulutu",color:"#ff2d55",cta:"Yeni Bulut"},
   sent:{name:"Cümleler",color:"#00b8d9",cta:"Cümle"},
-  essay:{name:"Denemeler",color:"#5856d6",cta:"Deneme"}
+  essay:{name:"Denemeler",color:"#5856d6",cta:"Deneme"},
+  grammar:{name:"Konular",color:"#f59e0b",cta:"Konu"}
 };
 const VALID_ROUTES=new Set(Object.keys(ROUTE_META));
 const ROUTE_KEY="kite-route";
@@ -2622,7 +2748,7 @@ function renderDock(){
   const curIdx=Math.max(0,APP_MODES.findIndex(m=>m.id===LAST_MODE));
   const cur=APP_MODES[curIdx];
   const inMode=APP_MODES.some(m=>m.id===ROUTE);
-  const arcPts=[[16.2,43.8],[21.8,45.6],[28.2,45.6],[33.8,43.8]];
+  const arcPts=[[13.8,42.2],[19.0,44.8],[25.0,45.8],[31.0,44.8],[36.2,42.2]];
   const swipeBtn=`<button class="md-swipe ${inMode?"on":""} ${SWIPE_DIR}" id="md-swipe" style="--mc:${cur.color}" aria-label="${cur.name}">
     <span class="ms-ic">${ico(cur.icon,22)}</span>
     <svg class="md-arc" viewBox="0 0 50 50" aria-hidden="true">${arcPts.map(([cx,cy],i)=>`<circle cx="${cx}" cy="${cy}" r="${i===curIdx?2.1:1.5}" class="${i===curIdx?"on":""}"/>`).join("")}</svg>
@@ -2798,7 +2924,7 @@ function refresh(){
   v.classList.toggle("wide",!!isWide);
   v.classList.toggle("path-mode",!!isPathDeck);
   v.classList.toggle("home-full",ROUTE==="home"&&S.words.length>0);
-  const map={home:renderHome,words:renderWords,folders:renderFolders,path:renderPath,study:renderStudy,me:renderMe,cloud:renderCloudMode,sent:renderSentenceMode,essay:renderEssayMode};
+  const map={home:renderHome,words:renderWords,folders:renderFolders,path:renderPath,study:renderStudy,me:renderMe,cloud:renderCloudMode,sent:renderSentenceMode,essay:renderEssayMode,grammar:renderGrammarMode};
   (map[ROUTE]||renderHome)(v);
   renderDock();renderProfileFab();renderSidebar();renderWordMini();
   if(typeof applyUiLang==="function")applyUiLang();
@@ -3142,35 +3268,35 @@ function getLastPath(){
 function timeOfDayScene(d){
   const now=d||new Date(),h=now.getHours(),m=now.getMinutes(),hm=h+m/60;
   const enDate=now.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
-  let phase="morning",label="Morning",greet="Good Morning",sub="Fresh light for new words.";
-  let sky=["#0284c7","#38bdf8","#fef3c7"],sun={cx:290,cy:230,r:54,c:"#fffbeb",glow:"#fde047",moon:false},stars=false,hills=["#0369a1","#0c4a6e","#082f49"];
+  let phase="morning",label="Morning",greet="Good Morning",sub="Fresh light for new words.",light=true;
+  let sky=["#fffdf5","#fef3c7","#fde68a"],sun={cx:285,cy:205,r:56,c:"#ffffff",glow:"#fde047",moon:false},stars=false,hills=["#e8d5a8","#d4bc84","#a8905c"];
   if(hm<2){
-    phase="midnight";label="Midnight";greet="Midnight";sub="Still night, calm focus.";
-    sky=["#030612","#0b1126","#1e1b4b"];sun={cx:200,cy:135,r:34,c:"#f8fafc",glow:"#818cf8",moon:true};stars=true;hills=["#111633","#090d20","#040610"];
+    phase="midnight";label="Midnight";greet="Midnight";sub="Still night, calm focus.";light=false;
+    sky=["#030612","#0b1126","#1b1f3b"];sun={cx:200,cy:135,r:34,c:"#f8fafc",glow:"#94a3b8",moon:true};stars=true;hills=["#111633","#090d20","#040610"];
   }else if(hm<5){
-    phase="latenight";label="Late Night";greet="Good Night";sub="Quiet hours, sharp mind.";
-    sky=["#050816","#0f172a","#1e293b"];sun={cx:305,cy:155,r:32,c:"#f8fafc",glow:"#6366f1",moon:true};stars=true;hills=["#141b38","#0b1024","#050814"];
+    phase="latenight";label="Late Night";greet="Good Night";sub="Quiet hours, sharp mind.";light=false;
+    sky=["#050816","#0f172a","#1e293b"];sun={cx:305,cy:155,r:32,c:"#f8fafc",glow:"#818cf8",moon:true};stars=true;hills=["#141b38","#0b1024","#050814"];
   }else if(hm<7){
-    phase="dawn";label="Early Morning";greet="Early Morning";sub="A calm start before the day wakes.";
-    sky=["#1e1b4b","#be185d","#fdba74"];sun={cx:200,cy:385,r:62,c:"#fff7ed",glow:"#fb923c",moon:false};stars=true;hills=["#4c1d4b","#2e1038","#170921"];
+    phase="dawn";label="Early Morning";greet="Early Morning";sub="A calm start before the day wakes.";light=true;
+    sky=["#fde2cf","#feead6","#fff7e8"];sun={cx:205,cy:350,r:64,c:"#ffffff",glow:"#fb923c",moon:false};stars=false;hills=["#e4b8a8","#c9948e","#8f626e"];
   }else if(hm<12){
-    phase="morning";label="Morning";greet="Good Morning";sub="Fresh light for new words.";
-    sky=["#0284c7","#38bdf8","#fef3c7"];sun={cx:290,cy:220,r:54,c:"#fffbeb",glow:"#fde047",moon:false};stars=false;hills=["#0369a1","#0c4a6e","#082f49"];
+    phase="morning";label="Morning";greet="Good Morning";sub="Fresh light for new words.";light=true;
+    sky=["#fffdf5","#fef5d4","#fde7a2"];sun={cx:285,cy:205,r:58,c:"#ffffff",glow:"#fde047",moon:false};stars=false;hills=["#ebd9ad","#d6be86","#b0955c"];
   }else if(hm<14){
-    phase="noon";label="Noon";greet="Good Midday";sub="High sun, strong momentum.";
-    sky=["#0ea5e9","#38bdf8","#e0f2fe"];sun={cx:200,cy:118,r:48,c:"#ffffff",glow:"#fde68a",moon:false};stars=false;hills=["#0369a1","#0e7490","#164e63"];
+    phase="noon";label="Noon";greet="Good Midday";sub="High sun, strong momentum.";light=true;
+    sky=["#ffffff","#fbf9ef","#f3efe0"];sun={cx:200,cy:122,r:50,c:"#ffffff",glow:"#fef08a",moon:false};stars=false;hills=["#ded9c8","#c4beab","#96907d"];
   }else if(hm<17){
-    phase="afternoon";label="Afternoon";greet="Good Afternoon";sub="Steady energy for today's review.";
-    sky=["#0369a1","#38bdf8","#fde68a"];sun={cx:135,cy:185,r:54,c:"#fffbeb",glow:"#fde047",moon:false};stars=false;hills=["#0e7490","#155e75","#0c4a6e"];
+    phase="afternoon";label="Afternoon";greet="Good Afternoon";sub="Steady energy for today's review.";light=true;
+    sky=["#fffbeb","#fde8b2","#f9cf85"];sun={cx:135,cy:185,r:56,c:"#fffdf5",glow:"#fbbf24",moon:false};stars=false;hills=["#dfb474","#c2904d","#8c612c"];
   }else if(hm<19){
-    phase="lateafternoon";label="Late Afternoon";greet="Late Afternoon";sub="Golden light to lock in what you learned.";
-    sky=["#0c4a6e","#d97706","#fde68a"];sun={cx:115,cy:270,r:62,c:"#fffbeb",glow:"#fbbf24",moon:false};stars=false;hills=["#78350f","#451a03","#271002"];
+    phase="lateafternoon";label="Late Afternoon";greet="Late Afternoon";sub="Golden light to lock in what you learned.";light=false;
+    sky=["#b45309","#ea580c","#fde68a"];sun={cx:115,cy:270,r:64,c:"#fffbeb",glow:"#fbbf24",moon:false};stars=false;hills=["#7c2d12","#4a1909","#260d04"];
   }else if(hm<22){
-    phase="evening";label="Evening";greet="Good Evening";sub="Dusk settles — a peaceful moment to review.";
-    sky=["#1e1b4b","#be123c","#fb923c"];sun={cx:135,cy:360,r:66,c:"#ffedd5",glow:"#fb7185",moon:false};stars=true;hills=["#3b0764","#23083b","#120420"];
+    phase="evening";label="Evening";greet="Good Evening";sub="Dusk settles — a peaceful moment to review.";light=false;
+    sky=["#1e1b4b","#7e2d57","#f4a261"];sun={cx:135,cy:355,r:66,c:"#ffedd5",glow:"#fb923c",moon:false};stars=true;hills=["#3b1c4a","#231033","#12071e"];
   }else{
-    phase="night";label="Night";greet="Good Night";sub="Unwind with a few quiet words.";
-    sky=["#090d1f","#172554","#312e81"];sun={cx:290,cy:160,r:36,c:"#f8fafc",glow:"#93c5fd",moon:true};stars=true;hills=["#1e293b","#0f172a","#070b16"];
+    phase="night";label="Night";greet="Good Night";sub="Unwind with a few quiet words.";light=false;
+    sky=["#090d1f","#151e3d","#262f59"];sun={cx:290,cy:160,r:36,c:"#f8fafc",glow:"#93c5fd",moon:true};stars=true;hills=["#1a223d","#0e1429","#060914"];
   }
   const starPts=[[48,76,1.6],[112,52,1.2],[175,88,1.9],[240,46,1.3],[338,82,1.5],[82,140,1.1],[154,152,1.4],[224,118,1.7],[355,148,1.2],[62,210,1.3],[192,195,1.1],[312,220,1.4]];
   const art=`<svg class="hc-art" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -3182,7 +3308,7 @@ function timeOfDayScene(d){
       </linearGradient>
       <radialGradient id="hc-glow-${phase}" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="${sun.glow}" stop-opacity=".75"/>
-        <stop offset="55%" stop-color="${sun.glow}" stop-opacity=".18"/>
+        <stop offset="55%" stop-color="${sun.glow}" stop-opacity=".22"/>
         <stop offset="100%" stop-color="${sun.glow}" stop-opacity="0"/>
       </radialGradient>
     </defs>
@@ -3191,8 +3317,8 @@ function timeOfDayScene(d){
     <circle cx="${sun.cx}" cy="${sun.cy}" r="${sun.r*2.8}" fill="url(#hc-glow-${phase})"/>
     ${sun.moon
       ?`<circle cx="${sun.cx}" cy="${sun.cy}" r="${sun.r}" fill="${sun.c}"/><circle cx="${sun.cx+13}" cy="${sun.cy-8}" r="${sun.r*.88}" fill="${sky[1]}" opacity=".86"/>`
-      :`<circle cx="${sun.cx}" cy="${sun.cy}" r="${sun.r}" fill="${sun.c}" opacity=".95"/>`}
-    <g fill="#fff" opacity="${stars?.08:.24}">
+      :`<circle cx="${sun.cx}" cy="${sun.cy}" r="${sun.r}" fill="${sun.c}" opacity=".96"/>`}
+    <g fill="#fff" opacity="${stars?.08:(light?.55:.24)}">
       <ellipse cx="95" cy="215" rx="76" ry="18"/>
       <ellipse cx="290" cy="285" rx="92" ry="20"/>
       <ellipse cx="170" cy="340" rx="64" ry="14"/>
@@ -3201,7 +3327,7 @@ function timeOfDayScene(d){
     <path d="M-10 535 Q 130 470 250 520 T 415 500 L415 730 L-10 730 Z" fill="${hills[1]}" opacity=".86"/>
     <path d="M-10 605 Q 110 562 235 596 T 415 578 L415 730 L-10 730 Z" fill="${hills[2]}"/>
   </svg>`;
-  return {phase,label,greet,sub,enDate,art};
+  return {phase,label,greet,sub,enDate,art,light};
 }
 let HC_RAF=0;
 function updateHomeCoverScroll(){
@@ -3284,7 +3410,7 @@ function renderHome(v){
   const recEssayVer=recEssay&&recEssay.versions&&recEssay.versions.length?recEssay.versions[recEssay.versions.length-1]:null;
   v.innerHTML=`
   <div class="home-cover-stage" id="home-cover-stage">
-    <section class="home-cover" id="home-cover" data-phase="${scene.phase}">
+    <section class="home-cover${scene.light?" light-sky":""}" id="home-cover" data-phase="${scene.phase}">
       ${scene.art}
       <div class="hc-scrim" aria-hidden="true"></div>
       <div class="hc-top">
@@ -3553,9 +3679,11 @@ const CH_FONTS=[
 const chFontCss=id=>(CH_FONTS.find(x=>x.id===id)||CH_FONTS[0]).css;
 function openChapterBgDialog(f){
   if(!f)return;
+  const fid=f.id;
   const applyBg=url=>{
+    const lf=folder(fid)||f;
     const now=Date.now();
-    f.bgData=url;f.updatedAt=now;save();drawPath();toast("Bölüm arka planı güncellendi");
+    lf.bgData=url;lf.updatedAt=now;save();drawPath();toast("Bölüm arka planı güncellendi");
   };
   dialog({
     title:`${f.name} · Arka Plan`,
@@ -3574,7 +3702,7 @@ function openChapterBgDialog(f){
       const done=u=>{el.remove();applyBg(u)};
       if(inp)inp.onchange=e=>{const fl=e.target.files[0];if(fl)compressBgImg(fl,done)};
       const rm=$("#ch-bg-rm",el);
-      if(rm)rm.onclick=()=>{f.bgData="";f.updatedAt=Date.now();save();el.remove();drawPath();toast("Arka plan kaldırıldı")};
+      if(rm)rm.onclick=()=>{const lf=folder(fid)||f;lf.bgData="";lf.updatedAt=Date.now();save();el.remove();drawPath();toast("Arka plan kaldırıldı")};
       el.ondragover=e=>{if(e.dataTransfer){e.preventDefault()}};
       el.ondrop=e=>{e.preventDefault();const fl=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(fl&&fl.type.startsWith("image/"))compressBgImg(fl,done)};
       const onP=e=>{const items=(e.clipboardData&&e.clipboardData.items)||[];for(const it of items){if(it.type&&it.type.startsWith("image/")){const fl=it.getAsFile();if(fl){e.preventDefault();window.removeEventListener("paste",onP);compressBgImg(fl,done);break}}}};
@@ -3585,7 +3713,7 @@ function openChapterBgDialog(f){
 }
 function openChapterFontDialog(f){
   if(!f)return;
-  const cur=f.titleFont||"modern";
+  const fid=f.id,cur=f.titleFont||"modern";
   dialog({
     title:`${f.name} · Başlık Fontu`,
     ok:"Kapat",
@@ -3595,7 +3723,8 @@ function openChapterFontDialog(f){
     </button>`).join("")}</div>`,
     onMount(el){
       $$("[data-pickfont]",el).forEach(b=>b.onclick=()=>{
-        f.titleFont=b.dataset.pickfont;f.updatedAt=Date.now();save();el.remove();drawPath();toast("Başlık fontu güncellendi");
+        const lf=folder(fid)||f;
+        lf.titleFont=b.dataset.pickfont;lf.updatedAt=Date.now();save();el.remove();drawPath();toast("Başlık fontu güncellendi");
       });
     }
   });
@@ -3741,8 +3870,9 @@ function openChapterDraw(f){
       const data=ctx.getImageData(0,0,cv.width,cv.height).data;
       for(let i=3;i<data.length;i+=16){if(data[i]>8){emptyCanvas=false;break}}
     }catch(_){emptyCanvas=false}
+    const lf=folder(f.id)||f;
     if(emptyCanvas){
-      f.noteData="";
+      lf.noteData="";
     }else{
       const makePng=maxDim=>{
         const k=Math.min(1,maxDim/Math.max(cv.width,cv.height));
@@ -3756,13 +3886,13 @@ function openChapterDraw(f){
       let out=makePng(1400);
       if(out.length>490000)out=makePng(1080);
       if(out.length>490000)out=makePng(820);
-      f.noteData=out;
+      lf.noteData=out;
     }
-    f.updatedAt=Date.now();
+    lf.updatedAt=Date.now();
     save();
     closeOv();
     drawPath();
-    toast(f.noteData?"Sayfa notu kaydedildi":"Sayfa notu temizlendi");
+    toast(lf.noteData?"Sayfa notu kaydedildi":"Sayfa notu temizlendi");
   };
 }
 function drawPath(){
@@ -4177,9 +4307,11 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
       const fx=$("#fe-img-x",container);if(fx)fx.onclick=()=>{const now=Date.now();targetObj.imgData="";targetObj.updatedAt=now;f.updatedAt=now;save();draw()};
     }
     if(editing&&f&&editTab==="bg"&&targetObj){
-      const applyBg=url=>{const now=Date.now();targetObj.bgData=url;targetObj.updatedAt=now;f.updatedAt=now;save();draw();toast("Arka plan güncellendi")};
+      const fid0=f.id,pkName0=activePackObj?activePackObj.name:"";
+      const getLiveT=()=>{const lf=folder(fid0)||f;if(pkName0){const lp=folderPacksOf(lf).find(p=>p.name===pkName0);return {lf,lt:lp||targetObj}}return {lf,lt:lf}};
+      const applyBg=url=>{const {lf,lt}=getLiveT();const now=Date.now();lt.bgData=url;lt.updatedAt=now;lf.updatedAt=now;save();draw();toast("Arka plan güncellendi")};
       const bi=$("#fe-bg-inp",container);if(bi)bi.onchange=e=>compressImg(e.target.files[0],applyBg);
-      const bx=$("#fe-bg-x",container);if(bx)bx.onclick=()=>{const now=Date.now();targetObj.bgData="";targetObj.updatedAt=now;f.updatedAt=now;save();draw();toast("Arka plan kaldırıldı")};
+      const bx=$("#fe-bg-x",container);if(bx)bx.onclick=()=>{const {lf,lt}=getLiveT();const now=Date.now();lt.bgData="";lt.updatedAt=now;lf.updatedAt=now;save();draw();toast("Arka plan kaldırıldı")};
       const drw=$("#fe-drawer",container);
       if(drw){
         drw.ondragover=e=>{if(e.dataTransfer){e.preventDefault();drw.classList.add("dragover")}};
@@ -4896,12 +5028,15 @@ function attachPathGestures(box){
       if(kind==="folder")folderDialog(f);
       else{const pk=folderPacksOf(f)[+el.dataset.pidx];if(pk)packDialog(f,pk)}
     };
+    const inHorizSubs=!!el.closest(".ch-subs");
     const onMove=e=>{
       const dx=e.clientX-sx,dy=e.clientY-sy;
       if(!holding){
+        if(inHorizSubs&&Math.abs(dx)>6){cleanup();return}
         if(Math.hypot(dx,dy)>10)cleanup();
         return;
       }
+      if(inHorizSubs)return;
       if(!dragging&&Math.abs(dy)>10){
         dragging=true;
         clearTimeout(editT);editT=null;
@@ -5222,7 +5357,7 @@ function openWord(id){
       </div>`).join("")}</div></div>`:""}
       ${v.v2||v.v3||v.ing?`<div class="blk"><h4>Fiil halleri</h4><div class="vf">${[["V1",w.en],["V2",v.v2],["V3",v.v3],["V-ing",v.ing]].filter(x=>x[1]).map(x=>`<button class="vfn" data-say="${esc(x[1])}"><small>${x[0]}</small><b>${esc(x[1])}</b></button>`).join("")}</div></div>`:""}
       ${w.defEn||w.defTr?`<div class="blk"><h4>Tanım</h4><div class="wd-box">${w.defEn?`<p>${esc(w.defEn)}</p>`:""}${w.defTr?`<p class="sub" style="${w.defEn?"margin-top:6px":""}">${esc(w.defTr)}</p>`:""}</div></div>`:""}
-      ${extraEx.length?`<div class="blk"><h4>Örnek cümleler (${extraEx.length})</h4>${extraEx.map(x=>{const tn=x.tense?tenseName(x.tense):"";const tps=(x.topics||[]).map(t=>tname(t)).filter(Boolean);return `<div class="exr"><button class="ib sm" data-say="${esc(x.text)}" aria-label="Cümleyi dinle">${ico("speaker",17)}</button><div><p>${markup(x.text,w.id)}</p>${x.tr?`<small>${esc(x.tr)}</small>`:""}${tn||tps.length?`<div class="tags" style="margin-top:6px">${tn?`<span class="tag plain">${esc(tn)}</span>`:""}${tps.map(n=>`<span class="tag plain">${esc(n)}</span>`).join("")}</div>`:""}</div></div>`}).join("")}</div>`:""}
+      ${extraEx.length?`<div class="blk"><h4>Örnek cümleler (${extraEx.length})</h4>${extraEx.map(x=>{const tn=x.tense?tenseName(x.tense):"";const tps=(x.topics||[]).map(t=>tname(t)).filter(Boolean);return `<div class="exr"><button class="ib sm" data-say="${esc(x.text)}" aria-label="Cümleyi dinle">${ico("speaker",17)}</button><div><p>${markup(x.text,w.id)}</p>${x.tr?`<small>${esc(x.tr)}</small>`:""}${tn||tps.length?`<div class="tags" style="margin-top:6px">${tn?`<span class="tag plain" data-ginfo="${esc(tn)}" role="button" tabindex="0">${esc(tn)}</span>`:""}${tps.map(n=>`<span class="tag plain" data-ginfo="${esc(n)}" role="button" tabindex="0">${esc(n)}</span>`).join("")}</div>`:""}</div></div>`}).join("")}</div>`:""}
       ${extraSyn.length||w.ant.length?`<div class="two">${extraSyn.length?`<div class="blk"><h4>Eş anlamlı</h4><div class="chips">${extraSyn.map(relChip).join("")}</div></div>`:""}${w.ant.length?`<div class="blk"><h4>Zıt anlamlı</h4><div class="chips">${w.ant.map(relChip).join("")}</div></div>`:""}</div>`:""}
       <button class="linkbtn danger center" id="d-del" style="margin-top:8px">${ico("trash",16)} Sil</button>
     </div>`;
@@ -6375,7 +6510,7 @@ function snLib(box,sh){
     box.innerHTML=`<div class="lib-h"><div class="fchips"><button class="fc ${SL_T==="all"?"on":""}" data-tf="all">Tümü <span class="n">${S.sents.length}</span></button>${S.gtopics.map(t=>`<button class="fc ${SL_T===t.id?"on":""}" data-tf="${t.id}">${esc(t.name)} <span class="n">${S.sents.filter(s=>s.topics.includes(t.id)).length}</span></button>`).join("")}<button class="fc" id="sl-nt">${ico("plus",15)} Konu</button></div></div>
       <div class="search">${ico("search",18)}<input id="sl-q" type="search" placeholder="Cümlelerde ara" value="${esc(SL_Q)}"></div>
       <button class="btn mode block" id="sl-add" style="margin-bottom:14px">${ico("plus",18)} Yeni cümle ekle</button>
-      <div id="sl-l">${list.length?list.map(s=>`<article class="scard"><p class="en">${markup(s.text)}</p>${s.tr?`<p class="tr">${esc(s.tr)}</p>`:""}<div class="sc-f"><div class="tags">${s.tense&&tenseName(s.tense)?`<span class="tag" style="--tc:var(--c-es)">${esc(tenseName(s.tense))}</span>`:""}${s.topics.map(t=>tname(t)).filter(Boolean).map(n=>`<span class="tag" style="--tc:var(--c-sn)">${esc(n)}</span>`).join("")}</div><button class="ib sm" data-say="${esc(s.text)}" aria-label="Dinle">${ico("speaker",17)}</button><button class="ib sm" data-se="${s.id}" aria-label="Düzenle">${ico("pen",16)}</button></div></article>`).join(""):empty(q?"Aramana uygun cümle yok.":"Bu konuda henüz cümle yok.","sentence")}</div>`;
+      <div id="sl-l">${list.length?list.map(s=>`<article class="scard"><p class="en">${markup(s.text)}</p>${s.tr?`<p class="tr">${esc(s.tr)}</p>`:""}<div class="sc-f"><div class="tags">${s.tense&&tenseName(s.tense)?`<span class="tag" style="--tc:var(--c-es)" data-ginfo="${esc(tenseName(s.tense))}" role="button" tabindex="0" title="Konu anlatımını aç">${esc(tenseName(s.tense))}</span>`:""}${s.topics.map(t=>tname(t)).filter(Boolean).map(n=>`<span class="tag" style="--tc:var(--c-sn)" data-ginfo="${esc(n)}" role="button" tabindex="0" title="Konu anlatımını aç">${esc(n)}</span>`).join("")}</div><button class="ib sm" data-say="${esc(s.text)}" aria-label="Dinle">${ico("speaker",17)}</button><button class="ib sm" data-se="${s.id}" aria-label="Düzenle">${ico("pen",16)}</button></div></article>`).join(""):empty(q?"Aramana uygun cümle yok.":"Bu konuda henüz cümle yok.","sentence")}</div>`;
     $$("[data-tf]",box).forEach(b=>b.onclick=()=>{SL_T=b.dataset.tf;paint()});
     $("#sl-nt",box).onclick=()=>topicDialog(t=>{SL_T=t.id;paint()});
     const qi=$("#sl-q",box);qi.oninput=e=>{SL_Q=e.target.value;const p=qi.selectionStart;paint();const n=$("#sl-q",box);n.focus();n.setSelectionRange(p,p)};
@@ -6462,8 +6597,8 @@ function renderSentenceMode(v){
         ${ws.length?`<div class="scard-words">${ws.map(w=>`<button class="chip" data-word="${w.id}">${esc(w.en)} ${ico("chev",11)}</button>`).join("")}</div>`:""}
         <div class="sc-f">
           <div class="tags">
-            ${tn?`<span class="tag" style="--tc:var(--c-es)">${esc(tn)}</span>`:""}
-            ${s.topics.map(t=>tname(t)).filter(Boolean).map(n=>`<span class="tag" style="--tc:var(--c-sn)">${esc(n)}</span>`).join("")}
+            ${tn?`<span class="tag" style="--tc:var(--c-es)" data-ginfo="${esc(tn)}" role="button" tabindex="0" title="Konu anlatımını aç">${esc(tn)}</span>`:""}
+            ${s.topics.map(t=>tname(t)).filter(Boolean).map(n=>`<span class="tag" style="--tc:var(--c-sn)" data-ginfo="${esc(n)}" role="button" tabindex="0" title="Konu anlatımını aç">${esc(n)}</span>`).join("")}
           </div>
           <button class="ib sm" data-say="${esc(s.text)}" aria-label="Dinle">${ico("speaker",17)}</button>
           <button class="ib sm" data-se="${s.id}" aria-label="Düzenle">${ico("pen",16)}</button>
@@ -7427,6 +7562,207 @@ function renderEssayMode(v){
   const td=$("#es-tdiff",v);if(td)td.onchange=()=>{ES_DIFF=td.checked;renderEssayMode(v)};
   const tv=$("#es-tvoc",v);if(tv)tv.onchange=()=>{ES_VOCAB=tv.checked;renderEssayMode(v)};
 }
+
+/* ================= 5th Mode: Grammar & Topics (Konular) ================= */
+const GRAMMAR_GUIDES=[
+  {id:"tn1",name:"Present Simple",tr:"Geniş Zaman",cat:"tense",color:"#0ea5e9",level:"A1",
+   summary:"Alışkanlıklar, günlük rutinler, genel doğrular ve değişmeyen gerçekler için kullanılır.",
+   forms:{pos:"Subject + V1 (he/she/it → V-s/es)",neg:"Subject + don't / doesn't + V1",q:"Do / Does + Subject + V1?"},
+   rules:["Düzenli yapılan işler ve alışkanlıklar (I drink coffee every morning).","Bilimsel gerçekler ve genel doğrular (Water boils at 100°C).","Resmi programlar ve tarifeler (The train leaves at 8:00)."],
+   signals:["always","usually","often","sometimes","never","every day","on Mondays"],
+   examples:[["She works as a graphic designer in Istanbul.","İstanbul'da grafik tasarımcı olarak çalışıyor."],["Do you usually wake up early?","Genellikle erken mi uyanırsın?"],["He doesn't like spicy food.","Baharatlı yemekleri sevmez."]],
+   tip:"He / She / It öznelerinde olumlu cümlede fiile -s/-es eklenir; soru ve olumsuzda 'does / doesn't' geldiği için fiil yalın (V1) kalır."},
+  {id:"tn2",name:"Present Continuous",tr:"Şimdiki Zaman",cat:"tense",color:"#06b6d4",level:"A1",
+   summary:"Tam şu anda olan eylemler, geçici durumlar ve yakın gelecekteki kesin planlar için kullanılır.",
+   forms:{pos:"Subject + am / is / are + V-ing",neg:"Subject + am / is / are + not + V-ing",q:"Am / Is / Are + Subject + V-ing?"},
+   rules:["Konuşma anında devam eden olaylar (She is studying right now).","Bu aralar süren geçici durumlar (I'm staying with a friend this week).","Kesinleşmiş yakın gelecek planları (We are meeting at 7 PM)."],
+   signals:["now","right now","at the moment","currently","today","this week"],
+   examples:[["I am learning new English words right now.","Şu anda yeni İngilizce kelimeler öğreniyorum."],["Are they coming to the meeting tonight?","Bu akşam toplantıya geliyorlar mı?"],["She isn't working today.","Bugün çalışmıyor."]],
+   tip:"Know, believe, love, want, understand gibi durum fiilleri (stative verbs) genellikle -ing almaz; Present Simple ile kullanılır."},
+  {id:"tn3",name:"Past Simple",tr:"Geçmiş Zaman",cat:"tense",color:"#f59e0b",level:"A2",
+   summary:"Geçmişte belirli bir zamanda başlayıp tamamlanmış olaylar ve geçmiş alışkanlıklar için kullanılır.",
+   forms:{pos:"Subject + V2 (düzenli: V-ed)",neg:"Subject + didn't + V1",q:"Did + Subject + V1?"},
+   rules:["Geçmişte bitmiş ve zamanı belli olaylar (I visited Rome last year).","Arka arkaya gerçekleşen geçmiş eylemler (She opened the door and walked in).","Geçmişteki durumlar (He was very tired yesterday)."],
+   signals:["yesterday","last week","two days ago","in 2022","when I was a child"],
+   examples:[["I finished the book yesterday evening.","Kitabı dün akşam bitirdim."],["Did you watch the match last night?","Dün gece maçı izledin mi?"],["We didn't go out because it rained.","Yağmur yağdığı için dışarı çıkmadık."]],
+   tip:"Olumsuz ve soru cümlelerinde 'did / didn't' kullanıldığında fiil kesinlikle 1. haline (V1) döner: 'Did you go?' (Did you went değil!)."},
+  {id:"tn4",name:"Past Continuous",tr:"Şimdiki Zamanın Hikayesi",cat:"tense",color:"#f97316",level:"A2",
+   summary:"Geçmişte belirli bir anda devam etmekte olan eylemleri ve başka bir olay tarafından kesilen süreçleri anlatır.",
+   forms:{pos:"Subject + was / were + V-ing",neg:"Subject + wasn't / weren't + V-ing",q:"Was / Were + Subject + V-ing?"},
+   rules:["Geçmişte belli bir saatte süren eylem (At 9 PM, I was reading).","Uzun bir eylem sürerken kısa bir olayın araya girmesi (I was cooking when you called).","Aynı anda süren iki geçmiş eylem (While I was studying, he was listening to music)."],
+   signals:["while","when","as","at 8 o'clock yesterday","all evening"],
+   examples:[["I was walking home when it started to rain.","Eve yürürken yağmur yağmaya başladı."],["What were you doing at midnight?","Gece yarısı ne yapıyordun?"],["She wasn't listening during the lecture.","Ders sırasında dinlemiyordu."]],
+   tip:"Genellikle 'while' ardından Past Continuous (uzun eylem), 'when' ardından Past Simple (kesen kısa eylem) gelir."},
+  {id:"tn5",name:"Present Perfect",tr:"Yakın / Deneyim Geçmişi",cat:"tense",color:"#10b981",level:"B1",
+   summary:"Geçmişte olup etkisi bugüne uzanan olaylar, hayat deneyimleri ve hâlâ devam eden durumlar için kullanılır.",
+   forms:{pos:"Subject + have / has + V3",neg:"Subject + haven't / hasn't + V3",q:"Have / Has + Subject + V3?"},
+   rules:["Zamanı belirtilmeyen hayat deneyimleri (I have been to Japan twice).","Geçmişte başlayıp hâlâ süren durumlar (We have lived here since 2020).","Yeni tamamlanmış ve sonucu şimdi görünen işler (I have just finished my essay)."],
+   signals:["ever","never","already","just","yet","since","for","recently","so far"],
+   examples:[["Have you ever tried sushi?","Hiç suşi denedin mi?"],["She has lived in Ankara for five years.","Beş yıldır Ankara'da yaşıyor."],["I haven't seen that movie yet.","O filmi henüz izlemedim."]],
+   tip:"Kesin geçmiş zaman ifadesi varsa (yesterday, last year, in 2019) Present Perfect DEĞİL, Past Simple kullanılır."},
+  {id:"tn_pp",name:"Past Perfect",tr:"Miş'li Geçmiş Zaman",cat:"tense",color:"#14b8a6",level:"B1",
+   summary:"Geçmişteki iki olaydan DAHA ÖNCE gerçekleşmiş olanı vurgulamak için kullanılır.",
+   forms:{pos:"Subject + had + V3",neg:"Subject + hadn't + V3",q:"Had + Subject + V3?"},
+   rules:["Geçmişteki bir olaydan önce tamamlanan eylem (When we arrived, the film had already started).","Geçmişteki bir ana kadar edinilen deneyimler (She had never flown before that trip)."],
+   signals:["before","after","by the time","already","never ... before"],
+   examples:[["By the time I got to the station, the train had left.","İstasyona vardığımda tren çoktan gitmişti."],["Had you met him before the conference?","Konferanstan önce onunla tanışmış mıydın?"]],
+   tip:"'Geçmişin geçmişi' diye düşün: İki olaydan daha eski olan 'had + V3', daha yakın olan 'V2 (Past Simple)' olur."},
+  {id:"tn6",name:"Future",tr:"Gelecek Zaman (will / going to)",cat:"tense",color:"#6366f1",level:"A2",
+   summary:"Gelecekle ilgili anlık kararlar, tahminler (will) ve önceden planlanmış niyetler (be going to) için kullanılır.",
+   forms:{pos:"Subject + will + V1  /  am-is-are going to + V1",neg:"Subject + won't + V1  /  not going to + V1",q:"Will + Subject + V1?  /  Am-Is-Are + S + going to + V1?"},
+   rules:["Anlık kararlar, sözler ve teklifler → will (I'll help you with that).","Önceden yapılmış planlar ve belirgin kanıtlı tahminler → going to (Look at those clouds, it's going to rain)."],
+   signals:["tomorrow","next week","soon","in the future","probably","I think"],
+   examples:[["I think it will be sunny tomorrow.","Yarın havanın güneşli olacağını düşünüyorum."],["We are going to start a new project next month.","Gelecek ay yeni bir projeye başlayacağız."]],
+   tip:"Konuşma anında karar verdiysen 'will', konuşmadan önce zaten planladıysan 'be going to' kullan."},
+  {id:"tn7",name:"Conditionals",tr:"Koşul Cümleleri (If Clauses)",cat:"struct",color:"#ec4899",level:"B1",
+   summary:"Bir koşula bağlı olarak gerçekleşecek gerçek, olası veya hayali sonuçları ifade eder.",
+   forms:{pos:"Type 1: If + Present Simple, will + V1",neg:"Type 2: If + Past Simple, would + V1",q:"Type 3: If + Past Perfect, would have + V3"},
+   rules:["Type 0 (Genel gerçek): If you heat ice, it melts.","Type 1 (Gerçek olasılık): If it rains, we will stay home.","Type 2 (Şu an için hayali): If I had more time, I would learn Italian.","Type 3 (Geçmiş pişmanlık): If I had studied harder, I would have passed."],
+   signals:["if","unless","provided that","as long as","in case"],
+   examples:[["If you practice every day, your English will improve fast.","Her gün pratik yaparsan İngilizcen hızlıca gelişir."],["If I were you, I would accept the offer.","Senin yerinde olsam teklifi kabul ederdim."]],
+   tip:"'If' bulunan yan cümlede genellikle 'will' veya 'would' kullanılmaz; bunlar ana cümlede yer alır."},
+  {id:"tn8",name:"Modal Verbs",tr:"Kip Fiilleri (can, must, should...)",cat:"struct",color:"#8b5cf6",level:"A2",
+   summary:"Yetenek, izin, zorunluluk, tavsiye ve olasılık bildiren yardımcı fiillerdir.",
+   forms:{pos:"Subject + modal + V1",neg:"Subject + modal + not + V1",q:"Modal + Subject + V1?"},
+   rules:["can / could → yetenek ve rica (Can you help me?).","should / ought to → tavsiye (You should get some rest).","must / have to → zorunluluk ve güçlü çıkarım (You must wear a seatbelt).","may / might / could → olasılık (It might snow tonight)."],
+   signals:["can","could","should","must","have to","might","may"],
+   examples:[["You should review difficult words before sleeping.","Zor kelimeleri uyumadan önce tekrar etmelisin."],["She might be at the library right now.","Şu anda kütüphanede olabilir."]],
+   tip:"Modal fiillerden sonra fiil her zaman yalın (V1) gelir ve he/she/it'te -s takısı almaz ('She can swim', 'cans' değil!)."},
+  {id:"tn_pas",name:"Passive Voice",tr:"Edilgen Çatı",cat:"struct",color:"#3b82f6",level:"B1",
+   summary:"Eylemi yapan kişiden çok yapılan işin kendisi önemli olduğunda kullanılır.",
+   forms:{pos:"Subject + be (uygun zaman) + V3",neg:"Subject + be + not + V3",q:"Be + Subject + V3 (+ by ...)?"},
+   rules:["Present Simple Passive: is/are + V3 (English is spoken worldwide).","Past Simple Passive: was/were + V3 (The bridge was built in 1973).","Present Perfect Passive: has/have been + V3 (The report has been sent)."],
+   signals:["by ...","is made of","was invented","has been done"],
+   examples:[["This app was designed for daily practice.","Bu uygulama günlük pratik için tasarlandı."],["The results will be announced tomorrow.","Sonuçlar yarın açıklanacak."]],
+   tip:"Edilgen yapıda zamanı belirleyen 'be' fiilidir (is, was, will be, has been); ana fiil her zaman V3 kalır."},
+  {id:"tn_used",name:"Used To",tr:"Eski Alışkanlıklar",cat:"struct",color:"#d97706",level:"B1",
+   summary:"Geçmişte düzenli olarak yapılan ama artık yapılmayan alışkanlık ve durumları anlatır.",
+   forms:{pos:"Subject + used to + V1",neg:"Subject + didn't use to + V1",q:"Did + Subject + use to + V1?"},
+   rules:["Eski alışkanlıklar (I used to play the guitar).","Artık değişmiş geçmiş durumlar (There used to be a cinema here)."],
+   signals:["used to","in the past","years ago","anymore"],
+   examples:[["I used to drink three cups of coffee a day.","Eskiden günde üç fincan kahve içerdim."],["Did you use to live near the sea?","Eskiden denize yakın mı yaşardın?"]],
+   tip:"'be used to + V-ing' (bir şeye alışkın olmak) ile 'used to + V1' (eskiden yapardım) yapılarını karıştırma!"}
+];
+
+let GM_Q="",GM_CAT="all";
+function findGrammarGuide(keyOrName){
+  const q=String(keyOrName||"").trim().toLowerCase();
+  if(!q)return null;
+  let g=GRAMMAR_GUIDES.find(x=>x.id.toLowerCase()===q||x.name.toLowerCase()===q||x.tr.toLowerCase()===q);
+  if(g)return g;
+  g=GRAMMAR_GUIDES.find(x=>q.includes(x.name.toLowerCase())||x.name.toLowerCase().includes(q));
+  if(g)return g;
+  if(/past.*simp|geçmiş/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn3");
+  if(/past.*cont/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn4");
+  if(/pres.*simp|geniş/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn1");
+  if(/pres.*cont|şimdiki/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn2");
+  if(/pres.*perf/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn5");
+  if(/past.*perf/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn_pp");
+  if(/fut|will|going to|gelecek/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn6");
+  if(/cond|if\b|koşul/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn7");
+  if(/modal|can|must|should/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn8");
+  if(/passiv|edilgen/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn_pas");
+  if(/used to/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn_used");
+  return null;
+}
+function openGrammarGuide(keyOrName){
+  const guide=findGrammarGuide(keyOrName);
+  const title=guide?guide.name:String(keyOrName||"Konu");
+  const col=guide?guide.color:"#f59e0b";
+  const matchedT=S.tenses.find(t=>t.id===keyOrName||t.name.toLowerCase()===title.toLowerCase());
+  const matchedG=S.gtopics.find(t=>t.id===keyOrName||t.name.toLowerCase()===title.toLowerCase());
+  const mySents=S.sents.filter(s=>{
+    const tn=s.tense?tenseName(s.tense).toLowerCase():"";
+    const tps=(s.topics||[]).map(id=>tname(id).toLowerCase());
+    const q=title.toLowerCase();
+    return (matchedT&&s.tense===matchedT.id)||(matchedG&&(s.topics||[]).includes(matchedG.id))||tn===q||tps.includes(q);
+  });
+  const sh=openSheet({title:title,cls:"gm-sh"});
+  sh.body.innerHTML=`
+    <div class="gm-hero" style="--gc:${col}">
+      ${guide?`<span class="tag" style="--tc:#fff;background:rgba(255,255,255,.2);color:#fff">${guide.level} · ${guide.tr}</span>`:`<span class="tag" style="--tc:#fff;background:rgba(255,255,255,.2);color:#fff">Özel Konu</span>`}
+      <h2>${esc(title)}</h2>
+      <p>${esc(guide?guide.summary:"Bu konudaki kendi örnek cümlelerin ve pratik alanın.")}</p>
+    </div>
+    ${guide?`
+      <div class="gm-sec">
+        <h4>Yapı / Formül</h4>
+        <div class="gm-forms">
+          <div class="gm-f-row pos"><b>+</b><code>${esc(guide.forms.pos)}</code></div>
+          <div class="gm-f-row neg"><b>−</b><code>${esc(guide.forms.neg)}</code></div>
+          <div class="gm-f-row q"><b>?</b><code>${esc(guide.forms.q)}</code></div>
+        </div>
+      </div>
+      <div class="gm-sec">
+        <h4>Ne Zaman Kullanılır?</h4>
+        <ul class="gm-rules">${guide.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+      </div>
+      <div class="gm-sec">
+        <h4>İpucu Kelimeler</h4>
+        <div class="chips">${guide.signals.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
+      </div>
+      <div class="gm-sec">
+        <h4>Örnek Cümleler</h4>
+        ${guide.examples.map(([en,tr])=>`<div class="exr"><button class="ib sm" data-say="${esc(en)}" aria-label="Dinle">${ico("speaker",17)}</button><div><p>${esc(en)}</p><small>${esc(tr)}</small></div></div>`).join("")}
+      </div>
+      <div class="gm-sec">
+        <h4>Püf Noktası</h4>
+        <div class="gm-tip">${esc(guide.tip)}</div>
+      </div>
+    `:""}
+    <div class="gm-sec">
+      <h4>Senin Cümlelerin (${mySents.length})</h4>
+      ${mySents.length?mySents.map(s=>`<div class="exr"><button class="ib sm" data-say="${esc(s.text)}" aria-label="Dinle">${ico("speaker",17)}</button><div><p>${markup(s.text)}</p>${s.tr?`<small>${esc(s.tr)}</small>`:""}</div></div>`).join(""):`<p class="sub" style="font-size:13px">Bu konuda henüz kendi cümlen yok. Aşağıdan hemen bir cümle yazabilirsin.</p>`}
+    </div>
+    <button type="button" class="btn primary lg block" id="gm-write">${ico("plus",17)} Bu konuda cümle yaz</button>`;
+  $("#gm-write",sh.body).onclick=()=>{
+    sh.close();
+    navigate("sent");
+    if(typeof openSentence==="function")openSentence("write",[],null,matchedT?matchedT.id:null,matchedG?matchedG.id:null);
+  };
+}
+function renderGrammarMode(v){
+  const customItems=[
+    ...S.gtopics.filter(t=>!findGrammarGuide(t.name)).map(t=>({id:t.id,name:t.name,tr:"Özel Konu",cat:"custom",color:t.color||"#f59e0b",level:"Özel",summary:"Kendi oluşturduğun cümle konusu.",forms:null})),
+    ...S.tenses.filter(t=>!findGrammarGuide(t.name)&&!findGrammarGuide(t.id)).map(t=>({id:t.id,name:t.name,tr:"Özel Zaman",cat:"custom",color:"#0ea5e9",level:"Özel",summary:"Kendi eklediğin zaman konusu.",forms:null}))
+  ];
+  const all=[...GRAMMAR_GUIDES,...customItems];
+  const paint=()=>{
+    const q=GM_Q.trim().toLowerCase();
+    let list=all.filter(g=>GM_CAT==="all"||g.cat===GM_CAT);
+    if(q)list=list.filter(g=>(g.name+" "+g.tr+" "+g.summary+" "+(g.signals||[]).join(" ")).toLowerCase().includes(q));
+    v.innerHTML=`<header class="top"><div><h1>Konular</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
+      <div class="filter-bar">
+        ${srchPillHtml("gm-q","Konularda ara",GM_Q)}
+        <div class="fchips">
+          <button class="fc ${GM_CAT==="all"?"on":""}" data-gcat="all">Tümü <span class="n">${all.length}</span></button>
+          <button class="fc ${GM_CAT==="tense"?"on":""}" data-gcat="tense">Zamanlar <span class="n">${GRAMMAR_GUIDES.filter(x=>x.cat==="tense").length}</span></button>
+          <button class="fc ${GM_CAT==="struct"?"on":""}" data-gcat="struct">Yapılar <span class="n">${GRAMMAR_GUIDES.filter(x=>x.cat==="struct").length}</span></button>
+          ${customItems.length?`<button class="fc ${GM_CAT==="custom"?"on":""}" data-gcat="custom">Senin Konuların <span class="n">${customItems.length}</span></button>`:""}
+        </div>
+      </div>
+      ${list.length?`<div class="gm-grid">${list.map(g=>{
+        const cnt=S.sents.filter(s=>(s.tense&&(s.tense===g.id||tenseName(s.tense).toLowerCase()===g.name.toLowerCase()))||(s.topics||[]).some(tid=>tid===g.id||tname(tid).toLowerCase()===g.name.toLowerCase())).length;
+        return `<button type="button" class="gm-card" data-gopen="${esc(g.id)}" style="--gc:${g.color}">
+          <div class="gm-c-top"><span class="gm-badge">${esc(g.level)} · ${esc(g.tr)}</span>${cnt?`<small class="sub" style="font-size:11.5px;font-weight:750">${cnt} cümle</small>`:""}</div>
+          <h3>${esc(g.name)}</h3>
+          <p>${esc(g.summary)}</p>
+          ${g.forms?`<div class="gm-formula-mini">${esc(g.forms.pos)}</div>`:""}
+        </button>`;
+      }).join("")}</div>`:empty("Aramana uygun konu bulunamadı.","grad")}`;
+    $$("[data-gcat]",v).forEach(b=>b.onclick=()=>{GM_CAT=b.dataset.gcat;paint()});
+    $$("[data-gopen]",v).forEach(b=>b.onclick=()=>openGrammarGuide(b.dataset.gopen));
+    bindSrchPill("gm-q",val=>{GM_Q=val;paint()},v);
+    if(typeof applyUiLang==="function")applyUiLang(v);
+  };
+  paint();
+}
+document.addEventListener("click",e=>{
+  const tg=e.target.closest("[data-ginfo]");
+  if(!tg)return;
+  e.preventDefault();e.stopPropagation();
+  openGrammarGuide(tg.dataset.ginfo);
+});
 
 /* ================= Profile ================= */
 function renderSyncCard(){
@@ -8730,7 +9066,9 @@ const TR_EN={
   "Bu kelimelerle hemen çalış":"Practice these words now","Baştan İzle":"Replay","Rekor Gün":"Record Day","Haftanın günleri":"Days of the week",
   "Arka Plan":"Background","Başlık Arka Planı":"Header Background","Arka plan görseli seç":"Choose background image","Arka planı kaldır":"Remove background","Ön Gösterim":"Preview",
   "Anlama göre detaylar":"Details by meaning","Anlamları ayır":"Split meanings","Anlam ekle":"Add meaning","Görünüm & Hedef":"Appearance & Goal","Ses & Telaffuz":"Voice & Audio","Veriler & Yedekleme":"Data & Backup","İçe aktar":"Import","Dışa aktar":"Export",
-  "Yolculuk görünümü":"Journey layout","Yol":"Path","Bölüm":"Chapter"
+  "Yolculuk görünümü":"Journey layout","Yol":"Path","Bölüm":"Chapter",
+  "Konular":"Topics","Zamanlar":"Tenses","Yapılar":"Structures","Senin Konuların":"Your Topics","Konularda ara":"Search topics",
+  "Yapı / Formül":"Structure / Formula","Ne Zaman Kullanılır?":"When to Use","İpucu Kelimeler":"Signal Words","Püf Noktası":"Pro Tip","Bu konuda cümle yaz":"Write a sentence on this topic"
 };
 const TR_EN_PAT=[
   [/^(\d+)\s+kelime$/i,"$1 words"],
