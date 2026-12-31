@@ -2017,6 +2017,34 @@ body.bulk-on .wrow-chk{display:grid}
 .tod-prev-box .tod-bot h4{font-size:28px}
 .tod-prev-box .tod-bot .tod-tr{font-size:14.5px;margin-top:4px}
 .tod-prev-box .tod-bot small{font-size:13px;margin-top:6px}
+.ch-dock-wrap{position:fixed;right:12px;bottom:0;z-index:42;width:min(88vw,380px);display:flex;flex-direction:column;align-items:stretch;gap:10px;pointer-events:none;transform:translateY(110%);opacity:0;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+.ch-dock-wrap.on{transform:translateY(0);opacity:1}
+@media(min-width:960px) and (orientation:landscape){
+  .ch-dock-wrap{right:22px;width:min(440px,43vw)}
+}
+.ch-float-prev{pointer-events:auto;border-radius:20px;padding:10px 11px;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--line);box-shadow:0 16px 36px -14px rgba(0,0,0,.32)}
+.ch-fp-strip{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ch-fp-strip::-webkit-scrollbar{display:none}
+.ch-fp-item{position:relative;flex:none;width:58px;height:58px;border-radius:14px;overflow:hidden;border:1px solid var(--line);padding:0;background:var(--chip);cursor:pointer;transition:transform .16s}
+.ch-fp-item:hover{transform:scale(1.06)}
+.ch-fp-item:active{transform:scale(.94)}
+.ch-fp-item img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-fp-item span{position:absolute;inset:auto 0 0 0;padding:2px 4px;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ch-words-sheet{pointer-events:auto;display:flex;flex-direction:column;height:44dvh;max-height:44dvh;border-radius:26px 26px 0 0;background:var(--card);border:1px solid var(--line);border-bottom:0;box-shadow:0 -12px 40px -10px rgba(0,0,0,.28);overflow:hidden;transition:height .32s cubic-bezier(.22,1,.36,1),max-height .32s cubic-bezier(.22,1,.36,1)}
+.ch-dock-wrap.expanded .ch-words-sheet{height:76dvh;max-height:76dvh}
+@media(min-width:960px) and (orientation:landscape){
+  .ch-words-sheet{height:48vh;max-height:48vh}
+  .ch-dock-wrap.expanded .ch-words-sheet{height:78vh;max-height:78vh}
+}
+.ch-ds-head{flex:none;padding:8px 14px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.ch-ds-grab{align-self:center;width:42px;height:14px;display:grid;place-items:center;cursor:pointer;border:0;background:transparent;padding:0}
+.ch-ds-grab i{display:block;width:36px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--sub) 40%,transparent)}
+.ch-ds-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.ch-ds-title{display:flex;align-items:center;gap:7px;min-width:0}
+.ch-ds-title b{font-size:15.5px;font-weight:850;letter-spacing:-.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-ds-title small{font-size:12px;font-weight:750;color:var(--sub);flex:none}
+.ch-ds-acts{display:flex;align-items:center;gap:4px;flex:none}
+.ch-ds-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -2952,6 +2980,7 @@ function closeInlineStudy(silent){
 function navigate(r){
   if(!VALID_ROUTES.has(r))r="home";
   exitBulkSelect();closeQuickPackPop();
+  if(typeof closeChapterDrawer==="function")closeChapterDrawer();
   closeInlineStudy(true);
   if(r!=="folders"&&r!=="path")FOLDER_VIEW=null;
   if(r!=="essay"){ES_EDIT=null;if(typeof setEssayFull==="function")setEssayFull(false)}
@@ -4282,8 +4311,95 @@ function drawPath(){
   requestAnimationFrame(()=>$$(".ps-road",deck).forEach(r=>drawAdventureTrail(r)));
 }
 window.addEventListener("resize",debounce(()=>{$$(".ps-road").forEach(r=>drawAdventureTrail(r))},120));
+let _CH_DRAWER=null,_CH_ESC=null;
+function closeChapterDrawer(){
+  if(_CH_ESC){document.removeEventListener("keydown",_CH_ESC);_CH_ESC=null}
+  if(!_CH_DRAWER)return;
+  const el=_CH_DRAWER;_CH_DRAWER=null;
+  el.classList.remove("on");
+  setTimeout(()=>el.remove(),260);
+}
+function openChapterDrawer(opts){
+  const isFav=opts&&opts.kind==="folder_fav";
+  const rf=opts&&opts.folderObj?folder(opts.folderObj.id):null;
+  if(!rf)return;
+  const pk=opts.initialPack||"";
+  const renderInto=(wrap)=>{
+    const liveF=folder(rf.id);
+    if(!liveF){closeChapterDrawer();return}
+    const allWs=S.words.filter(w=>wordInFolder(w,liveF.id));
+    const viewWs=isFav?allWs.filter(w=>w.star):(pk?allWs.filter(w=>wordInPack(w,liveF.id,pk)):allWs);
+    const imgWs=viewWs.filter(w=>w.imgData).slice(0,24);
+    const hTitle=isFav?`${liveF.name} · Favoriler`:(pk||liveF.name);
+    const listHtml=viewWs.length
+      ?viewWs.map(w=>wrow(w)).join("")
+      :`<p class="sub" style="text-align:center;padding:28px 12px;font-size:13.5px">${isFav?"Bu klasörde henüz yıldızlı kelime yok.":"Bu klasörde henüz kelime yok."}</p>`;
+    wrap.innerHTML=`
+      ${imgWs.length?`<div class="ch-float-prev" aria-label="Görsel önizleme">
+        <div class="ch-fp-strip">${imgWs.map(w=>`<button type="button" class="ch-fp-item" data-word="${w.id}" title="${esc(w.en)}"><img src="${esc(w.imgData)}" alt="${esc(w.en)}" loading="lazy"><span>${esc(w.en)}</span></button>`).join("")}</div>
+      </div>`:""}
+      <section class="ch-words-sheet" role="dialog" aria-label="${esc(hTitle)}">
+        <div class="ch-ds-head" id="chd-head">
+          <button type="button" class="ch-ds-grab" id="chd-grab" aria-label="Genişlet veya küçült"><i></i></button>
+          <div class="ch-ds-row">
+            <div class="ch-ds-title">
+              <button type="button" class="ib sm" id="chd-close" aria-label="Kapat">${ico("down",18)}</button>
+              <b>${esc(hTitle)}</b>
+              <small>${viewWs.length}</small>
+            </div>
+            <div class="ch-ds-acts">
+              ${viewWs.length?`<button type="button" class="ib sm" id="chd-quiz" aria-label="Quiz başlat" title="Quiz başlat">${ico("play",15)}</button>`:""}
+              ${!isFav?`<button type="button" class="ib sm" id="chd-add" aria-label="Kelime ekle" title="Kelime ekle">${ico("plus",16)}</button>`:""}
+            </div>
+          </div>
+        </div>
+        <div class="ch-ds-body" id="chd-body">${listHtml}</div>
+      </section>`;
+    $("#chd-close",wrap).onclick=closeChapterDrawer;
+    $("#chd-grab",wrap).onclick=()=>wrap.classList.toggle("expanded");
+    const hd=$("#chd-head",wrap);
+    let sy=null;
+    hd.addEventListener("touchstart",e=>{if(e.touches[0])sy=e.touches[0].clientY},{passive:true});
+    hd.addEventListener("touchend",e=>{
+      if(sy==null||!e.changedTouches[0])return;
+      const dy=e.changedTouches[0].clientY-sy;sy=null;
+      if(dy<-32)wrap.classList.add("expanded");
+      else if(dy>40){if(wrap.classList.contains("expanded"))wrap.classList.remove("expanded");else closeChapterDrawer()}
+    },{passive:true});
+    const qBtn=$("#chd-quiz",wrap);
+    if(qBtn)qBtn.onclick=()=>{
+      const pool=viewWs.slice();
+      if(!pool.length)return;
+      openFolderQuizPicker(hTitle,pool);
+    };
+    const aBtn=$("#chd-add",wrap);
+    if(aBtn)aBtn.onclick=()=>{
+      const prevWF=WF;WF="f:"+liveF.id;
+      openForm(null,"",pk,()=>renderInto(wrap));
+      WF=prevWF;
+    };
+    if(typeof applyUiLang==="function")applyUiLang(wrap);
+  };
+  if(_CH_DRAWER){
+    renderInto(_CH_DRAWER);
+    return;
+  }
+  const wrap=document.createElement("div");
+  wrap.className="ch-dock-wrap";
+  wrap.id="ch-dock-wrap";
+  document.body.appendChild(wrap);
+  _CH_DRAWER=wrap;
+  renderInto(wrap);
+  requestAnimationFrame(()=>wrap.classList.add("on"));
+  _CH_ESC=e=>{if(e.key==="Escape"&&!stack.length)closeChapterDrawer()};
+  document.addEventListener("keydown",_CH_ESC);
+}
 function openFolderPreview(opts){
   if(opts&&opts.folderObj&&opts.folderObj.id&&opts.kind!=="folder_fav")setLastPath(opts.folderObj.id,opts.initialPack||"");
+  if(ROUTE==="path"&&S.settings.pathStyle==="chapter"&&(opts.kind==="folder"||opts.kind==="folder_fav")){
+    openChapterDrawer(opts);
+    return;
+  }
   if(isDesktopLayout()){
     FOLDER_VIEW=Object.assign({},opts);
     if(ROUTE!=="path"&&ROUTE!=="folders"){
