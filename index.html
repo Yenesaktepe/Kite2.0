@@ -1810,17 +1810,21 @@ body.bulk-on .wrow-chk{display:grid}
 .sense-card{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:10px 11px;display:flex;flex-direction:column;gap:7px}
 .sense-top{display:flex;align-items:center;gap:7px}
 .sense-num{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:900;background:var(--acc);color:#fff}
-.sense-card input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;color:var(--text)}
-.sense-card input:focus{outline:none;border-color:var(--acc)}
+.sense-card input,.sense-card select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--text)}
+.sense-card input:focus,.sense-card select:focus{outline:none;border-color:var(--acc)}
 .sense-r2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-@media(max-width:460px){.sense-r2{grid-template-columns:1fr}}
+.sense-r3{display:grid;grid-template-columns:1fr 1fr 86px;gap:7px}
+@media(max-width:460px){.sense-r2{grid-template-columns:1fr}.sense-r3{grid-template-columns:1fr 1fr}}
 .sense-rm{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;background:transparent;color:var(--sub);cursor:pointer}
 .sense-rm:hover{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 
 .sense-list{display:flex;flex-direction:column;gap:9px}
 .sense-it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:7px}
-.sense-it-h{display:flex;align-items:center;gap:8px}
+.sense-it-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sense-it-h b{font-size:15px;font-weight:800;color:var(--text);line-height:1.25}
+.sense-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-left:auto}
+.sense-fchip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:750;background:color-mix(in srgb,var(--fc,var(--acc)) 14%,var(--chip));color:var(--text);border:1px solid color-mix(in srgb,var(--fc,var(--acc)) 26%,var(--line))}
+.sense-fchip i{width:6px;height:6px;border-radius:50%;background:var(--fc,var(--acc));flex:none}
 .sense-def{font-size:13.5px;color:var(--sub);line-height:1.45;margin:0}
 .sense-it .exr{margin:0;padding:8px 10px;background:var(--chip);border-radius:12px}
 
@@ -2242,6 +2246,7 @@ const DEFAULT_TENSES=[
 const LEGACY_TENSES={pres_s:"tn1",pres_c:"tn2",past_s:"tn3",past_c:"tn4",pres_p:"tn5",fut_s:"tn6",fut:"tn6"};
 const mapTense=t=>LEGACY_TENSES[t]||t||"";
 let S=load();
+function normCefr(v){const u=String(v||"").trim().toUpperCase();return ["A1","A1+","A2","A2+","B1","B1+","B2","B2+","C1","C2"].includes(u)?u:""}
 function load(){let p=null;try{p=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}return norm(p&&p.folders&&p.folders.length?p:seed())}
 function norm(s){
   s.folders=s.folders&&s.folders.length?s.folders:[{id:"f1",name:"Genel"}];
@@ -2286,7 +2291,10 @@ function norm(s){
       if(!sn||typeof sn!=="object")return null;
       const tr=String(sn.tr||"").trim(),def=String(sn.def||"").trim(),ex=String(sn.ex||"").trim();
       const syn=Array.isArray(sn.syn)?sn.syn.map(x=>String(x||"").trim()).filter(Boolean):String(sn.syn||"").split(/\s*[,;]\s*/).filter(Boolean);
-      return (tr||def||syn.length||ex)?{tr,def,syn,ex}:null;
+      const folderId=sn.folderId&&s.folders.some(f=>f.id===sn.folderId)?sn.folderId:"";
+      const pack=String(sn.pack||"").trim();
+      const cefr=normCefr(sn.cefr);
+      return (tr||def||syn.length||ex||folderId||pack||cefr)?{tr,def,syn,ex,folderId,pack,cefr}:null;
     }).filter(Boolean):[];
     if(w.at>0&&(w.ok>0||w.ko>0||w.lv>0)){const d=dk(w.at);derivedAct[d]=(derivedAct[d]||0)+Math.max(1,(w.ok||0)+(w.ko||0))}
     if(!s.folders.some(f=>f.id===w.folderId))w.folderId=s.folders[0].id;
@@ -2685,6 +2693,21 @@ function attachExpandableSheet(sh){
   sh.setExpanded=setExp;
   return sh;
 }
+function wordInFolder(w,fid){
+  if(!w||!fid)return false;
+  return w.folderId===fid||(Array.isArray(w.senses)&&w.senses.some(sn=>sn&&sn.folderId===fid));
+}
+function wordInPack(w,fid,pk){
+  if(!w||!fid)return false;
+  const p=pk||"";
+  if(w.folderId===fid&&(w.pack||"")===p)return true;
+  return Array.isArray(w.senses)&&w.senses.some(sn=>sn&&(sn.folderId||w.folderId)===fid&&(sn.pack||"")===p);
+}
+function wordHasCefr(w,lv){
+  if(!w||!lv)return false;
+  const u=String(lv).toUpperCase();
+  return (w.cefr||"").toUpperCase()===u||(Array.isArray(w.senses)&&w.senses.some(sn=>sn&&(sn.cefr||"").toUpperCase()===u));
+}
 function poolOf(src){
   switch(src){
     case"all":return S.words.slice();
@@ -2692,8 +2715,8 @@ function poolOf(src){
     case"star":return S.words.filter(w=>w.star);
     case"weak":return S.words.filter(w=>(w.lv||0)<=2);
   }
-  if(src&&src.startsWith("f:"))return S.words.filter(w=>w.folderId===src.slice(2));
-  if(src&&src.startsWith("cefr:")){const lv=src.slice(5);return S.words.filter(w=>(w.cefr||"").toUpperCase()===lv.toUpperCase())}
+  if(src&&src.startsWith("f:"))return S.words.filter(w=>wordInFolder(w,src.slice(2)));
+  if(src&&src.startsWith("cefr:")){const lv=src.slice(5);return S.words.filter(w=>wordHasCefr(w,lv))}
   if(src&&src.startsWith("p:")){const p=src.slice(2);if(p==="none")return S.words.filter(w=>!w.pos);if(p==="phrase")return S.words.filter(w=>w.pos==="phrase"||w.pos==="phr");return S.words.filter(w=>w.pos===p)}
   if(src&&src.startsWith("c:")){const c=cloudOf(src.slice(2));return c?cloudAll(c).map(find):[]}
   return S.words.slice();
@@ -4279,7 +4302,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
   const resolve=()=>{
     if(kind==="folder_fav"){
       const rf=folder(folderObj.id);
-      const ws=rf?S.words.filter(w=>w.folderId===rf.id&&w.star):[];
+      const ws=rf?S.words.filter(w=>wordInFolder(w,rf.id)&&w.star):[];
       return {title:`${rf?rf.name:"Klasör"} · Favoriler`,theme:"Favoriler",col:"#f59e0b",ic:"star",img:"",ws,src:null,f:null,packs:[],emptyMsg:"Bu klasörde yıldızladığın kelimeler otomatik olarak burada toplanır."};
     }
     if(kind==="pos"){
@@ -4291,7 +4314,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     const col=f?fcolor(f):(tc?tc.color:"var(--acc)");
     const ic=f&&f.icon&&ICONS[f.icon]?f.icon:(tc?tc.icon:"folder");
     const img=f&&f.imgData?f.imgData:"";
-    const ws=f?S.words.filter(w=>w.folderId===f.id):[];
+    const ws=f?S.words.filter(w=>wordInFolder(w,f.id)):[];
     const packs=f?folderPacksOf(f):[];
     const theme=kind==="theme"?"Konu Sınıfı":"Dosya & Klasör";
     return {title,theme,col,ic,img,ws,src:f?"f:"+f.id:null,f,packs};
@@ -4302,7 +4325,7 @@ function renderFolderDetailInto(container,{kind,folderObj,tc,pc,initialPack},isP
     container._editing=!!(editing&&f);
     const activePackObj=ppack!=="all"?packs.find(p=>p.name===ppack):null;
     if(ppack!=="all"&&!activePackObj)ppack="all";
-    const viewWs=activePackObj?ws.filter(w=>w.pack===activePackObj.name):ws;
+    const viewWs=activePackObj&&f?ws.filter(w=>wordInPack(w,f.id,activePackObj.name)):ws;
     const due=viewWs.filter(isDue).length,master=viewWs.filter(w=>(w.lv||0)>=7).length,stars=viewWs.filter(w=>w.star).length;
     const avg=viewWs.length?Math.round(viewWs.reduce((a,w)=>a+Math.min(10,w.lv||0),0)/(viewWs.length*10)*100):0;
     const hCol=activePackObj&&activePackObj.color?activePackObj.color:col;
@@ -4590,7 +4613,7 @@ function panelCard(k){
 function renderStudy(v){
   const duelWs=dailyChallengeWords(15);
   const dd=S.settings.dailyDuel&&S.settings.dailyDuel.date===today()?S.settings.dailyDuel:null;
-  const cefrCounts=CEFR_LEVELS.map(lv=>({lv,ws:S.words.filter(w=>(w.cefr||"").toUpperCase()===lv)})).filter(x=>x.ws.length>0);
+  const cefrCounts=CEFR_LEVELS.map(lv=>({lv,ws:S.words.filter(w=>wordHasCefr(w,lv))})).filter(x=>x.ws.length>0);
   v.innerHTML=`<header class="top"><div><h1>Çalış</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
   <button type="button" class="duel-card" id="s-duel">
     <span class="duel-ic">${ico("flame",26)}</span>
@@ -5470,7 +5493,7 @@ function openWord(id){
   const draw=()=>{
     if(!find(w.id)){sh.close();return}
     const f=folder(w.folderId),ex=examples(w),v=w.vf||{};
-    const senses=Array.isArray(w.senses)?w.senses.filter(sn=>sn&&(sn.tr||sn.def||(sn.syn&&sn.syn.length)||sn.ex)):[];
+    const senses=Array.isArray(w.senses)?w.senses.filter(sn=>sn&&(sn.tr||sn.def||(sn.syn&&sn.syn.length)||sn.ex||sn.folderId||sn.pack||sn.cefr)):[];
     const senseSynSet=new Set(senses.flatMap(sn=>(sn.syn||[]).map(x=>x.toLowerCase())));
     const senseExSet=new Set(senses.map(sn=>(sn.ex||"").trim().toLowerCase()).filter(Boolean));
     const extraSyn=(w.syn||[]).filter(x=>!senseSynSet.has(String(x).toLowerCase()));
@@ -5507,12 +5530,16 @@ function openWord(id){
       ${hasLink?`<div class="blk">
         <div class="chips">${rootW?`<button class="chip" data-word="${rootW.id}" style="background:var(--acc-s);color:var(--acc)">${ico("link",12)} ${esc(rootW.en)}</button>`:""}${derivedWs.map(dw=>`<button class="chip" data-word="${dw.id}">${ico("link",12)} ${esc(dw.en)} <small>${esc(dw.trs[0]||"")}</small></button>`).join("")}</div>
       </div>`:""}
-      ${senses.length?`<div class="blk"><h4>Anlamlar (${senses.length})</h4><div class="sense-list">${senses.map((sn,i)=>`<div class="sense-it">
-        <div class="sense-it-h"><span class="sense-num">${i+1}</span><b>${esc(sn.tr||`Anlam ${i+1}`)}</b></div>
+      ${senses.length?`<div class="blk"><h4>Anlamlar (${senses.length})</h4><div class="sense-list">${senses.map((sn,i)=>{
+        const sf=sn.folderId?folder(sn.folderId):null;
+        const sfLabel=sf?(sn.pack?`${sf.name} · ${sn.pack}`:sf.name):(sn.pack?sn.pack:"");
+        const sfCol=sf?fcolor(sf):fcolor(f);
+        return `<div class="sense-it">
+        <div class="sense-it-h"><span class="sense-num">${i+1}</span><b>${esc(sn.tr||`Anlam ${i+1}`)}</b>${(sn.cefr||sfLabel)?`<span class="sense-meta">${sn.cefr?cefrBadge(sn.cefr):""}${sfLabel?`<span class="sense-fchip" style="--fc:${sfCol}"><i></i>${esc(sfLabel)}</span>`:""}</span>`:""}</div>
         ${sn.def?`<p class="sense-def">${esc(sn.def)}</p>`:""}
         ${sn.syn&&sn.syn.length?`<div class="chips">${sn.syn.map(relChip).join("")}</div>`:""}
         ${sn.ex?`<div class="exr"><button class="ib sm" data-say="${esc(sn.ex)}" aria-label="Cümleyi dinle">${ico("speaker",16)}</button><div><p>${markup(sn.ex,w.id)}</p></div></div>`:""}
-      </div>`).join("")}</div></div>`:""}
+      </div>`}).join("")}</div></div>`:""}
       ${v.v2||v.v3||v.ing?`<div class="blk"><h4>Fiil halleri</h4><div class="vf">${[["V1",w.en],["V2",v.v2],["V3",v.v3],["V-ing",v.ing]].filter(x=>x[1]).map(x=>`<button class="vfn" data-say="${esc(x[1])}"><small>${x[0]}</small><b>${esc(x[1])}</b></button>`).join("")}</div></div>`:""}
       ${w.defEn||w.defTr?`<div class="blk"><h4>Tanım</h4><div class="wd-box">${w.defEn?`<p>${esc(w.defEn)}</p>`:""}${w.defTr?`<p class="sub" style="${w.defEn?"margin-top:6px":""}">${esc(w.defTr)}</p>`:""}</div></div>`:""}
       ${extraEx.length?`<div class="blk"><h4>Örnek cümleler (${extraEx.length})</h4>${extraEx.map(x=>{const tn=x.tense?tenseName(x.tense):"";const tps=(x.topics||[]).map(t=>tname(t)).filter(Boolean);return `<div class="exr"><button class="ib sm" data-say="${esc(x.text)}" aria-label="Cümleyi dinle">${ico("speaker",17)}</button><div><p>${markup(x.text,w.id)}</p>${x.tr?`<small>${esc(x.tr)}</small>`:""}${tn||tps.length?`<div class="tags" style="margin-top:6px">${tn?`<span class="tag plain" data-ginfo="${esc(tn)}" role="button" tabindex="0">${esc(tn)}</span>`:""}${tps.map(n=>`<span class="tag plain" data-ginfo="${esc(n)}" role="button" tabindex="0">${esc(n)}</span>`).join("")}</div>`:""}</div></div>`}).join("")}</div>`:""}
@@ -5608,7 +5635,7 @@ function openForm(w,after,prefill,prefillPack){
   const d=w||{en:prefill||"",trs:[],pos:"",cefr:"",folderId:WF.startsWith("f:")&&folder(WF.slice(2))?WF.slice(2):S.folders[0].id,pack:prefillPack||"",syn:[],ant:[],exs:[],senses:[],vf:{}};
   let img=d.imgData||"";
   let selCefr=d.cefr||"";
-  let senses=Array.isArray(d.senses)?d.senses.map(sn=>({tr:sn.tr||"",def:sn.def||"",syn:Array.isArray(sn.syn)?sn.syn.join(", "):(sn.syn||""),ex:sn.ex||""})):[];
+  let senses=Array.isArray(d.senses)?d.senses.map(sn=>({tr:sn.tr||"",def:sn.def||"",syn:Array.isArray(sn.syn)?sn.syn.join(", "):(sn.syn||""),ex:sn.ex||"",folderId:sn.folderId||"",pack:sn.pack||"",cefr:sn.cefr||""})):[];
   const sh=openSheet({title:isNew?"Yeni kelime":"Kelimeyi düzenle"});
   const vf=d.vf||{};const extra=!!(d.pro||d.defEn||d.defTr||d.syn.length||d.ant.length||vf.v2||vf.v3||vf.ing);
   const fopts=sel=>S.folders.map(f=>`<option value="${f.id}" ${f.id===sel?"selected":""}>${esc(f.name)}</option>`).join("")+`<option value="__new">+ Yeni klasör…</option>`;
@@ -5648,32 +5675,54 @@ function openForm(w,after,prefill,prefillPack){
   </form>`;
   const fm=$("#f-form",sh.body);
   const sBox=$("#f-senses",sh.body);
+  const sfOpts=sel=>`<option value="">Klasör (Ana klasör)</option>`+S.folders.map(f=>`<option value="${f.id}" ${f.id===sel?"selected":""}>${esc(f.name)}</option>`).join("");
+  const scOpts=sel=>`<option value="">Seviye</option>`+CEFR_LEVELS.map(lv=>`<option value="${lv}" ${lv===sel?"selected":""}>${lv}</option>`).join("");
   const renderSenses=()=>{
-    sBox.innerHTML=senses.map((sn,i)=>`<div class="sense-card" data-si="${i}">
+    const mainFid=fm.elements.folderId?fm.elements.folderId.value:d.folderId;
+    sBox.innerHTML=senses.map((sn,i)=>{
+      const effFid=sn.folderId||mainFid;
+      return `<div class="sense-card" data-si="${i}">
       <div class="sense-top">
         <span class="sense-num">${i+1}</span>
         <input data-sf="tr" value="${esc(sn.tr)}" placeholder="Bu anlam / çeviri (ör. koşmak)">
         <button type="button" class="sense-rm" data-srm="${i}" aria-label="Anlamı kaldır">${ico("x",14)}</button>
+      </div>
+      <div class="sense-r3">
+        <select data-sf="folderId" aria-label="Anlam klasörü">${sfOpts(sn.folderId||"")}</select>
+        <select data-sf="pack" aria-label="Anlam alt dosyası">${popts(effFid,sn.pack||"")}</select>
+        <select data-sf="cefr" aria-label="Anlam seviyesi">${scOpts(sn.cefr||"")}</select>
       </div>
       <div class="sense-r2">
         <input data-sf="syn" value="${esc(sn.syn)}" placeholder="Eş anlamlar (virgülle)">
         <input data-sf="def" value="${esc(sn.def)}" placeholder="Bu anlamın tanımı">
       </div>
       <input data-sf="ex" value="${esc(sn.ex)}" placeholder="Bu anlam için örnek cümle">
-    </div>`).join("");
+    </div>`}).join("");
     $$("[data-si]",sBox).forEach(card=>{
       const i=+card.dataset.si;
-      $$("[data-sf]",card).forEach(inp=>{inp.oninput=()=>{senses[i][inp.dataset.sf]=inp.value}});
+      $$("[data-sf]",card).forEach(inp=>{
+        const handler=()=>{
+          const k=inp.dataset.sf;
+          senses[i][k]=inp.value;
+          if(k==="folderId"){
+            senses[i].pack="";
+            const ps=$('[data-sf="pack"]',card);
+            if(ps)ps.innerHTML=popts(inp.value||mainFid,"");
+          }
+        };
+        inp.oninput=handler;
+        inp.onchange=handler;
+      });
     });
     $$("[data-srm]",sBox).forEach(b=>b.onclick=()=>{senses.splice(+b.dataset.srm,1);renderSenses()});
   };
   renderSenses();
-  $("#f-add-sense",sh.body).onclick=()=>{senses.push({tr:"",def:"",syn:"",ex:""});renderSenses();const last=sBox.lastElementChild;const inp=last&&last.querySelector('[data-sf="tr"]');if(inp)inp.focus()};
+  $("#f-add-sense",sh.body).onclick=()=>{senses.push({tr:"",def:"",syn:"",ex:"",folderId:"",pack:"",cefr:""});renderSenses();const last=sBox.lastElementChild;const inp=last&&last.querySelector('[data-sf="tr"]');if(inp)inp.focus()};
   $("#f-split-sense",sh.body).onclick=()=>{
     const parts=(fm.elements.trs.value||"").split(/\s*[,;]\s*/).filter(Boolean);
     if(!parts.length){toast("Önce yukarıya virgülle ayrılmış anlamları yaz");fm.elements.trs.focus();return}
     const existing=new Set(senses.map(x=>x.tr.trim().toLowerCase()));
-    parts.forEach(p=>{if(!existing.has(p.toLowerCase()))senses.push({tr:p,def:"",syn:"",ex:""})});
+    parts.forEach(p=>{if(!existing.has(p.toLowerCase()))senses.push({tr:p,def:"",syn:"",ex:"",folderId:"",pack:"",cefr:""})});
     renderSenses();
   };
   $$("[data-cefr]",sh.body).forEach(b=>b.onclick=()=>{selCefr=b.dataset.cefr;$$("[data-cefr]",sh.body).forEach(x=>x.classList.toggle("on",x===b))});
@@ -5701,14 +5750,17 @@ function openForm(w,after,prefill,prefillPack){
   bindImageDropPaste(sh,()=>$("#f-ip",sh.body),u=>{img=u;ipaint();toast("Görsel eklendi")});
   const fsel=$("#f-fold",sh.body),psel=$("#f-pack",sh.body);let lastF=fsel.value;
   const syncPackSel=(fid,keep)=>{if(!psel)return;psel.innerHTML=popts(fid,keep?psel.value:"")};
-  fsel.onchange=()=>{if(fsel.value==="__new"){fsel.value=lastF;folderDialog(null,id=>{fsel.innerHTML=fopts(id);lastF=id;syncPackSel(id,false)})}else{lastF=fsel.value;syncPackSel(lastF,false)}};
+  fsel.onchange=()=>{if(fsel.value==="__new"){fsel.value=lastF;folderDialog(null,id=>{fsel.innerHTML=fopts(id);lastF=id;syncPackSel(id,false);renderSenses()})}else{lastF=fsel.value;syncPackSel(lastF,false);renderSenses()}};
   const submit=()=>{
     const g=n=>(fm.elements[n]?fm.elements[n].value:"").trim();
     const list=n=>g(n).split(/\s*[,;]\s*/).filter(Boolean);
     const cleanSenses=senses.map(sn=>{
       const tr=String(sn.tr||"").trim(),def=String(sn.def||"").trim(),ex=String(sn.ex||"").trim();
       const syn=String(sn.syn||"").split(/\s*[,;]\s*/).filter(Boolean);
-      return (tr||def||syn.length||ex)?{tr,def,syn,ex}:null;
+      const folderId=sn.folderId&&folder(sn.folderId)?sn.folderId:"";
+      const pack=String(sn.pack||"").trim();
+      const cefr=normCefr(sn.cefr);
+      return (tr||def||syn.length||ex||folderId||pack||cefr)?{tr,def,syn,ex,folderId,pack,cefr}:null;
     }).filter(Boolean);
     const dedup=arr=>{const seen=new Set(),out=[];arr.forEach(x=>{const k=String(x||"").trim();if(k&&!seen.has(k.toLowerCase())){seen.add(k.toLowerCase());out.push(k)}});return out};
     const en=g("en");
