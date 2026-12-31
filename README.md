@@ -5,7 +5,7 @@
 <h1 align="center">Kite 2.0</h1>
 
 <p align="center">
-  <strong>An Apple-inspired personal English learning studio combining spaced-repetition vocabulary, thought clouds, context-linked sentences, multi-version essays, and a magnetic adventure learning path — synced in real time across all your devices.</strong>
+  <strong>An Apple-inspired, offline-first English learning studio uniting spaced-repetition vocabulary, thought clouds, context-linked sentences, multi-version essays, editable grammar guides, and a cinematic chapter learning path — synced in real time across all your devices.</strong>
 </p>
 
 <p align="center">
@@ -15,33 +15,37 @@
   <a href="https://yenesaktepe.github.io/Kite2.0/">
     <img src="https://img.shields.io/badge/GitHub%20Pages-Live-34c759?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages">
   </a>
-  <img src="https://img.shields.io/badge/Architecture-Single--File%20PWA-5856d6?style=for-the-badge" alt="Single-File PWA">
-  <img src="https://img.shields.io/badge/Sync-Firebase%20%2B%20Firestore-ff9500?style=for-the-badge&logo=firebase&logoColor=white" alt="Firebase + Firestore">
+  <img src="https://img.shields.io/badge/Architecture-Offline--First%20PWA-5856d6?style=for-the-badge" alt="Offline-First PWA">
+  <img src="https://img.shields.io/badge/Sync-Firebase%20%2B%20Firestore%20%2B%20IDB-ff9500?style=for-the-badge&logo=firebase&logoColor=white" alt="Firebase + Firestore + IndexedDB">
 </p>
 
 ---
 
 ## Overview
 
-**Kite 2.0** is a zero-build, single-file Progressive Web App (`index.html`) crafted with an **iOS 26 Liquid Glass & macOS** design language. Rather than isolating vocabulary flashcards from real language production, Kite unifies **four interconnected learning workspaces**, **14 interactive study drills**, and a **magnetic chapter-by-chapter learning path** inside one fast, responsive interface.
+**Kite 2.0** is a zero-build, single-file Progressive Web App (`index.html`) crafted with an **iOS Liquid Glass & macOS** design language. Instead of isolating flashcards from real language production, Kite brings together **five interconnected workspaces**, **16+ interactive study plans & exams**, **atmospheric time-of-day visuals**, and a **magnetic chapter-by-chapter learning path** inside one fast, responsive, bilingual (`TR` / `EN`) interface.
 
 ---
 
 ## Screenshots
 
-| Home Dashboard (Desktop) | iOS Mobile (Liquid Glass Pill Bar) |
+| Atmospheric Home Dashboard (Desktop) | iOS Mobile (5-Mode Liquid Glass Bar) |
 | :---: | :---: |
 | <img src="assets/home-desktop.png" alt="Kite Home Dashboard" width="540"> | <img src="assets/ios-mobile.png" alt="Kite iOS Mobile View" width="220"> |
 
-| Magnetic Learning Path (Yolculuk) | Minimalist Folders |
+| Chapter Learning Path & Right-Bottom Words Drawer | Topics & Editable Grammar Guides (5th Mode) |
 | :---: | :---: |
-| <img src="assets/journey-desktop.png" alt="Kite Magnetic Learning Path" width="440"> | <img src="assets/folders-desktop.png" alt="Kite Minimalist Folders" width="440"> |
+| <img src="assets/journey-desktop.png" alt="Kite Chapter Learning Path" width="440"> | <img src="assets/grammar-desktop.png" alt="Kite Grammar Topics Mode" width="440"> |
 
-| Study Plans & Quizzes (14 Modes) | Thought Cloud Mode |
+| Study Plans, Daily Duel & Exam Mode | Times of Day Gallery (9 Atmospheric Scenes) |
 | :---: | :---: |
-| <img src="assets/study-desktop.png" alt="Kite Study Plans" width="440"> | <img src="assets/cloud-desktop.png" alt="Kite Thought Cloud Mode" width="440"> |
+| <img src="assets/study-desktop.png" alt="Kite Study Plans" width="440"> | <img src="assets/times-of-day.png" alt="Kite Times of Day Gallery" width="440"> |
 
-| Sentence Mode (Auto Word Linking) | Essay Mode (Side-by-Side Diff) |
+| Minimalist Folders & Sub-Files | Thought Cloud Mode (Drag & Bridge) |
+| :---: | :---: |
+| <img src="assets/folders-desktop.png" alt="Kite Minimalist Folders" width="440"> | <img src="assets/cloud-desktop.png" alt="Kite Thought Cloud Mode" width="440"> |
+
+| Sentence Mode (Clickable Grammar Tags) | Full-Page Essay Studio (Highlights & Diff) |
 | :---: | :---: |
 | <img src="assets/sentence-desktop.png" alt="Kite Sentence Mode" width="440"> | <img src="assets/essay-desktop.png" alt="Kite Essay Mode" width="440"> |
 
@@ -49,42 +53,40 @@
 
 ## Core Features
 
-### 1. Four Connected Learning Modes
-Switch instantly between modes using the swipeable mode switcher on mobile or the bottom-left circular dock on desktop:
+### 1. Five Connected Learning Modes
+Switch seamlessly using the 5-dot swipeable Liquid Glass pill on mobile or the collapsible circular dock on desktop:
 
-- **Words Mode (`Kelimeler`)**: Complete personal dictionary with translations, parts of speech, pronunciation (Web Speech TTS), synonyms & antonyms, example sentences, drag-and-drop / clipboard-paste images, starring, smart filtering, and SM-2 style spaced repetition.
-- **Thought Cloud Mode (`Düşünce Bulutu`)**: Visual mind-mapping canvas where you place a core idea in the center and connect related thoughts, sub-branches, and saved vocabulary words around it.
-- **Sentence Mode (`Cümleler`)**: Write unlimited practice sentences tagged with custom **Topics** and **Tenses**. Any vocabulary word from your dictionary used in a sentence is **automatically detected and linked** to that word's profile.
-- **Essay Mode (`Denemeler`)**: Compose long-form essays and save iterative revisions (`v1`, `v2`, `v3`, …). Compare any two versions **side by side with inline diff highlighting** to track how your writing evolves.
+- **Words Mode (`Kelimeler`)**: Personal vocabulary studio with **per-meaning senses** — assign a separate translation, synonyms, definition, example sentence, **folder / sub-folder**, and **CEFR level (`A1`–`C2`)** to each meaning of a polysemous word. Includes drag-and-drop / clipboard-paste images, root-to-derivative word linking, uncapped mastery levels (`>10` golden rings), half-height expandable word profiles, and a seamless floating word mini-player.
+- **Thought Cloud Mode (`Düşünce Bulutu`)**: Interactive mind-mapping canvas with **touch/drag positioning**, **drag-to-connect linking**, **multiple core hubs**, and cross-hub bridges tied directly to your vocabulary.
+- **Sentence Mode (`Cümleler`)**: Write unlimited practice sentences tagged with **Tenses** and **Topics**. Vocabulary words used in a sentence are **automatically linked** to their profiles, and tapping any tense/topic tag opens its full interactive guide.
+- **Essay Mode (`Denemeler`)**: Full-page writing studio with custom topics, dates, typography & font-size controls, **multi-color text highlighting**, and multi-version history (`v1`, `v2`, `v3`, …) with **side-by-side diff comparison**.
+- **Topics Mode (`Konular`)**: Dedicated 5th workspace featuring built-in & **fully editable** grammar/tense guides (formulas `+ / − / ?`, usage rules, signal words, TTS examples, pro tips, and your own sentences). Add custom topics, customize built-in ones, or reset anytime — all opened as half-height expandable sheets.
 
-### 2. Magnetic Learning Path (`Yolculuk`)
-- **Full-Viewport Magnetic Snap-Scrolling**: Each folder and its sub-files occupy their own dedicated chapter stage (`scroll-snap-type: y mandatory`). Scrolling down snaps smoothly to the next chapter.
-- **Winding Adventure Road**: Circular progress medallions for both main chapters and sub-files connected by dynamically drawn S-curve SVG trails.
-- **Continue Where You Left Off**: Automatically remembers your last visited chapter or sub-file and surfaces a **"Buradan devam et"** shortcut card right next to your daily goal on Home.
-- **Gesture Controls**: Tap to open words, long-press or right-click to edit, press-and-hold to drag-reorder sub-files, and tap `+` directly on the trail to add new sub-files.
+### 2. Dual Learning Path (`Yolculuk`) — Road & Chapter Views
+Choose between two full-viewport magnetic snap-scrolling (`scroll-snap-type: y mandatory`) layouts in Settings:
 
-### 3. 14 Interactive Study Plans & Quizzes
-All quizzes open inline in the main right-hand workspace on desktop/tablet and as smooth bottom sheets on mobile:
+- **Chapter View (`Bölüm`)**: Full-bleed high-definition custom backdrops (`1600px` WebP/JPEG), 7 selectable chapter title fonts, long-press/right-click chapter studio menu, **persistent freehand canvas drawing & notes** directly over chapter covers, horizontal swipeable sub-folder rail on mobile, and an automatic circular **Favorites** node per chapter.
+  - **Right-Bottom Words Drawer + Floating Image Strip**: Tapping any chapter folder rises a clean, words-only drawer from the bottom-right without obscuring the chapter title or left-side folders, while word preview images float in a separate glassmorphic strip directly above it.
+- **Adventure Road (`Yol`)**: Winding SVG trail with circular medallions, golden mastery crowns for completed chapters, and a right-side press-and-scrub preview rail.
+
+### 3. 16+ Interactive Study Plans, Daily Duel & Exam Mode
+All sessions launch with half-height setup sheets (folder picker, direction toggle, draggable session-length slider) and open inline on desktop/tablet:
 
 | Category | Study Modes |
 | :--- | :--- |
-| **Word Drills (8)** | **Flashcards** (swipeable 3D cards), **Multiple-Choice Quiz**, **Writing**, **Listening**, **Matching Pairs**, **True / False**, **60-Second Speed Rush**, **Dictation** |
-| **Sentence & Meaning (6)** | **Sentence Builder**, **Cloze / Fill-in-the-Blank**, **Sentence Translation**, **Sentence Listening**, **Synonyms & Antonyms**, **Guided Writing Tasks** |
+| **Daily & Mixed** | **Daily Duel (`Günlük Kapışma`)** (curated 15-word high-tempo challenge with preview), **Exam Mode** (mixed drills across selected folders or custom-picked words), **CEFR Level Packs** (`A1`–`C2`) |
+| **Word Drills** | **Flashcards**, **Multiple-Choice Quiz**, **Image Quiz**, **Writing**, **Listening**, **Matching Pairs**, **True / False**, **60-Second Speed Rush**, **Dictation** |
+| **Sentence & Meaning** | **Sentence Builder**, **Cloze / Fill-in-the-Blank**, **Sentence Translation**, **Sentence Listening**, **Synonyms & Antonyms**, **Guided Writing Tasks** |
 
-- **Folder-Level Quiz Launcher**: Pick direction (`Mixed EN ↔ TR`, `EN → TR`, `TR → EN`), question count, and mode directly from any folder or sub-file.
-- **Mistake Review & Quick Starring**: Tap any word in quiz feedback to open its full profile or star it with one tap; skip tough questions anytime with `Soruyu atla`.
+### 4. Atmospheric Time-of-Day Home, Themes & Kite Wrapped
+- **9 Layered Time-of-Day Scenes**: The full-bleed Home hero smoothly adapts across 9 custom atmospheric landscapes (*Midnight, Late Night, Early Morning, Morning, Noon, Afternoon, Late Afternoon, Evening, Night*) and shrinks gracefully on scroll. Browse and preview all 9 scenes anytime in **Settings → Times of Day (`Günün Saatleri`)**.
+- **4 Theme Modes & Bilingual UI**: Compact three-dot theme menu (`Light`, `Dark`, `Auto`, `Time of Day / Solar`) plus instant **Turkish / English** interface switching.
+- **Kite Wrapped (`İstatistik Analizi`)**: 7-slide Spotify Wrapped-style interactive story highlighting your strongest/hardest words, top folders, CEFR spectrum map, streaks, and all-time study heatmap (`7 Days / 30 Days / All Days`).
 
-### 4. Minimalist Folders, Sub-Files & 143 Custom Vector Icons
-- **Clean Folder Cards**: Compact cards showing icon/cover, folder title, word count, and quick circular `+` (add word) and edit buttons.
-- **143 Built-In SVG Icons + Custom Circular Covers**: Choose from 143 crisp vector icons across travel, nature, science, tech, food, sports, arts, finance, and everyday life, or upload custom circular cover images.
-- **Batch Sub-File Assignment**: Assign existing folder words to sub-files via a searchable multi-select checklist (`Klasörden Seç`) or directly in the word form.
-
-### 5. Analytics, Themes & Cloud Sync
-- **Full-History Statistics**: Daily goal ring, streak tracker with ambient flame animation, best streak, folder mastery breakdown, and **7 Days / 30 Days / All Days** interactive activity heatmap & day-by-day log.
-- **8 Curated Themes**: `Auto`, `Light`, `Dark`, `Midnight`, `Ocean`, `Sepia`, `Forest`, and `Sunset`.
-- **Real-Time Multi-Device Sync**: Optional Google Sign-In powered by Firebase Auth & Firestore keeps your words, stats, clouds, sentences, and essays synced across phone, tablet, and desktop.
-- **Full Import / Export (JSON & CSV)**: Back up or import complete datasets—including SRS progress, activity stats, folders, sub-files, synonyms/antonyms, thought clouds, sentences, and essays.
-- **Floating Word Mini-Player**: Minimize any open word profile into a sleek frosted-glass mini-bar to keep it within one tap while browsing or writing.
+### 5. Offline-First PWA & Sharded Real-Time Cloud Sync
+- **Works Offline Seamlessly**: Powered by a Service Worker (`sw.js`) and an **IndexedDB local media store** (`kite_media_db_v1`) that safely persists high-res chapter backdrops, canvas drawings, and word images beyond `localStorage` limits, automatically syncing queued edits when back online.
+- **Real-Time Multi-Device Sync**: Google Sign-In via Firebase Auth & Cloud Firestore (`kite-db`) with sharded media buckets, tombstone deletion sync across devices, and one-tap manual backup/pull controls.
+- **Full JSON & CSV Import / Export**: Round-trip backups covering words, per-meaning senses, folders, sub-files, review statistics, thought clouds, sentences, essays, and custom grammar topics.
 
 ---
 
@@ -93,17 +95,16 @@ All quizzes open inline in the main right-hand workspace on desktop/tablet and a
 | Layer | Technology |
 | :--- | :--- |
 | **Frontend** | Vanilla HTML5, CSS3 (Glassmorphism, CSS Scroll Snap, Custom Properties), ES6+ JavaScript |
-| **Delivery** | Zero-build single-file PWA (`index.html`) + Web App Manifest (`manifest.json`) |
-| **Authentication & Sync** | Firebase Auth (Google Sign-In) + Cloud Firestore (`kite-db`) |
+| **Offline & Storage** | Service Worker (`sw.js`) + `localStorage` + IndexedDB (`kite_media_db_v1`) |
+| **Authentication & Sync** | Firebase Auth (Google Sign-In) + Cloud Firestore (`kite-db`, sharded buckets + tombstones) |
 | **Speech / Audio** | Browser Web Speech API (`speechSynthesis`) |
-| **Hosting** | Google Cloud Run (Node.js static server) & GitHub Pages |
+| **Hosting** | Google Cloud Run (Node.js 22 static server) & GitHub Pages |
 
 ---
 
 ## Getting Started
 
 ### Use Online (Recommended)
-Open either live deployment directly in any modern browser:
 - **Cloud Run (with Cloud Sync):** https://kite-274224203396.europe-west3.run.app
 - **GitHub Pages:** https://yenesaktepe.github.io/Kite2.0/
 
@@ -117,17 +118,8 @@ No build step or bundler is required:
 ```bash
 git clone https://github.com/Yenesaktepe/Kite2.0.git
 cd Kite2.0
-# Open index.html directly in your browser, or run a lightweight local server:
 npx serve .
 ```
-
----
-
-## Data Import & Export
-
-Kite supports both **JSON** (full workspace backup) and **CSV** imports:
-- **JSON**: Exports and restores `words`, `folders` (including icons, colors, covers, and sub-files), `activity` logs, `clouds`, `sentences`, `essays`, and `settings`.
-- **CSV**: Automatically maps folder/category columns, parses synonyms & antonyms (splitting delimiters cleanly), preserves review statistics, and imports accompanying clouds, sentences, and essays when present.
 
 ---
 
