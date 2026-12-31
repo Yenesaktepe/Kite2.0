@@ -4370,12 +4370,15 @@ function openChapterDrawer(opts){
     if(qBtn)qBtn.onclick=()=>{
       const pool=viewWs.slice();
       if(!pool.length)return;
-      openFolderQuizPicker(hTitle,pool);
+      const pkObj=pk?folderPacksOf(liveF).find(p=>p.name===pk):null;
+      const hCol=isFav?"#f59e0b":(pkObj&&pkObj.color?pkObj.color:fcolor(liveF));
+      closeChapterDrawer();
+      startDirectQuiz(pool,hTitle,hCol);
     };
     const aBtn=$("#chd-add",wrap);
     if(aBtn)aBtn.onclick=()=>{
       const prevWF=WF;WF="f:"+liveF.id;
-      openForm(null,"",pk,()=>renderInto(wrap));
+      openForm(null,()=>renderInto(wrap),"",pk);
       WF=prevWF;
     };
     if(typeof applyUiLang==="function")applyUiLang(wrap);
