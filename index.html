@@ -285,11 +285,11 @@ h1,h2,h3,h4,p{margin:0}
   body.sb-col .tb{width:48px;height:48px;padding:0;justify-content:center;border-radius:14px}
   body.sb-col .tb span{display:none}
   .tb-add{display:none!important}
-  #mode-dock{position:fixed;left:14px;bottom:16px;z-index:25;width:220px;height:auto;border-radius:999px;flex-direction:row;justify-content:space-between;padding:6px 8px;gap:6px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);transition:width .24s cubic-bezier(.22,1,.36,1),left .24s,padding .24s}
+  #mode-dock{position:fixed;left:14px;bottom:16px;z-index:25;width:220px;height:auto;border-radius:999px;flex-direction:row;justify-content:space-between;align-items:center;padding:5px 6px;gap:3px;box-sizing:border-box;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);transition:width .24s cubic-bezier(.22,1,.36,1),left .24s,padding .24s}
   body.sb-col #mode-dock{left:10px;bottom:14px;width:56px;flex-direction:column;align-items:center;padding:6px;gap:5px;border-radius:999px}
   .md-swipe{display:none}
-  .md-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--sub);background:transparent;position:relative;flex:none;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s}
-  body.sb-col .md-btn{width:42px;height:42px}
+  .md-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--sub);background:transparent;position:relative;flex:none;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,color .2s,box-shadow .2s}
+  body.sb-col .md-btn{width:40px;height:40px}
   .md-btn:hover{transform:translateY(-2px) scale(1.07);color:var(--text);background:var(--chip)}
   .md-btn:active{transform:scale(.91)}
   .md-btn.on{background:var(--mc,var(--acc));color:#fff;box-shadow:0 8px 18px -6px var(--mc,var(--acc))}
@@ -340,7 +340,7 @@ h1,h2,h3,h4,p{margin:0}
 body.has-mini #view{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
 @media(min-width:960px) and (orientation:landscape){
   #tabbar{padding-bottom:138px}
-  body.sb-col #tabbar{padding-bottom:218px}
+  body.sb-col #tabbar{padding-bottom:264px}
   #word-mini{left:14px;right:auto;bottom:44px;width:220px;max-width:220px;margin:0;height:64px;border-radius:20px 20px 0 0;padding:0 9px 28px 13px;gap:4px}
   body.sb-col #word-mini{left:88px;bottom:16px;width:244px;max-width:244px;height:42px;border-radius:999px;padding:0 10px 0 14px;border-bottom:1px solid rgba(255,255,255,.5)}
   #word-mini .wm-t b{font-size:13.5px}
@@ -1963,6 +1963,17 @@ body.bulk-on .wrow-chk{display:grid}
 .gm-tip{padding:12px 14px;border-radius:16px;background:color-mix(in srgb,#f59e0b 12%,var(--card));border:1px solid color-mix(in srgb,#f59e0b 32%,var(--line));font-size:13px;line-height:1.45;color:var(--text)}
 .tag[data-ginfo]{cursor:pointer;transition:transform .14s,filter .14s}
 .tag[data-ginfo]:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.gm-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.gm-edit-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:750;cursor:pointer;backdrop-filter:blur(8px);transition:background .15s,transform .12s}
+.gm-edit-btn:hover{background:rgba(255,255,255,.26)}
+.gm-edit-btn:active{transform:scale(.95)}
+.gm-cols{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.gm-col{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .14s,box-shadow .14s}
+.gm-col.on{transform:scale(1.14);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--text)}
+.th-menu-pop{position:fixed;z-index:120;min-width:154px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 36px -10px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:2px}
+.th-menu-pop button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 12px;border:0;border-radius:11px;background:transparent;color:var(--text);font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;transition:background .14s}
+.th-menu-pop button:hover{background:var(--chip)}
+.th-menu-pop button.on{color:var(--acc);font-weight:800;background:color-mix(in srgb,var(--acc) 10%,transparent)}
 
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -2196,6 +2207,7 @@ function load(){let p=null;try{p=JSON.parse(localStorage.getItem(KEY)||"null")}c
 function norm(s){
   s.folders=s.folders&&s.folders.length?s.folders:[{id:"f1",name:"Genel"}];
   s.words=s.words||[];s.sents=s.sents||[];s.gtopics=s.gtopics||[];s.clouds=s.clouds||[];s.basket=s.basket||[];
+  s.guides=Array.isArray(s.guides)?s.guides:[];
   s.tenses=Array.isArray(s.tenses)&&s.tenses.length?s.tenses:DEFAULT_TENSES.map(x=>Object.assign({},x));
   s.essays=Array.isArray(s.essays)?s.essays:[];
   s.etopics=Array.isArray(s.etopics)?[...new Set(s.etopics.map(x=>String(x||"").trim()).filter(Boolean))]:[];
@@ -2288,12 +2300,12 @@ function _snapSyncState(st,stampChanges){
     _prevSnaps[col]=nextMap;
   }
   if(stampChanges){
-    const mSig=JSON.stringify([st.gtopics||[],st.tenses||[],st.settings||{},st.act||{},st.stats||{}]);
+    const mSig=JSON.stringify([st.gtopics||[],st.guides||[],st.tenses||[],st.settings||{},st.act||{},st.stats||{}]);
     if(_prevSnaps._meta&&_prevSnaps._meta!==mSig)metaChanged=true;
     _prevSnaps._meta=mSig;
     if(metaChanged)st._metaAt=now;
   }else{
-    _prevSnaps._meta=JSON.stringify([st.gtopics||[],st.tenses||[],st.settings||{},st.act||{},st.stats||{}]);
+    _prevSnaps._meta=JSON.stringify([st.gtopics||[],st.guides||[],st.tenses||[],st.settings||{},st.act||{},st.stats||{}]);
   }
 }
 const OFFLINE_DIRTY_KEY="kite_offline_dirty_v1";
@@ -7645,25 +7657,139 @@ const GRAMMAR_GUIDES=[
 ];
 
 let GM_Q="",GM_CAT="all";
+const GM_COLS=["#f59e0b","#007aff","#10b981","#ef4444","#8b5cf6","#ec4899","#06b6d4","#f97316","#6366f1","#14b8a6"];
+function allGrammarGuides(){
+  const overrides=new Map((S.guides||[]).map(g=>[g.id,g]));
+  const baseIds=new Set(GRAMMAR_GUIDES.map(g=>g.id));
+  const merged=GRAMMAR_GUIDES.map(g=>overrides.has(g.id)?Object.assign({},g,overrides.get(g.id),{_builtin:true,_edited:true}):Object.assign({},g,{_builtin:true}));
+  const custom=(S.guides||[]).filter(g=>!baseIds.has(g.id)).map(g=>Object.assign({},g,{_custom:true}));
+  const seenNames=new Set([...merged,...custom].map(x=>x.name.toLowerCase()));
+  const seenIds=new Set([...merged,...custom].map(x=>x.id));
+  const legacy=[
+    ...(S.gtopics||[]).filter(t=>!seenIds.has(t.id)&&!seenNames.has(String(t.name||"").toLowerCase())).map(t=>({id:t.id,name:t.name,tr:"Özel Konu",cat:"custom",color:t.color||"#f59e0b",level:"Özel",summary:"Kendi oluşturduğun cümle konusu.",forms:null,rules:[],signals:[],examples:[],tip:"",_legacyTopic:true})),
+    ...(S.tenses||[]).filter(t=>!seenIds.has(t.id)&&!seenNames.has(String(t.name||"").toLowerCase())).map(t=>({id:t.id,name:t.name,tr:"Özel Zaman",cat:"tense",color:"#0ea5e9",level:"Özel",summary:"Kendi eklediğin zaman konusu.",forms:null,rules:[],signals:[],examples:[],tip:"",_legacyTense:true}))
+  ];
+  return [...merged,...custom,...legacy];
+}
 function findGrammarGuide(keyOrName){
   const q=String(keyOrName||"").trim().toLowerCase();
   if(!q)return null;
-  let g=GRAMMAR_GUIDES.find(x=>x.id.toLowerCase()===q||x.name.toLowerCase()===q||x.tr.toLowerCase()===q);
+  const all=allGrammarGuides();
+  let g=all.find(x=>x.id.toLowerCase()===q||x.name.toLowerCase()===q||(x.tr||"").toLowerCase()===q);
   if(g)return g;
-  g=GRAMMAR_GUIDES.find(x=>q.includes(x.name.toLowerCase())||x.name.toLowerCase().includes(q));
+  g=all.find(x=>q.includes(x.name.toLowerCase())||x.name.toLowerCase().includes(q));
   if(g)return g;
-  if(/past.*simp|geçmiş/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn3");
-  if(/past.*cont/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn4");
-  if(/pres.*simp|geniş/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn1");
-  if(/pres.*cont|şimdiki/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn2");
-  if(/pres.*perf/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn5");
-  if(/past.*perf/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn_pp");
-  if(/fut|will|going to|gelecek/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn6");
-  if(/cond|if\b|koşul/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn7");
-  if(/modal|can|must|should/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn8");
-  if(/passiv|edilgen/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn_pas");
-  if(/used to/.test(q))return GRAMMAR_GUIDES.find(x=>x.id==="tn_used");
+  const byId=id=>all.find(x=>x.id===id)||null;
+  if(/past.*simp|geçmiş/.test(q))return byId("tn3");
+  if(/past.*cont/.test(q))return byId("tn4");
+  if(/pres.*simp|geniş/.test(q))return byId("tn1");
+  if(/pres.*cont|şimdiki/.test(q))return byId("tn2");
+  if(/pres.*perf/.test(q))return byId("tn5");
+  if(/past.*perf/.test(q))return byId("tn_pp");
+  if(/fut|will|going to|gelecek/.test(q))return byId("tn6");
+  if(/cond|if\b|koşul/.test(q))return byId("tn7");
+  if(/modal|can|must|should/.test(q))return byId("tn8");
+  if(/passiv|edilgen/.test(q))return byId("tn_pas");
+  if(/used to/.test(q))return byId("tn_used");
   return null;
+}
+function openGrammarEditor(existing,onDone){
+  const isNew=!existing;
+  const base=existing||{id:"",name:"",tr:"",cat:"custom",level:"Özel",color:"#f59e0b",summary:"",forms:{pos:"",neg:"",q:""},rules:[],signals:[],examples:[],tip:""};
+  const isBuiltin=!!(existing&&GRAMMAR_GUIDES.some(x=>x.id===existing.id));
+  const isOverridden=isBuiltin&&(S.guides||[]).some(x=>x.id===existing.id);
+  let pickCol=base.color||"#f59e0b";
+  const sh=openSheet({title:isNew?"Yeni Konu":"Konuyu Düzenle",cls:"gm-sh"});
+  const exLines=(base.examples||[]).map(p=>Array.isArray(p)?`${p[0]||""} | ${p[1]||""}`:String(p||"")).join("\n");
+  sh.body.innerHTML=`
+    <form class="form" id="gm-ef">
+      <div class="field"><label>Konu başlığı *</label><input id="gme-name" required placeholder="Örn: Present Perfect Continuous" value="${esc(base.name||"")}"></div>
+      <div class="field"><label>Türkçe alt başlık</label><input id="gme-tr" placeholder="Örn: Süregelen Geçmiş Zaman" value="${esc(base.tr||"")}"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><label>Kategori</label>
+          <select id="gme-cat">
+            <option value="tense" ${base.cat==="tense"?"selected":""}>Zamanlar</option>
+            <option value="struct" ${base.cat==="struct"?"selected":""}>Yapılar</option>
+            <option value="custom" ${(!base.cat||base.cat==="custom")?"selected":""}>Senin Konuların</option>
+          </select>
+        </div>
+        <div class="field"><label>Seviye</label><input id="gme-lvl" placeholder="A1–B1 / B2 / Özel" value="${esc(base.level||"Özel")}"></div>
+      </div>
+      <div class="field"><label>Renk</label>
+        <div class="gm-cols" id="gme-cols">${GM_COLS.map(c=>`<button type="button" class="gm-col ${c===pickCol?"on":""}" data-gc="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
+      </div>
+      <div class="field"><label>Özet / Açıklama</label><textarea id="gme-sum" rows="2" placeholder="Bu konu ne zaman ve nasıl kullanılır?">${esc(base.summary||"")}</textarea></div>
+      <div class="field"><label>Olumlu formül (+)</label><input id="gme-pos" placeholder="Subject + have/has been + V-ing" value="${esc(base.forms&&base.forms.pos||"")}"></div>
+      <div class="field"><label>Olumsuz formül (−)</label><input id="gme-neg" placeholder="Subject + haven't/hasn't been + V-ing" value="${esc(base.forms&&base.forms.neg||"")}"></div>
+      <div class="field"><label>Soru formülü (?)</label><input id="gme-q" placeholder="Have/Has + Subject + been + V-ing?" value="${esc(base.forms&&base.forms.q||"")}"></div>
+      <div class="field"><label>Ne zaman kullanılır? (her satır bir madde)</label><textarea id="gme-rules" rows="3" placeholder="Geçmişte başlayıp hala süren eylemler&#10;Yakın zamanda bitmiş ama etkisi süren durumlar">${esc((base.rules||[]).join("\n"))}</textarea></div>
+      <div class="field"><label>İpucu kelimeler (virgülle ayır)</label><input id="gme-sig" placeholder="for, since, all day, lately" value="${esc((base.signals||[]).join(", "))}"></div>
+      <div class="field"><label>Örnek cümleler (her satır: İngilizce | Türkçe)</label><textarea id="gme-ex" rows="3" placeholder="I have been studying for two hours. | İki saattir çalışıyorum.">${esc(exLines)}</textarea></div>
+      <div class="field"><label>Püf noktası</label><textarea id="gme-tip" rows="2" placeholder="Dikkat edilmesi gereken kısa not">${esc(base.tip||"")}</textarea></div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button type="submit" class="btn primary lg" style="flex:1">${ico("check",16)} Kaydet</button>
+        ${!isNew&&!isBuiltin?`<button type="button" class="btn danger lg" id="gme-del">${ico("trash",16)} Sil</button>`:""}
+        ${isOverridden?`<button type="button" class="btn ghost lg" id="gme-reset">Varsayılana sıfırla</button>`:""}
+      </div>
+    </form>`;
+  $$("[data-gc]",sh.body).forEach(b=>b.onclick=()=>{
+    pickCol=b.dataset.gc;
+    $$("[data-gc]",sh.body).forEach(x=>x.classList.toggle("on",x===b));
+  });
+  const delBtn=$("#gme-del",sh.body);
+  if(delBtn)delBtn.onclick=()=>confirmBox("Konu silinsin mi?",`"${base.name}" konusu kaldırılacak.`,"Sil",()=>{
+    S.guides=(S.guides||[]).filter(x=>x.id!==base.id);
+    markDeleted("guides:"+base.id);
+    if(base._legacyTopic){S.gtopics=(S.gtopics||[]).filter(x=>x.id!==base.id);markDeleted("gtopics:"+base.id)}
+    save();sh.close();refresh();toast("Konu silindi");
+  });
+  const rstBtn=$("#gme-reset",sh.body);
+  if(rstBtn)rstBtn.onclick=()=>{
+    S.guides=(S.guides||[]).filter(x=>x.id!==base.id);
+    markDeleted("guides:"+base.id);
+    save();sh.close();refresh();toast("Varsayılan anlatıma dönüldü");
+    if(onDone)onDone(base.id);
+  };
+  $("#gm-ef",sh.body).onsubmit=e=>{
+    e.preventDefault();
+    const name=$("#gme-name",sh.body).value.trim();
+    if(!name){toast("Konu başlığı yaz");return}
+    const pos=$("#gme-pos",sh.body).value.trim();
+    const neg=$("#gme-neg",sh.body).value.trim();
+    const qf=$("#gme-q",sh.body).value.trim();
+    const forms=(pos||neg||qf)?{pos,neg,q:qf}:null;
+    const rules=$("#gme-rules",sh.body).value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    const signals=$("#gme-sig",sh.body).value.split(",").map(x=>x.trim()).filter(Boolean);
+    const examples=$("#gme-ex",sh.body).value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(line=>{
+      const parts=line.split("|");
+      return [parts[0].trim(),(parts.slice(1).join("|")||"").trim()];
+    }).filter(p=>p[0]);
+    const id=base.id||("gm_"+uid());
+    const item={
+      id,name,
+      tr:$("#gme-tr",sh.body).value.trim()||"Özel Konu",
+      cat:$("#gme-cat",sh.body).value||"custom",
+      level:$("#gme-lvl",sh.body).value.trim()||"Özel",
+      color:pickCol,
+      summary:$("#gme-sum",sh.body).value.trim()||"Kendi oluşturduğun konu notları.",
+      forms,rules,signals,examples,
+      tip:$("#gme-tip",sh.body).value.trim(),
+      updatedAt:Date.now()
+    };
+    S.guides=S.guides||[];
+    const idx=S.guides.findIndex(x=>x.id===id);
+    if(idx>=0)S.guides[idx]=item;else S.guides.push(item);
+    if(S._del&&S._del["guides:"+id])delete S._del["guides:"+id];
+    if(isNew&&item.cat==="custom"&&!(S.gtopics||[]).some(t=>t.name.toLowerCase()===name.toLowerCase())){
+      S.gtopics.push({id,name});
+    }else if(base._legacyTopic){
+      const gt=(S.gtopics||[]).find(t=>t.id===id);if(gt)gt.name=name;
+    }
+    save();sh.close();refresh();
+    toast(isNew?"Yeni konu eklendi":"Konu güncellendi");
+    if(onDone)onDone(id);
+  };
+  if(typeof applyUiLang==="function")applyUiLang(sh.body);
 }
 function openGrammarGuide(keyOrName){
   const guide=findGrammarGuide(keyOrName);
@@ -7680,76 +7806,87 @@ function openGrammarGuide(keyOrName){
   const sh=openSheet({title:title,cls:"gm-sh"});
   sh.body.innerHTML=`
     <div class="gm-hero" style="--gc:${col}">
-      ${guide?`<span class="tag" style="--tc:#fff;background:rgba(255,255,255,.2);color:#fff">${guide.level} · ${guide.tr}</span>`:`<span class="tag" style="--tc:#fff;background:rgba(255,255,255,.2);color:#fff">Özel Konu</span>`}
+      <div class="gm-hero-top">
+        ${guide?`<span class="tag" style="--tc:#fff;background:rgba(255,255,255,.2);color:#fff">${esc(guide.level||"Özel")} · ${esc(guide.tr||"Konu")}</span>`:`<span class="tag" style="--tc:#fff;background:rgba(255,255,255,.2);color:#fff">Özel Konu</span>`}
+        <button type="button" class="gm-edit-btn" id="gm-edit">${ico("pen",13)} Düzenle</button>
+      </div>
       <h2>${esc(title)}</h2>
       <p>${esc(guide?guide.summary:"Bu konudaki kendi örnek cümlelerin ve pratik alanın.")}</p>
     </div>
-    ${guide?`
+    ${guide&&guide.forms&&(guide.forms.pos||guide.forms.neg||guide.forms.q)?`
       <div class="gm-sec">
         <h4>Yapı / Formül</h4>
         <div class="gm-forms">
-          <div class="gm-f-row pos"><b>+</b><code>${esc(guide.forms.pos)}</code></div>
-          <div class="gm-f-row neg"><b>−</b><code>${esc(guide.forms.neg)}</code></div>
-          <div class="gm-f-row q"><b>?</b><code>${esc(guide.forms.q)}</code></div>
+          ${guide.forms.pos?`<div class="gm-f-row pos"><b>+</b><code>${esc(guide.forms.pos)}</code></div>`:""}
+          ${guide.forms.neg?`<div class="gm-f-row neg"><b>−</b><code>${esc(guide.forms.neg)}</code></div>`:""}
+          ${guide.forms.q?`<div class="gm-f-row q"><b>?</b><code>${esc(guide.forms.q)}</code></div>`:""}
         </div>
-      </div>
+      </div>`:""}
+    ${guide&&guide.rules&&guide.rules.length?`
       <div class="gm-sec">
         <h4>Ne Zaman Kullanılır?</h4>
         <ul class="gm-rules">${guide.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
-      </div>
+      </div>`:""}
+    ${guide&&guide.signals&&guide.signals.length?`
       <div class="gm-sec">
         <h4>İpucu Kelimeler</h4>
         <div class="chips">${guide.signals.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
-      </div>
+      </div>`:""}
+    ${guide&&guide.examples&&guide.examples.length?`
       <div class="gm-sec">
         <h4>Örnek Cümleler</h4>
-        ${guide.examples.map(([en,tr])=>`<div class="exr"><button class="ib sm" data-say="${esc(en)}" aria-label="Dinle">${ico("speaker",17)}</button><div><p>${esc(en)}</p><small>${esc(tr)}</small></div></div>`).join("")}
-      </div>
+        ${guide.examples.map(([en,tr])=>`<div class="exr"><button class="ib sm" data-say="${esc(en)}" aria-label="Dinle">${ico("speaker",17)}</button><div><p>${esc(en)}</p>${tr?`<small>${esc(tr)}</small>`:""}</div></div>`).join("")}
+      </div>`:""}
+    ${guide&&guide.tip?`
       <div class="gm-sec">
         <h4>Püf Noktası</h4>
         <div class="gm-tip">${esc(guide.tip)}</div>
-      </div>
-    `:""}
+      </div>`:""}
     <div class="gm-sec">
       <h4>Senin Cümlelerin (${mySents.length})</h4>
       ${mySents.length?mySents.map(s=>`<div class="exr"><button class="ib sm" data-say="${esc(s.text)}" aria-label="Dinle">${ico("speaker",17)}</button><div><p>${markup(s.text)}</p>${s.tr?`<small>${esc(s.tr)}</small>`:""}</div></div>`).join(""):`<p class="sub" style="font-size:13px">Bu konuda henüz kendi cümlen yok. Aşağıdan hemen bir cümle yazabilirsin.</p>`}
     </div>
     <button type="button" class="btn primary lg block" id="gm-write">${ico("plus",17)} Bu konuda cümle yaz</button>`;
+  $("#gm-edit",sh.body).onclick=()=>{
+    sh.close();
+    openGrammarEditor(guide||{id:"gm_"+uid(),name:title,tr:"Özel Konu",cat:"custom",level:"Özel",color:col,summary:"",forms:null,rules:[],signals:[],examples:[],tip:""},id=>openGrammarGuide(id));
+  };
   $("#gm-write",sh.body).onclick=()=>{
     sh.close();
     navigate("sent");
     if(typeof openSentence==="function")openSentence("write",[],null,matchedT?matchedT.id:null,matchedG?matchedG.id:null);
   };
+  if(typeof applyUiLang==="function")applyUiLang(sh.body);
 }
 function renderGrammarMode(v){
-  const customItems=[
-    ...S.gtopics.filter(t=>!findGrammarGuide(t.name)).map(t=>({id:t.id,name:t.name,tr:"Özel Konu",cat:"custom",color:t.color||"#f59e0b",level:"Özel",summary:"Kendi oluşturduğun cümle konusu.",forms:null})),
-    ...S.tenses.filter(t=>!findGrammarGuide(t.name)&&!findGrammarGuide(t.id)).map(t=>({id:t.id,name:t.name,tr:"Özel Zaman",cat:"custom",color:"#0ea5e9",level:"Özel",summary:"Kendi eklediğin zaman konusu.",forms:null}))
-  ];
-  const all=[...GRAMMAR_GUIDES,...customItems];
+  const all=allGrammarGuides();
+  const tenseCnt=all.filter(x=>x.cat==="tense").length;
+  const structCnt=all.filter(x=>x.cat==="struct").length;
+  const customCnt=all.filter(x=>x.cat==="custom").length;
   const paint=()=>{
     const q=GM_Q.trim().toLowerCase();
     let list=all.filter(g=>GM_CAT==="all"||g.cat===GM_CAT);
-    if(q)list=list.filter(g=>(g.name+" "+g.tr+" "+g.summary+" "+(g.signals||[]).join(" ")).toLowerCase().includes(q));
-    v.innerHTML=`<header class="top"><div><h1>Konular</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
+    if(q)list=list.filter(g=>(g.name+" "+(g.tr||"")+" "+(g.summary||"")+" "+(g.signals||[]).join(" ")).toLowerCase().includes(q));
+    v.innerHTML=`<header class="top"><div><h1>Konular</h1></div><div class="top-acts"><button type="button" class="btn primary sm" id="gm-add">${ico("plus",15)} Konu</button>${topProfBtnHtml()}</div></header>
       <div class="filter-bar">
         ${srchPillHtml("gm-q","Konularda ara",GM_Q)}
         <div class="fchips">
           <button class="fc ${GM_CAT==="all"?"on":""}" data-gcat="all">Tümü <span class="n">${all.length}</span></button>
-          <button class="fc ${GM_CAT==="tense"?"on":""}" data-gcat="tense">Zamanlar <span class="n">${GRAMMAR_GUIDES.filter(x=>x.cat==="tense").length}</span></button>
-          <button class="fc ${GM_CAT==="struct"?"on":""}" data-gcat="struct">Yapılar <span class="n">${GRAMMAR_GUIDES.filter(x=>x.cat==="struct").length}</span></button>
-          ${customItems.length?`<button class="fc ${GM_CAT==="custom"?"on":""}" data-gcat="custom">Senin Konuların <span class="n">${customItems.length}</span></button>`:""}
+          <button class="fc ${GM_CAT==="tense"?"on":""}" data-gcat="tense">Zamanlar <span class="n">${tenseCnt}</span></button>
+          <button class="fc ${GM_CAT==="struct"?"on":""}" data-gcat="struct">Yapılar <span class="n">${structCnt}</span></button>
+          ${customCnt?`<button class="fc ${GM_CAT==="custom"?"on":""}" data-gcat="custom">Senin Konuların <span class="n">${customCnt}</span></button>`:""}
         </div>
       </div>
       ${list.length?`<div class="gm-grid">${list.map(g=>{
         const cnt=S.sents.filter(s=>(s.tense&&(s.tense===g.id||tenseName(s.tense).toLowerCase()===g.name.toLowerCase()))||(s.topics||[]).some(tid=>tid===g.id||tname(tid).toLowerCase()===g.name.toLowerCase())).length;
-        return `<button type="button" class="gm-card" data-gopen="${esc(g.id)}" style="--gc:${g.color}">
-          <div class="gm-c-top"><span class="gm-badge">${esc(g.level)} · ${esc(g.tr)}</span>${cnt?`<small class="sub" style="font-size:11.5px;font-weight:750">${cnt} cümle</small>`:""}</div>
+        return `<button type="button" class="gm-card" data-gopen="${esc(g.id)}" style="--gc:${g.color||"#f59e0b"}">
+          <div class="gm-c-top"><span class="gm-badge">${esc(g.level||"Özel")} · ${esc(g.tr||"Konu")}</span>${cnt?`<small class="sub" style="font-size:11.5px;font-weight:750">${cnt} cümle</small>`:""}</div>
           <h3>${esc(g.name)}</h3>
-          <p>${esc(g.summary)}</p>
-          ${g.forms?`<div class="gm-formula-mini">${esc(g.forms.pos)}</div>`:""}
+          <p>${esc(g.summary||"")}</p>
+          ${g.forms&&g.forms.pos?`<div class="gm-formula-mini">${esc(g.forms.pos)}</div>`:""}
         </button>`;
       }).join("")}</div>`:empty("Aramana uygun konu bulunamadı.","grad")}`;
+    const addBtn=$("#gm-add",v);if(addBtn)addBtn.onclick=()=>openGrammarEditor(null);
     $$("[data-gcat]",v).forEach(b=>b.onclick=()=>{GM_CAT=b.dataset.gcat;paint()});
     $$("[data-gopen]",v).forEach(b=>b.onclick=()=>openGrammarGuide(b.dataset.gopen));
     bindSrchPill("gm-q",val=>{GM_Q=val;paint()},v);
@@ -7921,17 +8058,12 @@ function renderMe(v){
     </button>
     <h3 class="grp-t">Görünüm & Hedef</h3>
     <div class="group">
-      <div class="gi" style="flex-direction:column;align-items:stretch;gap:7px;padding:9px 13px">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <span class="l"><span class="gic" style="--gc:#64748b">${ico("moon",15)}</span>Tema</span>
-          <small class="sub" style="font-size:11px">${th==="solar"?`Saat: ${timeOfDayScene().label}`:th==="auto"?"Sistem (Gece / Gündüz)":th==="dark"?"Gece":"Gündüz"}</small>
-        </div>
-        <div class="th-grid" id="p-th" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[
-          ["light","Gündüz","#f2f2f7","#007aff"],
-          ["dark","Gece","#000000","#0a84ff"],
-          ["auto","Otomatik","linear-gradient(135deg,#f2f2f7 50%,#1c1c1e 50%)","#007aff"],
-          ["solar","Günün Saati","linear-gradient(135deg,#fbf6e3 0%,#fbbf24 45%,#0b1126 100%)","#d48806"]
-        ].map(([k,l,c1,c2])=>`<button type="button" class="th-opt ${th===k?"on":""}" data-th="${k}" title="${l}"><span class="th-dot" style="background:${c1}"><i style="background:${c2}"></i></span><b>${l}</b></button>`).join("")}</div>
+      <div class="gi">
+        <span class="l"><span class="gic" style="--gc:#64748b">${ico("moon",15)}</span>Tema</span>
+        <span style="display:flex;align-items:center;gap:6px">
+          <small class="sub" style="font-size:12.5px;font-weight:600">${th==="solar"?"Günün Saati":th==="auto"?"Otomatik":th==="dark"?"Gece":"Gündüz"}</small>
+          <button type="button" class="ib sm" id="p-th-btn" aria-label="Tema seç" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+        </span>
       </div>
       <div class="gi"><span class="l"><span class="gic" style="--gc:#10b981">${ico("route",15)}</span>Yolculuk görünümü</span><div class="seg" id="p-pstyle" style="width:auto"><button type="button" class="${(S.settings.pathStyle||"road")==="road"?"on":""}" data-pstyle="road" style="padding:5px 11px;font-size:12.5px">Yol</button><button type="button" class="${S.settings.pathStyle==="chapter"?"on":""}" data-pstyle="chapter" style="padding:5px 11px;font-size:12.5px">Bölüm</button></div></div>
       <div class="gi"><span class="l"><span class="gic" style="--gc:#0284c7">${ico("book",15)}</span>Uygulama dili</span><div class="seg" id="p-lang" style="width:auto"><button type="button" class="${(S.settings.lang||"tr")==="tr"?"on":""}" data-lang="tr" style="padding:5px 11px;font-size:12.5px">Türkçe</button><button type="button" class="${S.settings.lang==="en"?"on":""}" data-lang="en" style="padding:5px 11px;font-size:12.5px">English</button></div></div>
@@ -8025,7 +8157,32 @@ function renderMe(v){
     };
   });
   $$("[data-pstyle]",v).forEach(b=>b.onclick=()=>{S.settings.pathStyle=b.dataset.pstyle==="chapter"?"chapter":"road";save();renderMe(v);if(typeof applyUiLang==="function")applyUiLang(v);toast(S.settings.pathStyle==="chapter"?"Yolculuk: Bölüm görünümü":"Yolculuk: Yol görünümü")});
-  $$("[data-th]",v).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();renderMe(v);if(typeof applyUiLang==="function")applyUiLang()});
+  const thBtn=$("#p-th-btn",v);
+  if(thBtn){
+    thBtn.onclick=ev=>{
+      ev.stopPropagation();
+      const prev=$(".th-menu-pop");
+      if(prev){prev.remove();thBtn.setAttribute("aria-expanded","false");return}
+      const pop=document.createElement("div");
+      pop.className="th-menu-pop";
+      pop.setAttribute("role","menu");
+      const opts=[["light","Gündüz"],["dark","Gece"],["auto","Otomatik"],["solar","Günün Saati"]];
+      pop.innerHTML=opts.map(([k,l])=>`<button type="button" role="menuitemradio" aria-checked="${th===k}" class="${th===k?"on":""}" data-th="${k}">${l}</button>`).join("");
+      document.body.appendChild(pop);
+      const r=thBtn.getBoundingClientRect();
+      const pw=pop.offsetWidth||154,ph=pop.offsetHeight||160;
+      const left=Math.max(10,Math.min(window.innerWidth-pw-10,r.right-pw));
+      const top=(r.bottom+6+ph>window.innerHeight-10)?Math.max(10,r.top-ph-6):(r.bottom+6);
+      pop.style.left=left+"px";pop.style.top=top+"px";
+      thBtn.setAttribute("aria-expanded","true");
+      if(typeof applyUiLang==="function")applyUiLang(pop);
+      const close=()=>{pop.remove();thBtn.setAttribute("aria-expanded","false");document.removeEventListener("click",onDoc,true);document.removeEventListener("keydown",onKey)};
+      const onDoc=e=>{if(!pop.contains(e.target)&&e.target!==thBtn)close()};
+      const onKey=e=>{if(e.key==="Escape")close()};
+      setTimeout(()=>{document.addEventListener("click",onDoc,true);document.addEventListener("keydown",onKey)},0);
+      $$("[data-th]",pop).forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th;save();applyTheme();close();renderMe(v);if(typeof applyUiLang==="function")applyUiLang()});
+    };
+  }
   $$("[data-lang]",v).forEach(b=>b.onclick=()=>{S.settings.lang=b.dataset.lang==="en"?"en":"tr";save();refresh();toast(S.settings.lang==="en"?"Language set to English":"Uygulama dili Türkçe yapıldı")});
   const setG=d=>{S.settings.goal=Math.max(5,Math.min(200,S.settings.goal+d));save();const pg=$("#p-g",v);if(pg)pg.textContent=S.settings.goal};
   const pgm=$("#p-gm",v);if(pgm)pgm.onclick=()=>setG(-5);
@@ -9068,6 +9225,7 @@ const TR_EN={
   "Anlama göre detaylar":"Details by meaning","Anlamları ayır":"Split meanings","Anlam ekle":"Add meaning","Görünüm & Hedef":"Appearance & Goal","Ses & Telaffuz":"Voice & Audio","Veriler & Yedekleme":"Data & Backup","İçe aktar":"Import","Dışa aktar":"Export",
   "Yolculuk görünümü":"Journey layout","Yol":"Path","Bölüm":"Chapter",
   "Konular":"Topics","Zamanlar":"Tenses","Yapılar":"Structures","Senin Konuların":"Your Topics","Konularda ara":"Search topics",
+  "Yeni Konu":"New Topic","Konuyu Düzenle":"Edit Topic","Konu başlığı *":"Topic title *","Türkçe alt başlık":"Turkish subtitle","Özet / Açıklama":"Summary / Description","Olumlu formül (+)":"Positive formula (+)","Olumsuz formül (−)":"Negative formula (−)","Soru formülü (?)":"Question formula (?)","Varsayılana sıfırla":"Reset to default","Yeni konu eklendi":"New topic added","Konu güncellendi":"Topic updated","Konu silindi":"Topic deleted",
   "Yapı / Formül":"Structure / Formula","Ne Zaman Kullanılır?":"When to Use","İpucu Kelimeler":"Signal Words","Püf Noktası":"Pro Tip","Bu konuda cümle yaz":"Write a sentence on this topic"
 };
 const TR_EN_PAT=[
@@ -9428,6 +9586,7 @@ function extractBucket(S, id) {
       data: {
         folders: S.folders || [],
         gtopics: S.gtopics || [],
+        guides: S.guides || [],
         etopics: S.etopics || [],
         tenses: S.tenses || [],
         act: S.act || {},
@@ -9726,6 +9885,7 @@ function smartMergeState(cloudDocs, localS) {
     next.folders = localSeeded ? (m.folders || next.folders) : smartMergeCollection(m.folders, localS.folders, delMap, "folders");
     if (!next.folders || !next.folders.length) next.folders = m.folders && m.folders.length ? m.folders : localS.folders;
     next.gtopics = localSeeded ? (m.gtopics || next.gtopics) : smartMergeCollection(m.gtopics, localS.gtopics, delMap, "gtopics");
+    next.guides = localSeeded ? (m.guides || next.guides) : smartMergeCollection(m.guides, localS.guides, delMap, "guides");
     if (Array.isArray(m.etopics)) next.etopics = Array.from(new Set([...(localSeeded ? [] : (localS.etopics || [])), ...m.etopics]));
     next.tenses = Array.isArray(m.tenses) && m.tenses.length ? m.tenses : next.tenses;
     const act = Object.assign({}, localS.act || {});
@@ -9800,6 +9960,7 @@ function applyRemoteBuckets(bucketsObjOrArr, exactReplace = false) {
       const m = cloudDocs.meta;
       if (Array.isArray(m.folders) && m.folders.length) next.folders = m.folders;
       if (Array.isArray(m.gtopics)) next.gtopics = m.gtopics;
+      if (Array.isArray(m.guides)) next.guides = m.guides;
       if (Array.isArray(m.etopics)) next.etopics = m.etopics;
       if (Array.isArray(m.tenses) && m.tenses.length) next.tenses = m.tenses;
       if (m.act && typeof m.act === "object") next.act = m.act;
