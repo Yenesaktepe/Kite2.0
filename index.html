@@ -1276,23 +1276,42 @@ body.es-zen .es-paper{min-height:calc(100dvh - 178px)}
 .cl-lchip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg);border:1px solid var(--line);color:var(--text)}
 .cl-lchip button{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
 .cl-lchip button:hover{color:var(--bad)}
-/* CEFR Horizontal Dot Spectrum Bar in Statistics */
-.cs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.cs-head small{font-size:12px;font-weight:700;color:var(--sub)}
-.cs-wrap{overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.cs-wrap::-webkit-scrollbar{display:none}
-.cs-grid{display:grid;grid-template-columns:repeat(10,minmax(44px,1fr));gap:3px;min-width:460px}
-.cs-col{display:flex;flex-direction:column;align-items:center;gap:5px}
-.cs-band{position:relative;width:100%;height:76px;border-radius:12px;background:color-mix(in srgb,var(--cc) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--cc) 18%,var(--line));overflow:hidden}
-.cs-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--cc);opacity:.85}
-.cs-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cc);transform:translate(-50%,-50%);cursor:pointer;padding:0;border:0;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--card) 80%,transparent);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s}
-.cs-dot:hover,.cs-dot.on{transform:translate(-50%,-50%) scale(1.75);z-index:5;box-shadow:0 0 0 2.5px var(--card),0 0 10px var(--cc)}
-.cs-lbl{font-size:11px;font-weight:800;color:var(--text);letter-spacing:-.01em}
-.cs-cnt{font-size:10px;font-weight:700;color:var(--sub);margin-top:-3px}
-.cs-read{margin-top:12px;padding:11px 13px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;gap:10px;min-height:52px}
+/* CEFR Horizontal Dot Spectrum Bar in Statistics (Spacious) */
+.cs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.cs-head h3{font-size:19px!important;font-weight:850;letter-spacing:-.02em}
+.cs-head small{font-size:13px;font-weight:750;color:var(--sub);padding:4px 10px;border-radius:999px;background:var(--chip)}
+.cs-wrap{overflow-x:auto;scrollbar-width:thin;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.cs-grid{display:grid;grid-template-columns:repeat(10,minmax(62px,1fr));gap:8px;min-width:670px}
+.cs-col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cs-band{position:relative;width:100%;height:190px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 6%,var(--bg)),color-mix(in srgb,var(--cc) 13%,var(--bg)));border:1px solid color-mix(in srgb,var(--cc) 22%,var(--line));overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+@media(min-width:900px){.cs-band{height:224px}.cs-grid{gap:10px}}
+.cs-band::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 36px,color-mix(in srgb,var(--line) 55%,transparent) 36px 37px);pointer-events:none;opacity:.6}
+.cs-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--cc);opacity:.9}
+.cs-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--cc);transform:translate(-50%,-50%);cursor:pointer;padding:0;border:0;box-shadow:0 0 0 2px color-mix(in srgb,var(--card) 88%,transparent),0 2px 6px rgba(0,0,0,.16);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s}
+.cs-dot:hover,.cs-dot.on{transform:translate(-50%,-50%) scale(1.62);z-index:5;box-shadow:0 0 0 3px var(--card),0 0 14px var(--cc)}
+.cs-lbl{font-size:13.5px;font-weight:850;color:var(--text);letter-spacing:-.01em}
+.cs-cnt{font-size:12px;font-weight:750;color:var(--sub);margin-top:-5px}
+.cs-read{margin-top:16px;padding:15px 18px;border-radius:20px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:64px}
 .cs-read-t{flex:1;min-width:0}
-.cs-read-t b{display:block;font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cs-read-t small{display:block;font-size:12.5px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-read-t b{display:block;font-size:17px;font-weight:850;color:var(--text);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-read-t small{display:block;font-size:13.5px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+/* Spacious Statistics Layout */
+.me-wrap.stats-wide{max-width:1080px;margin:0 auto}
+.me-wrap.stats-wide .stats-stack{display:flex;flex-direction:column;gap:20px}
+.me-wrap.stats-wide .card{padding:22px 24px;border-radius:24px;margin:0}
+.me-wrap.stats-wide .stats4{gap:14px;margin:0}
+.me-wrap.stats-wide .stat{padding:18px 16px;border-radius:22px}
+.me-wrap.stats-wide .stat b{font-size:28px}
+.me-wrap.stats-wide .stats-grid2{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:860px){.me-wrap.stats-wide .stats-grid2{grid-template-columns:1fr 1fr;align-items:stretch}}
+/* Endless Loop Quiz Toggle & HUD */
+.inf-toggle{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--text);font-size:12px;font-weight:800;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s}
+.inf-toggle:hover{border-color:var(--acc)}
+.inf-toggle:active{transform:scale(.95)}
+.inf-toggle.on{background:var(--mc,var(--acc));color:#fff;border-color:transparent;box-shadow:0 6px 16px -6px var(--mc,var(--acc))}
+.ms-range.is-inf{opacity:.32;pointer-events:none}
+.prog.inf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.inf-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--mc,var(--acc)) 16%,var(--card));color:var(--mc,var(--acc));font-size:12px;font-weight:850}
 /* Roadside Per-Chapter Favorites Node in Yolculuk (Off-Road) */
 .ps-fav-node{position:absolute;top:24px;right:4px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:transparent;border:0;padding:2px;transition:transform .18s cubic-bezier(.22,1,.36,1),opacity .18s}
 @media(min-width:600px){.ps-fav-node{right:18px;top:26px}}
@@ -2751,7 +2770,8 @@ function poolOf(src){
 }
 const ringSvg=(p,r=34,sw=8)=>{const C=2*Math.PI*r,s=(r+sw)*2;return `<svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" class="rt" stroke-width="${sw}"/><circle cx="${s/2}" cy="${s/2}" r="${r}" class="rf" stroke-width="${sw}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-Math.max(0,Math.min(1,p)))).toFixed(2)}" transform="rotate(-90 ${s/2} ${s/2})"/></svg>`};
 const lvMini=l=>{const n=Math.max(0,l||0),gold=n>10,r=11,C=2*Math.PI*r,pct=Math.min(1,Math.max(.04,n/10));return `<span class="lvm${gold?" gold":""}" title="Seviye ${n}"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="${r}" fill="${gold?"rgba(250,204,21,.16)":"none"}" stroke="${gold?"rgba(234,179,8,.28)":"var(--chip)"}" stroke-width="3.5"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${lvColor(n)}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" transform="rotate(-90 15 15)"/></svg><span${n>=100?' style="font-size:8px"':""}>${n}</span></span>`};
-const prog=(i,n)=>`<div class="prog"><div class="pbar"><i style="width:${n?Math.min(100,i/n*100):0}%"></i></div><span>${Math.min(i,n)}/${n}</span></div>`;
+const prog=(i,n,sh)=>(sh&&sh._inf)?`<div class="prog inf"><span class="inf-pill">∞ Sonsuz</span><span>${i+1}. soru</span><button type="button" class="linkbtn" id="q-end-inf" style="font-size:12.5px;padding:3px 8px">Bitir</button></div>`:`<div class="prog"><div class="pbar"><i style="width:${n?Math.min(100,i/n*100):0}%"></i></div><span>${Math.min(i,n)}/${n}</span></div>`;
+const bindInfEnd=(el,fn)=>{const b=$("#q-end-inf",el);if(b)b.onclick=fn};
 const empty=(msg,icon="book")=>`<div class="empty">${ico(icon,42)}<p>${msg}</p></div>`;
 const nz=s=>String(s||"").toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z0-9' -]/g,"").replace(/\s+/g," ").trim();
 const dateStr=()=>new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
@@ -5223,10 +5243,11 @@ function startDirectQuiz(words,title,col){
   ];
   const draw=()=>{
     const n=words.length;
+    const isInf=cnt===-1;
     const cap=Math.min(40,Math.max(1,n));
     const maxSl=n>cap?cap+1:cap;
-    const slVal=(!cnt||cnt>=n)?maxSl:Math.max(1,Math.min(cap,cnt));
-    const isAll=(!cnt||cnt>=n||slVal>cap);
+    const slVal=(!cnt||cnt<0||cnt>=n)?maxSl:Math.max(1,Math.min(cap,cnt));
+    const isAll=!isInf&&(!cnt||cnt>=n||slVal>cap);
     const useN=isAll?n:slVal;
     sh.body.innerHTML=`
       ${!sh.isInline?`<div class="qz-sh-bar">
@@ -5244,13 +5265,19 @@ function startDirectQuiz(words,title,col){
           <span class="ms-pick-r">Dil seç ${ico("down",13)}</span>
         </button>
         ${openDir?`<div class="ms-pop">${DIR_OPTS.map(([dk,dn])=>`<button type="button" class="ms-pop-item${dir===dk?" on":""}" data-qdir="${dk}"><span>${esc(dn)}</span>${dir===dk?ico("check",14):""}</button>`).join("")}</div>`:""}
-        ${n>1?`<div class="ms-slider-box">
-          <div class="ms-sl-top"><small>Oturum uzunluğu</small><span class="ms-sl-val" id="fq-sl-val">${isAll?`Hepsi (${n})`:`${useN} kelime`}</span></div>
-          <input type="range" class="ms-range" id="fq-range" min="1" max="${maxSl}" step="1" value="${slVal}" aria-label="Soru sayısı">
-          <div class="ms-sl-ends"><span>1</span><span>${Math.round(cap/2)}</span><span>Hepsi (${n})</span></div>
-        </div>`:""}
+        <div class="ms-slider-box">
+          <div class="ms-sl-top">
+            <small>Oturum uzunluğu</small>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="ms-sl-val" id="fq-sl-val">${isInf?"∞ Sonsuz döngü":(isAll?`Hepsi (${n})`:`${useN} kelime`)}</span>
+              <button type="button" class="inf-toggle${isInf?" on":""}" id="fq-inf-btn" aria-pressed="${isInf}">∞ Sonsuz</button>
+            </div>
+          </div>
+          ${n>1?`<input type="range" class="ms-range${isInf?" is-inf":""}" id="fq-range" min="1" max="${maxSl}" step="1" value="${slVal}" aria-label="Soru sayısı">
+          <div class="ms-sl-ends"><span>1</span><span>${Math.round(cap/2)}</span><span>Hepsi (${n})</span></div>`:""}
+        </div>
       </div>
-      <div class="blk"><h4 id="fq-m-h">Quiz türleri (${useN} kelime)</h4>
+      <div class="blk"><h4 id="fq-m-h">Quiz türleri (${isInf?"∞ Sonsuz":`${useN} kelime`})</h4>
         <div class="fq-grid">${modes.map(m=>`<button type="button" class="fq-card" data-fqm="${m.k}" style="--mc:var(--c-${m.k})" ${m.ok?"":"disabled"}>
           <span class="fq-ic">${ico(MODES[m.k].icon,20)}</span>
           <b>${m.name}</b>
@@ -5261,6 +5288,8 @@ function startDirectQuiz(words,title,col){
     const gr=$("#fq-grab",sh.body);if(gr&&sh.setExpanded)gr.onclick=()=>sh.setExpanded(!sh.isExpanded());
     $("#fq-dir-btn",sh.body).onclick=()=>{openDir=!openDir;if(openDir&&sh.setExpanded)sh.setExpanded(true);draw()};
     $$("[data-qdir]",sh.body).forEach(b=>b.onclick=()=>{dir=b.dataset.qdir;S.settings.qdir=dir;save();openDir=false;draw()});
+    const infBtn=$("#fq-inf-btn",sh.body);
+    if(infBtn)infBtn.onclick=()=>{cnt=cnt===-1?(Math.min(10,n)):(-1);S.settings.cnt=cnt;save();draw()};
     const rng=$("#fq-range",sh.body);
     if(rng)rng.oninput=()=>{
       const v=+rng.value;
@@ -5272,10 +5301,12 @@ function startDirectQuiz(words,title,col){
     };
     $$("[data-fqm]",sh.body).forEach(b=>b.onclick=()=>{
       const k=b.dataset.fqm;
+      const infNow=cnt===-1&&k!=="sp"&&k!=="mt"&&k!=="imgm";
+      sh._inf=infNow;
       sh.el.style.setProperty("--mc",`var(--c-${k})`);
       sh.setTitle((title?title+" · ":"")+MODES[k].name);
       sh.startPlay&&sh.startPlay();
-      const picked=k==="sp"?shuffle(words):(k==="imgq"||k==="imgm")?pickSession(imgWords,cnt):pickSession(words,cnt);
+      const picked=k==="sp"||infNow?shuffle(k==="imgq"||k==="imgm"?imgWords:words):(k==="imgq"||k==="imgm")?pickSession(imgWords,cnt):pickSession(words,cnt);
       if(k==="qz")runQuiz(sh.body,sh,picked,false,dir);
       else if(k==="imgq")runImgQuiz(sh.body,sh,picked);
       else if(k==="imgm")runImgMatch(sh.body,sh,picked);
@@ -5286,7 +5317,7 @@ function startDirectQuiz(words,title,col){
       else if(k==="mt")runMatch(sh.body,sh,picked);
       else if(k==="sp")runRush(sh.body,sh,picked);
       else if(k==="dk")runDictation(sh.body,sh,picked);
-      else if(k==="sy")runSynAnt(sh.body,sh,shuffle(synItems).slice(0,cnt||synItems.length));
+      else if(k==="sy")runSynAnt(sh.body,sh,infNow?shuffle(synItems):shuffle(synItems).slice(0,cnt||synItems.length));
     });
   };
   draw();
@@ -5943,10 +5974,12 @@ function openModeSetup(k){
     const curSrcObj=allSrc.find(s=>s.k===src)||allSrc[0];
     const curPool=getSrcPool(src);
     const n=curPool.length;
+    const canInf=k!=="sp"&&k!=="mt"&&k!=="imgm";
+    const isInf=canInf&&cnt===-1;
     const cap=Math.min(40,Math.max(1,n));
-    const maxSl=n>cap?cap+1:cap; // last notch = Hepsi when n > cap (or n itself when n <= cap)
-    const slVal=(!cnt||cnt>=n)?maxSl:Math.max(1,Math.min(cap,cnt));
-    const isAll=(!cnt||cnt>=n||slVal>cap);
+    const maxSl=n>cap?cap+1:cap;
+    const slVal=(!cnt||cnt<0||cnt>=n)?maxSl:Math.max(1,Math.min(cap,cnt));
+    const isAll=!isInf&&(!cnt||cnt>=n||slVal>cap);
     const use=k==="sp"?n:(isAll?n:slVal);
     const minOk=k==="imgm"?n>=2:(k==="imgq"?n>=1&&S.words.length>=4:(need4?S.words.length>=4:(need2?S.words.length>=2:n>0)));
     sh.body.innerHTML=`
@@ -5976,13 +6009,19 @@ function openModeSetup(k){
           <span class="ms-pick-r">Dil seç ${ico("down",13)}</span>
         </button>
         ${openPop==="dir"?`<div class="ms-pop" id="ms-dir-pop">${DIR_OPTS.map(([dk,dn])=>`<button type="button" class="ms-pop-item${dir===dk?" on":""}" data-dir="${dk}"><span>${esc(dn)}</span>${dir===dk?ico("check",14):""}</button>`).join("")}</div>`:""}`:""}
-        ${k==="sp"?(S.settings.bestRush?`<p class="meta" style="margin:4px 0">Rekorun: <b>${S.settings.bestRush} puan</b></p>`:""):n>1?`<div class="ms-slider-box">
-          <div class="ms-sl-top"><small>Oturum uzunluğu</small><span class="ms-sl-val" id="ms-sl-val">${isAll?`Hepsi (${n})`:`${use} kelime`}</span></div>
-          <input type="range" class="ms-range" id="ms-range" min="1" max="${maxSl}" step="1" value="${slVal}" aria-label="Oturum uzunluğu">
-          <div class="ms-sl-ends"><span>1</span><span>${Math.round(cap/2)}</span><span>Hepsi (${n})</span></div>
+        ${k==="sp"?(S.settings.bestRush?`<p class="meta" style="margin:4px 0">Rekorun: <b>${S.settings.bestRush} puan</b></p>`:""):(n>1||canInf)?`<div class="ms-slider-box">
+          <div class="ms-sl-top">
+            <small>Oturum uzunluğu</small>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="ms-sl-val" id="ms-sl-val">${isInf?"∞ Sonsuz döngü":(isAll?`Hepsi (${n})`:`${use} kelime`)}</span>
+              ${canInf?`<button type="button" class="inf-toggle${isInf?" on":""}" id="ms-inf-btn" aria-pressed="${isInf}">∞ Sonsuz</button>`:""}
+            </div>
+          </div>
+          ${n>1?`<input type="range" class="ms-range${isInf?" is-inf":""}" id="ms-range" min="1" max="${maxSl}" step="1" value="${slVal}" aria-label="Oturum uzunluğu">
+          <div class="ms-sl-ends"><span>1</span><span>${Math.round(cap/2)}</span><span>Hepsi (${n})</span></div>`:""}
         </div>`:""}
       </div>
-      <button class="btn mode lg block" id="m-go" ${n&&minOk?"":"disabled"}>${ico("play",18)} <span id="m-go-t">${k==="sp"?"60 Saniyeyi Başlat":`Başla · ${use} kelime`}</span></button>
+      <button class="btn mode lg block" id="m-go" ${n&&minOk?"":"disabled"}>${ico("play",18)} <span id="m-go-t">${k==="sp"?"60 Saniyeyi Başlat":(isInf?"Başla · ∞ Sonsuz":`Başla · ${use} kelime`)}</span></button>
       ${isImg&&!n?`<p class="meta">Bu çalışma için en az ${k==="imgm"?2:1} görselli kelime eklemelisin.</p>`:""}
       ${k==="imgm"&&n===1?`<p class="meta">Görsel eşleştirme için en az 2 görselli kelime gerekli.</p>`:""}
       ${need4&&S.words.length<4?`<p class="meta">Bu çalışma için defterinde en az 4 kelime olmalı.</p>`:""}
@@ -6002,6 +6041,8 @@ function openModeSetup(k){
     };
     $$("[data-src]",sh.body).forEach(b=>b.onclick=()=>{src=b.dataset.src;openPop="";draw()});
     $$("[data-dir]",sh.body).forEach(b=>b.onclick=()=>{dir=b.dataset.dir;S.settings.qdir=dir;save();openPop="";draw()});
+    const infBtn=$("#ms-inf-btn",sh.body);
+    if(infBtn)infBtn.onclick=()=>{cnt=cnt===-1?(Math.min(10,Math.max(1,n))):(-1);S.settings.cnt=cnt;save();draw()};
     const rng=$("#ms-range",sh.body);
     if(rng)rng.oninput=()=>{
       const v=+rng.value;
@@ -6011,7 +6052,12 @@ function openModeSetup(k){
       const sv=$("#ms-sl-val",sh.body);if(sv)sv.textContent=allNow?`Hepsi (${n})`:`${eff} kelime`;
       const gt=$("#m-go-t",sh.body);if(gt)gt.textContent=`Başla · ${eff} kelime`;
     };
-    $("#m-go",sh.body).onclick=()=>{S.settings.src=src;S.settings.cnt=cnt;S.settings.qdir=dir;save();runMode(k,sh,k==="sp"?shuffle(curPool):pickSession(curPool,cnt),dir)};
+    $("#m-go",sh.body).onclick=()=>{
+      const infNow=canInf&&cnt===-1;
+      sh._inf=infNow;
+      S.settings.src=src;S.settings.cnt=cnt;S.settings.qdir=dir;save();
+      runMode(k,sh,(k==="sp"||infNow)?shuffle(curPool):pickSession(curPool,cnt),dir);
+    };
   };
   draw();
 }
@@ -6255,15 +6301,21 @@ function runMatch(el,sh,words){
 
 /* ================= Visual Quiz (Görselden Kelime) & Visual Match ================= */
 function runImgQuiz(el,sh,words){
-  const list=(words||[]).filter(w=>w.imgData);
-  if(!list.length||S.words.length<4){el.innerHTML=empty("Görsel quiz için en az 1 görselli kelime ve toplamda 4 kelime gerekli.","image");return}
+  const base=(words||[]).filter(w=>w.imgData);
+  if(!base.length||S.words.length<4){el.innerHTML=empty("Görsel quiz için en az 1 görselli kelime ve toplamda 4 kelime gerekli.","image");return}
+  const inf=!!(sh&&sh._inf);
+  const list=base.slice();
   let i=0,good=0;const wrong=[];
+  const finishNow=()=>showResult(el,sh,{good,total:inf?Math.max(1,i):list.length,wrong,again:ws=>runImgQuiz(el,sh,ws||shuffle(base))});
   const draw=()=>{
-    if(i>=list.length)return showResult(el,sh,{good,total:list.length,wrong,again:ws=>runImgQuiz(el,sh,ws||shuffle(list))});
+    if(i>=list.length){
+      if(inf){list.push(...shuffle(base))}
+      else return finishNow();
+    }
     const w=list[i];
     const opts=shuffle([w,...distractors(w,3,x=>x.en.toLowerCase())]);
     let done=false;
-    el.innerHTML=`<div class="sess">${prog(i,list.length)}
+    el.innerHTML=`<div class="sess">${prog(i,list.length,sh)}
       <div class="q-card">
         <p class="eyebrow">Bu görsel hangi kelime?</p>
         <img class="iq-img" src="${esc(w.imgData)}" alt="Kelime görseli">
@@ -6271,10 +6323,11 @@ function runImgQuiz(el,sh,words){
       <div class="q-opts">${opts.map((o,k)=>`<button class="qopt" data-k="${k}"><span>${k+1}</span><b>${esc(o.en)}</b></button>`).join("")}</div>
       <div class="q-skip-row" id="iq-skip-w"><button type="button" class="linkbtn" id="iq-skip">Soruyu atla ${ico("chev",14)}</button></div>
       <div id="iq-fb"></div><p class="kbd">1–4: Şık seç · Enter: Devam</p></div>`;
+    bindInfEnd(el,finishNow);
     const ans=k=>{
       if(done)return;done=true;
       const pick=opts[k],ok=pick===w;
-      grade(w,ok);if(ok)good++;else wrong.push(w);speak(w.en);
+      grade(w,ok);if(ok)good++;else if(!wrong.includes(w))wrong.push(w);speak(w.en);
       $$(".qopt",el).forEach((b,idx)=>{b.disabled=true;if(opts[idx]===w)b.classList.add("ok");else if(idx===k)b.classList.add("bad")});
       const sw=$("#iq-skip-w",el);if(sw)sw.style.display="none";
       $("#iq-fb",el).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><div><b>${ok?"Doğru!":"Doğru cevap:"}</b>${fbWordBtn(w)}</div>${fbStarBtn(w)}<button class="btn mode" id="iq-nx">Devam ${ico("chev",16)}</button></div>`;
@@ -6283,7 +6336,7 @@ function runImgQuiz(el,sh,words){
     };
     $$(".qopt",el).forEach(b=>b.onclick=()=>ans(+b.dataset.k));
     $("#iq-skip",el).onclick=()=>{
-      if(done)return;done=true;wrong.push(w);speak(w.en);
+      if(done)return;done=true;if(!wrong.includes(w))wrong.push(w);speak(w.en);
       $$(".qopt",el).forEach((b,idx)=>{b.disabled=true;if(opts[idx]===w)b.classList.add("ok")});
       const sw=$("#iq-skip-w",el);if(sw)sw.style.display="none";
       $("#iq-fb",el).innerHTML=`<div class="fb bad"><div><b>Atlandı · Doğru cevap:</b>${fbWordBtn(w)}</div>${fbStarBtn(w)}<button class="btn mode" id="iq-nx">Devam ${ico("chev",16)}</button></div>`;
@@ -6344,8 +6397,9 @@ const fbWordBtn=(w,txt)=>`<button type="button" class="fb-word" data-word="${w.i
 const fbStarBtn=w=>`<button type="button" class="fb-star ${w.star?"on":""}" data-qstar="${w.id}" aria-label="Yıldızla" aria-pressed="${w.star?"true":"false"}" title="Yıldızla">${ico("star",16)}</button>`;
 function runTrueFalse(el,sh,words,dirMode="en"){
   if(S.words.length<2||!words.length){el.innerHTML=empty("Bu çalışma için en az 2 kelime gerekli.","check");return}
+  const inf=!!(sh&&sh._inf);
   let i=0,good=0;const wrong=[];
-  const qs=words.map(w=>{
+  const mkBatch=ws=>ws.map(w=>{
     const isTrue=Math.random()<.5;
     const isTr=dirMode==="tr"||(dirMode==="mix"&&Math.random()<.5);
     const other=!isTrue?distractors(w,1,isTr?(x=>x.en.toLowerCase()):(x=>x.trs.join(", ").toLowerCase()))[0]:null;
@@ -6353,17 +6407,23 @@ function runTrueFalse(el,sh,words,dirMode="en"){
     const shown=isTr?(other?other.en:w.en):(other?other.trs.join(", "):w.trs.join(", "));
     return {w,top,shown,isTr,isTrue:!other};
   });
+  const qs=mkBatch(words);
+  const finishNow=()=>showResult(el,sh,{good,total:inf?Math.max(1,i):qs.length,wrong,again:ws=>runTrueFalse(el,sh,ws||shuffle(words),dirMode)});
   const draw=()=>{
-    if(i>=qs.length)return showResult(el,sh,{good,total:qs.length,wrong,again:ws=>runTrueFalse(el,sh,ws||shuffle(words),dirMode)});
+    if(i>=qs.length){
+      if(inf){qs.push(...mkBatch(shuffle(words)))}
+      else return finishNow();
+    }
     const q=qs[i];let done=false;
-    el.innerHTML=`<div class="sess">${prog(i,qs.length)}
+    el.innerHTML=`<div class="sess">${prog(i,qs.length,sh)}
       <div class="q-card"><p class="eyebrow">Bu eşleşme doğru mu?</p><h2>${esc(q.top)}</h2>${q.isTr?"":`<button class="ib round acc" data-say="${esc(q.w.en)}" aria-label="Dinle">${ico("speaker",20)}</button>`}<p style="font-size:clamp(20px,5vw,26px);font-weight:700;margin-top:8px">${esc(q.shown)}</p></div>
       <div class="fc-acts"><button class="bigbtn bad" id="tf-no">${ico("close",20)} Yanlış</button><button class="bigbtn good" id="tf-yes">${ico("check",20)} Doğru</button></div>
       <div class="q-skip-row" id="tf-skip-w"><button type="button" class="linkbtn" id="tf-skip">Soruyu atla ${ico("chev",14)}</button></div>
       <div id="tf-fb"></div><p class="kbd">←: Yanlış · →: Doğru</p></div>`;
+    bindInfEnd(el,finishNow);
     const ans=pick=>{
       if(done)return;done=true;
-      const ok=pick===q.isTrue;grade(q.w,ok);if(ok)good++;else wrong.push(q.w);speak(q.w.en);
+      const ok=pick===q.isTrue;grade(q.w,ok);if(ok)good++;else if(!wrong.includes(q.w))wrong.push(q.w);speak(q.w.en);
       $("#tf-no",el).disabled=true;$("#tf-yes",el).disabled=true;
       const sw=$("#tf-skip-w",el);if(sw)sw.style.display="none";
       if(!ok){const h2=$(".q-card h2",el);if(h2)h2.setAttribute("data-word",q.w.id)}
@@ -6372,7 +6432,7 @@ function runTrueFalse(el,sh,words,dirMode="en"){
       if(ok)setTimeout(()=>{if(!sh.closed&&i<qs.length&&qs[i]===q){i++;draw()}},900);
     };
     $("#tf-no",el).onclick=()=>ans(false);$("#tf-yes",el).onclick=()=>ans(true);
-    $("#tf-skip",el).onclick=()=>{if(done)return;done=true;wrong.push(q.w);toast(`Atlandı · ${q.w.en} — ${q.w.trs[0]||""}`);i++;draw()};
+    $("#tf-skip",el).onclick=()=>{if(done)return;done=true;if(!wrong.includes(q.w))wrong.push(q.w);toast(`Atlandı · ${q.w.en} — ${q.w.trs[0]||""}`);i++;draw()};
     sh.onKey=e=>{if(e.key==="ArrowLeft")ans(false);else if(e.key==="ArrowRight")ans(true);else if(e.key==="Enter"&&done){i++;draw()}};
   };
   draw();
@@ -6422,12 +6482,18 @@ function runRush(el,sh,words){
 /* ================= Dictation (Dikte) ================= */
 function runDictation(el,sh,words){
   if(!words.length){el.innerHTML=empty("Çalışılacak kelime yok.","speaker");return}
+  const inf=!!(sh&&sh._inf);
+  const q=words.slice();
   let i=0,good=0;const wrong=[];
+  const finishNow=()=>showResult(el,sh,{good,total:inf?Math.max(1,i):q.length,wrong,again:ws=>runDictation(el,sh,ws||shuffle(words))});
   const mask=(en,h)=>en.split("").map((c,k)=>c===" "?`<i class="sp"></i>`:k<h?`<b>${esc(c)}</b>`:"<i></i>").join("");
   const draw=()=>{
-    if(i>=words.length)return showResult(el,sh,{good,total:words.length,wrong,again:ws=>runDictation(el,sh,ws||shuffle(words))});
-    const w=words[i];let hint=0,done=false;
-    el.innerHTML=`<div class="sess">${prog(i,words.length)}
+    if(i>=q.length){
+      if(inf){q.push(...shuffle(words))}
+      else return finishNow();
+    }
+    const w=q[i];let hint=0,done=false;
+    el.innerHTML=`<div class="sess">${prog(i,q.length,sh)}
       <div class="q-card"><p class="eyebrow">Dinle ve duyduğun kelimeyi yaz</p>
         <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><button class="playbig" id="dk-play" aria-label="Dinle">${ico("speaker",40)}</button></div>
         <button class="linkbtn" id="dk-slow">🐢 Yavaş dinle</button>
@@ -6435,10 +6501,11 @@ function runDictation(el,sh,words){
       </div>
       <form class="wr-form" id="dk-form"><input id="dk-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Duyduğun kelimeyi yaz…" aria-label="Cevap"><button class="btn mode lg" type="submit" id="dk-btn">Kontrol et</button></form>
       <div class="wr-sub"><button class="linkbtn" id="dk-h">${ico("bulb",16)} Harf ipucu</button><button class="linkbtn" id="dk-s">Bilmiyorum</button><button class="linkbtn" id="dk-skip">Soruyu atla ${ico("chev",14)}</button></div><div id="dk-fb"></div></div>`;
+    bindInfEnd(el,finishNow);
     const inp=$("#dk-in",el);setTimeout(()=>{speak(w.en);inp.focus()},250);
     $("#dk-play",el).onclick=()=>speak(w.en);
     $("#dk-slow",el).onclick=()=>{const old=S.settings.tts.rate;S.settings.tts.rate=.6;speak(w.en);S.settings.tts.rate=old};
-    const finish=ok=>{done=true;grade(w,ok);if(ok)good++;else wrong.push(w);
+    const finish=ok=>{done=true;grade(w,ok);if(ok)good++;else if(!wrong.includes(w))wrong.push(w);
       inp.classList.add(ok?"ok":"bad");inp.readOnly=true;$("#dk-mask",el).innerHTML=mask(w.en,w.en.length);
       $("#dk-btn",el).innerHTML=`Devam ${ico("chev",16)}`;$(".wr-sub",el).style.visibility="hidden";
       $("#dk-fb",el).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><div><b>${ok?"Doğru!":"Doğru yazılışı"}</b>${fbWordBtn(w)}</div>${fbStarBtn(w)}</div>`;
@@ -6447,7 +6514,7 @@ function runDictation(el,sh,words){
       if(val===nz(w.en))finish(hint<=Math.floor(w.en.length/3));else if(hint>=w.en.length)finish(false);else{inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");toast("Tam değil, tekrar dinleyip dene");setTimeout(()=>inp.classList.remove("bad"),400)}};
     $("#dk-h",el).onclick=()=>{if(done)return;hint=Math.min(w.en.length,hint+1);$("#dk-mask",el).innerHTML=mask(w.en,hint);inp.focus()};
     $("#dk-s",el).onclick=()=>{if(!done)finish(false)};
-    $("#dk-skip",el).onclick=()=>{if(done)return;done=true;wrong.push(w);toast(`Atlandı · ${w.en} — ${w.trs[0]||""}`);i++;draw()};
+    $("#dk-skip",el).onclick=()=>{if(done)return;done=true;if(!wrong.includes(w))wrong.push(w);toast(`Atlandı · ${w.en} — ${w.trs[0]||""}`);i++;draw()};
   };
   draw();
 }
@@ -6467,9 +6534,14 @@ function showResult(el,sh,{good,total,wrong=[],again,label="kelime"}){
 /* ================= Flashcards ================= */
 function runFlash(el,sh,words,dirMode="en"){
   if(!words.length){el.innerHTML=empty("Çalışılacak kelime yok.");return}
+  const inf=!!(sh&&sh._inf);
   const q=words.slice(),seen=new Set(),requeued=new Set(),wrong=[],total=words.length;let i=0,good=0,busy=false;
+  const finishNow=()=>showResult(el,sh,{good,total:inf?Math.max(1,i):total,wrong,again:ws=>runFlash(el,sh,ws||shuffle(words),dirMode)});
   const draw=()=>{
-    if(i>=q.length)return showResult(el,sh,{good,total,wrong,again:ws=>runFlash(el,sh,ws||shuffle(words),dirMode)});
+    if(i>=q.length){
+      if(inf){q.push(...shuffle(words))}
+      else return finishNow();
+    }
     const w=q[i],ex=examples(w)[0];busy=false;
     const isTr=dirMode==="tr"||(dirMode==="mix"&&i%2===1);
     const frontHtml=isTr
@@ -6478,18 +6550,22 @@ function runFlash(el,sh,words,dirMode="en"){
     const backHtml=isTr
       ?`<span class="tag" style="--tc:${lvColor(w.lv)}">${lvName(w.lv)}</span><h3>${esc(w.en)}</h3>${w.pro?`<p class="pro">/${esc(w.pro)}/</p>`:""}<button class="ib round acc" data-say="${esc(w.en)}" aria-label="Dinle" style="width:44px;height:44px">${ico("speaker",20)}</button>${ex?`<p class="fex">${markup(ex.text,w.id)}</p>${ex.tr?`<small>${esc(ex.tr)}</small>`:""}`:""}`
       :`<span class="tag" style="--tc:${lvColor(w.lv)}">${lvName(w.lv)}</span><h3>${esc(w.trs.join(", "))}</h3>${w.defTr||w.defEn?`<p class="sub">${esc(w.defTr||w.defEn)}</p>`:""}${ex?`<p class="fex">${markup(ex.text,w.id)}</p>${ex.tr?`<small>${esc(ex.tr)}</small>`:""}`:""}${w.syn.length?`<p class="hint">≈ ${esc(w.syn.join(", "))}</p>`:""}`;
-    el.innerHTML=`<div class="sess">${prog(seen.size,total)}
+    el.innerHTML=`<div class="sess">${prog(inf?i:seen.size,total,sh)}
       <div class="fc-stage"><div class="fcard" id="fc-card" tabindex="0" aria-label="Kartı çevir"><span class="swipe-r">BİLİYORUM</span><span class="swipe-l">TEKRAR</span><div class="fc-in" id="fc-in">
         <div class="face front">${frontHtml}</div>
         <div class="face back">${backHtml}</div>
       </div></div></div>
       <div class="fc-acts"><button class="bigbtn bad" id="fc-no">${ico("close",20)} Bilmiyorum</button><button class="bigbtn good" id="fc-yes">${ico("check",20)} Biliyorum</button></div>
       <p class="kbd">Boşluk: çevir · ←: bilmiyorum · →: biliyorum</p></div>`;
+    bindInfEnd(el,finishNow);
     const card=$("#fc-card",el),inner=$("#fc-in",el),sr=$(".swipe-r",el),sl=$(".swipe-l",el);
     const flip=()=>{inner.classList.toggle("flipped");if(inner.classList.contains("flipped")&&S.settings.tts.auto&&ex)speak(ex.text)};
     const answer=ok=>{if(busy)return;busy=true;
-      if(!seen.has(w.id)){seen.add(w.id);grade(w,ok);if(ok)good++}
-      if(!ok){if(!wrong.includes(w))wrong.push(w);if(!requeued.has(w.id)){requeued.add(w.id);q.push(w)}}
+      if(inf){grade(w,ok);if(ok)good++;else if(!wrong.includes(w))wrong.push(w)}
+      else{
+        if(!seen.has(w.id)){seen.add(w.id);grade(w,ok);if(ok)good++}
+        if(!ok){if(!wrong.includes(w))wrong.push(w);if(!requeued.has(w.id)){requeued.add(w.id);q.push(w)}}
+      }
       card.classList.add(ok?"out-r":"out-l");setTimeout(()=>{i++;draw()},260)};
     let sx=null,dx=0;
     card.addEventListener("pointerdown",e=>{if(e.target.closest("[data-say],[data-w]"))return;sx=e.clientX;dx=0;card.style.transition="none";try{card.setPointerCapture(e.pointerId)}catch(_){}});
@@ -6515,26 +6591,33 @@ function distractors(w,n,key=x=>x.en.toLowerCase()){
 function runQuiz(el,sh,words,listen,dirMode="mix"){
   if(S.words.length<4){el.innerHTML=empty("Bu çalışma için defterinde en az 4 kelime olmalı.","quiz");return}
   if(!words.length){el.innerHTML=empty("Çalışılacak kelime yok.");return}
-  const qs=words.map(w=>({w,dir:listen?"au":(dirMode==="en"?"en":dirMode==="tr"?"tr":(Math.random()<.5?"en":"tr"))}));let i=0,good=0;const wrong=[];
+  const inf=!!(sh&&sh._inf);
+  const mkBatch=ws=>ws.map(w=>({w,dir:listen?"au":(dirMode==="en"?"en":dirMode==="tr"?"tr":(Math.random()<.5?"en":"tr"))}));
+  const qs=mkBatch(words);let i=0,good=0;const wrong=[];
+  const finishNow=()=>showResult(el,sh,{good,total:inf?Math.max(1,i):qs.length,wrong,again:ws=>runQuiz(el,sh,ws||shuffle(words),listen,dirMode)});
   const draw=()=>{
-    if(i>=qs.length)return showResult(el,sh,{good,total:qs.length,wrong,again:ws=>runQuiz(el,sh,ws||shuffle(words),listen,dirMode)});
+    if(i>=qs.length){
+      if(inf){qs.push(...mkBatch(shuffle(words)))}
+      else return finishNow();
+    }
     const {w,dir}=qs[i];
     const opts=shuffle([w,...distractors(w,3,dir==="en"?(x=>x.trs.join(", ").toLowerCase()):(x=>x.en.toLowerCase()))]);
     const label=x=>dir==="en"?x.trs.join(", "):x.en;
     let done=false;
-    el.innerHTML=`<div class="sess">${prog(i,qs.length)}
+    el.innerHTML=`<div class="sess">${prog(i,qs.length,sh)}
       <div class="q-card">${dir==="au"?`<p class="eyebrow">Dinle ve doğru kelimeyi seç</p><button class="playbig" id="q-play" aria-label="Tekrar dinle">${ico("speaker",42)}</button><p class="hint">Tekrar dinlemek için dokun</p>`:
         dir==="en"?`<p class="eyebrow">Bu kelimenin anlamı ne?</p><h2>${esc(w.en)}</h2><button class="ib round acc" data-say="${esc(w.en)}" aria-label="Dinle">${ico("speaker",20)}</button>`:
         `<p class="eyebrow">İngilizcesi hangisi?</p><h2 style="font-size:clamp(24px,6vw,32px)">${esc(w.trs.join(", "))}</h2>${w.pos?`<span class="tag plain">${esc(posName(w.pos))}</span>`:""}`}</div>
       <div class="q-opts">${opts.map((o,j)=>`<button class="qopt" data-j="${j}"><span class="k">${j+1}</span><span>${esc(label(o))}</span></button>`).join("")}</div>
       <div class="q-skip-row" id="q-skip-w"><button type="button" class="linkbtn" id="q-skip">Soruyu atla ${ico("chev",14)}</button></div>
       <div id="q-fb"></div></div>`;
+    bindInfEnd(el,finishNow);
     if(dir==="au"){setTimeout(()=>speak(w.en),350);$("#q-play",el).onclick=()=>speak(w.en)}
     const next=()=>{i++;draw()};
     const pick=j=>{if(done)return;done=true;const ok=opts[j]===w;
       $$(".qopt",el).forEach((b,k)=>{b.disabled=true;if(opts[k]===w)b.classList.add("right");else if(k===j)b.classList.add("wrong")});
       const sw=$("#q-skip-w",el);if(sw)sw.style.display="none";
-      grade(w,ok);if(ok)good++;else wrong.push(w);
+      grade(w,ok);if(ok)good++;else if(!wrong.includes(w))wrong.push(w);
       if(dir!=="au")speak(w.en);
       if(!ok){const h2=$(".q-card h2",el);if(h2)h2.setAttribute("data-word",w.id)}
       $("#q-fb",el).innerHTML=`<div class="fb ${ok?"ok":"bad"}"><div><b>${ok?"Doğru!":"Doğrusu bu"}</b>${fbWordBtn(w)}</div>${fbStarBtn(w)}<button class="btn mode" id="q-nx">Devam ${ico("chev",16)}</button></div>`;
@@ -6542,7 +6625,7 @@ function runQuiz(el,sh,words,listen,dirMode="mix"){
       if(ok)setTimeout(()=>{if(!sh.closed&&i<qs.length&&qs[i].w===w&&el.contains($("#q-nx",el)||document.body))next()},1100);
     };
     $$(".qopt",el).forEach(b=>b.onclick=()=>pick(+b.dataset.j));
-    $("#q-skip",el).onclick=()=>{if(done)return;done=true;wrong.push(w);toast(`Atlandı · ${w.en} — ${w.trs[0]||""}`);next()};
+    $("#q-skip",el).onclick=()=>{if(done)return;done=true;if(!wrong.includes(w))wrong.push(w);toast(`Atlandı · ${w.en} — ${w.trs[0]||""}`);next()};
     sh.onKey=e=>{if(/^[1-4]$/.test(e.key))pick(+e.key-1);else if(e.key==="Enter"&&done)next();else if(e.key===" "&&dir==="au"){e.preventDefault();speak(w.en)}};
   };
   draw();
@@ -6551,17 +6634,24 @@ function runQuiz(el,sh,words,listen,dirMode="mix"){
 /* ================= Writing ================= */
 function runWrite(el,sh,words){
   if(!words.length){el.innerHTML=empty("Çalışılacak kelime yok.");return}
+  const inf=!!(sh&&sh._inf);
+  const q=words.slice();
   let i=0,good=0;const wrong=[];
+  const finishNow=()=>showResult(el,sh,{good,total:inf?Math.max(1,i):q.length,wrong,again:ws=>runWrite(el,sh,ws||shuffle(words))});
   const mask=(en,h)=>en.split("").map((c,k)=>c===" "?`<i class="sp"></i>`:k<h?`<b>${esc(c)}</b>`:"<i></i>").join("");
   const draw=()=>{
-    if(i>=words.length)return showResult(el,sh,{good,total:words.length,wrong,again:ws=>runWrite(el,sh,ws||shuffle(words))});
-    const w=words[i];let hint=0,done=false;
-    el.innerHTML=`<div class="sess">${prog(i,words.length)}
+    if(i>=q.length){
+      if(inf){q.push(...shuffle(words))}
+      else return finishNow();
+    }
+    const w=q[i];let hint=0,done=false;
+    el.innerHTML=`<div class="sess">${prog(i,q.length,sh)}
       <div class="q-card"><p class="eyebrow">İngilizcesini yaz</p>${w.pos?`<span class="tag plain">${esc(posName(w.pos))}</span>`:""}<h2 style="font-size:clamp(24px,6.5vw,34px)">${esc(w.trs.join(", "))}</h2>${w.defEn?`<p class="sub">${esc(w.defEn)}</p>`:""}<div class="mask" id="w-mask">${mask(w.en,0)}</div></div>
       <form class="wr-form" id="w-form"><input id="w-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kelimeyi yaz…" aria-label="Cevap"><button class="btn mode lg" type="submit" id="w-btn">Kontrol et</button></form>
       <div class="wr-sub"><button class="linkbtn" id="w-h">${ico("bulb",16)} Harf ipucu</button><button class="linkbtn" id="w-s">Bilmiyorum</button><button class="linkbtn" id="w-skip">Soruyu atla ${ico("chev",14)}</button></div><div id="w-fb"></div></div>`;
+    bindInfEnd(el,finishNow);
     const inp=$("#w-in",el);setTimeout(()=>inp.focus(),100);
-    const finish=ok=>{done=true;grade(w,ok);if(ok)good++;else wrong.push(w);speak(w.en);
+    const finish=ok=>{done=true;grade(w,ok);if(ok)good++;else if(!wrong.includes(w))wrong.push(w);speak(w.en);
       inp.classList.add(ok?"ok":"bad");inp.readOnly=true;$("#w-mask",el).innerHTML=mask(w.en,w.en.length);
       $("#w-btn",el).innerHTML=`Devam ${ico("chev",16)}`;$(".wr-sub",el).style.visibility="hidden";
       if(!ok){const h2=$(".q-card h2",el);if(h2)h2.setAttribute("data-word",w.id)}
@@ -6571,7 +6661,7 @@ function runWrite(el,sh,words){
       if(val===nz(w.en))finish(hint<=Math.floor(w.en.length/3));else if(hint>=w.en.length)finish(false);else{inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");toast("Tam değil, tekrar dene");setTimeout(()=>inp.classList.remove("bad"),400)}};
     $("#w-h",el).onclick=()=>{if(done)return;hint=Math.min(w.en.length,hint+1);$("#w-mask",el).innerHTML=mask(w.en,hint);inp.focus()};
     $("#w-s",el).onclick=()=>{if(!done)finish(false)};
-    $("#w-skip",el).onclick=()=>{if(done)return;done=true;wrong.push(w);toast(`Atlandı · ${w.en} — ${w.trs[0]||""}`);i++;draw()};
+    $("#w-skip",el).onclick=()=>{if(done)return;done=true;if(!wrong.includes(w))wrong.push(w);toast(`Atlandı · ${w.en} — ${w.trs[0]||""}`);i++;draw()};
   };
   draw();
 }
@@ -8354,7 +8444,7 @@ function renderMe(v){
 
   const bands=[["Yeni",0,1,"#e5484d"],["Öğreniyor",2,3,"#ff7a1a"],["İyi",4,5,"#e3a008"],["Çok iyi",6,7,"#17a35e"],["Uzman",8,10,"#0ea5b7"],["Altın 11+",11,Infinity,"#d49b1a"]].map(b=>({n:b[0],c:b[3],k:S.words.filter(w=>(w.lv||0)>=b[1]&&(w.lv||0)<=b[2]).length}));
   const cefrCols=CEFR_LEVELS.map(lv=>{
-    const ws=S.words.filter(w=>(w.cefr||"").toUpperCase()===lv);
+    const ws=S.words.filter(w=>wordHasCefr(w,lv));
     return {lv,col:cefrColor(lv),ws};
   });
   const cefrTotal=cefrCols.reduce((a,c)=>a+c.ws.length,0);
@@ -8365,9 +8455,9 @@ function renderMe(v){
       <small>${cefrTotal} / ${n} seviyeli kelime</small>
     </div>
     <div class="cs-wrap"><div class="cs-grid">${cefrCols.map(({lv,col,ws})=>{
-      const dots=ws.slice(0,90).map((w,i)=>{
-        const rx=16+((i*0.6180339887+cefrHash(w.id+"x"))%1)*68;
-        const ry=15+((i*0.3819660113+cefrHash(w.id+"y"))%1)*66;
+      const dots=ws.slice(0,160).map((w,i)=>{
+        const rx=12+((i*0.6180339887+cefrHash(w.id+"x"))%1)*76;
+        const ry=11+((i*0.3819660113+cefrHash(w.id+"y"))%1)*76;
         return `<button type="button" class="cs-dot" data-csid="${w.id}" style="left:${rx.toFixed(1)}%;top:${ry.toFixed(1)}%" title="${esc(w.en)} (${lv})" aria-label="${esc(w.en)} ${lv}"></button>`;
       }).join("");
       return `<div class="cs-col" style="--cc:${col}"><div class="cs-band">${dots}</div><span class="cs-lbl">${lv}</span><small class="cs-cnt">${ws.length}</small></div>`;
@@ -8390,6 +8480,7 @@ function renderMe(v){
   const isCloud=!!(window.KiteCloud&&window.KiteCloud.user);
   if(typeof window._meTab==="undefined")window._meTab="settings";
   const mtab=window._meTab;
+  v.classList.toggle("wide",mtab==="stats");
   const settingsHtml=`
     ${renderSyncCard()}
     <button type="button" class="wrap-cta slim" id="p-wrapped">
@@ -8429,8 +8520,8 @@ function renderMe(v){
       ${n?"":`<button class="gi" id="p-seed"><span class="l"><span class="gic" style="--gc:var(--c-cl)">${ico("spark",15)}</span>Örnek kelimeleri yükle</span>${ico("chev",16)}</button>`}
       <button class="gi danger" id="p-wipe"><span class="l"><span class="gic" style="--gc:var(--bad)">${ico("trash",15)}</span>Tüm verileri sil</span></button>
     </div>`;
-  const statsHtml=`
-    <button type="button" class="wrap-cta" id="p-wrapped">
+  const statsHtml=`<div class="stats-stack">
+    <button type="button" class="wrap-cta" id="p-wrapped" style="margin:0">
       <span class="wrap-cta-ic">${ico("spark",22)}</span>
       <span class="wrap-cta-t"><b>İstatistik Analizi</b><small>Kite Wrapped · Tüm yolculuğunu hikayelerle keşfet</small></span>
       <span class="wrap-cta-go">${ico("chev",18)}</span>
@@ -8441,6 +8532,7 @@ function renderMe(v){
       <div class="stat" style="--sc:var(--c-sn)"><span class="si">${ico("target",20)}</span><b>${acc}%</b><small>${ok} doğru · ${ko} yanlış</small></div>
       <div class="stat" style="--sc:var(--c-qz)"><span class="si">${ico("flame",20)}</span><b>${st}</b><small>Seri · En iyi ${bestSt}</small></div>
     </div>
+    ${cefrSpecHtml}
     <section class="card">
       <div class="act-head">
         <h3>Çalışma geçmişi</h3>
@@ -8455,21 +8547,23 @@ function renderMe(v){
       <div id="st-act-body">${buildActivityBody()}</div>
     </section>
     <section class="card"><h3>Seviye dağılımı</h3><div class="dist">${n?bands.filter(b=>b.k).map(b=>`<i style="width:${b.k/n*100}%;background:${b.c}"></i>`).join(""):""}</div><div class="legend">${bands.map(b=>`<span><i class="dot" style="--dc:${b.c}"></i>${b.n} · ${b.k}</span>`).join("")}</div></section>
-    ${cefrSpecHtml}
-    ${fStats.length?`<section class="card"><h3>Klasörlere göre ustalık</h3><div class="sb-list">${fStats.map(f=>`<div class="sb-row"><div class="sb-top"><span><i class="dot" style="--dc:${f.col}"></i>${esc(f.name)}</span><small>${f.cnt} kelime · %${f.avg}</small></div><div class="sb-bar"><i style="width:${Math.max(4,f.avg)}%;background:${f.col}"></i></div></div>`).join("")}</div></section>`:""}
-    <section class="card">
-      <h3>İçerik & Tür özeti</h3>
-      <div class="stat-pills">
-        <span class="stat-pill">${ico("clock",14)} ${dueN} <small>tekrar bekliyor</small></span>
-        <span class="stat-pill">${ico("star",14)} ${starN} <small>yıldızlı</small></span>
-        <span class="stat-pill">${ico("image",14)} ${imgN} <small>görselli</small></span>
-        <span class="stat-pill">${ico("sentence",14)} ${S.sents.length} <small>cümle</small></span>
-        <span class="stat-pill">${ico("cloud",14)} ${S.clouds.length} <small>bulut</small></span>
-        <span class="stat-pill">${ico("doc",14)} ${S.essays.length} <small>deneme</small></span>
-        ${posCounts.map(p=>`<span class="stat-pill">${p.cnt} <small>${esc(p.lbl)}</small></span>`).join("")}
-      </div>
-    </section>`;
-  v.innerHTML=`<div class="me-wrap">
+    <div class="stats-grid2">
+      ${fStats.length?`<section class="card"><h3>Klasörlere göre ustalık</h3><div class="sb-list">${fStats.map(f=>`<div class="sb-row"><div class="sb-top"><span><i class="dot" style="--dc:${f.col}"></i>${esc(f.name)}</span><small>${f.cnt} kelime · %${f.avg}</small></div><div class="sb-bar"><i style="width:${Math.max(4,f.avg)}%;background:${f.col}"></i></div></div>`).join("")}</div></section>`:""}
+      <section class="card">
+        <h3>İçerik & Tür özeti</h3>
+        <div class="stat-pills">
+          <span class="stat-pill">${ico("clock",14)} ${dueN} <small>tekrar bekliyor</small></span>
+          <span class="stat-pill">${ico("star",14)} ${starN} <small>yıldızlı</small></span>
+          <span class="stat-pill">${ico("image",14)} ${imgN} <small>görselli</small></span>
+          <span class="stat-pill">${ico("sentence",14)} ${S.sents.length} <small>cümle</small></span>
+          <span class="stat-pill">${ico("cloud",14)} ${S.clouds.length} <small>bulut</small></span>
+          <span class="stat-pill">${ico("doc",14)} ${S.essays.length} <small>deneme</small></span>
+          ${posCounts.map(p=>`<span class="stat-pill">${p.cnt} <small>${esc(p.lbl)}</small></span>`).join("")}
+        </div>
+      </section>
+    </div>
+  </div>`;
+  v.innerHTML=`<div class="me-wrap${mtab==="stats"?" stats-wide":""}">
     <header class="top" style="margin-bottom:10px"><div><h1>${mtab==="stats"?"İstatistikler":"Ayarlar"}</h1></div><div class="top-acts">${topProfBtnHtml()}</div></header>
     <div class="me-tabs" role="tablist">
       <button type="button" role="tab" aria-selected="${mtab==="settings"}" class="${mtab==="settings"?"on":""}" data-mtab="settings">${ico("gear",15)} Ayarlar</button>
