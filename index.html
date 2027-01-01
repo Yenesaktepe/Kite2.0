@@ -2065,6 +2065,151 @@ body.bulk-on .wrow-chk{display:grid}
 .ch-ds-acts{display:flex;align-items:center;gap:4px;flex:none}
 .ch-ds-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 
+/* ================= Apple iOS 26 / macOS Tahoe 26 Liquid Glass Layer ================= */
+:root{
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Plus Jakarta Sans",system-ui,sans-serif;
+  --spring:cubic-bezier(.22,1.14,.36,1);
+  --spring-sheet:cubic-bezier(.32,.72,0,1);
+  --lg-bg:rgba(255,255,255,.66);
+  --lg-bg-strong:rgba(255,255,255,.78);
+  --lg-sb:rgba(246,246,249,.74);
+  --lg-pill-on:rgba(255,255,255,.92);
+  --lg-border:rgba(255,255,255,.72);
+  --lg-outer:rgba(0,0,0,.07);
+  --lg-rim:inset 0 1px .5px rgba(255,255,255,.92),inset 0 -1px .5px rgba(0,0,0,.05);
+  --lg-sh:0 12px 32px -12px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.05);
+  --lg-sheen:rgba(255,255,255,.45);
+}
+:is([data-dark="1"],[data-theme="dark"],[data-theme="midnight"],[data-theme="ocean"]){
+  --lg-bg:rgba(38,38,42,.58);
+  --lg-bg-strong:rgba(34,34,38,.74);
+  --lg-sb:rgba(24,24,28,.72);
+  --lg-pill-on:rgba(255,255,255,.16);
+  --lg-border:rgba(255,255,255,.16);
+  --lg-outer:rgba(0,0,0,.42);
+  --lg-rim:inset 0 1px .5px rgba(255,255,255,.24),inset 0 -1px .5px rgba(0,0,0,.35);
+  --lg-sh:0 16px 40px -12px rgba(0,0,0,.58),0 2px 8px rgba(0,0,0,.32);
+  --lg-sheen:rgba(255,255,255,.14);
+}
+body{font-family:var(--sf);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,.stat b,.act-kpi b{font-variant-numeric:tabular-nums;letter-spacing:-.026em}
+
+/* Optical Liquid Glass Surfaces (Navigation Chrome & Floating Controls) */
+#mode-dock,#path-fab,.th-menu-pop,.ch-float-prev,#qpack-pop,.hdr-ic:not(.pri),.top-prof{
+  background:var(--lg-bg)!important;
+  backdrop-filter:saturate(220%) blur(28px)!important;
+  -webkit-backdrop-filter:saturate(220%) blur(28px)!important;
+  border:1px solid var(--lg-border)!important;
+  box-shadow:var(--lg-rim),var(--lg-sh)!important;
+  position:relative;
+}
+#mode-dock,#path-fab{position:fixed}
+.th-menu-pop,#qpack-pop{position:fixed}
+#mode-dock::before,#path-fab::before,.ch-float-prev::before,.seg::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(140px 80px at var(--lx,50%) var(--ly,0%),var(--lg-sheen),transparent 72%);
+  opacity:0;transition:opacity .28s ease;
+}
+#mode-dock:hover::before,#path-fab:hover::before,.ch-float-prev:hover::before,.seg:hover::before{opacity:1}
+
+/* Mobile Liquid Glass Floating Pill Bar + Fluid Scroll-Shrink (iOS 26) */
+@media(max-width:959px),(orientation:portrait){
+  #bottom-bar{
+    transition:transform .38s var(--spring),opacity .26s ease;
+    will-change:transform;
+  }
+  body.bar-compact #bottom-bar{
+    transform:translateY(8px) scale(.92);
+    opacity:.94;
+  }
+  #bottom-bar #tabbar,#bottom-bar #mode-dock,#bottom-bar #path-fab{
+    position:relative!important;
+    background:var(--lg-bg)!important;
+    backdrop-filter:saturate(230%) blur(30px)!important;
+    -webkit-backdrop-filter:saturate(230%) blur(30px)!important;
+    border:1px solid var(--lg-border)!important;
+    box-shadow:var(--lg-rim),var(--lg-sh)!important;
+  }
+  #bottom-bar .tb.on{
+    background:var(--lg-pill-on)!important;
+    box-shadow:var(--lg-rim),0 4px 14px -6px var(--lg-outer)!important;
+  }
+}
+
+/* macOS Tahoe 26 Translucent Vibrant Sidebar (Desktop / Landscape) */
+@media(min-width:960px) and (orientation:landscape){
+  #tabbar{
+    background:var(--lg-sb)!important;
+    backdrop-filter:saturate(210%) blur(34px)!important;
+    -webkit-backdrop-filter:saturate(210%) blur(34px)!important;
+    border-right:1px solid var(--line)!important;
+    box-shadow:inset -1px 0 0 rgba(255,255,255,.06)!important;
+  }
+  .tb{border-radius:12px;transition:background .18s ease,color .18s ease,transform .22s var(--spring)}
+  .tb.on{
+    background:var(--lg-pill-on)!important;
+    box-shadow:var(--lg-rim),0 4px 14px -8px var(--lg-outer)!important;
+    font-weight:750;
+  }
+  .tb:active{transform:scale(.97)}
+}
+
+/* Apple Music Tahoe-Style Optical Search Pill & Segmented Controls */
+.srch-wrap{
+  background:var(--lg-bg)!important;
+  backdrop-filter:saturate(200%) blur(22px);
+  -webkit-backdrop-filter:saturate(200%) blur(22px);
+  border:1px solid var(--lg-border)!important;
+  box-shadow:var(--lg-rim),0 6px 18px -10px var(--lg-outer)!important;
+  transition:width .32s var(--spring),box-shadow .2s ease,border-color .2s ease!important;
+}
+.srch-wrap.open:focus-within{
+  border-color:color-mix(in srgb,var(--acc) 70%,transparent)!important;
+  box-shadow:var(--lg-rim),0 0 0 3.5px color-mix(in srgb,var(--acc) 22%,transparent)!important;
+}
+.seg,.me-tabs,.top-seg{
+  position:relative;
+  background:var(--lg-bg)!important;
+  backdrop-filter:saturate(200%) blur(22px);
+  -webkit-backdrop-filter:saturate(200%) blur(22px);
+  border:1px solid var(--lg-border)!important;
+  box-shadow:var(--lg-rim)!important;
+}
+.seg button,.me-tabs button,.top-seg button{transition:background .22s var(--spring),color .18s ease,transform .2s var(--spring),box-shadow .22s ease}
+.seg button.on,.me-tabs button.on,.top-seg button.on{
+  background:var(--lg-pill-on)!important;
+  box-shadow:var(--lg-rim),0 4px 14px -6px var(--lg-outer)!important;
+}
+
+/* Spring Physics & Frosted Optical Sheets / Dialogs */
+.sheet .sh-in,.sheet.word-sh .sh-in,.ch-words-sheet,.ch-dock-wrap{
+  transition-timing-function:var(--spring-sheet)!important;
+}
+.sheet .sh-in,.dlg{
+  background:var(--lg-bg-strong)!important;
+  backdrop-filter:saturate(200%) blur(32px)!important;
+  -webkit-backdrop-filter:saturate(200%) blur(32px)!important;
+  border:1px solid var(--lg-border)!important;
+  box-shadow:var(--lg-rim),var(--sh2)!important;
+}
+.sheet .sh-h{background:transparent!important;border-bottom-color:var(--line)!important}
+.btn,.fc,.chip,.hdr-ic,.top-prof,.md-btn,.fq-card,.gm-card{
+  transition-timing-function:var(--spring)!important;
+}
+.btn:active,.hdr-ic:active,.top-prof:active,.fc:active{transform:scale(.94)}
+.card,.group{
+  border:1px solid color-mix(in srgb,var(--line) 85%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--sh);
+}
+#toast{
+  background:var(--lg-bg-strong)!important;
+  color:var(--text)!important;
+  backdrop-filter:saturate(220%) blur(28px)!important;
+  -webkit-backdrop-filter:saturate(220%) blur(28px)!important;
+  border:1px solid var(--lg-border)!important;
+  box-shadow:var(--lg-rim),var(--lg-sh)!important;
+}
+
 @keyframes popc{from{transform:translate(-50%,-50%) scale(.4);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.35);opacity:0}}
@@ -9923,6 +10068,30 @@ window._kiteBridge={
   refreshUI:()=>{renderProfileFab();if(ROUTE==="me")refresh()},
   toast:(m)=>toast(m)
 };
+/* ================= Apple Liquid Glass Motion & Specular Sheen ================= */
+(()=>{
+  let lastY=window.scrollY||0,tick=0;
+  window.addEventListener("scroll",()=>{
+    if(tick)return;
+    tick=requestAnimationFrame(()=>{
+      tick=0;
+      const y=window.scrollY||0;
+      if(y<36){document.body.classList.remove("bar-compact")}
+      else if(y>lastY+10){document.body.classList.add("bar-compact")}
+      else if(y<lastY-8){document.body.classList.remove("bar-compact")}
+      lastY=y;
+    });
+  },{passive:true});
+  const glassSel="#mode-dock,#path-fab,.ch-float-prev,.seg";
+  document.addEventListener("pointermove",e=>{
+    if(e.pointerType==="touch")return;
+    const el=e.target&&e.target.closest?e.target.closest(glassSel):null;
+    if(!el)return;
+    const r=el.getBoundingClientRect();
+    el.style.setProperty("--lx",Math.round(e.clientX-r.left)+"px");
+    el.style.setProperty("--ly",Math.round(e.clientY-r.top)+"px");
+  },{passive:true});
+})();
 applyTheme();initTabs();navigate(ROUTE);save(true);
 </script>
 <script type="module">
